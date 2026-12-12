@@ -105,7 +105,7 @@ DNA methylation is not a static record: it is a continuously paid operation, gov
 10. **Rebuild it yourself.** Every equation ships with its full derivation and a script that recomputes it; every instrument with known-answer tests you can run.
 
 
-Every equation, its derivation, the measured inputs and why they are measured, all derived constants and law functions, and where the equations meet measurement: [the Reference Scale release](2_reference_scale/README.md).
+Every equation, its derivation, the measured inputs and why they are measured, all derived constants and law functions, and where the equations meet measurement, and how they meet Einstein's field equations through the same first law at a surface: [the Reference Scale release](2_reference_scale/README.md).
 
 > ### New to the field: all four releases
 >
