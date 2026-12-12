@@ -53,45 +53,44 @@ Current methods compare: a sample is read against control samples chosen for the
 
 **Intake, meters and calibration** (1)
 
-- Calibrated uncertainty of each share — in use (development branch)
+- Calibrated uncertainty of each share — in use
 
 **Deconvolution toolkit** (28)
 
 - Cell-type composition (deconvolution, cell-type proportions) — in use
-- Cell-type detection call with false-discovery control (Benjamini-Hochberg q) — in use (development branch)
-- Small-share credible interval — in use (development branch)
-- Lineage-level fraction (cell types the reference cannot separate) — in use (development branch)
-- Cell-type-specific matched filter (signal of one cell, nulling its close relatives) — in use (development branch)
-- Deconvolution goodness of fit (residual, unexplained signal) — in use (development branch)
-- Platform calibration line (offset and gain of methylation levels) — in use (development branch)
+- Cell-type detection call with false-discovery control (Benjamini-Hochberg q) — in use
+- Small-share credible interval — in use
+- Lineage-level fraction (cell types the reference cannot separate) — in use
+- Cell-type-specific matched filter (signal of one cell, nulling its close relatives) — in use
+- Deconvolution goodness of fit (residual, unexplained signal) — in use
+- Platform calibration line (offset and gain of methylation levels) — in use
 - Sample identity / purity check (declared cell type vs measured) — in use
 - Joint unknown component (reference-free extra column in cfDNA deconvolution) — built
-- Read-level cell-of-origin assignment (each cfDNA fragment's cell) — in use (development branch)
-- Methylation-level deconvolution with physics-based reference channels — in use (development branch)
-- Sibling-pair markers — in use (development branch)
-- Anomalous read detection, then tissue of origin (score first, identify after) — in use (development branch)
-- Per-cell maintenance methylation fidelity in a mixture (maintenance error rate) — in use (development branch)
-- Per-cell de novo methylation rate in a mixture (bare score per cell) — in use (development branch)
-- Sporadic de novo errors versus coordinated methylation blocks on one read — in use (development branch)
-- Stacked per-cell signal across marker CpGs (brilliance-weighted z) — in use (development branch)
-- Cell-type consistency check (law fingerprint check) — in use (development branch)
-- Unknown cell type (reference-free deconvolution catch-all column) — in use (development branch)
-- cfDNA fragment size profile (fragmentomics, DELFI short/long ratio) — in use (development branch)
-- Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style) — in use (development branch)
-- Nucleosome positioning sharpness by domain (fuzziness) — in use (development branch)
-- Fragmentomics versus methylation discordance per cell — in use (development branch)
-- Mixture check (second lineage above its limit) — in use (development branch)
+- Read-level cell-of-origin assignment (each cfDNA fragment's cell) — in use
+- Methylation-level deconvolution with physics-based reference channels — in use
+- Sibling-pair markers — in use
+- Anomalous read detection, then tissue of origin (score first, identify after) — in use
+- Per-cell maintenance methylation fidelity in a mixture (maintenance error rate) — in use
+- Per-cell de novo methylation rate in a mixture (bare score per cell) — in use
+- Sporadic de novo errors versus coordinated methylation blocks on one read — in use
+- Stacked per-cell signal across marker CpGs (brilliance-weighted z) — in use
+- Cell-type consistency check (law fingerprint check) — in use
+- Unknown cell type (reference-free deconvolution catch-all column) — in use
+- cfDNA fragment size profile (fragmentomics, DELFI short/long ratio) — in use
+- Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style) — in use
+- Nucleosome positioning sharpness by domain (fuzziness) — in use
+- Fragmentomics versus methylation discordance per cell — in use
+- Mixture check (second lineage above its limit) — in use
 - Dominant cell type and its share — in use
-- Unmethylated runs where every cell type is methylated (loss side of score first) — in use (development branch)
-- Each cell against the person's own other cells (organ-specific departure) — in use (development branch)
-- Shared offset of all cells of one sample (sample-level check) — in use (development branch)
+- Unmethylated runs where every cell type is methylated (loss side of score first) — in use
+- Each cell against the person's own other cells (organ-specific departure) — in use
+- Shared offset of all cells of one sample (sample-level check) — in use
 
-**Methylation arrays** (4)
+**Methylation arrays** (3)
 
 - Cell-type composition from arrays — in use
 - Array composition (needlet internal linear combination) — in preparation
-- Trace blood-cell candidates (small shares with their significance), arrays — development
-- Foreign DNA template fit, arrays — in use (development branch)
+- Foreign DNA template fit, arrays — in use
 
 ## Methods brought from cosmic-microwave-background analysis
 

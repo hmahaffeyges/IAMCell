@@ -51,38 +51,36 @@ Current methods compare: a sample is read against control samples chosen for the
 
 **Intake, meters and calibration** (1)
 
-- Atlas column calibration flag — in use (development branch)
+- Atlas column calibration flag — in use
 
-**Atlas layers** (28)
+**Atlas layers** (26)
 
-- Per-CpG methylation level, atlas layout (74 cell types) — in use (development branch)
+- Per-CpG methylation level, atlas layout (74 cell types) — in use
 - Methylation state per CpG (methylated / unmethylated / intermediate) — in use
-- Reference methylation level per CpG — in use (development branch)
-- Laboratory-term calibration of the held-CpG methylation level — in use (development branch)
-- Biological variability per CpG (donor-to-donor) — in use (development branch)
-- Read-half noise per CpG (counting) — in use (development branch)
-- Borrowed noise for thin cells — in use (development branch)
-- Covariance of person differences along the genome — in use (development branch)
-- Marker informativeness per CpG (brilliance) — in use (development branch)
-- Cell-type-specific markers (identifiers) — in use (development branch)
-- PMDs and HMDs (loose and highly methylated domains) — in use (development branch)
-- Unmethylated regions and DNA methylation valleys (unmethylated runs) — in use (development branch)
-- Genomic region (CpG island context) — in use (development branch)
-- Array probe coverage — in use (development branch)
-- Fragment-length windows — in use (development branch)
-- Masks — in use (development branch)
-- Plasma background — in use (development branch)
-- Unknown cell type column — development
-- Per-cell reference — in use (development branch)
-- Laboratory-split map — in use (development branch)
+- Reference methylation level per CpG — in use
+- Laboratory-term calibration of the held-CpG methylation level — in use
+- Biological variability per CpG (donor-to-donor) — in use
+- Read-half noise per CpG (counting) — in use
+- Borrowed noise for thin cells — in use
+- Covariance of person differences along the genome — in use
+- Marker informativeness per CpG (brilliance) — in use
+- Cell-type-specific markers (identifiers) — in use
+- PMDs and HMDs (loose and highly methylated domains) — in use
+- Unmethylated regions and DNA methylation valleys (unmethylated runs) — in use
+- Genomic region (CpG island context) — in use
+- Array probe coverage — in use
+- Fragment-length windows — in use
+- Masks — in use
+- Plasma background — in use
+- Per-cell reference — in use
+- Laboratory-split map — in use
 - Simulation set (synthetic plasma) — built
-- Unit count tables — development
-- Packaging and deposit — in use (development branch)
-- Constitutively methylated background — in use (development branch)
-- Atlas dictionary (one entry per cell type) — in use (development branch)
-- Law fingerprint per library — in use (development branch)
-- Signal stacking with brilliance weights — in use (development branch)
-- Fragment channel: size, footprint, fuzziness — in use (development branch)
+- Packaging and deposit — in use
+- Constitutively methylated background — in use
+- Atlas dictionary (one entry per cell type) — in use
+- Law fingerprint per library — in use
+- Signal stacking with brilliance weights — in use
+- Fragment channel: size, footprint, fuzziness — in use
 
 **Methylation arrays** (2)
 

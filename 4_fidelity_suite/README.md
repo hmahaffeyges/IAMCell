@@ -81,145 +81,138 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 
 ## Contents
 
-**Intake, meters and calibration** (27)
+**Intake, meters and calibration** (24)
 
-- Sample intake checks (file, genome build, conversion, coverage, duplicates) — in use (development branch)
+- Sample intake checks (file, genome build, conversion, coverage, duplicates) — in use
 - Genetic sex from the molecules — in use
 - Per-chromosome CpG coverage — in use
 - Read depth (calls per CpG, per unit) — in use
-- Conversion correction to the reference's scale (to_ref) — in use (development branch)
-- Bisulfite non-conversion rate (CpH, lambda spike-in) — in use (development branch)
-- Sequencing T>C error rate — in use (development branch)
-- Islands meter (library false-call floor) — in use (development branch)
+- Conversion correction to the reference's scale (to_ref) — in use
+- Bisulfite non-conversion rate (CpH, lambda spike-in) — in use
+- Sequencing T>C error rate — in use
+- Islands meter (library false-call floor) — in use
 - Pile-up mask — in use
 - M-bias / read-end damage — in use
-- PCR duplicate / copy structure — development
 - Variant guard (common-variant CpG mask) — in use
 - Split-half reproducibility (noise-corrected) — in use
-- Reproducible alignment (aligner batch size fixed) — needs other input
 - Laboratory term (instrument calibration to the law) — in use
 - Genome build and sex chromosomes — in use
-- Sample-shape check (tile-level 10th percentile vs reference) — retired by test
 - Counting band — in use
 - Reference integrity and provenance — in use
-- Counter transfer (the counting map's bend) — in use (development branch)
-- Depth dilution correction (regression dilution of fitted slopes; attenuation correction after Spearman, errors-in-variables theory per Fuller 1987) — in use (development branch)
-- CpG-density standardization — in use (development branch)
-- Library purity rule for coefficients — in use (development branch)
-- Plasma all-bare-site background (fully written fragments, unowned by any atlas cell) — in use (development branch)
+- Counter transfer (the counting map's bend) — in use
+- Depth dilution correction (regression dilution of fitted slopes; attenuation correction after Spearman, errors-in-variables theory per Fuller 1987) — in use
+- CpG-density standardization — in use
+- Library purity rule for coefficients — in use
+- Plasma all-bare-site background (fully written fragments, unowned by any atlas cell) — in use
 - Array dye bias, background and probe-type normalization — in use
 - Array probe and sample quality — in use
-- Copy overdispersion (read-half phi) — in use (development branch)
+- Copy overdispersion (read-half phi) — in use
 
-**Readings on IAM's Law** (33)
+**Readings on IAM's Law** (32)
 
 - Maintenance error rate at methylated CpGs (observed over the law) — in use
-- Stray writing rate at unmethylated CpGs (1/(1+D)) — in use (development branch)
-- Normalized methylation entropy at cell-identity CpGs — in use (development branch)
+- Stray writing rate at unmethylated CpGs (1/(1+D)) — in use
+- Normalized methylation entropy at cell-identity CpGs — in use
 - Maintenance error rate (raw), interior lone losses on held reads — in use
-- Writer selectivity (odds against writing a unmethylated site) — in use (development branch)
-- Methylation entropy ratio by genomic compartment — in use (development branch)
-- De novo methylation deviation score (sigma) — in use (development branch)
-- Distance to maximum entropy (headroom) — in use (development branch)
+- Writer selectivity (odds against writing a unmethylated site) — in use
+- Methylation entropy ratio by genomic compartment — in use
+- De novo methylation deviation score (sigma) — in use
+- Distance to maximum entropy (headroom) — in use
 - Retention energy per methylated CpG — in use
 - Response of the unmethylated side to domain looseness (kappa) — in use
-- Sensitivity: entropy shift per 1 % methylation loss — in use (development branch)
+- Sensitivity: entropy shift per 1 % methylation loss — in use
 - Thermodynamic efficiency of the methylation hold (phi) — in use
 - Active demethylation share (TET share of losses, e) — in use
-- Island and PMD regions (entropy, level change) — in use (development branch)
+- Island and PMD regions (entropy, level change) — in use
 - ATP cost per restore (coins paid per mark restored) — in use
 - Stray-traffic power (t) — in use
 - Push lost per e-fold of domain looseness (drive slope) — in use
-- Stray hypermethylation at never-marked CpG islands (array and off-array) — in use (development branch)
+- Stray hypermethylation at never-marked CpG islands (array and off-array) — in use
 - Hold alarm (steady-state maintenance error vs reference, in sigma) — in use
-- Restore balance of the unmethylated record — in use (development branch)
+- Restore balance of the unmethylated record — in use
 - Steady-state maintenance error by molecule length and by CpG distance — in use
 - Loss over-dispersion across molecules — in use
 - Co-methylation loss between neighboring CpGs — in use
 - Run lengths of consecutive losses (processive vs distributive) — in use
 - Error in firm vs loose (intermediate) tiles — in use
 - PMD fraction (loose share L) — in use
-- U/X/M read fractions — in use (development branch)
-- Mitotic clock (epiTOC2) gain and loss — in use (development branch)
+- U/X/M read fractions — in use
+- Mitotic clock (epiTOC2) gain and loss — in use
 - Late- vs early-replication hypomethylation — in use
-- Whole-sample maintenance error in a mixture — in use (development branch)
-- CpG-density standardization of maintenance error — retired by test
-- Retention energy per CpG (map, kT) — in use (development branch)
+- Whole-sample maintenance error in a mixture — in use
+- Retention energy per CpG (map, kT) — in use
 - Protection of unmethylated CpGs by neighboring methylated region (contact length) — in preparation
 
 **The Law Sphere** (16)
 
 - Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945) — in use
-- Regions changed on the information sphere — in use (development branch)
-- Angle to the law's predicted state, and its alarm over the counting floor — in use (development branch)
-- State fidelity to the law (cos^2) — in use (development branch)
-- Overlap with the law's predicted state (power factor; Bhattacharyya coefficient) — in use (development branch)
-- Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922) — in use (development branch)
-- Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome) — in use (development branch)
+- Regions changed on the information sphere — in use
+- Angle to the law's predicted state, and its alarm over the counting floor — in use
+- State fidelity to the law (cos^2) — in use
+- Overlap with the law's predicted state (power factor; Bhattacharyya coefficient) — in use
+- Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922) — in use
+- Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome) — in use
 - Law Sphere readings per tissue family (Jobs) — in use
 - Distance between methylation states (Fisher-Rao, Bhattacharyya) — in use
 - Three-part split of three readings (symmetrical components) — in preparation
-- Methylation entropy (Shannon entropy) — in use (development branch)
-- Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M) — in use (development branch)
-- Suddenness by region (where restores come in bursts rather than steadily) — in use (development branch)
-- Copy-timing lag layer (the extra loss while the new strand waits for its marks) — in use (development branch)
-- Coin size by cell type (ATP free energy per type) — in use (development branch)
-- Methyl-donor pressure (SAM/SAH) by tissue — in use (development branch)
+- Methylation entropy (Shannon entropy) — in use
+- Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M) — in use
+- Suddenness by region (where restores come in bursts rather than steadily) — in use
+- Copy-timing lag layer (the extra loss while the new strand waits for its marks) — in use
+- Coin size by cell type (ATP free energy per type) — in use
+- Methyl-donor pressure (SAM/SAH) by tissue — in use
 
-**The Globe and the Locator** (26)
+**The Globe and the Locator** (25)
 
-- Spatial clustering of departures (entropy side, whole genome, own cell) — in use (development branch)
-- Epimutation load (stochastic epigenetic mutations, SEM load) — in use (development branch)
-- Overdispersion of maintenance error between regions — in use (development branch)
-- Scale spectrum of the methylation departure map (pseudo-C_l / MASTER, Hivon et al. 2002) — in use (development branch)
-- Differentially methylated blocks (genome globe; on X/Y separately) — in use (development branch)
+- Spatial clustering of departures (entropy side, whole genome, own cell) — in use
+- Epimutation load (stochastic epigenetic mutations, SEM load) — in use
+- Overdispersion of maintenance error between regions — in use
+- Scale spectrum of the methylation departure map (pseudo-C_l / MASTER, Hivon et al. 2002) — in use
+- Differentially methylated blocks (genome globe; on X/Y separately) — in use
 - Differentially methylated places (DMRs), FDR-controlled with loss/gain direction — in use
 - Nearest gene, promoter/body, CpG context (island/shore/shelf/open sea) — in use
 - Array-blind regions — in use
 - Per-CpG detection limit at sequencing depth — in use
-- Overlap with published gene lists; recurrence across samples — needs other input
 - Region families (copy timing, clock, islands, domains runs) — in use
-- Windows of changed co-methylation and run lengths (2 kb and 10 kb) — in use (development branch)
+- Windows of changed co-methylation and run lengths (2 kb and 10 kb) — in use
 - Changed places vs reference chance-call allowance — in use
-- Morphology of methylation-departure regions (Minkowski functionals) — in use (development branch)
-- Large-scale tilt of the departure map (monopole, dipole) — in use (development branch)
-- Equal-area genome map (HEALPix pixelization) — in use (development branch)
-- Null tests (shuffled and sign-flipped) — in use (development branch)
-- Scale of departures along the genome (angular power spectrum, MASTER) — in use (development branch)
-- Shape of departing regions (Minkowski functionals) — in use (development branch)
-- Mean and large-scale tilt of the departure map (monopole, dipole) — in use (development branch)
+- Morphology of methylation-departure regions (Minkowski functionals) — in use
+- Large-scale tilt of the departure map (monopole, dipole) — in use
+- Equal-area genome map (HEALPix pixelization) — in use
+- Null tests (shuffled and sign-flipped) — in use
+- Scale of departures along the genome (angular power spectrum, MASTER) — in use
+- Shape of departing regions (Minkowski functionals) — in use
+- Mean and large-scale tilt of the departure map (monopole, dipole) — in use
 - False discovery rate (Benjamini-Hochberg) — in use
 - Mitotic clock CpGs (epiTOC2) — in use
 - Replication timing (Repli-seq) — in use
-- Block-shuffle null — in use (development branch)
-- Index of dispersion — in use (development branch)
-- Within-person comparison of two samples (difference imaging) — in use (development branch)
+- Block-shuffle null — in use
+- Index of dispersion — in use
+- Within-person comparison of two samples (difference imaging) — in use
 
-**Methylation arrays** (11)
+**Methylation arrays** (9)
 
 - Array intake QC (control probes, detection p, bead counts, call rate, sex) — in use
 - noob background and dye-bias calibration; SNP-probe array noise read — in use
 - Array noise index and gate — in use
 - Normalized methylation entropy at identity CpGs (arrays) — in use
 - Spatial clustering of departures (arrays) — in use
-- Array globe of per-CpG departure from atlas — in use (development branch)
-- Fisher-Rao distance from the expected reference state (arrays) — in use (development branch)
-- Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law) — in use (development branch)
-- Derived physics in the array readings (law levels through the array transfer, pooled sites) — in use (development branch)
-- Direction of departure (toward or away from the coin flip), arrays — development
-- Brightness: interval on the sample's level scale by Monte Carlo from per-site noise, arrays — development
+- Array globe of per-CpG departure from atlas — in use
+- Fisher-Rao distance from the expected reference state (arrays) — in use
+- Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law) — in use
+- Derived physics in the array readings (law levels through the array transfer, pooled sites) — in use
 
 **Statistics and uncertainty** (9)
 
-- Within-person change between two samples — in use (development branch)
-- Group shift (two groups of one series) — in use (development branch)
-- Blind analysis and pre-registration — in use (development branch)
-- End-to-end simulation (inject and recover) — in use (development branch)
-- Cross-calibration of two methods (Bland-Altman) — in use (development branch)
-- Measurement uncertainty (GUM) — in use (development branch)
-- Jackknife errors — in use (development branch)
+- Within-person change between two samples — in use
+- Group shift (two groups of one series) — in use
+- Blind analysis and pre-registration — in use
+- End-to-end simulation (inject and recover) — in use
+- Cross-calibration of two methods (Bland-Altman) — in use
+- Measurement uncertainty (GUM) — in use
+- Jackknife errors — in use
 - Forward model: the cell simulator (the law's cell with chosen inputs, read back through the chain) — in use
-- Report safeguards: claim scan, scope, red flags — in use (development branch)
+- Report safeguards: claim scan, scope, red flags — in use
 
 ## How a sample is put on the law's scale (read this first)
 
