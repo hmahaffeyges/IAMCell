@@ -429,14 +429,14 @@ IAM's Law makes the same first-law statement for every surface that holds a reco
 
 ### What IAM's Law adds
 
-- **It keeps the area law exact.** A large literature modifies Friedmann's equations by changing the horizon's entropy law (Barrow, Tsallis and Kaniadakis entropies). IAM keeps S = A/4ℓ_P² as it stands and adds a count of the records written, in the slot Eling, Guedens and Jacobson identified for entropy produced inside. The background Friedmann equation is unchanged; the record enters matter's sector. **IAM IDENTIFICATION** (the record term; the sector rule is a symmetry argument).
+- **It keeps the area law exact.** IAM keeps S = A/4ℓ_P² as it stands and adds only a count of the records written, in the slot Eling, Guedens and Jacobson identified for entropy produced inside. The background Friedmann equation is unchanged; the record enters matter's sector. **IAM IDENTIFICATION** (the record term; the sector rule is a symmetry argument).
 - **It names the surface and its temperature for every record.** Jacobson's surfaces are horizons. IAM's Law applies the same first law wherever a record is held: at a horizon, where Landauer's price is an equality, and on warm matter, where it is a floor paid in full, held and spent.
 - **It separates who writes.** Matter carries proper time and writes. Light, on the light cone, writes nothing in flight. **Established physics + IAM IDENTIFICATION.**
 - **It keeps two entries.** A tag restored on chromatin is written first at 310 K; its entry on the cosmic horizon is booked at T_GH, a temperature about 1.17×10³² times colder. **IAM IDENTIFICATION.**
 
-### What is open
+### What the cell's equations rest on
 
-The rate at which local writing reaches the cosmic ledger (no counted writer yet supplies it), the record constraint behind the history E(a) = e^(1−1/a) (a premise), and a covariant action. The cell's equations of state do not depend on any of these: they use only the first law at the cell's own surface, with ATP and temperature.
+The cell's equations of state use only the first law at the cell's own surface, with the free energy of ATP and the cell's temperature. The record constraint behind the cosmic history E(a) = e^(1−1/a) is an **IAM IDENTIFICATION** (a premise), stated as such in the long-form derivation; the cell's equations do not use it.
 
 
 *Generated from the law module (fingerprint 381d25005962c04f) by eos_doc.py; the prose from IAM-Web table eos_text.*
