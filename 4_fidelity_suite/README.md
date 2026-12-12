@@ -22,6 +22,8 @@ A suite, in the field's word (as in wgbstools); a reference measurement procedur
 
 **Calibration.** The law's maintenance error is per site: a maintained CpG reads 1 − ε (95.55 %). The counter of isolated losses also needs both neighbors held, and that factor, (1 − ε)², is in its expectation as counting geometry. With it, the atlas laboratory needs no correction: its term is 1 (measured residual 0.998, 95 % 0.983 to 1.008). Every other laboratory carries one measured term relative to it, the same for every cell type and site, measured once on its own libraries. Batch correction as the field does it (ComBat and its methylation forms) instead fits two parameters per CpG per batch from each study's own samples and pulls batches toward their average; one number per laboratory against a fixed scale cannot absorb a cell-specific change, so a laboratory that needed one would fail its calibration visibly.
 
+**The fragment channel, from the same press.** With an aligned paired-end BAM of the library (`--fragment-bam` beside `--pat`, or `--bam` alone), the one button also reads where and how the DNA was cut: the fragment size profile (short 100-150 bp against long 151-220 bp; Cristiano et al. 2019), the nucleosome footprint at open chromatin (Snyder et al. 2016; Doebley et al. 2022) and the sharpness of nucleosome positioning. Each is read with established nucleosome geometry (147 bp core, 167 bp fragment) and organized by IAM's Law: in firm and loose regions, split at l* = 1/e by each region's looseness on the atlas. Each cell's fragment pattern is checked against its methylation on the same molecules, a second channel from the same DNA. The tie between positioning and looseness is a lead these readings are built to test; every fragment reading is checked on synthetic data, and is not yet tested on real plasma. With a methylation-only file the channel says it needs the BAM and gives no number.
+
 *Terms used here are defined in the glossary on the main README.*
 
 ## IAMCell beside current practice
@@ -202,7 +204,7 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 - Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law) — in use
 - Derived physics in the array readings (law levels through the array transfer, pooled sites) — in use
 
-**Statistics and uncertainty** (9)
+**Statistics and uncertainty** (8)
 
 - Within-person change between two samples — in use
 - Group shift (two groups of one series) — in use
@@ -211,7 +213,6 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 - Cross-calibration of two methods (Bland-Altman) — in use
 - Measurement uncertainty (GUM) — in use
 - Jackknife errors — in use
-- Forward model: the cell simulator (the law's cell with chosen inputs, read back through the chain) — in use
 - Report safeguards: claim scan, scope, red flags — in use
 
 ## How a sample is put on the law's scale (read this first)
