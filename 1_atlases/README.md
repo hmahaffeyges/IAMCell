@@ -51,7 +51,7 @@ Current methods compare: a sample is read against control samples chosen for the
 
 **Intake, meters and calibration** (1)
 
-- Atlas column calibration flag — in preparation
+- Atlas column calibration flag — in use (development branch)
 
 **Atlas layers** (28)
 
@@ -68,15 +68,15 @@ Current methods compare: a sample is read against control samples chosen for the
 - PMDs and HMDs (loose and highly methylated domains) — in use (development branch)
 - Unmethylated regions and DNA methylation valleys (unmethylated runs) — in use (development branch)
 - Genomic region (CpG island context) — in use (development branch)
-- Array probe coverage — in preparation
+- Array probe coverage — in use (development branch)
 - Fragment-length windows — in use (development branch)
 - Masks — in use (development branch)
 - Plasma background — in use (development branch)
-- Unknown cell type column — in preparation
+- Unknown cell type column — development
 - Per-cell reference — in use (development branch)
-- Laboratory-split map — planned
-- Simulation set (synthetic plasma) — planned
-- Unit count tables — in preparation
+- Laboratory-split map — in use (development branch)
+- Simulation set (synthetic plasma) — built
+- Unit count tables — development
 - Packaging and deposit — in use (development branch)
 - Constitutively methylated background — in use (development branch)
 - Atlas dictionary (one entry per cell type) — in use (development branch)

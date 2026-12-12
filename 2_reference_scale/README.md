@@ -66,7 +66,7 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 
 **Statistics and uncertainty** (2)
 
-- Per-unit readings (per-unit system) — in preparation
+- Per-unit readings (per-unit system) — in use (development branch)
 - Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy) — in use (development branch)
 
 ## Methods from information geometry, engineering and this work
@@ -403,6 +403,40 @@ Still to come: commissioning on data the work has never seen (the FDA-led EpiQC 
 - **The laboratory term** belongs to a laboratory's protocol, not to the cell; every laboratory measures its own, once.
 - **The person-to-person widths** are how much people differ; the law gives the reference point, not how far apart individuals sit around it.
 - **The cell's layout** (which CpGs each cell type keeps, and how loose each domain is) is measured on purified cells in the atlas: the law gives what each kept site should read, the atlas gives where the sites are.
+## 8. How these equations of state meet Einstein's
+
+Jacobson showed in 1995 that Einstein's field equations follow from one thermodynamic statement, the first law δQ = T dS, applied at every local horizon, with the horizon's entropy proportional to its area: η = 1/(4ℓ_P²) nats per unit area, the Bekenstein-Hawking value. In his words, the Einstein equation is "an equation of state" (*Phys. Rev. Lett.* 75, 1260). **ESTABLISHED.** Cai and Kim applied the same first law to the apparent horizon of an expanding universe and obtained the Friedmann equations (*JHEP* 0502:050, 2005). **ESTABLISHED.** Eling, Guedens and Jacobson extended it to the non-equilibrium balance dS = δQ/T + d_iS, where d_iS is entropy produced inside (*Phys. Rev. Lett.* 96, 121301, 2006). **ESTABLISHED.**
+
+IAM's Law makes the same first-law statement for every surface that holds a record, and the methylome's equations of state are that statement at the chromatin.
+
+### The same first law at three surfaces
+
+| | Spacetime (Jacobson) | The cosmic horizon (IAM) | The chromatin (IAM) |
+|---|---|---|---|
+| Surface | every local horizon | the apparent horizon | the DNA's surface, where the tags sit |
+| Temperature | Unruh, set by acceleration | Gibbons-Hawking, T_GH = ħH/2πk_B = 2.6459×10⁻³⁰ K today | the cell's own, 310.15 K |
+| Entropy per unit of surface | 1/(4ℓ_P²) nats per area | the same; one bit is 4 ln2 ℓ_P² = 7.2428×10⁻⁷⁰ m² | one bit per CpG site (marked or not) |
+| The first law | δQ = T dS, at equilibrium | −dE = T_GH d(S_geo + S_info) | each restore pays at least k_BT ln 2 at 310.15 K, from a coin of M = 20.9405 thermal units per ATP |
+| What it yields | Einstein's equations | Friedmann's equations, unchanged, plus the record's entry | the hold 3.066 k_BT, the maintenance error 0.04454, 21.45 restores per loss |
+| The produced share | d_iS (Eling, Guedens and Jacobson) | d_iS = −dS_info, the records written | 85.4 % of each coin leaves as heat; 14.6 % holds the mark |
+| Full | — | the Hubble sphere is a saturated Bekenstein region (GM/Rc² = 1/2) | the ceiling: every identity site at a coin flip |
+
+### Where they overlap exactly
+
+1. **One bit at a horizon is one Planck tile.** Put heat k_BT ln 2 into any horizon at its own temperature, and its area grows by exactly 4 ln2 ℓ_P², whatever its surface gravity. Landauer's floor, which is a bound on a warm surface, becomes an equality at a horizon. This is Jacobson's η read in bits. **DERIVED** (from Bekenstein 1973 and Hawking 1975, ESTABLISHED).
+2. **The cosmic coupling comes from Einstein's equations.** Einstein's equations give the Tolman-Komar mass, and Smarr's relation (Euler's theorem for a horizon's mass) books half of the enclosed rest energy at the horizon's temperature. Priced at T_GH, that half is the record's entry per e-fold if and only if β_m = Ω_m/2 = 0.15765, which gives matter's expansion rate 67.16 √(1 + β_m) = 72.26 against light's 67.16. **DERIVED** top-down from general relativity; one identification remains: that rest mass is the writing capacity.
+3. **The record keeps two of three.** When a record is written, a three-part state is kept as two (scale and balance), and the phase, which is time, is dropped. A volume's worth of state is held as a surface. This is the same 3D-to-2D form the area law expresses for horizons. **DERIVED** (the identity); **IAM IDENTIFICATION** (that each surface writes this way).
+
+### What IAM's Law adds
+
+- **It keeps the area law exact.** A large literature modifies Friedmann's equations by changing the horizon's entropy law (Barrow, Tsallis and Kaniadakis entropies). IAM keeps S = A/4ℓ_P² as it stands and adds a count of the records written, in the slot Eling, Guedens and Jacobson identified for entropy produced inside. The background Friedmann equation is unchanged; the record enters matter's sector. **IAM IDENTIFICATION** (the record term; the sector rule is a symmetry argument).
+- **It names the surface and its temperature for every record.** Jacobson's surfaces are horizons. IAM's Law applies the same first law wherever a record is held: at a horizon, where Landauer's price is an equality, and on warm matter, where it is a floor paid in full, held and spent.
+- **It separates who writes.** Matter carries proper time and writes. Light, on the light cone, writes nothing in flight. **Established physics + IAM IDENTIFICATION.**
+- **It keeps two entries.** A tag restored on chromatin is written first at 310 K; its entry on the cosmic horizon is booked at T_GH, a temperature about 1.17×10³² times colder. **IAM IDENTIFICATION.**
+
+### What is open
+
+The rate at which local writing reaches the cosmic ledger (no counted writer yet supplies it), the record constraint behind the history E(a) = e^(1−1/a) (a premise), and a covariant action. The cell's equations of state do not depend on any of these: they use only the first law at the cell's own surface, with ATP and temperature.
 
 
 *Generated from the law module (fingerprint 381d25005962c04f) by eos_doc.py; the prose from IAM-Web table eos_text.*

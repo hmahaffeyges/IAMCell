@@ -83,27 +83,27 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 
 **Intake, meters and calibration** (27)
 
-- Sample intake checks (file, genome build, conversion, coverage, duplicates) — in preparation
+- Sample intake checks (file, genome build, conversion, coverage, duplicates) — in use (development branch)
 - Genetic sex from the molecules — in use
 - Per-chromosome CpG coverage — in use
 - Read depth (calls per CpG, per unit) — in use
-- Conversion correction to the reference's scale (to_ref) — in preparation
+- Conversion correction to the reference's scale (to_ref) — in use (development branch)
 - Bisulfite non-conversion rate (CpH, lambda spike-in) — in use (development branch)
 - Sequencing T>C error rate — in use (development branch)
 - Islands meter (library false-call floor) — in use (development branch)
 - Pile-up mask — in use
 - M-bias / read-end damage — in use
-- PCR duplicate / copy structure — in preparation
+- PCR duplicate / copy structure — development
 - Variant guard (common-variant CpG mask) — in use
 - Split-half reproducibility (noise-corrected) — in use
 - Reproducible alignment (aligner batch size fixed) — needs other input
 - Laboratory term (instrument calibration to the law) — in use
 - Genome build and sex chromosomes — in use
-- Sample-shape check (tile-level 10th percentile vs reference) — in preparation
+- Sample-shape check (tile-level 10th percentile vs reference) — retired by test
 - Counting band — in use
 - Reference integrity and provenance — in use
-- Counter transfer (the counting map's bend) — in preparation
-- Depth dilution correction (regression dilution of fitted slopes; attenuation correction after Spearman, errors-in-variables theory per Fuller 1987) — in preparation
+- Counter transfer (the counting map's bend) — in use (development branch)
+- Depth dilution correction (regression dilution of fitted slopes; attenuation correction after Spearman, errors-in-variables theory per Fuller 1987) — in use (development branch)
 - CpG-density standardization — in use (development branch)
 - Library purity rule for coefficients — in use (development branch)
 - Plasma all-bare-site background (fully written fragments, unowned by any atlas cell) — in use (development branch)
@@ -140,10 +140,10 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 - Error in firm vs loose (intermediate) tiles — in use
 - PMD fraction (loose share L) — in use
 - U/X/M read fractions — in use (development branch)
-- Mitotic clock (epiTOC2) gain and loss — in preparation
+- Mitotic clock (epiTOC2) gain and loss — in use (development branch)
 - Late- vs early-replication hypomethylation — in use
 - Whole-sample maintenance error in a mixture — in use (development branch)
-- CpG-density standardization of maintenance error — in preparation
+- CpG-density standardization of maintenance error — retired by test
 - Retention energy per CpG (map, kT) — in use (development branch)
 - Protection of unmethylated CpGs by neighboring methylated region (contact length) — in preparation
 
@@ -155,16 +155,16 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 - State fidelity to the law (cos^2) — in use (development branch)
 - Overlap with the law's predicted state (power factor; Bhattacharyya coefficient) — in use (development branch)
 - Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922) — in use (development branch)
-- Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome) — in preparation
+- Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome) — in use (development branch)
 - Law Sphere readings per tissue family (Jobs) — in use
 - Distance between methylation states (Fisher-Rao, Bhattacharyya) — in use
 - Three-part split of three readings (symmetrical components) — in preparation
 - Methylation entropy (Shannon entropy) — in use (development branch)
-- Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M) — planned
-- Suddenness by region (where restores come in bursts rather than steadily) — planned
-- Copy-timing lag layer (the extra loss while the new strand waits for its marks) — planned
-- Coin size by cell type (ATP free energy per type) — planned
-- Methyl-donor pressure (SAM/SAH) by tissue — planned
+- Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M) — in use (development branch)
+- Suddenness by region (where restores come in bursts rather than steadily) — in use (development branch)
+- Copy-timing lag layer (the extra loss while the new strand waits for its marks) — in use (development branch)
+- Coin size by cell type (ATP free energy per type) — in use (development branch)
+- Methyl-donor pressure (SAM/SAH) by tissue — in use (development branch)
 
 **The Globe and the Locator** (26)
 
@@ -205,21 +205,21 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 - Array globe of per-CpG departure from atlas — in use (development branch)
 - Fisher-Rao distance from the expected reference state (arrays) — in use (development branch)
 - Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law) — in use (development branch)
-- Derived physics in the array readings (law levels through the array transfer, pooled sites) — planned
-- Direction of departure (toward or away from the coin flip), arrays — in preparation
-- Brightness: interval on the sample's level scale by Monte Carlo from per-site noise, arrays — in preparation
+- Derived physics in the array readings (law levels through the array transfer, pooled sites) — in use (development branch)
+- Direction of departure (toward or away from the coin flip), arrays — development
+- Brightness: interval on the sample's level scale by Monte Carlo from per-site noise, arrays — development
 
 **Statistics and uncertainty** (9)
 
 - Within-person change between two samples — in use (development branch)
-- Group shift (two groups of one series) — in preparation
-- Blind analysis and pre-registration — in preparation
+- Group shift (two groups of one series) — in use (development branch)
+- Blind analysis and pre-registration — in use (development branch)
 - End-to-end simulation (inject and recover) — in use (development branch)
-- Cross-calibration of two methods (Bland-Altman) — in preparation
+- Cross-calibration of two methods (Bland-Altman) — in use (development branch)
 - Measurement uncertainty (GUM) — in use (development branch)
 - Jackknife errors — in use (development branch)
 - Forward model: the cell simulator (the law's cell with chosen inputs, read back through the chain) — in use
-- Report safeguards: claim scan, scope, red flags — planned
+- Report safeguards: claim scan, scope, red flags — in use (development branch)
 
 ## How a sample is put on the law's scale (read this first)
 

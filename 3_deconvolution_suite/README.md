@@ -53,7 +53,7 @@ Current methods compare: a sample is read against control samples chosen for the
 
 **Intake, meters and calibration** (1)
 
-- Calibrated uncertainty of each share — in preparation
+- Calibrated uncertainty of each share — in use (development branch)
 
 **Deconvolution toolkit** (28)
 
@@ -65,14 +65,14 @@ Current methods compare: a sample is read against control samples chosen for the
 - Deconvolution goodness of fit (residual, unexplained signal) — in use (development branch)
 - Platform calibration line (offset and gain of methylation levels) — in use (development branch)
 - Sample identity / purity check (declared cell type vs measured) — in use
-- Joint unknown component (reference-free extra column in cfDNA deconvolution) — planned
+- Joint unknown component (reference-free extra column in cfDNA deconvolution) — built
 - Read-level cell-of-origin assignment (each cfDNA fragment's cell) — in use (development branch)
 - Methylation-level deconvolution with physics-based reference channels — in use (development branch)
 - Sibling-pair markers — in use (development branch)
-- Anomalous read detection, then tissue of origin (score first, identify after) — planned
+- Anomalous read detection, then tissue of origin (score first, identify after) — in use (development branch)
 - Per-cell maintenance methylation fidelity in a mixture (maintenance error rate) — in use (development branch)
 - Per-cell de novo methylation rate in a mixture (bare score per cell) — in use (development branch)
-- Sporadic de novo errors versus coordinated methylation blocks on one read — planned
+- Sporadic de novo errors versus coordinated methylation blocks on one read — in use (development branch)
 - Stacked per-cell signal across marker CpGs (brilliance-weighted z) — in use (development branch)
 - Cell-type consistency check (law fingerprint check) — in use (development branch)
 - Unknown cell type (reference-free deconvolution catch-all column) — in use (development branch)
@@ -80,7 +80,7 @@ Current methods compare: a sample is read against control samples chosen for the
 - Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style) — in use (development branch)
 - Nucleosome positioning sharpness by domain (fuzziness) — in use (development branch)
 - Fragmentomics versus methylation discordance per cell — in use (development branch)
-- Mixture check (second lineage above its limit) — in preparation
+- Mixture check (second lineage above its limit) — in use (development branch)
 - Dominant cell type and its share — in use
 - Unmethylated runs where every cell type is methylated (loss side of score first) — in use (development branch)
 - Each cell against the person's own other cells (organ-specific departure) — in use (development branch)
@@ -90,8 +90,8 @@ Current methods compare: a sample is read against control samples chosen for the
 
 - Cell-type composition from arrays — in use
 - Array composition (needlet internal linear combination) — in preparation
-- Trace blood-cell candidates (small shares with their significance), arrays — in preparation
-- Foreign DNA template fit, arrays — in preparation
+- Trace blood-cell candidates (small shares with their significance), arrays — development
+- Foreign DNA template fit, arrays — in use (development branch)
 
 ## Methods brought from cosmic-microwave-background analysis
 

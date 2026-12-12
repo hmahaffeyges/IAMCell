@@ -4,7 +4,15 @@
 
 **IAMCell: Physics of Informational Fidelity & Metrology in the Methylome**
 
-IAMCell treats DNA methylation as a written record and measures what keeping it costs: information thermodynamics, in bits and k_BT, at the cell's own temperature.
+IAMCell measures DNA methylation as what it physically is: not a static mark, but a dynamic record whose fidelity is held against constant loss and paid for in real time, in ATP at the cell's own temperature, the way a powered circuit holds its state. Its error and its cost are set by thermodynamics, not described by statistics after the fact.
+
+## Why this matters
+
+**A record that has to be paid for.** Most of the field knows DNA methylation as marks that are written and then copied. Physics sees something more: a record that is lost continuously and restored continuously, paid for as it goes, the way computer memory is refreshed or a quantum bit is error-corrected. Landauer showed in 1961 that settling one bit costs at least *k*<sub>B</sub>*T* ln 2, and this was verified directly in 2012 (Bérut et al., *Nature* 483, 187). Jacobson showed in 1995 that the same thermodynamics, applied at horizons, yields Einstein's field equations as an equation of state (*Phys. Rev. Lett.* 75, 1260). IAM's Law, a candidate law of physics offered here for test, names the surface where the price is paid: for the cell, the chromatin at 310 K, with the coin of one ATP. *Established:* Landauer, Jacobson. *Candidate law:* IAM's Law. *Derived from it:* everything below.
+
+**From comparing to measuring.** Because the record's running cost is fixed by physics, so are the marks on its gauge: the floor, the reference point and the ceiling come from ATP and temperature, not from a control group. One sample, read cell type by cell type, gets a distance from the reference point and from the ceiling, with its uncertainty. The field's four hard limits remain: the chemistry destroys the sample, bulk samples average cells together, single cells give sparse data, and the cell's own machinery is noisy. What changes is the comparison: a frozen snapshot is read against a derived steady state, not against other people. The noisy spread the field has learned to describe statistically is predicted from the start (maintenance error rate 0.0445 per site, 21.45 restores per loss, 3.07 *k*<sub>B</sub>*T* per held mark). The predicted efficiency, 14.6 % of each ATP, met the 14.7 % measured in cells.
+
+**What a researcher can do with it.** Run the one button on your own sequencing or array data. Check the result against the known-answer samples that ship with the chain, then against the derivation, which is open line by line. Every number in the output is tagged by how it is known: derived, measured, or established.
 
 ## IAMCell beside current practice
 
