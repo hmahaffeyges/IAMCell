@@ -20,13 +20,16 @@ A suite, in the field's word (as in wgbstools); a reference measurement procedur
 
 **The Locator.** Where most methods say only that a sample differs, the Locator says where. It reads one sample against IAM's Law four ways (single places, region families, windows along single molecules) and names every called place: nearest gene, promoter or body, island context and array visibility, with a guard against common genetic variants. It reads the whole genome, so it finds departing blocks far from genes and in regions no array probes, each with its false-discovery bound and detection limit.
 
-**Calibration.** The law's maintenance error is per site: a maintained CpG reads 1 − ε (95.55 %). The counter of isolated losses also needs both neighbors held, and that factor, (1 − ε)², is in its expectation as counting geometry. With it, the atlas laboratory's term is 0.927 (95 % 0.907 to 0.942 by cell type, 143 libraries), one number for the laboratory. Every other laboratory carries one measured term relative to it, the same for every cell type and site, measured once on its own libraries. Batch correction as the field does it (ComBat and its methylation forms) instead fits two parameters per CpG per batch from each study's own samples and pulls batches toward their average; one number per laboratory against a fixed scale cannot absorb a cell-specific change, so a laboratory that needed one would fail its calibration visibly.
+**Calibration.** The law's maintenance error is per site: a maintained CpG reads 1 − ε (95.55 %). The counter of isolated losses also needs both neighbors held, and that factor, (1 − ε)², is in its expectation as counting geometry. With it, the atlas laboratory's term is 0.919 (95 % 0.909 to 0.936 by cell type, 174 libraries), one number for the laboratory. Every other laboratory carries one measured term relative to it, the same for every cell type and site, measured once on its own libraries. Batch correction as the field does it (ComBat and its methylation forms) instead fits two parameters per CpG per batch from each study's own samples and pulls batches toward their average; one number per laboratory against a fixed scale cannot absorb a cell-specific change, so a laboratory that needed one would fail its calibration visibly.
 
 **The fragment channel, from the same press.** With an aligned paired-end BAM of the library (`--fragment-bam` beside `--pat`, or `--bam` alone), the one button also reads where and how the DNA was cut: the fragment size profile (short 100-150 bp against long 151-220 bp; Cristiano et al. 2019), the nucleosome footprint at open chromatin (Snyder et al. 2016; Doebley et al. 2022) and the sharpness of nucleosome positioning. Each is read with established nucleosome geometry (147 bp core, 167 bp fragment) and organized by IAM's Law: in firm and loose regions, split at l* = 1/e by each region's looseness on the atlas. Each cell's fragment pattern is checked against its methylation on the same molecules, a second channel from the same DNA. The tie between positioning and looseness is a lead these readings are built to test; every fragment reading is checked on synthetic data, and is not yet tested on real plasma. With a methylation-only file the channel says it needs the BAM and gives no number.
 
 *Terms used here are defined in the glossary on the main README.*
 
 ## IAMCell beside current practice
+
+<details><summary><b>Show: IAMCell beside current practice</b></summary>
+
 
 Current methods compare: a sample is read against control samples chosen for the study, so the answer moves with the controls, and there is no zero and no fixed scale. IAMCell measures: IAM's Law fixes the scale (the floor, the reference point and the ceiling) from the free energy of one ATP and the cell's temperature, so one sample, cell type by cell type, gets a distance from the reference point with its uncertainty. The table sets each task beside the field's current practice.
 
@@ -50,7 +53,12 @@ Current methods compare: a sample is read against control samples chosen for the
 
 *Current practice as described in:* Bell et al. 2011; Landau et al. 2014; Feng et al. 2014 (DSS); Gorski et al. 2005; Johnson et al. 2007 (ComBat); Wang et al. 2025 (ComBat-met); Laird et al. 2004; Fu et al. 2010; Xie et al. 2011.
 
-### Placing a laboratory on the scale, in detail
+
+</details>
+
+
+<details><summary><b>Placing a laboratory on the scale, in detail</b></summary>
+
 
 | | Batch correction (current practice) | IAMCell |
 |---|---|---|
@@ -81,7 +89,13 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 >
 > - **The Locator: where the writing departs, read four ways and named**: the field calls differentially methylated regions between groups of samples, against controls; the difference: reading one sample's places against the law, on single molecules and by region family, with every place named and array-blind places counted, is new.
 
+
+</details>
+
 ## Contents
+
+<details><summary><b>Show: Contents</b></summary>
+
 
 **Intake, meters and calibration** (24)
 
@@ -215,6 +229,9 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 - Jackknife errors — in use
 - Report safeguards: claim scan, scope, red flags — in use
 
+
+</details>
+
 ## How a sample is put on the law's scale (read this first)
 
 ### The problem every laboratory has
@@ -235,7 +252,7 @@ Each meter reads one instrument effect on a population whose true answer is know
 5. **Pile-ups, read-end damage and duplicates** (K07, A08, A09).
 
 ### Step 2. The laboratory term (once per laboratory and protocol): the tare
-What remains after the meters is a constant factor with which a laboratory's counter reads held molecules (conversion damage, 5-hydroxymethylcytosine read as a mark, calling rules). It is measured once, by role, on that laboratory's own libraries of purified cells: each library is read as its own cell type against the law's exact expected count of losses with the term set to 1, and the median of those ratios is the laboratory's term. For the atlas laboratory (Loyfer et al. 2023), 132 purified-cell libraries give T = 0.9271 (95 % 0.9069 to 0.9422). Every maintenance reading from that laboratory is then observed / (T × the law's expectation). It is one number for every cell type and every CpG, and it enters only on the methylated side, where it was measured.
+What remains after the meters is a constant factor with which a laboratory's counter reads held molecules (conversion damage, 5-hydroxymethylcytosine read as a mark, calling rules). It is measured once, by role, on that laboratory's own libraries of purified cells: each library is read as its own cell type against the law's exact expected count of losses with the term set to 1, and the median of those ratios is the laboratory's term. For the atlas laboratory (Loyfer et al. 2023), 132 purified-cell libraries give T = 0.9193 (95 % 0.9091 to 0.9364). Every maintenance reading from that laboratory is then observed / (T × the law's expectation). It is one number for every cell type and every CpG, and it enters only on the methylated side, where it was measured.
 
 Why one number cannot hide the biology: a cell's real departure differs from cell type to cell type and from place to place; a single scalar, measured on purified reference cells and not on the sample, cannot follow it. The test is direct: a laboratory must need the SAME term for every cell type it measures, within counting error. If a laboratory needed a different term for each cell type, the law would be failing there, not being calibrated.
 
@@ -266,6 +283,9 @@ Each method is named as cosmologists name it, with what it does in a sky map and
 
 ## Methods from information geometry, engineering and this work
 
+<details><summary><b>Show: Methods from information geometry, engineering and this work</b></summary>
+
+
 Methods that do not come from cosmology: where each comes from, what it does here, and whether DNA methylation has it.
 
 | Method | From | What it does here | In DNA methylation | Source |
@@ -276,6 +296,335 @@ Methods that do not come from cosmology: where each comes from, what it does her
 | **The angle to the law (Fisher-Rao angle), its power factor and its fidelity** | information geometry; electrical power engineering | places the sample's methylation state and the state the law predicts on one sphere of probability states and reads the angle between them (the Fisher-Rao distance), its cosine (the power factor: how much of the sample's writing is in phase with the law) and its square (the fidelity); the angle between the law and the atlas is read the same way. In a power grid the bus angle between two points says how far one is pulled from the other; here it says how far the sample is pulled from the law, in one number with a stated scale | no use in DNA methylation found (literature search 2026-12-11); information geometry has been applied to single-cell gene expression | Rao 1945 Bull. Calcutta Math. Soc. 37:81; Bhattacharyya 1943 Bull. Calcutta Math. Soc. 35:99 |
 | **Reading the genome the arrays cannot see** | this work | the sequencing readings cover all 28.2 million CpGs; arrays read about 0.8 million. The chain flags where an array is blind, so the absence of an array call is not read as absence of change, and it reads stray writing at CpG islands that every cell type keeps unmethylated, including 3,101 islands with no array probe at all; the Globe and the Locator read departures across the whole genome, inside partially methylated domains and repeats where arrays have few probes | array studies read only probed sites; whole-genome reading on the law is new | this work |
 | **The Locator: where the writing departs, read four ways and named** | this work; DMR calling and FDR control from the field | the Locator answers where: it turns a sample's departures from the law into named places in the genome, in four ways, each read against IAM's Law with false discoveries controlled (Benjamini-Hochberg 5 %) and its own detection limit printed. (1) BY PLACE: every pixel of the genome map, the loss side at CpGs the cell holds and the gain side at CpGs it keeps unmethylated, against the law's level for the cells found at the sample's shares; counting noise with the sample's own overdispersion and the person-to-person width; each place carries a loss or gain direction. (2) BY REGION FAMILY: groups of pixels read together, so a change too weak at one CpG shows across a region: replication-timing domains (late and early, for each cell family), the epiTOC2 mitotic-clock sites, CpG islands one by one and in runs of 100; a person's shift moves a whole group together, so it is modeled as one shift. (3) BY WINDOW, ALONG SINGLE MOLECULES: in 2 kb and 10 kb windows, whether losses cluster on the same molecule (coupling, and runs of 2, 3 and 4 or more) against independent sites each at its own steady-state maintenance error; clustered loss is a different signature from scattered loss. (4) NAMING: every called place is named from the gene library carried with the chain: nearest gene and distance, promoter or gene body, island, shore, shelf or open sea, and whether any array probe covers it; places no array can see are counted. A variant guard marks places where a common genetic variant creates or destroys the CpG, so genetics is not read as methylation. Because it reads the whole genome, it finds departing blocks far from genes, inside partially methylated domains and repeats, and names the gene nearest to each (an address, not a claim that the block regulates that gene). | the field calls differentially methylated regions between groups of samples, against controls; reading one sample's places against the law, on single molecules and by region family, with every place named and array-blind places counted, is new | Benjamini & Hochberg 1995 JRSS B 57:289; Teschendorff 2020 Genome Med 12:56 (epiTOC2) |
+
+
+</details>
+
+## Details
+
+<details><summary><b>What the chain can read</b></summary>
+
+#### Sample data
+
+| Option | Takes | What the chain does with it | What it cannot give | Runs on the branch |
+|---|---|---|---|---|
+| `--grn` | the array's green-channel raw file (IDAT, .gz allowed), given with --red: Illumina EPIC v1, EPIC v2 or 450K, read from the file's header | EPIC v1 and 450K: Stage 0 custody, detection and control-probe checks, Stage 1 calibration (methylprep 1.7.1, pinned manifests); EPIC v2: the detection gate on the same limits and calibration by SeSAMe, replicate probes averaged onto EPIC v1 names (its control-probe checks are being added); then every array reading on the IAM-Atlas v2.1 sites the array carries | 450K covers fewer of the atlas's sites; the coverage gate states how many. Arrays carry no molecules: the molecule readings (counter, coupling, run lengths, origin) do not apply | EPIC v1 and EPIC v2: 47 public whole-blood DNAs run on both platforms (GSE286313), running; 450K: not yet |
+| `--red` | the array's red-channel raw file (IDAT, .gz allowed), given with --grn | as --grn | as --grn | not yet confirmed end to end |
+| `--betas` | a table of methylation values per array site (CSV: site id, value) read as an array sample; the Deconvolver and every array reading run on it | every array reading on the values as given | no custody or control-probe checks (no raw files); the calibration that produced the values is the provider's | not yet confirmed end to end |
+| `--pat` | a molecule file of a bisulfite or enzymatic sequencing library (wgbstools .pat or .pat.gz, hg19 CpG numbering): every molecule with its CpG pattern | every sequencing reading: intake and sex from chrX/chrY, the Deconvolver on Atlas_IAMCell v3, each cell scored on IAM's Law, the whole-sample count read by origin, the Law Sphere, the Locator, regions, the window reader | no fragment ends or lengths (give --fragment-bam beside it for the fragment family) | synthetic whole-genome samples with known answers (planted and at the law), run end to end; real samples: not yet |
+| `--geo-pat` | a GEO sample accession (GSM...) whose molecule file is fetched and read as --pat | as --pat | only samples GEO publishes as .pat files | not yet confirmed end to end |
+| `--geo-dir` | where --geo-pat files are written (default: a temporary folder) | - | - | not yet confirmed end to end |
+| `--bam` | an aligned bisulfite or enzymatic sequencing BAM (bwa-meth or Bismark), given with --ref-fasta; the chain counts the molecules itself | as --pat, plus the fragment family from the same file when it is paired-end, and the conversion rate from non-CpG cytosines | - | not yet confirmed end to end |
+| `--ref-fasta` | the indexed reference FASTA the --bam was aligned to | - | - | not yet confirmed end to end |
+| `--assembly` | the genome build of --bam (hg19; mm10 is read for counts only) | - | - | not yet confirmed end to end |
+| `--fragment-bam` | an aligned paired-end BAM of the same library as --pat, read only for fragment ends and lengths (size profile, nucleosome footprint, positioning sharpness, and their check against the Deconvolver's shares); with --bam that same file is read | the fragment family | - | not yet confirmed end to end |
+| `--coverage` | a per-CpG methylation file: Bismark coverage (.cov), a CpG table (chrom, position, methylated, all reads) or a bedGraph of levels | every reading made from per-CpG counts: the Deconvolver, regions, the globes, the residual sky | the molecule readings (counter, coupling, run lengths, origin): the file keeps no molecule linkage; the report says so | not yet: the same library as molecules and as a coverage file is in the route-map run |
+| `--coverage-format` | the --coverage file's format: auto (read from its first line), bismark-cov, cpg-table or level-bedgraph | - | - | not yet confirmed end to end |
+| `--genome` | the genome build of --coverage positions: hg19, or hg38 (moved to hg19 with the UCSC chain) | - | - | not yet confirmed end to end |
+| `--cpg-bed` | the hg19 CpG dictionary (CpG.bed.gz of the aligner index release hg19-bwameth-index-v1); needed with --coverage (or IAM_CPG_BED) | - | - | not yet confirmed end to end |
+| `--alignment-qc` | a JSON from the alignment step with its conversion rate and duplicate fraction, read by intake | - | - | not yet confirmed end to end |
+
+#### About the sample
+
+| Option | What it is |
+|---|---|
+| `--specimen` | what the sample is (whole blood, buffy coat, plasma, serum, tissue, sorted cells, ...); picks the route only, never the cell: the Deconvolver decides what is in it |
+| `--sex` | declared sex (F or M), optional; when given it is compared with the sample's own sex chromosomes, otherwise the sample's sex is recorded |
+| `--age` | declared age in years, optional; recorded, read by no stage |
+| `--id` | the sample's name in the report and bundle |
+| `--patient-id` | an already-hashed identifier of the person; a cleartext one is hashed here |
+| `--covariate` | a phenotype or covariate recorded with this run, repeatable (for example --covariate cohort=X); recorded, read by no stage |
+| `--covariates` | a JSON object of covariates, merged with any --covariate |
+| `--array-type` | the declared array type (EPIC_v1, EPIC_v2, HM450); omit to take it from the IDAT header |
+| `--seq-chemistry` | the chemistry of the sequencing input (bisulfite or enzymatic conversion) |
+| `--seq-cell` | the cell type of a sorted or isolated sequenced sample, when known; otherwise the Deconvolver's main cell is used, never the specimen's words |
+| `--cell-panel` | the cells the Deconvolver splits the sample into: 'atlas' (every cell type of the reference atlas: Atlas_IAMCell v3 for sequencing, IAM-Atlas v2.1 for arrays) or 'blood' (the six blood cells) |
+
+#### An earlier sample of the same person
+
+| Option | What it is |
+|---|---|
+| `--prior-betas` | the values of an earlier array of the same person (as written by --save-betas), given with --prior-bundle, for the difference map |
+| `--prior-bundle` | the bundle of that earlier sample; the difference is refused unless both carry the same identifier hash, array type and pipeline |
+| `--prior-pat` | a molecule file of an earlier sample of the same person or specimen, for the genome globe's comparison |
+| `--prior-geo-pat` | the same as --prior-pat, fetched from GEO |
+| `--prior-name` | what the earlier file is, as the globe names it |
+
+#### Outputs
+
+| Option | What it is |
+|---|---|
+| `--out` | the report (HTML) to write; the researcher and plain PDFs are written beside it |
+| `--bundle` | where to write the bundle (JSON): every stage's output |
+| `--no-bundle` | do not write the bundle beside the report (it is written by default) |
+| `--ledger` | append one row per run to this JSONL ledger (default: evidence_ledger.jsonl beside the report) |
+| `--intake-log` | append intake and integrity records here |
+| `--manifest-dir` | write the immutable per-sample manifest here |
+| `--save-betas` | also write the sample's calibrated array values (after the detection mask) as cpg_id,beta (.parquet or .csv) |
+| `--globe-blocks-out` | save the Globe's score per block of 10 neighboring sites (kept for pooling across samples) |
+| `--q2-counts-out` | save the maintenance counter's raw tallies, stamped with the counter's fingerprint (kept for re-reading without the molecules) |
+| `--law-counts-out` | save the sample's per-unit molecule counts and its shares (what --build law-sphere-sweep and law-sphere-fit read) |
+| `--law-sphere-out` | save the Law Sphere's per-unit layers |
+| `--explorer-spec` | also write the report globe's layers as a Globe Explorer spec (JSON) |
+| `--banner` | a statement printed at the top of the report and both PDFs (for example that a change was planted into the sample for a test) |
+
+#### Run controls
+
+| Option | What it is |
+|---|---|
+| `--workers` | processes used to count --bam |
+| `--q2-positions` | the hg19 CpG positions file (hg19_cpg_positions.npz; or IAM_Q2_POSITIONS): the counter also tallies the maintenance error by CpG density |
+| `--sesame-rscript` | the Rscript of an environment with Bioconductor sesame, for EPIC v2 arrays (default: Rscript on the PATH, or METHYLPHYS_SESAME_RSCRIPT) |
+| `--no-territories` | skip the region readings |
+| `--no-locator` | skip the Locator (where the sample changed, place by place) |
+| `--no-info-sphere` | skip the information sphere |
+| `--no-prefetch` | run each molecule pass on its own, one after another, instead of side by side (results are identical; uses less memory) |
+| `--no-intake` | skip Stage 0 (recorded in the report as skipped) |
+
+#### Measurements by role (readings that need a measurement no sequencing file carries)
+
+| Option | What it is |
+|---|---|
+| `--hairpin-pairs` | double-stranded (hairpin-linked) pairs at held CpGs: columns nM, nH, nU (both, one, no strand marked) and optional x (looseness); without it the dyad triple is not available |
+| `--nascent` | a pulse-labeled nascent-strand time course at held CpGs: columns hours, meth, calls, x; without it the copy-timing lag is not available |
+| `--cycle-hours` | the measured cell-cycle time in hours; without it the lag's share of held loss is not read |
+| `--cycle-hours-se` | the standard uncertainty of --cycle-hours |
+| `--donor-ratio` | the measured SAM/SAH ratio of the sample's tissue; without it the methyl-donor pressure is not available |
+| `--donor-ratio-se` | the standard uncertainty of --donor-ratio |
+
+#### Builders (tools; no sample is read)
+
+| Option | What it is |
+|---|---|
+| `--build` | build a reference or a reference picture instead of reading a sample (see the --build-* options) |
+| `--build-about` | with --build info-globe: the explanation beside the picture |
+| `--build-input` | with --build: the input file (a level matrix for info-sphere; a per-CpG table for seq-table) |
+| `--build-groups` | with --build info-sphere: JSON {name: [site ids]} of site groups |
+| `--build-random` | with --build info-sphere: random groups per named group (default 500) |
+| `--build-out` | with --build: where the built file is written |
+| `--build-samples` | with --build: the samples list or the table's FORMAT:GENOME:CPG_BED |
+| `--build-cell` | with --build: the cell's name |
+| `--build-block` | with --build seq-atlas: the block of hg19 CpGs, 0-based, end excluded |
+| `--build-name` | the atlas's name on a picture built from --build-input |
+| `--build-construction` | with --build info-sphere: the construction used |
+| `--build-mix` | with --build constructed-draw: atlas tissues added and their shares (test material only) |
+| `--build-depth` | with --build constructed-draw: reads per site in each half |
+| `--build-with-mk` | with --build seq-deconv-ref: keep the megakaryocyte column |
+| `--law-counts` | with --build law-sphere-sweep or law-sphere-fit: the run's saved counts (its shares), with --pat |
+| `--law-vary` | with --build law-sphere-sweep or law-sphere-fit: the run-time input varied and its range, KEY=LO:HI:N |
+| `--law-vary-cell` | with --law-vary share=LO:HI:N: the cell whose share is varied |
+| `--genome-region` | with the genome globe: CpGs per region (default 1000) |
+
+</details>
+
+<details><summary><b>Specimen routes</b></summary>
+
+No specimen is refused for its type. Each word below was sent through the intake's own functions when this text was built.
+
+| Specimen word | Route |
+|---|---|
+| whole blood | whole blood |
+| buffy coat | buffy coat |
+| PBMC | cellular mixture |
+| plasma | cell-free DNA |
+| serum | cell-free DNA |
+| cfDNA | cell-free DNA |
+| cell-free DNA | cell-free DNA |
+| liquid biopsy | cell-free DNA |
+| urine cfDNA | cell-free DNA |
+| CSF cell-free DNA | cell-free DNA |
+| urine | cellular mixture |
+| saliva | cellular mixture |
+| buccal swab | cellular mixture |
+| stool | cellular mixture |
+| CSF | cellular mixture |
+| bone marrow | cellular mixture |
+| tissue | cellular mixture |
+| tumor | cellular mixture |
+| biopsy | cellular mixture |
+| FFPE tissue | cellular mixture |
+| cell line | cellular mixture |
+| cultured cells | cellular mixture |
+| sorted CD8 T cells | named cell |
+| isolated neutrophils | isolated neutrophils |
+| sperm | cellular mixture |
+| unknown | cellular mixture |
+| (none given) | cellular mixture |
+
+</details>
+
+<details><summary><b>How a sample gets to the one button</b></summary>
+
+| Route | Takes | Where | What it does | Machine | Note |
+|---|---|---|---|---|---|
+| split_align | FASTQ in SRA (by run accession) | .github/workflows/split_align.yml with Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_gh.sh | reads fetched in blocks from SRA (fastq-dump), aligned by bwa-meth to hg19 + lambda + pUC19 on up to 20 GitHub machines (the index streamed from the release hg19-bwameth-index-v1 and checked against its SHA256SUMS), duplicates marked, molecules written as .pat per chunk and merged (merge_pats.py), then read once by the one button | GitHub, up to 20 machines; a 30-60 GB run in a few hours | to finish: a researcher's own FASTQ files as well as SRA accessions; the one button called with no development option |
+| cov_read | published per-CpG tables (Bismark .cov, CpG tables) | .github/workflows/cov_read.yml with a committed job script | the hg19 CpG dictionary taken once from the index release (checksum verified), each table written onto the chain's CpG numbering and read by the one button, one sample per job | GitHub | now also the one button's own --coverage option |
+| geo_pat | GEO molecule files | .github/workflows/geo_pat.yml; the one button's --geo-pat | the .pat file fetched from GEO by accession and read as --pat | GitHub or Google | - |
+| my_samples | IDAT pairs in a repository folder | .github/workflows/my_samples.yml | each IDAT pair in the folder read by the one button | GitHub | to update: it still offers same-run control references (the retired tare) and names older specimen words |
+| google_button | any input, whole genome | Google machines started by the lab's launcher (gcp.py) with a job script | the full Atlas_IAMCell v3 fetched and checked, then the one button; every output copied to the bucket as it is written | Google, 4-8 CPUs, 16-32 GB | for runs that need the full sequencing atlas (about 25 GB) |
+
+</details>
+
+<details><summary><b>Instruments in this release</b></summary>
+
+<details><summary>Intake, meters and calibration (24)</summary>
+
+| Instrument | What it measures | Read against | Status |
+|---|---|---|---|
+| Sample intake checks (file, genome build, conversion, coverage, duplicates) | Gates every bisulfite sequencing file before methylation calling: it confirms the file is readable end to end, on the hg19 build the atlas expects, adequately bisulfite-converted and covered, and carries a known specimen label, so no cell in plasma is deconvolved or scored on IAM's Law from a broken | NONE | in use |
+| Genetic sex from the molecules | Reads the sample's genetic sex from the share of methylation calls on chrX and chrY against the autosomes, so a sample swap or mislabel is caught before any CpG is deconvolved or scored. | NONE | in use |
+| Per-chromosome CpG coverage | Reports, chromosome by chromosome, what share of annotated CpGs received at least one bisulfite call, so coverage gaps are seen before per-CpG methylation calls on that chromosome are trusted for deconvolution and scoring. | NONE | in use |
+| Read depth (calls per CpG, per unit) | Counts the sequencing calls behind each CpG and behind each Law Sphere unit, so thin coverage is flagged before a unit is handed to IAM's Law for scoring. | NONE | in use |
+| Conversion correction to the reference's scale (to_ref) | Rescales a sample's unmethylated-site readings linearly onto the atlas's own non-conversion scale, so differences in bisulfite conversion between a laboratory and the atlas libraries do not bias deconvolution or level comparisons. | CALIBRATION | in use |
+| Bisulfite non-conversion rate (CpH, lambda spike-in) | Measures the bisulfite non-conversion rate from CpH calls or a lambda spike-in, so false methylation calls from incomplete conversion are flagged or corrected before any CpG, PMD or entropy reading is trusted. | CALIBRATION | in use |
+| Sequencing T>C error rate | Measures the sequencer's own T>C miscall rate at reference-T positions, the instrument noise floor that would otherwise mimic a methylated CpG call. | CALIBRATION | in use |
+| Islands meter (library false-call floor) | Reads the library's own false-methylation floor at CpG islands that no atlas cell type methylates, so incomplete conversion, mapping error and DNA damage can be corrected before a sample is compared with the law's reference level. | CALIBRATION | in use |
+| Pile-up mask | Withholds from the metering set any unit whose calls run more than ten times the sample's own median depth, since such pile-ups come from repeats or collapsed regions and do not stand for a single CpG locus. | STATISTICS | in use |
+| M-bias / read-end damage | Compares lone unmethylated calls at molecule ends with those further in, catching end-repair and over-conversion artifacts that mimic demethylation, so a damaged library is still read but never trusted as a reference library. | STATISTICS | in use |
+| Variant guard (common-variant CpG mask) | Checks every locator place against a catalog of common variants that destroy or create a CpG and marks hits as probable variants (or drops them), so genetics is not read as a methylation change in deconvolution or scoring. | NONE | in use |
+| Split-half reproducibility (noise-corrected) | Splits a file's reads into two independent halves and compares their per-CpG methylation estimates against the counting floor set by depth, telling whether apparent CpG-to-CpG variation exceeds read-depth noise. | STATISTICS | in use |
+| Laboratory term (instrument calibration to the law) | Places each sequencing laboratory's methylation readings on IAM's Law scale with one fixed calibration term per laboratory, the same for every cell type it measures, so cfDNA deconvolution output and each cell's score are read against the same law whichever laboratory produced the data. | CALIBRATION | in use |
+| Genome build and sex chromosomes | Rejects any file not on hg19 and calls sex from X/Y ratios so that chrX and chrY CpGs are scored on their own tracks, never pooled with the autosomes or each other, ahead of every methylation reading. | NONE | in use |
+| Counting band | Gives each reading the counting band that comes from a finite number of covered CpG opportunities, so a thin-coverage cfDNA read is never reported with the confidence of a deeply covered one and every score and deconvolution step carries that band forward. | STATISTICS | in use |
+| Reference integrity and provenance | Checks every reference genome, CpG manifest and annotation file by SHA-256 against the run manifest and refuses the run if any is missing or changed, so no methylation call is made against the wrong coordinates. | CALIBRATION | in use |
+| Counter transfer (the counting map's bend) | Measures how the chain's own counting rules (the 80% held threshold and the 60-unit looseness window) bend the law's slope and intercept on the way to a reading, so that bend is backed out before a counted domain-looseness reading is scored against the law and is not blamed on the cell. | CALIBRATION | in use |
+| Depth dilution correction (regression dilution of fitted slopes; attenuation correction after Spearman, errors-in-variables theory per Fuller 1987) | Corrects slopes fitted against neighborhood looseness for regression dilution, dividing by a reliability ratio computed from each window's counting variance, so bare-side and held-side readouts reflect the underlying relation rather than how deeply the sample was sequenced. | STATISTICS | in use |
+| CpG-density standardization | Re-weights the steady-state maintenance error measured in each CpG-density class onto one fixed standard mixture, so the shift that comes only from short cfDNA fragments landing in denser CpG stretches is removed before a plasma reading is set against the reference level. | CALIBRATION | in use |
+| Library purity rule for coefficients | Admits only libraries at purity 0.85 or above into the calibration of coefficients read across a cell type's libraries, and extrapolates the remainder to purity 1, so the reference tables carry the single-cell-type coefficient rather than one diluted by other cells. | STATISTICS | in use |
+| Plasma all-bare-site background (fully written fragments, unowned by any atlas cell) | Measures the background of fully written (fully methylated) plasma cfDNA fragments at CpGs that every atlas cell keeps unmethylated, and its donor-to-donor spread, so it can be carried as its own term and removed before bare-side scoring of cells in plasma. | CALIBRATION | in use |
+| Array dye bias, background and probe-type normalization | Corrects raw array IDAT intensities for dye bias, optical background and the Type I/Type II probe-chemistry offset (noob plus probe-type normalization) before any beta value is computed, so array methylation levels sit on a common scale for later scoring. | CALIBRATION | in use |
+| Array probe and sample quality | Holds an array sample at intake unless its file integrity, bisulfite-conversion, hybridization and extension control probes, detection p-values, bead counts and at least 80% coverage of the reference CpGs all clear their thresholds, so array beta values are trusted only when the CpG signal can be to | STATISTICS | in use |
+| Copy overdispersion (read-half phi) | Measures the sample's own overdispersion of methylation calls from two independent halves of its reads, so every Deconvolver fit, jackknife error and sampler uses the scatter actually present in that run rather than an assumed inflation factor. | STATISTICS | in use |
+
+</details>
+
+<details><summary>Readings on IAM's Law (32)</summary>
+
+| Instrument | What it measures | Read against | Status |
+|---|---|---|---|
+| Maintenance error rate at methylated CpGs (observed over the law) | The core held-side reading: it measures a sample's maintenance error at firmly methylated CpGs against the error IAM's Law sets for the sample's own PMD fraction and each CpG's domain looseness, so one sample, with no reference samples, gets a distance from the reference point of 1. | DERIVED | in use |
+| Stray writing rate at unmethylated CpGs (1/(1+D)) | Measures the stray de novo writing rate at CpGs the cell keeps unmethylated and sets it against the writer's one-step selection curve 1/(1+D) that IAM's Law gives at the sample's domain looseness, so the unmethylated side is read on the law as well as the methylated side. | DERIVED | in use |
+| Normalized methylation entropy at cell-identity CpGs | Measures methylation entropy at a cell's identity CpGs over the entropy expected at the reference level for the sample's own deconvolved cell mixture, showing whether identity sites are being written toward a coin flip. | DERIVED | in use |
+| Maintenance error rate (raw), interior lone losses on held reads | The raw count behind the maintenance error reading: the observed rate of isolated unmethylated CpGs between two methylated neighbors on held molecules, which the law-based reading then divides by the law's reference error. | NONE | in use |
+| Writer selectivity (odds against writing a unmethylated site) | Reads the de novo writer's selectivity D, the odds against placing a mark on a bare CpG, from the sample's own intercept at the law's reference held share, for comparison with the value IAM's Law fixes from the coin and the cell's unmethylated-side amount. | DERIVED | in use |
+| Methylation entropy ratio by genomic compartment | Splits the methylation entropy ratio by compartment (identity CpGs, CpG islands, PMDs, the rest of the genome), so a reader can see where in the genome the writing toward a coin flip is concentrated. | DERIVED | in use |
+| De novo methylation deviation score (sigma) | Scores how many standard deviations a sample's de novo selectivity (ln D) sits from the law's reference ln D for its cell type's loose share; positive means more stray writing than the reference point, and an exceedance is a flag to re-check. | DERIVED | in use |
+| Distance to maximum entropy (headroom) | Measures headroom: how much of the distance from the law-given reference entropy to the coin-flip ceiling (1 bit per CpG) is still left for a site, a domain, or a deconvolved cell component. | DERIVED | in use |
+| Retention energy per methylated CpG | Expresses the sample's maintenance error as the energy, in kT, holding each methylated CpG, for direct comparison with the maintained hold IAM's Law derives from one ATP coin. | DERIVED | in use |
+| Response of the unmethylated side to domain looseness (kappa) | Gives kappa, how strongly de novo selectivity at unmethylated CpGs responds to domain looseness, the term through which the law's stray level changes along the domain architecture. | DERIVED | in use |
+| Sensitivity: entropy shift per 1 % methylation loss | A conversion factor that translates a movement of the entropy ratio into percentage points of methylation loss, linking the entropy axis to the methylation-level axis used elsewhere. | DERIVED | in use |
+| Thermodynamic efficiency of the methylation hold (phi) | Expresses the sample's restore-to-loss odds as thermodynamic efficiency, the share of each ATP coin delivered as hold, against the law's derived reference and the one-third limit for a paid pump. | DERIVED | in use |
+| Active demethylation share (TET share of losses, e) | Measures the share of maintenance losses removed by TET demethylation, which enters the law through kappa and separates the law's error before erasure from what the sample shows after it. | CALIBRATION | in use |
+| Island and PMD regions (entropy, level change) | Locates CpG islands and PMDs by genomic address and reports how much methylation entropy and level shift across them relative to flanking sequence, the atlas step that precedes scoring any site on the law. | DERIVED | in use |
+| ATP cost per restore (coins paid per mark restored) | Runs the slow-write rule backwards to give how many ATP coins of push per restore the sample's maintenance error implies, against the law's reference of two coins per restore. | DERIVED | in use |
+| Stray-traffic power (t) | Measures stray traffic: how strongly de novo strays at unmethylated CpGs cluster near nearby maintenance losses at fixed domain looseness, a term that enters the law through kappa. | CALIBRATION | in use |
+| Push lost per e-fold of domain looseness (drive slope) | States the law's link between domain architecture and maintenance: coins of push lost per e-fold of domain looseness, which is why CpGs in looser domains toward PMDs carry more maintenance error. | DERIVED | in use |
+| Stray hypermethylation at never-marked CpG islands (array and off-array) | Reads stray de novo writing at CpG islands that every reference cell type keeps unmethylated, including islands no array probes, against the law's bare level; a reading right of 1 is more writing than the reference point at CpGs no reference cell writes. | DERIVED | in use |
+| Hold alarm (steady-state maintenance error vs reference, in sigma) | The hold alarm: converts the sample's steady-state maintenance error into a sigma distance from the law's reference held-error level, with the spread estimated by leave-one-out resampling of the sample's own sites. | DERIVED | in use |
+| Restore balance of the unmethylated record | Reads the restore balance (1 + lost/held)/3 on the unmethylated side from the sample's D, a consistency check that the unmethylated record sits just above one third as the law requires. | DERIVED | in use |
+| Steady-state maintenance error by molecule length and by CpG distance | An instrument check that the steady-state maintenance error is a genuine methylation error and not an artifact of read position (M-bias), molecule length or CpG spacing; a flat profile says the steady-state maintenance error feeding the law readings is clean. | DERIVED | in use |
+| Loss over-dispersion across molecules | Tests whether methylation losses are spread across molecules more unevenly than independent binomial loss would give, which separates uniform per-site error from heterogeneous molecules or mixed cell populations. | DERIVED | in use |
+| Co-methylation loss between neighboring CpGs | Measures whether neighboring CpGs on one molecule lose their methylation together more often than independence predicts, separating spreading loss along a stretch of DNA from scattered single-site loss. | DERIVED | in use |
+| Run lengths of consecutive losses (processive vs distributive) | Separates losses that come in runs of adjacent CpGs (processive) from independent single losses (distributive) by comparing observed with expected run lengths. | DERIVED | in use |
+| Error in firm vs loose (intermediate) tiles | Supplies the firm-versus-loose contrast for the domain law: steady-state maintenance error measured separately in firm and loose 2,000-CpG tiles, so the law's domain-looseness shape can be checked region by region. | DERIVED | in use |
+| PMD fraction (loose share L) | Reads the share of the sample's genome held loosely (in PMDs), the layout term that enters every reference the law gives for maintenance error and stray writing. | DERIVED | in use |
+| U/X/M read fractions | Classes each fragment at a locus as mostly unmethylated, mixed or mostly methylated, the molecule-level composition that feeds deconvolution of cfDNA and separates clean calls from mixed or partially converted fragments. | DERIVED | in use |
+| Mitotic clock (epiTOC2) gain and loss | Splits the departure at the 163 published mitotic-clock CpGs into held (maintenance) error and gain (de novo) error, reading the tissue's cumulative division history. | MEASURED LAYOUT | in use |
+| Late- vs early-replication hypomethylation | Compares maintenance error in late-replicating with early-replicating DNA, overall and by cell family, a summary line on where steady-state maintenance error concentrates; in a mixture the answer is each cell scored on the law. | DERIVED | in use |
+| Whole-sample maintenance error in a mixture | Checks that the whole-sample maintenance error of a cfDNA or bulk mixture equals the recombination of each deconvolved cell type's law reading by its share, a consistency line on top of the per-cell answer. | DERIVED | in use |
+| Retention energy per CpG (map, kT) | Will lay out the retention energy unit by unit along the genome, with its counting band beside the law's reference at each unit's domain looseness, as a map of where the hold is strong or weak. | DERIVED | in use |
+| Protection of unmethylated CpGs by neighboring methylated region (contact length) | - | - | in preparation |
+
+</details>
+
+<details><summary>The Law Sphere (16)</summary>
+
+| Instrument | What it measures | Read against | Status |
+|---|---|---|---|
+| Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945) | Asks whether the spread of methylated-versus-unmethylated read counts across units departs from the depth-matched expectation by more than sequencing noise allows, using an information-geometric angle. | MEASURED (atlas) | in use |
+| Regions changed on the information sphere | Counts how many methylation regions depart from the expected state by more than counting alone gives, saying how many places moved before each is scored on the law. | DERIVED | in use |
+| Angle to the law's predicted state, and its alarm over the counting floor | Measures the angle between each unit's methylated/unmethylated split and the split IAM's Law predicts there, and an alarm dividing it by the angle counting alone gives: about 1 is on the law within counting noise, above 1 is a real departure to re-check. | DERIVED | in use |
+| State fidelity to the law (cos^2) | Gives state fidelity to the law, the squared overlap between a CpG's held-versus-stray split and the split IAM's Law predicts at that domain's looseness, so movement toward more writing shows before bulk entropy summaries move. | DERIVED | in use |
+| Overlap with the law's predicted state (power factor; Bhattacharyya coefficient) | Gives the overlap (0 to 1) between the sample's methylation state and the state IAM's Law predicts, read like a power factor: the share of the sample's state in phase with the law. | DERIVED | in use |
+| Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922) | Keeps two context angles beside the score: the sample's angle to the atlas's measured levels and the angle between the law's predicted levels and the atlas, a check that the law tracks the data. | MEASURED LAYOUT | in use |
+| Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome) | Reads the restore balance (1 + lost/held)/3 per CpG unit, per tissue family and for the whole methylome against the law's reference at the operating push, between the one-third floor and the two-thirds coin flip. | DERIVED | in use |
+| Law Sphere readings per tissue family (Jobs) | Repeats every Law Sphere reading on each of 14 tissue families' own layouts, so maintenance and de novo behavior can be seen family by family under one law. | DERIVED | in use |
+| Distance between methylation states (Fisher-Rao, Bhattacharyya) | The established information-geometry distance and fidelity measures (Fisher-Rao angle, Bhattacharyya coefficient) that the Information Sphere uses to say how far a sample's methylation state is from the law's predicted state. | DERIVED | in use |
+| Three-part split of three readings (symmetrical components) | Splits the held, lost and unmethylated readings into one common part and a balanced pair, as power engineers split three-phase currents, to show whether the three move together or against each other. | DERIVED | in preparation |
+| Methylation entropy (Shannon entropy) | The established Shannon entropy of per-CpG methylation state, normalized, on which all the methylation entropy readings rest. | DERIVED | in use |
+| Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M) | - | - | in use |
+| Suddenness by region (where restores come in bursts rather than steadily) | - | - | in use |
+| Copy-timing lag layer (the extra loss while the new strand waits for its marks) | - | - | in use |
+| Coin size by cell type (ATP free energy per type) | - | - | in use |
+| Methyl-donor pressure (SAM/SAH) by tissue | - | - | in use |
+
+</details>
+
+<details><summary>The Globe and the Locator (25)</summary>
+
+| Instrument | What it measures | Read against | Status |
+|---|---|---|---|
+| Spatial clustering of departures (entropy side, whole genome, own cell) | Asks whether a cell's methylation-entropy departures from the reference level cluster along the genome in runs, as domain-wide change would, or land independently CpG by CpG. | DERIVED | in use |
+| Epimutation load (stochastic epigenetic mutations, SEM load) | Counts the share of CpGs or windows with a departure beyond three standard deviations, the stochastic epigenetic mutations, separating isolated extreme departures from a broad shift. | DERIVED | in use |
+| Overdispersion of maintenance error between regions | Tests whether maintenance error across 1,000-CpG regions clusters more than binomial sampling around the law's own expected error for each region would allow, separating domain-level clustering from sampling noise. | DERIVED | in use |
+| Scale spectrum of the methylation departure map (pseudo-C_l / MASTER, Hivon et al. 2002) | Gives the scale spectrum of the departure map from the derived reference level, telling at which genomic scales (fine CpG patches or broad domains such as PMDs) departures have real spatial structure. | DERIVED | in use |
+| Differentially methylated blocks (genome globe; on X/Y separately) | Counts the blocks on the genome globe, and the 1,000-CpG regions beneath them, whose steady-state maintenance error or level departs past the family-wise significance line, with X and Y counted separately. | DERIVED | in use |
+| Differentially methylated places (DMRs), FDR-controlled with loss/gain direction | Locates the places whose methylation counts depart from what the sample's depth and cell mixture give, with false discovery rate control and a loss or gain direction, the address-finding step before any place is scored on the law. | DERIVED | in use |
+| Nearest gene, promoter/body, CpG context (island/shore/shelf/open sea) | Labels each CpG with its nearest gene, promoter or gene-body position and CpG-density context (island, shore, shelf, open sea), the address layer that sits beside the performance score. | NONE | in use |
+| Array-blind regions | Flags CpGs with no 450K or EPIC probe, many in PMDs and repeats, so that absence of an array call there is not read as absence of change. | NONE | in use |
+| Per-CpG detection limit at sequencing depth | Sets, for each CpG or window, the depth-dependent count needed before a loss or gain of methylation can be told apart from read-count noise, and how many chance calls to expect across the windows surveyed. | DERIVED | in use |
+| Region families (copy timing, clock, islands, domains runs) | Sorts places into region families (replication-timing domains, clock CpGs, CpG islands, PMD runs) within each cell family's layout, so the law reading applies the right layout to each place. | DERIVED | in use |
+| Windows of changed co-methylation and run lengths (2 kb and 10 kb) | Calls 2 kb and 10 kb windows whose co-methylation coupling or run lengths fall outside the bulk of windows, flagging local epivariation at a fine and a domain scale. | DERIVED | in use |
+| Changed places vs reference chance-call allowance | Keeps only CpGs whose switched-call count clears the cell type's chance-call allowance, so a switch in methylation state is counted only when it stands above the assay's background. | CALIBRATION | in use |
+| Morphology of methylation-departure regions (Minkowski functionals) | Describes the shape of departure regions (area, boundary length, number of patches), separating domain-level departures such as PMD-like excursions from scattered CpG-level departures with the same area. | DERIVED | in use |
+| Large-scale tilt of the departure map (monopole, dipole) | Removes the genome-wide mean departure (monopole) and the largest-scale tilt (dipole) of the departure map before finer structure is read, with chrX carrying the sex difference. | DERIVED | in use |
+| Equal-area genome map (HEALPix pixelization) | Lays the genome on an equal-area sphere so clustered change shows as patches and scattered noise as speckle; the Globe and Law Sphere pages are drawn on it. | STATISTICS | in use |
+| Null tests (shuffled and sign-flipped) | Runs each statistic where the answer must be nothing (shuffled sites, sign-flipped read halves), so a reading is believed only when it beats its own null. | STATISTICS | in use |
+| Scale of departures along the genome (angular power spectrum, MASTER) | Gives the spectrum of the departure map with the mask's coupling corrected, separating broad domain-level change from focal change. | DERIVED | in use |
+| Shape of departing regions (Minkowski functionals) | Measures area, boundary length and number of patches of departing regions against those of noise, to say whether departures form patches. | DERIVED | in use |
+| Mean and large-scale tilt of the departure map (monopole, dipole) | Gives the mean and largest-scale pattern of the departure map, removed before finer structure is read; sex shows as an X patch. | DERIVED | in use |
+| False discovery rate (Benjamini-Hochberg) | Controls the share of false calls among the differentially methylated places reported (Benjamini-Hochberg). | STATISTICS | in use |
+| Mitotic clock CpGs (epiTOC2) | The published mitotic-clock CpGs, read as the share of de novo strays surviving each division, giving how many divisions the tissue's DNA has recorded. | DERIVED | in use |
+| Replication timing (Repli-seq) | Uses replication-timing domains to split methylation loss into early- and late-replicating DNA. | NONE | in use |
+| Block-shuffle null | Resamples blocks of neighboring sites so the null keeps the genome's local correlation, testing whether clustering is real once that correlation is kept. | STATISTICS | in use |
+| Index of dispersion | Gives variance over the variance counting alone allows, equal to 1 for independent counts, to test whether counts are more variable than counting permits. | STATISTICS | in use |
+| Within-person comparison of two samples (difference imaging) | Subtracts a matched earlier sample of the same person at shared CpGs, so the person's own constant pattern cancels and only what changed between the two samples remains. | STATISTICS | in use |
+
+</details>
+
+<details><summary>Methylation arrays (9)</summary>
+
+| Instrument | What it measures | Read against | Status |
+|---|---|---|---|
+| Array intake QC (control probes, detection p, bead counts, call rate, sex) | Gates every array input (an IDAT pair from HM450K, EPIC v1 or EPIC v2, or a beta table already calibrated at Stage 1) on file integrity, platform match to the header, control probes, detection p, bead counts, reference-CpG coverage and specimen label, so quality problems never pass into calibration, | STATISTICS | in use |
+| noob background and dye-bias calibration; SNP-probe array noise read | Converts raw IDAT fluorescence into per-CpG beta values by removing background (noob) and dye bias and rescaling the probe designs, and reads the array's own noise floor from its SNP genotyping probes, so every later array reading starts from corrected beta values. | CALIBRATION | in use |
+| Array noise index and gate | Reads how far the array's SNP genotyping probes blur away from their three expected genotype clusters (0, 0.5, 1) and blocks deconvolution and scoring on any array whose noise exceeds the range seen on the laboratory's reference arrays. | CALIBRATION | in use |
+| Normalized methylation entropy at identity CpGs (arrays) | Compares the normalized methylation entropy at an array's identity CpGs with the reference entropy level set by IAM's Law and carried through the array's own transfer, showing whether identity CpGs sit at, left of or right of the reference point without a same-run control. | DERIVED | in use |
+| Spatial clustering of departures (arrays) | Tests whether departures from the reference level at array CpG probes clump along the genome into domains (as in partially methylated domains) rather than scattering probe by probe, telling coordinated domain-level writing apart from single-site noise. | TO BE READ ON THE LAW | in use |
+| Array globe of per-CpG departure from atlas | Displays, for every array CpG, the departure of its methylation level from the atlas reference in reference widths, averaged in blocks of ten sites, so regions of departure are visible across the genome before per-cell scoring; a display, not a scored measurement. | TO BE READ ON THE LAW | in use |
+| Fisher-Rao distance from the expected reference state (arrays) | Measures, on array platforms, how far each CpG site group has moved from the law-derived reference methylation level as a Fisher-Rao distance, so movement near full methylation and near zero is weighted correctly rather than read as a flat beta difference. | DERIVED | in use |
+| Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law) | Carries the law's predicted held-site level (1 - eps) and unmethylated-site level (1/(1 + D)) through a specific array's own hybridization line and noise, and reports the angle by which the array's island and shore readings fall off that line, so a platform or batch issue is seen before any CpG is r | CALIBRATION | in use |
+| Derived physics in the array readings (law levels through the array transfer, pooled sites) | Plans to pool the array probes in each CpG island through the islands meter and read the law's domain levels (hold fraction, stray fraction, held-coin count) directly, placing array readings on the same operating range and exceedance scale as sequencing without a control cohort. | DERIVED | in use |
+
+</details>
+
+<details><summary>Statistics and uncertainty (8)</summary>
+
+| Instrument | What it measures | Read against | Status |
+|---|---|---|---|
+| Within-person change between two samples | Measures how far one person's reading has moved between an earlier and a later sample, both counted in the same bands, so the person serves as their own reference and change over time is seen that a single-sample operating-range check cannot show. | DERIVED | in use |
+| Group shift (two groups of one series) | Tests whether two groups read on the same series differ in their average relative reading (each reading divided by the reference group's median), using Welch's unequal-variance t-test; a group summary alongside the per-person measurements, never in place of them. | STATISTICS | in use |
+| Blind analysis and pre-registration | Ensures every test's pass line is written before the result is seen, including commissioning on never-seen samples, so verdicts on the chain's readings cannot be tuned to the data. | STATISTICS | in use |
+| End-to-end simulation (inject and recover) | Plants a known change in real or synthetic data and reads it back through the whole chain, checking that the instruments recover a known answer end to end. | STATISTICS | in use |
+| Cross-calibration of two methods (Bland-Altman) | Points two routes to one reading at the same samples (Bland-Altman) and treats a uniform offset between them as a calibration error of the method, not as anything about the cells. | STATISTICS | in use |
+| Measurement uncertainty (GUM) | Applies the Guide to the expression of uncertainty in measurement to every verdict, with expanded uncertainty at coverage factor k = 2, so each result is judged against its bar within its stated uncertainty. | STATISTICS | in use |
+| Jackknife errors | Gives each reading its uncertainty from the data themselves by leave-one-block-out resampling, without assuming a distribution. | STATISTICS | in use |
+| Report safeguards: claim scan, scope, red flags | - | - | in use |
+
+</details>
+
+</details>
+
 
 ## Methods and data credited
 
