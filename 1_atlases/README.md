@@ -95,6 +95,9 @@ Current methods compare: a sample is read against control samples chosen for the
 
 ## Methods brought from cosmic-microwave-background analysis
 
+<details><summary><b>Show: Methods brought from cosmic-microwave-background analysis</b></summary>
+
+
 Each method is named as cosmologists name it, with what it does in a sky map and what it does here, in the field's terms. Where the field already has a counterpart it is credited; where a literature search found no use in DNA methylation, that is stated.
 
 | Method (CMB name) | In a CMB map it... | Here it... | In DNA methylation | Source |
@@ -104,6 +107,9 @@ Each method is named as cosmologists name it, with what it does in a sky map and
 | **foreground masks and templates** | remove the parts of the sky dominated by our own galaxy and model the remaining foreground with a template | mask the sex chromosomes and allele-linked CpGs so that a half-methylated allele is never read as the law's coin flip, and model the plasma background with a template | masking sex chromosomes and SNP-affected probes is standard practice; the template treatment of the plasma background is the CMB form | Planck Collaboration 2020 A&A 641:A4 |
 | **a reference published as a full posterior (CosmoMC / NUTS practice)** | cosmological parameters are released as posterior chains, not only best values, so anyone can propagate the uncertainty | the array atlas is released as a full posterior: the mean, interval and donor spread of every cell type at every site, and 100 posterior draws, so any downstream reading carries the reference's own uncertainty | Bayesian models are used in methylation; no reference atlas published as a posterior was found | Hoffman & Gelman 2014 JMLR 15:1593; Lewis & Bridle 2002 |
 | **signal-to-noise at a given depth (the observer's sensitivity at a given integration time)** | states how strongly a source stands above the noise for a given exposure, with the instrument noise and the sky's own variance in the denominator, so observers know what a given integration time can detect | scores every CpG for every cell type by the gap between that cell and all others, divided by the person-to-person and counting noise from the atlas's noise maps, at 10x and 30x sequencing depth; the brightest CpGs carry the identification, and they are the weights in stacking | the field selects markers by effect size (Loyfer et al. 2023, credited); dividing by noise separated into person and counting at a stated depth is the observer's form | Loyfer et al. 2023 Nature 613:355 (effect-size markers); Planck Collaboration 2020 A&A 641:A3 (noise maps) |
+
+
+</details>
 
 ## Methods from information geometry, engineering and this work
 

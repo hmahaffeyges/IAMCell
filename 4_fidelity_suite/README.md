@@ -94,9 +94,6 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 
 ## Contents
 
-<details><summary><b>Show: Contents</b></summary>
-
-
 **Intake, meters and calibration** (24)
 
 - Sample intake checks (file, genome build, conversion, coverage, duplicates) — in use
@@ -229,9 +226,6 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 - Jackknife errors — in use
 - Report safeguards: claim scan, scope, red flags — in use
 
-
-</details>
-
 ## How a sample is put on the law's scale (read this first)
 
 ### The problem every laboratory has
@@ -251,10 +245,15 @@ Each meter reads one instrument effect on a population whose true answer is know
 4. **Copy overdispersion φ** from the sample's two random read halves, the method of a cosmic-microwave-background half-mission noise map: the run's own extra scatter, used in every interval (K24).
 5. **Pile-ups, read-end damage and duplicates** (K07, A08, A09).
 
-### Step 2. The laboratory term (once per laboratory and protocol): the tare
+
+<details><summary><b>Step 2. The laboratory term (once per laboratory and protocol): the tare</b></summary>
+
 What remains after the meters is a constant factor with which a laboratory's counter reads held molecules (conversion damage, 5-hydroxymethylcytosine read as a mark, calling rules). It is measured once, by role, on that laboratory's own libraries of purified cells: each library is read as its own cell type against the law's exact expected count of losses with the term set to 1, and the median of those ratios is the laboratory's term. For the atlas laboratory (Loyfer et al. 2023), 132 purified-cell libraries give T = 0.9193 (95 % 0.9091 to 0.9364). Every maintenance reading from that laboratory is then observed / (T × the law's expectation). It is one number for every cell type and every CpG, and it enters only on the methylated side, where it was measured.
 
 Why one number cannot hide the biology: a cell's real departure differs from cell type to cell type and from place to place; a single scalar, measured on purified reference cells and not on the sample, cannot follow it. The test is direct: a laboratory must need the SAME term for every cell type it measures, within counting error. If a laboratory needed a different term for each cell type, the law would be failing there, not being calibrated.
+
+
+</details>
 
 ### Step 3. Each molecule carries its own expectation
 The maintenance reading counts isolated losses (an unmarked call between two marked calls) on molecules that are mostly methylated (at least 6 calls, at least 80 % marked). For each of the sample's own molecules the chain computes exactly what the law expects that molecule to show: its own length, its own CpGs each at its own domain looseness, the cells present at their shares, and the qualifying rule, by walking every call (the counter's exact expectation). The reading is the observed losses over that expectation, divided by T. There is no group average anywhere: every molecule carries its own expected value, which is why one sample, even a thin plasma library, can be read, and why the reading does not move with the sample's cell mix.
@@ -272,6 +271,9 @@ The maintenance reading counts isolated losses (an unmarked call between two mar
 
 ## Methods brought from cosmic-microwave-background analysis
 
+<details><summary><b>Show: Methods brought from cosmic-microwave-background analysis</b></summary>
+
+
 Each method is named as cosmologists name it, with what it does in a sky map and what it does here, in the field's terms. Where the field already has a counterpart it is credited; where a literature search found no use in DNA methylation, that is stated.
 
 | Method (CMB name) | In a CMB map it... | Here it... | In DNA methylation | Source |
@@ -280,6 +282,9 @@ Each method is named as cosmologists name it, with what it does in a sky map and
 | **pseudo-C_ℓ power spectrum of a masked map (MASTER)** | measures how much of a map's structure sits at each angular scale, correcting for the parts of the sky that are masked | measures at which genomic scale departures from the law occur, single CpGs, regions, domains or whole chromosome arms, correcting for the masked parts of the genome | new to DNA methylation (no prior use found in a literature search, 2026-12-11) | Hivon et al. 2002 ApJ 567:2 |
 | **Minkowski functionals** | describe the shape of the regions above a threshold in a map (area, boundary length, number of connected pieces and holes) | describe the shape of the departing regions on the genome map: many scattered small spots, or a few large connected blocks (the field's focal against block-like changes, made quantitative) | new to DNA methylation (no prior use found in a literature search, 2026-12-11); used in imaging texture analysis, not in methylation | Mecke, Buchert & Wagner 1994 A&A 288:697; Schmalzing & Górski 1998 MNRAS 297:355 |
 | **monopole and dipole removal** | measure and remove a map's overall offset and its largest-scale tilt before the finer structure is read | measure the sample's overall shift from the law and any large-scale gradient across the genome map before regional departures are read, so a global shift is not read as many regional ones | new to DNA methylation (no prior use found in a literature search, 2026-12-11) | Bennett et al. 2003 ApJS 148:1 |
+
+
+</details>
 
 ## Methods from information geometry, engineering and this work
 
@@ -308,7 +313,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 
 | Option | Takes | What the chain does with it | What it cannot give | Runs on the branch |
 |---|---|---|---|---|
-| `--grn` | the array's green-channel raw file (IDAT, .gz allowed), given with --red: Illumina EPIC v1, EPIC v2 or 450K, read from the file's header | EPIC v1 and 450K: Stage 0 custody, detection and control-probe checks, Stage 1 calibration (methylprep 1.7.1, pinned manifests); EPIC v2: the detection gate on the same limits and calibration by SeSAMe, replicate probes averaged onto EPIC v1 names (its control-probe checks are being added); then every array reading on the IAM-Atlas v2.1 sites the array carries | 450K covers fewer of the atlas's sites; the coverage gate states how many. Arrays carry no molecules: the molecule readings (counter, coupling, run lengths, origin) do not apply | EPIC v1 and EPIC v2: 47 public whole-blood DNAs run on both platforms (GSE286313), running; 450K: not yet |
+| `--grn` | the array's green-channel raw file (IDAT, .gz allowed), given with --red: Illumina EPIC v1, EPIC v2 or 450K, read from the file's header | EPIC v1 and 450K: Stage 0 custody, detection and control-probe checks, Stage 1 calibration (methylprep 1.7.1, pinned manifests); EPIC v2: the same detection limits (SeSAMe's pOOBAH) and the same control-probe checks, calibration by SeSAMe, replicate probes averaged onto EPIC v1 names; then every array reading on the IAM-Atlas v2.1 sites the array carries | 450K covers fewer of the atlas's sites; the coverage gate states how many. Arrays carry no molecules: the molecule readings (counter, coupling, run lengths, origin) do not apply | EPIC v1 and EPIC v2: 47 public whole-blood DNAs run on both platforms (GSE286313), running; 450K: not yet |
 | `--red` | the array's red-channel raw file (IDAT, .gz allowed), given with --grn | as --grn | as --grn | not yet confirmed end to end |
 | `--betas` | a table of methylation values per array site (CSV: site id, value) read as an array sample; the Deconvolver and every array reading run on it | every array reading on the values as given | no custody or control-probe checks (no raw files); the calibration that produced the values is the provider's | not yet confirmed end to end |
 | `--pat` | a molecule file of a bisulfite or enzymatic sequencing library (wgbstools .pat or .pat.gz, hg19 CpG numbering): every molecule with its CpG pattern | every sequencing reading: intake and sex from chrX/chrY, the Deconvolver on Atlas_IAMCell v3, each cell scored on IAM's Law, the whole-sample count read by origin, the Law Sphere, the Locator, regions, the window reader | no fragment ends or lengths (give --fragment-bam beside it for the fragment family) | synthetic whole-genome samples with known answers (planted and at the law), run end to end; real samples: not yet |
