@@ -225,6 +225,75 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 - Jackknife errors — in use
 - Report safeguards: claim scan, scope, red flags — in use
 
+## The equations of state in plain words
+
+<details><summary><b>Show: The equations of state in plain words</b></summary>
+
+
+A methylated CpG is not a stored bit sitting still. It is a record kept alive by payment: the cell pays in ATP, at its own temperature, to put back the marks it loses. Given what one payment is worth, the equations say what the kept record must look like. In order (each in full in [IAM's Law](#law)):
+1. **The coin.** M = ΔG_ATP / (N_A k_B T) = 20.94: one ATP counted in thermal kicks at body temperature. This number and the temperature drive everything that follows.
+2. **The floor.** 1/(1 + e^M) = 8.05e-10: the best fidelity one coin could buy, the physical limit. Below it a cell cannot hold its identity.
+3. **The hold.** A methyl transfer costs one SAM, two coins. A push of that size restores a lost mark 21.45 times for every time it fails, so a maintained methylated CpG carries an error of 0.04454: a level of about 95.5 %, predicted from physics, not read off control samples.
+4. **The price of fidelity.** The energy holding each mark is ln 21.45 = 3.07 k_BT, 14.6 % of each coin (measured 14.7 %). The rest is dissipated as heat: the cost of keeping the record. A paid pump keeps at most a third of what it pays.
+5. **The neighborhood.** A site's hold weakens with how loose its surrounding domain is, and the turning point is exactly 1/e. The field draws partially methylated domains by segmentation; here their boundary is a constant of the law.
+6. **The unmethylated side.** At CpGs the cell keeps clear, the writer makes one selection step whose strength also comes from M: ln D = E_hold + 1 = 4.07 at the turning point, rising as the sample's loose share falls. That is why islands stay clear, with a stray mark about 1 call in 59 or fewer.
+7. **The ceiling.** Every identity site at a coin flip: the full surface written. Right of the reference point means more writing; tumors sit there and keep their identity.
+8. **The person.** The double helix (no mark, one or two) gives one sixth of person-to-person variance, which a person carries across all their cells; it cancels when a person is compared with themself.
+
+In practice the reference point, the floor and the ceiling come from physics. One sample, measured cell by cell, gets a position on a fixed scale with its uncertainty: how much more or less writing than the law predicts, and how far from either end.
+
+
+</details>
+
+## Calibration and thermodynamics
+
+Reference materials and inter-laboratory studies (NIST's methylation standards, the EpiQC consortium) calibrate the thermometer: every instrument gives the same number for the same DNA. IAM's Law is the thermodynamics: it says what that number should be in a living cell, from physical constants, before anyone measures. The two meet in one place only, the laboratory's term: one number per laboratory and protocol, the same for every cell type and every CpG, so it cannot absorb biology. That gives a direct test of the law: a laboratory must need the same term for every cell type. If it needed a different term per cell type, the law would be failing there, not being calibrated.
+
+What this allows:
+- **across laboratories:** each sample is read with its own laboratory's term, so both land on one scale;
+- **within one person:** the person's own sixth cancels, so the operating range is narrower;
+- **a single sample:** read against the law alone.
+
+## What each quantity says about the cell
+
+<details><summary><b>Show: What each quantity says about the cell</b></summary>
+
+
+| Quantity | What it says about the cell | Rows |
+|---|---|---|
+| Loose share L | how much of its territory runs near the coin flip (its partially methylated domains) | [C14](#row-c14) |
+| Maintenance error rate on the law | how well its held sites keep their marks, against the law's expected losses (1 on the law, right of 1 more writing); its retention energy in k_BT | [C01](#row-c01), [C04](#row-c04), [B16](#row-b16) |
+| Held slope (drive slope) | how strongly domain looseness costs it hold | [C07](#row-c07), [C13](#row-c13) |
+| D and the stray writing rate | how rarely it writes by mistake at sites it keeps unmethylated, and how that changes with looseness | [D01](#row-d01), [D02](#row-d02), [D03](#row-d03), [B17](#row-b17) |
+| κ and the stray power t | how the unmethylated side answers its domain compared with the held side | [D04](#row-d04), [D06](#row-d06) |
+| Writer/eraser share e = 1 + t − κ | how much of its upkeep is active erasing | [D05](#row-d05) |
+| Strays at never-marked islands | its writing noise on islands no cell type writes, after the run's meter is removed | [D07](#row-d07) |
+| Restore balance | how its restores stand against its losses: 1/3 a perfect hold, 2/3 a coin flip | [F07](#row-f07), [D08](#row-d08) |
+| Entropy at identity CpGs, and headroom | how disordered its identity sites are, against the law and against the full surface | [E01](#row-e01), [E03](#row-e03) |
+| Mitotic clock sites; copy timing | errors made heritable where the clock ticks; loss in late against early replicating DNA | [C16](#row-c16), [C17](#row-c17) |
+| Coupling, loss runs, overdispersion | whether losses fall singly or together, evenly or on a few molecules, and the run's copy noise | [C10](#row-c10), [C11](#row-c11), [C12](#row-c12), [K24](#row-k24) |
+| Angle to the law, power factor | how far its whole record stands from the law's predicted state, in one geometry | [F03](#row-f03), [F05](#row-f05) |
+
+
+</details>
+
+## A translator: IAMCell's words and the field's
+
+| IAMCell | What the field calls it |
+|---|---|
+| Held side, held sites | methylated CpGs kept by maintenance methylation (DNMT1 after each division) |
+| Held error | maintenance failure; at the read level, discordant reads (PDR) |
+| Unmethylated side, bare sites | CpGs the cell keeps unmethylated: CpG islands, active promoters |
+| Strays | aberrant or spurious de novo methylation; epimutations |
+| Writer / eraser | DNMT1, DNMT3A and DNMT3B / TET enzymes (active demethylation) |
+| D | how selective the writer is against marking an unmethylated site (about 60 to 80 to 1) |
+| Loose territory, L | partially methylated domains (PMDs), the PMD fraction |
+| Strays on unused islands | CpG island hypermethylation, a classic early sign in cancer |
+| Hemi-methylation at held sites | P_H = 2ε(1 − ε) = 0.085 on the law, strands independent; published single-copy loci 4-7 %, repeats 9-14 % |
+| The laboratory's term | a calibration certificate: one constant per laboratory and protocol |
+| The operating range | a measurement uncertainty interval (GUM, k = 2): the counting part plus the person-to-person width |
+| Exceedance | a reading outside the operating range: re-checked and monitored, never a diagnosis |
+
 ## What IAMCell is, and how one sample is read
 
 ### What it measures

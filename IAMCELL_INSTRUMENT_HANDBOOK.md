@@ -7,8 +7,15 @@
 
 **[1. Introduction](#part-1)**
 
-- [1.1 What IAMCell is, and how one sample is read](#intro)
-- [1.2 IAMCell beside current practice](#beside)
+- [1.1 IAMCell: Physics of Informational Fidelity and Metrology in the Methylome](#masthead)
+- [1.2 How this Handbook and the repository are laid out](#guide)
+- [1.3 What knowing the equations of state lets you do](#lets)
+- [1.4 What IAMCell is, and how one sample is read](#intro)
+- [1.5 The equations of state in plain words](#plain)
+- [1.6 Calibration and thermodynamics](#thermo)
+- [1.7 What each quantity says about the cell](#cell_says)
+- [1.8 A translator: IAMCell's words and the field's](#translator)
+- [1.9 IAMCell beside current practice](#beside)
 
 **[2. IAM's Law](#part-2)**
 
@@ -693,9 +700,67 @@
 <a id="part-1"></a>
 # 1. Introduction
 
+<a id="masthead"></a>
+
+## 1.1 IAMCell: Physics of Informational Fidelity and Metrology in the Methylome
+
+*IAMPerformance Inter-Domain Research Institute*
+
+IAMCell measures DNA methylation as what it physically is: not a static mark, but a record whose fidelity is held against constant loss and paid for as it is kept, in ATP at the cell's own temperature, the way a powered circuit holds its state. Its error and its cost are set by thermodynamics, not described by statistics after the fact.
+
+It offers the field a physically derived reference scale for DNA methylation: an energy scale in units of k_BT whose fixed points (a lower bound, a reference point and an upper bound) are computed from the free energy of ATP hydrolysis and the cell's temperature, not set from control samples. Its values are traceable to the SI's defining constants and are stated with their uncertainty, and each laboratory enters only through one measured calibration term. The scale follows from a candidate physical law, the foundation of the Informational Actualization Model; its application is a physical metrology of the methylome. Most methylation research asks what changed and where. IAMCell also asks how well the record is being kept, and why it sits where it does.
+
+
+[Back to contents](#contents)
+
+<a id="guide"></a>
+
+## 1.2 How this Handbook and the repository are laid out
+
+**The Handbook**, in the order of Planck's Explanatory Supplement:
+1. **Introduction** (this part): what IAMCell is, what its equations let you do, how one sample is read, what each quantity says about the cell, and a translation between IAMCell's words and the field's.
+2. **[IAM's Law](#law)**: every piece of the law the chain uses, its equation, its derivation in brief and its tag (derived, measured by role, measured in the sample).
+3. **[The reference](#sec-atlas)**: the two atlases, layer by layer and file by file, and every reference file the chain reads, with what it holds and which instrument reads it.
+4. **[Processing a sample, in run order](#sec-accepts)**: what IAMCell accepts, then each instrument in the order it runs: the run's own meters, identification (the Deconvolver and its tools), the readings on IAM's Law, the Information Sphere, the Globe and the Locator, and the array route.
+5. **[Validation](#sec-statistics)**: the statistics, the measurement standard and the tests every instrument passed.
+6. **[Everything IAMCell reports](#gauge)**: the gauge and the operating range, then every result the chain writes for a sample, each linked to the instrument that computes it.
+7. **[Annexes](#stages)**: the stages beside Planck's, what is new to the field, the releases, prior art and the power-grid primer.
+
+**The repository** carries the same instrument as four releases:
+| Folder | Release | What it is | The field's word | What only IAMCell does |
+|---|---|---|---|---|
+| `1_atlases/` | IAMCell Atlases | Atlas_IAMCell v3 (sequencing) and IAM-Atlas v2.1 (arrays) | reference methylation atlas | each CpG carries the law's state and level; noise maps separate the person from the counting; birthmarks are graded by uniqueness |
+| `2_reference_scale/` | IAMCell Reference Scale | the law module, its equations and their checks | none (nearest: a reference standard) | the floor, the reference point and the ceiling from ATP and temperature, with no controls |
+| `3_deconvolution_suite/` | IAMCell Deconvolution Suite | the Deconvolver and its tools, one procedure for sequencing and arrays | reference-based cell-type deconvolution | identification in Planck's order: masks, a calibration line, weighting, the call with an unknown-cell column, confirmation across independent evidence, an interval on every share |
+| `4_fidelity_suite/` | IAMCell Fidelity Suite | the one button: intake, the meters, every reading and the report | pipeline or workflow | every reading on the law's scale, cell by cell, with its uncertainty, from one sample |
+
+
+[Back to contents](#contents)
+
+<a id="lets"></a>
+
+## 1.3 What knowing the equations of state lets you do
+
+*The methylome is a continuously paid record: a live, driven system, like a power grid, in which every mark is restored against loss at a price set by the cell's energy. Knowing its equations of state lets you:*
+
+1. **Read one sample without a control group.** The reference point, floor and ceiling come from the free energy of ATP and the cell's temperature, so your answer does not move with the controls you happened to choose. *(the hold, the floor, the ceiling)*
+2. **Compare laboratories, platforms and years on one scale.** A laboratory enters as one measured term, the same for every cell type, so sequencing and arrays, your laboratory and another, meet on one physical scale. *(the coin; the laboratory term)*
+3. **Score every cell in a blood draw, not just the mixture.** Each cell type found in plasma is read on the law at its own neighborhood, including cell types for which no reference cohort exists anywhere. *(the neighborhood, the unmethylated side)*
+4. **See direction, not just abnormality.** A reading is more writing (toward the ceiling) or less writing (toward the floor), with its distance from the reference point and its distance to the ceiling. *(the gauge)*
+5. **Ask why the methylome sits where it does, not only where.** Why a maintained site holds 95.5 %, why islands stay clear (a stray mark about 1 call in 59), why partially methylated domains begin at 1/e: segmentation thresholds become constants. *(the hold, the unmethylated side, the neighborhood)*
+6. **Put an energy on fidelity.** 3.07 k_BT holds each mark, 14.6 % of every ATP: methylation connects to metabolism (ATP state, methyl-donor supply) as a cost you can compute. *(the price of fidelity)*
+7. **Follow one person over time with a narrower band.** One sixth of person-to-person variance is the person's own, from the double helix; it cancels when a person is compared with themself, so change is seen sooner. *(the person)*
+8. **Run it the way an operator runs a grid.** Operating ranges, a power factor and an angle to the law, a restore balance between 1/3 and 2/3, a load against the ceiling: a cell's record monitored against its ratings, not against its neighbors. *(the restore balance)*
+9. **Put an uncertainty on every number.** Each reading carries its counting band and the person-to-person width (GUM practice), so a real change can be told from noise.
+10. **Rebuild it yourself.** Every equation ships with its full derivation and a script that recomputes it; every instrument with known-answer tests you can run.
+
+
+
+[Back to contents](#contents)
+
 <a id="intro"></a>
 
-## 1.1 What IAMCell is, and how one sample is read
+## 1.4 What IAMCell is, and how one sample is read
 
 ### What it measures
 IAMCell reads DNA methylation from a single sample and places each cell type in it on a fixed scale. The scale comes from IAM's Law: every irreversible write of a record pays at least k_BT ln 2 per bit on the surface that holds it, at that surface's own temperature. For a cell the surface is chromatin at body temperature and the payment is one ATP. From those two outside numbers the law gives the expected value of every CpG, so a sample is measured against physics, not against other samples.
@@ -761,8 +826,85 @@ Counted from the chain's code and records each time this Handbook is built: 113 
 
 [Back to contents](#contents)
 
+<a id="plain"></a>
+
+## 1.5 The equations of state in plain words
+
+A methylated CpG is not a stored bit sitting still. It is a record kept alive by payment: the cell pays in ATP, at its own temperature, to put back the marks it loses. Given what one payment is worth, the equations say what the kept record must look like. In order (each in full in [IAM's Law](#law)):
+1. **The coin.** M = ΔG_ATP / (N_A k_B T) = 20.94: one ATP counted in thermal kicks at body temperature. This number and the temperature drive everything that follows.
+2. **The floor.** 1/(1 + e^M) = 8.05e-10: the best fidelity one coin could buy, the physical limit. Below it a cell cannot hold its identity.
+3. **The hold.** A methyl transfer costs one SAM, two coins. A push of that size restores a lost mark 21.45 times for every time it fails, so a maintained methylated CpG carries an error of 0.04454: a level of about 95.5 %, predicted from physics, not read off control samples.
+4. **The price of fidelity.** The energy holding each mark is ln 21.45 = 3.07 k_BT, 14.6 % of each coin (measured 14.7 %). The rest is dissipated as heat: the cost of keeping the record. A paid pump keeps at most a third of what it pays.
+5. **The neighborhood.** A site's hold weakens with how loose its surrounding domain is, and the turning point is exactly 1/e. The field draws partially methylated domains by segmentation; here their boundary is a constant of the law.
+6. **The unmethylated side.** At CpGs the cell keeps clear, the writer makes one selection step whose strength also comes from M: ln D = E_hold + 1 = 4.07 at the turning point, rising as the sample's loose share falls. That is why islands stay clear, with a stray mark about 1 call in 59 or fewer.
+7. **The ceiling.** Every identity site at a coin flip: the full surface written. Right of the reference point means more writing; tumors sit there and keep their identity.
+8. **The person.** The double helix (no mark, one or two) gives one sixth of person-to-person variance, which a person carries across all their cells; it cancels when a person is compared with themself.
+
+In practice the reference point, the floor and the ceiling come from physics. One sample, measured cell by cell, gets a position on a fixed scale with its uncertainty: how much more or less writing than the law predicts, and how far from either end.
+
+
+[Back to contents](#contents)
+
+<a id="thermo"></a>
+
+## 1.6 Calibration and thermodynamics
+
+Reference materials and inter-laboratory studies (NIST's methylation standards, the EpiQC consortium) calibrate the thermometer: every instrument gives the same number for the same DNA. IAM's Law is the thermodynamics: it says what that number should be in a living cell, from physical constants, before anyone measures. The two meet in one place only, the laboratory's term: one number per laboratory and protocol, the same for every cell type and every CpG, so it cannot absorb biology. That gives a direct test of the law: a laboratory must need the same term for every cell type. If it needed a different term per cell type, the law would be failing there, not being calibrated.
+
+What this allows:
+- **across laboratories:** each sample is read with its own laboratory's term, so both land on one scale;
+- **within one person:** the person's own sixth cancels, so the operating range is narrower;
+- **a single sample:** read against the law alone.
+
+
+[Back to contents](#contents)
+
+<a id="cell_says"></a>
+
+## 1.7 What each quantity says about the cell
+
+| Quantity | What it says about the cell | Rows |
+|---|---|---|
+| Loose share L | how much of its region runs near the coin flip (its partially methylated domains) | [C14](#row-c14) |
+| Maintenance error rate on the law | how well its maintained methylated sites keep their marks, against the law's expected losses (1 on the law, right of 1 more writing); its retention energy in k_BT | [C01](#row-c01), [C04](#row-c04), [B16](#row-b16) |
+| Held slope (drive slope) | how strongly domain looseness costs it hold | [C07](#row-c07), [C13](#row-c13) |
+| D and the stray writing rate | how rarely it writes by mistake at sites it keeps unmethylated, and how that changes with looseness | [D01](#row-d01), [D02](#row-d02), [D03](#row-d03), [B17](#row-b17) |
+| κ and the stray power t | how the unmethylated side answers its domain compared with the methylated side | [D04](#row-d04), [D06](#row-d06) |
+| Writer/eraser share e = 1 + t − κ | how much of its upkeep is active erasing | [D05](#row-d05) |
+| Strays at never-marked islands | its writing noise on islands no cell type writes, after the run's meter is removed | [D07](#row-d07) |
+| Restore balance | how its restores stand against its losses: 1/3 a perfect hold, 2/3 a coin flip | [F07](#row-f07), [D08](#row-d08) |
+| Entropy at identity CpGs, and headroom | how disordered its identity sites are, against the law and against the full surface | [E01](#row-e01), [E03](#row-e03) |
+| Mitotic clock sites; copy timing | errors made heritable where the clock ticks; loss in late against early replicating DNA | [C16](#row-c16), [C17](#row-c17) |
+| Coupling, loss runs, overdispersion | whether losses fall singly or together, evenly or on a few molecules, and the run's copy noise | [C10](#row-c10), [C11](#row-c11), [C12](#row-c12), [K24](#row-k24) |
+| Angle to the law, power factor | how far its whole record stands from the law's predicted state, in one geometry | [F03](#row-f03), [F05](#row-f05) |
+
+
+[Back to contents](#contents)
+
+<a id="translator"></a>
+
+## 1.8 A translator: IAMCell's words and the field's
+
+| IAMCell | What the field calls it |
+|---|---|
+| Methylated side, maintained methylated sites | methylated CpGs kept by maintenance methylation (DNMT1 after each division) |
+| Steady-state maintenance error | maintenance failure; at the read level, discordant reads (PDR) |
+| Unmethylated side, unmethylated sites | CpGs the cell keeps unmethylated: CpG islands, active promoters |
+| Strays | aberrant or spurious de novo methylation; epimutations |
+| Writer / eraser | DNMT1, DNMT3A and DNMT3B / TET enzymes (active demethylation) |
+| D | how selective the writer is against marking an unmethylated site (about 60 to 80 to 1) |
+| Loose domain, L | partially methylated domains (PMDs), the PMD fraction |
+| Strays on unused islands | CpG island hypermethylation, a classic early sign in cancer |
+| Hemi-methylation at maintained methylated sites | P_H = 2ε(1 − ε) = 0.085 on the law, strands independent; published single-copy loci 4-7 %, repeats 9-14 % |
+| The laboratory's term | a calibration certificate: one constant per laboratory and protocol |
+| The operating range | a measurement uncertainty interval (GUM, k = 2): the counting part plus the person-to-person width |
+| Exceedance | a reading outside the operating range: re-checked and monitored, never a diagnosis |
+
+
+[Back to contents](#contents)
+
 <a id="beside"></a>
-## 1.2 IAMCell beside current practice
+## 1.9 IAMCell beside current practice
 
 Current methods compare: a sample is read against control samples chosen for the study, so the answer moves with the controls, and there is no zero and no fixed scale. IAMCell measures: IAM's Law fixes the scale (the floor, the reference point and the ceiling) from the free energy of one ATP and the cell's temperature, so one sample, cell type by cell type, gets a distance from the reference point with its uncertainty. The table sets each task beside the field's current practice.
 
