@@ -61,7 +61,7 @@ Current methods compare: a sample is read against control samples chosen for the
 
 - Calibrated uncertainty of each share — in use
 
-**Deconvolution toolkit** (28)
+**Deconvolution toolkit** (32)
 
 - Cell-type composition (deconvolution, cell-type proportions) — in use
 - Cell-type detection call with false-discovery control (Benjamini-Hochberg q) — in use
@@ -71,7 +71,7 @@ Current methods compare: a sample is read against control samples chosen for the
 - Deconvolution goodness of fit (residual, unexplained signal) — in use
 - Platform calibration line (offset and gain of methylation levels) — in use
 - Sample identity / purity check (declared cell type vs measured) — in use
-- Joint unknown component (reference-free extra column in cfDNA deconvolution) — built
+- Joint unknown component (reference-free extra column in cfDNA deconvolution) — in use
 - Read-level cell-of-origin assignment (each cfDNA fragment's cell) — in use
 - Methylation-level deconvolution with physics-based reference channels — in use
 - Sibling-pair markers — in use
@@ -91,11 +91,15 @@ Current methods compare: a sample is read against control samples chosen for the
 - Unmethylated runs where every cell type is methylated (loss side of score first) — in use
 - Each cell against the person's own other cells (organ-specific departure) — in use
 - Shared offset of all cells of one sample (sample-level check) — in use
+- Identification preparation (masks, calibration line and read-half noise before the call) — in use
+- Candidate confirmation by its own evidence (reliability by injection, second method) — in use
+- Marker confidence map (where the named cells cannot explain the sample) — in use
+- Candidate witnesses (independent evidence for each called cell before its scores are reported) — in use
 
 **Methylation arrays** (3)
 
 - Cell-type composition from arrays — in use
-- Array composition (needlet internal linear combination) — in preparation
+- Array composition (constrained internal linear combination) — in use
 - Foreign DNA template fit, arrays — in use
 
 ## Methods brought from cosmic-microwave-background analysis
@@ -108,7 +112,7 @@ Each method is named as cosmologists name it, with what it does in a sky map and
 | Method (CMB name) | In a CMB map it... | Here it... | In DNA methylation | Source |
 |---|---|---|---|---|
 | **constrained internal linear combination (cILC)** | combines maps at several frequencies so that one chosen component is kept whole and named others are removed exactly | a matched filter for one cell type: the marker CpGs are weighted so that the chosen cell's signal is kept and its closest relatives and the sample's offset are removed exactly | new to DNA methylation (no prior use found in a literature search, 2026-12-11) | Remazeilles, Delabrouille & Cardoso 2011 MNRAS 410:2481 |
-| **needlet internal linear combination (NILC)** | performs component separation separately at each scale and position, so each region of the sky gets its own best weights | array composition with weights chosen separately in each region of the array map | named as a needlet ILC, but the code (development flag only, not commissioned) is a constrained ILC in site space with diagonal covariance and no needlet decomposition (code read 2026-12-11); claimed only once built and tested | Delabrouille et al. 2009 A&A 493:835 |
+| **needlet internal linear combination (NILC)** | performs component separation separately at each scale and position, so each region of the sky gets its own best weights | array composition with weights chosen separately in each region of the array map | named for the needlet ILC; the chain's form is a constrained internal linear combination in site space with diagonal covariance (no needlet decomposition), run on every array sample and tested by the planted check W_NILC (each cell's fraction unbiased and inside its 2-sigma interval) | Delabrouille et al. 2009 A&A 493:835 |
 | **stacking** | averages many faint sources at their known positions so that a signal too weak to see in any one becomes measurable | averages a cell type's faint signal over all its marker CpGs, each weighted by how strongly it names the cell, so a cell present at a small share becomes measurable. Aggregate profile plots exist in the field; weighted stacking as a detection statistic is the CMB form | aggregate profiles exist; weighted stacking for detection is the CMB form | e.g. Planck Collaboration 2016 A&A 594:A8 |
 | **residual null tests and jackknife** | check that what a fit leaves behind is consistent with noise, and that results hold when the data are split by detector or season | check that what the cell-type fit leaves unexplained is consistent with noise, and that the atlas's results hold when it is split by laboratory | jackknife errors are standard statistics; null tests of a fit's residual are the CMB form | Planck Collaboration 2020 A&A 641:A3 |
 | **blind component separation** | finds components present in many maps without a template for them | finds a cell-type component shared across many plasma samples that is not in the atlas | the field has reference-free deconvolution (RefFreeCellMix, MeDeCom, EDec); credited | Houseman et al. 2016 BMC Bioinformatics 17:259; Lutsik et al. 2017 Genome Biol. 18:55 |
@@ -136,7 +140,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 
 | Option | Takes | What the chain does with it | What it cannot give | Runs on the branch |
 |---|---|---|---|---|
-| `--grn` | the array's green-channel raw file (IDAT, .gz allowed), given with --red: Illumina EPIC v1, EPIC v2 or 450K, read from the file's header | EPIC v1 and 450K: Stage 0 custody, detection and control-probe checks, Stage 1 calibration (methylprep 1.7.1, pinned manifests); EPIC v2: the same detection limits (SeSAMe's pOOBAH) and the same control-probe checks, calibration by SeSAMe, replicate probes averaged onto EPIC v1 names; then every array reading on the IAM-Atlas v2.1 sites the array carries | 450K covers fewer of the atlas's sites; the coverage gate states how many. Arrays carry no molecules: the molecule readings (counter, coupling, run lengths, origin) do not apply | EPIC v1 and EPIC v2: 47 public whole-blood DNAs run on both platforms (GSE286313), running; 450K: not yet |
+| `--grn` | the array's green-channel raw file (IDAT, .gz allowed), given with --red: Illumina EPIC v1, EPIC v2 or 450K, read from the file's header | EPIC v1 and 450K: Stage 0 custody, detection and control-probe checks, Stage 1 calibration (methylprep 1.7.1, pinned manifests); EPIC v2: the same detection limits (SeSAMe's pOOBAH) and the same control-probe checks, calibration by SeSAMe, replicate probes averaged onto EPIC v1 names; then every array reading on the IAM-Atlas v2.1 sites the array carries | 450K covers fewer of the atlas's sites; the coverage gate states how many. Arrays carry no molecules: the molecule readings (counter, coupling, run lengths, origin) do not apply | EPIC v1 and EPIC v2: 47 public whole-blood DNAs run on both platforms (GSE286313), being read now; 450K and EPIC v1 sorted cells: 27 held-out atlas arrays (25 cell types) through the isolated-cells route on the branch, 25 read to the end and 2 stopped at intake with their reason; the Deconvolver's top call was the array's own cell type in 23 of 25 |
 | `--red` | the array's red-channel raw file (IDAT, .gz allowed), given with --grn | as --grn | as --grn | not yet confirmed end to end |
 | `--betas` | a table of methylation values per array site (CSV: site id, value) read as an array sample; the Deconvolver and every array reading run on it | every array reading on the values as given | no custody or control-probe checks (no raw files); the calibration that produced the values is the provider's | not yet confirmed end to end |
 | `--pat` | a molecule file of a bisulfite or enzymatic sequencing library (wgbstools .pat or .pat.gz, hg19 CpG numbering): every molecule with its CpG pattern | every sequencing reading: intake and sex from chrX/chrY, the Deconvolver on Atlas_IAMCell v3, each cell scored on IAM's Law, the whole-sample count read by origin, the Law Sphere, the Locator, regions, the window reader | no fragment ends or lengths (give --fragment-bam beside it for the fragment family) | synthetic whole-genome samples with known answers (planted and at the law), run end to end; real samples: not yet |
@@ -151,6 +155,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 | `--genome` | the genome build of --coverage positions: hg19, or hg38 (moved to hg19 with the UCSC chain) | - | - | not yet confirmed end to end |
 | `--cpg-bed` | the hg19 CpG dictionary (CpG.bed.gz of the aligner index release hg19-bwameth-index-v1); needed with --coverage (or IAM_CPG_BED) | - | - | not yet confirmed end to end |
 | `--alignment-qc` | a JSON from the alignment step with its conversion rate and duplicate fraction, read by intake | - | - | not yet confirmed end to end |
+| `--seq-beta` | a .beta file of per-CpG counts (hg19 CpG numbering), or CALL.bw,COV.bw, a GRCh38 bigWig pair of per-CpG levels and coverage: read as the sample's values at IAM-Atlas v2.1's sites; every reading but those that need molecules (IAM-A, the counter); with --seq-values N, sites with fewer than N reads have no value | turned on by the one button itself | - | not yet confirmed end to end |
 
 #### About the sample
 
@@ -167,6 +172,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 | `--seq-chemistry` | the chemistry of the sequencing input (bisulfite or enzymatic conversion) |
 | `--seq-cell` | the cell type of a sorted or isolated sequenced sample, when known; otherwise the Deconvolver's main cell is used, never the specimen's words |
 | `--cell-panel` | the cells the Deconvolver splits the sample into: 'atlas' (every cell type of the reference atlas: Atlas_IAMCell v3 for sequencing, IAM-Atlas v2.1 for arrays) or 'blood' (the six blood cells) |
+| `--metaa-atlas` | the cell Met-A reads on an array sample (an IAM-Atlas v2.1 cell name, e.g. monocytes), against that cell in IAM-Atlas v2.1 on the self-tared values; without it a sorted or isolated sample's Met-A reads the cell the Deconvolver found most of; recorded as set by the operator |
 
 #### An earlier sample of the same person
 
@@ -208,6 +214,12 @@ Methods that do not come from cosmology: where each comes from, what it does her
 | `--no-info-sphere` | skip the information sphere |
 | `--no-prefetch` | run each molecule pass on its own, one after another, instead of side by side (results are identical; uses less memory) |
 | `--no-intake` | skip Stage 0 (recorded in the report as skipped) |
+| `--seq-values` | with --pat: also make a value at each IAM-Atlas v2.1 site from the molecules (methylated calls over calls, sites with at least MIN_CALLS calls; stage_seq_values.py), so the readings that take values read the same run the molecule readings read; the one button sets 1 for a molecule file |
+| `--thin` | for tests: read a seeded thinned copy of --pat, each molecule kept with this probability (stage_seq_values.thin_pat), so a deep sample stands in for a shallow one; every reading reads the thinned copy; recorded and shown in the banner |
+| `--plant` | for known-answer tests: plant a constructed loss of CELL's pattern (an IAM-Atlas v2.1 cell) in an array's values after Stage 1, before every reading (stage_metaa_atlas.plant); in a mixed specimen the loss is scaled by CELL's share as the Deconvolver reads it on the unplanted values; every report and bundle says PLANTED (bundle key 'planted') |
+| `--allow-partial-genome` | skip the genome-coverage intake check, for a sample that covers part of the genome on purpose (a single-chromosome test sample); recorded in the bundle |
+| `--plant-ends` | for known-answer tests: on a .pat input, at each molecule's outermost call a C read as T with probability END_CT and a T read as C with END_TC, and at every call a C read as T with ALL_CT (stage_seq_values.plant_ends); the banner says PLANTED |
+| `--seq-trim-ends` | on a .pat input: leave out the N outermost CpG calls at each end of every molecule before any reading (library chemistry at read ends; stage_seq_values.trim_pat); recorded |
 
 #### Measurements by role (readings that need a measurement no sequencing file carries)
 
@@ -219,6 +231,8 @@ Methods that do not come from cosmology: where each comes from, what it does her
 | `--cycle-hours-se` | the standard uncertainty of --cycle-hours |
 | `--donor-ratio` | the measured SAM/SAH ratio of the sample's tissue; without it the methyl-donor pressure is not available |
 | `--donor-ratio-se` | the standard uncertainty of --donor-ratio |
+| `--lambda-bam` | the same reads aligned to the lambda spike-in genome alone, for the conversion meter on lambda |
+| `--lambda-fasta` | the lambda genome FASTA (NC_001416.1) for --lambda-bam |
 
 #### Builders (tools; no sample is read)
 
@@ -242,6 +256,10 @@ Methods that do not come from cosmology: where each comes from, what it does her
 | `--law-vary` | with --build law-sphere-sweep or law-sphere-fit: the run-time input varied and its range, KEY=LO:HI:N |
 | `--law-vary-cell` | with --law-vary share=LO:HI:N: the cell whose share is varied |
 | `--genome-region` | with the genome globe: CpGs per region (default 1000) |
+| `--count-only` | with --pat: record Stage Q2's count (held losses and their opportunities) even where Stage Q0 stops an IAM-A reading; for building reference tables and for samples outside the atlas (cell lines, other species) |
+| `--count-genome` | with --count-only: the genome the .pat file was made on (recorded) |
+| `--count-tiles` | with --count-only: also write the held losses tile by tile (2,000 consecutive CpGs per tile, in two independent halves of the molecules) |
+| `--count-sites` | with --count-only: also count the held losses only at a named set of CpGs, by Stage Q2's own rules (stage_q2_selfref.count_pat_sites): a cell's Met-A identity sites (e.g. neutrophils), islands (the islands region, loss and stray-mark sides), or epitoc2 (the mitotic clock's 163 CpGs and 25 CpGs either side); a comma list counts each set from the same file |
 
 </details>
 
@@ -255,7 +273,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 
 </details>
 
-<details><summary>Deconvolution toolkit (28)</summary>
+<details><summary>Deconvolution toolkit (32)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
@@ -267,7 +285,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 | Deconvolution goodness of fit (residual, unexplained signal) | Checks, unit by unit, whether the fitted cell-type mixture explains the observed methylated and unmethylated counts, splitting the residual into the part inside the atlas span and the part outside it, so that a sample carrying a cell type, PMD pattern or epipolymorphism the atlas lacks is caught bef | DERIVED | in use |
 | Platform calibration line (offset and gain of methylation levels) | Converts a sequencing run's reported methylation level into the true methylated fraction through an offset and a gain, pinned on a channel blind to CpG and cell identity, so that maintenance, de novo or TET activity cannot confound the calibration and every downstream reading starts on true units. | CALIBRATION | in use |
 | Sample identity / purity check (declared cell type vs measured) | Compares the cell type declared on the sample sheet with the dominant type and family the Deconvolver finds, catching a mislabeled, swapped or contaminated sample before its readings are compared with any reference level. | NONE | in use |
-| Joint unknown component (reference-free extra column in cfDNA deconvolution) | Adds one reference-free column to cfDNA deconvolution, solved jointly across many plasmas, so that DNA from a cell type the atlas lacks is captured as its own share and profile instead of biasing the shares of known types. | STATISTICS | built |
+| Joint unknown component (reference-free extra column in cfDNA deconvolution) | Adds one reference-free column to cfDNA deconvolution, solved jointly across many plasmas, so that DNA from a cell type the atlas lacks is captured as its own share and profile instead of biasing the shares of known types. | STATISTICS | in use |
 | Read-level cell-of-origin assignment (each cfDNA fragment's cell) | Assigns each cfDNA fragment a probability of having come from each candidate cell type, combining the type's prior share with how well the fragment's own CpG calls match the type's reference pattern, so that each cell type's pool of molecules can later be scored on its own. | DERIVED | in use |
 | Methylation-level deconvolution with physics-based reference channels | Deconvolves a mixed or cfDNA sample using two physics channels beside the methylation levels: the law's maintenance error at each cell's methylated CpGs and the law's stray level at its unmethylated CpGs, so the fit uses what each molecule class should look like under the law and not only average le | DERIVED | in use |
 | Sibling-pair markers | Finds the CpG markers that best separate two closely related sibling cell types and reads each sequenced fragment at those markers, so that a molecule can be assigned to the right sibling before any per-cell scoring. | MEASURED LAYOUT | in use |
@@ -287,6 +305,10 @@ Methods that do not come from cosmology: where each comes from, what it does her
 | Unmethylated runs where every cell type is methylated (loss side of score first) | Counts runs of three or more unmethylated calls on fragments at CpGs that every atlas cell type holds methylated, per million fragments, and sets the law's expectation from the steady-state maintenance error beside them, the held-side companion of score-first reading. | DERIVED | in use |
 | Each cell against the person's own other cells (organ-specific departure) | Does this cell depart from the person's own other cells in the same sample, by more than its own part of the person-to-person width? | DERIVED | in use |
 | Shared offset of all cells of one sample (sample-level check) | Have all of this sample's cells moved together by more than the person's own sixth allows (a laboratory, handling or whole-person effect rather than one organ)? | DERIVED | in use |
+| Identification preparation (masks, calibration line and read-half noise before the call) | Before any cell is named, which markers can be trusted, what is the sample's own gain and offset on the law's scale, and how noisy is each marker? | IAM's Law plus measured layout | in use |
+| Candidate confirmation by its own evidence (reliability by injection, second method) | Is each cell the Deconvolver calls really present, or is it absorbing signal nothing else explains? | statistics on the law's reference | in use |
+| Marker confidence map (where the named cells cannot explain the sample) | At which markers does the fit of the named cells fail, where an unnamed cell would show? | statistics | in use |
+| Candidate witnesses (independent evidence for each called cell before its scores are reported) | Do the chain's other readings agree that each called cell is present? | statistics | in use |
 
 </details>
 
@@ -295,7 +317,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
 | Cell-type composition from arrays | Deconvolves a bulk array sample into the shares of each blood or atlas cell type at the atlas marker CpGs (non-negative least squares against reference profiles), answering which cells are present before each one is scored on IAM's Law. | CALIBRATION | in use |
-| Array composition (needlet internal linear combination) | Separates an array sample into its component cell types by weighting probes to isolate each type (needlet internal linear combination), answering which cells are present before each is scored. | STATISTICS | in preparation |
+| Array composition (constrained internal linear combination) | Separates an array sample into its component cell types by weighting probes to isolate each type (needlet internal linear combination), answering which cells are present before each is scored. | STATISTICS | in use |
 | Foreign DNA template fit, arrays | - | - | in use |
 
 </details>

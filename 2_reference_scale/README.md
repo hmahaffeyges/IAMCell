@@ -155,8 +155,8 @@ Each mark is held about 82 mV above a 27 mV noise floor, paid from a 0.56 V supp
 |---|---|---|---|
 | Boltzmann constant k_B | 1.380649e-23 J/K | ESTABLISHED (exact SI) | 2019 SI redefinition |
 | Avogadro constant N_A | 6.02214076e+23 /mol | ESTABLISHED (exact SI) | 2019 SI redefinition |
-| Cell temperature T | 310.15 K (37 °C) | MEASURED | mammalian body temperature |
-| Free energy of one ATP in the cell, ΔG_ATP | 54 kJ/mol | MEASURED | Lehninger (2017); tissue band 53.5–61.7 kJ/mol |
+| Cell temperature T | 310.15 K (37 °C) | MEASURED (nominal reference value) | mammalian core body temperature; a tissue or cohort with its own measured temperature moves M |
+| Free energy of one ATP in the cell, ΔG_ATP | 54 kJ/mol | MEASURED (nominal reference value) | Lehninger (2017); the chain prints every law value at both ends of the tissue band 53.5–61.7 kJ/mol |
 
 k_BT at 310.15 K = 4.2821e-21 J = 2.5787 kJ/mol.
 
@@ -164,7 +164,7 @@ k_BT at 310.15 K = 4.2821e-21 J = 2.5787 kJ/mol.
 
 | Quantity | Value | What it is |
 |---|---|---|
-| Laboratory term (atlas laboratory) | 0.9193 (95 % 0.9091–0.9364) | the one scalar by which a laboratory's protocol shifts the maintenance error it reports; every laboratory has its own, measured once |
+| Laboratory term (atlas laboratory) | 1 (95 % 0.9746–1.0132) | the one scalar by which a laboratory's protocol shifts the maintenance error it reports; every laboratory has its own, measured once |
 | Person-to-person width, methylated side | 0.04 (in ln) | how much one person's reading differs from another's for the same cell type |
 | Person-to-person width, unmethylated side | 0.08028 (in ln D) | the same, for the unmethylated side |
 | Pooled κ | 0.806 | used only for a cell type with no reading of its own, and then flagged |
@@ -172,6 +172,25 @@ k_BT at 310.15 K = 4.2821e-21 J = 2.5787 kJ/mol.
 Everything in Sections 2–4 is **derived** from the four inputs in the first table.
 
 ---
+
+## 1b. The identifications these equations rest on
+
+<details><summary><b>Show: 1b. The identifications these equations rest on</b></summary>
+
+
+Every equation below is algebra once the identifications it names are granted. They are listed here so that a reader can see exactly where established physics ends and IAM's reading begins. Each is tested against measurement, not assumed to be true; the tests are in section 6.
+
+| | Identification | What is established | What IAM identifies |
+|---|---|---|---|
+| I1 | **The coin.** One restore of a methyl mark is paid by one ATP at the cell's temperature. | The free energy of ATP hydrolysis in the cell (ΔG_ATP, measured) and k_BT; SAM, the methyl donor, is made from ATP. | That M = ΔG_ATP/(N_A k_BT) is the energy budget of one restore, and that the push across the mark is w = 2M kicks (long form, link 1d). |
+| I2 | **The hold is a driven first passage.** A maintained mark is held against thermal kicks by a constant paid push. | First-passage times under a constant drift (drift–diffusion); the sudden limit gives odds 1. | That the restore is a passage driven by w = 2M to completion and the loss the undriven passage over the same coordinate, with each rate the inverse of its mean passage time, so the restore-to-loss odds are the slow-write rule's u_0/u_w at w = 2M. |
+| I3 | **The restore balance has Koide's form.** Q = (1 + lost/held)/3. | The form (1 + x)/3 with bounds 1/3 and 2/3 is Koide's relation for the charged-lepton masses (Y. Koide, Lett. Nuovo Cimento 34, 201 (1982); Phys. Lett. B 120, 161 (1983)), read geometrically by R. Foot (1994). | That the same form is the held-plus-lost balance of one restore, and that its value at the cell, Q_cell, is the strength of the domain term. |
+| I4 | **The held energy has Boltzmann's two-state form.** E = k_BT ln((1 − ε)/ε). | Boltzmann's two-state odds in equilibrium. | That the driven steady state's restore-to-loss odds play the role of the two-state odds, so that ln(odds) is the energy held per mark. |
+| I5 | **One coin per CpG pair.** Both strands of a CpG dyad are restored by one coin. | The CpG dyad and maintenance at hemimethylated sites (DNMT1 with UHRF1). | That the pair answers its domain at twice the kept share, n = 2φ (strand coupling measured on hairpin data). |
+| I6 | **Two removals on the unmethylated side.** A stray mark is removed by the paid restore and by active demethylation (TET), and stray writing follows the local losses. | TET-mediated active demethylation. | That the removal answers the domain at κ times the methylated side. |
+| I7 | **The nearest surface pays.** Every irreversible record is written on its nearest encoding surface at that surface's temperature, at least k_BT ln 2 per bit. | Landauer's bound (1961); the horizon thermodynamics of section 8. | That the chromatin is the cell's encoding surface, as the horizon is the universe's (section 8). |
+
+</details>
 
 ## 2. The nine equations of state
 
@@ -190,7 +209,7 @@ Everything in Sections 2–4 is **derived** from the four inputs in the first ta
 | 6 | **The unmethylated side** | ln D = 4.066 (1 in 59) | Know why CpG islands stay clear and how often a stray mark should appear on them: the expected level of every unmethylated CpG, from the same coin, so a gain of methylation is read against physics and not against a control group. | 51 instruments |
 | 7 | **The ceiling** | ε = 1/2 | Know the right end of every gauge: how far a cell can go toward more writing. | 23 instruments |
 | 8 | **The person** | 1/6 of the person width | Follow one person over time, or compare one organ with the same person's other cells, with a narrower band: the person's own share cancels, so a real change is seen sooner. | 3 instruments |
-| 9 | **The restore balance** | Q = 0.3489 | Read a cell's record the way an operator reads a grid: one number between ⅓ (every loss restored) and ⅔ (a coin flip) that says where the restore loop stands, the same balance at every scale of the law. | 14 instruments |
+| 9 | **The restore balance (the dyad); its form is Koide's** | Q = 0.3489 | Read a cell's record the way an operator reads a grid: one number between ⅓ (every loss restored) and ⅔ (a coin flip) that says where the restore loop stands, the same balance at every scale of the law. | 14 instruments |
 
 *Terms used here are defined in the glossary on the main README.*
 
@@ -203,7 +222,7 @@ Everything in Sections 2–4 is **derived** from the four inputs in the first ta
 $$M = \frac{\Delta G_{ATP}}{N_A\,k_B\,T} = 20.9405$$
 **What it is.** One ATP's free energy counted in thermal kicks (units of k_BT) at body temperature.
 **What it does.** It is the single number that sets every value below. All of the cell's law is written in units of this coin.
-**Tag.** DERIVED (from two measured inputs and two exact constants). Sensitivity: across the measured ΔG_ATP band the reference steady-state maintenance error moves from 0.045 to 0.039.
+**Tag.** DERIVED (arithmetic from two measured inputs and two exact constants); its reading as the coin of one restore is identification I1.
 
 **What it lets you do.** Count any push in the cell in one currency. Every energy in IAMCell (a hold, a selection step, a laboratory's shift) is divided by M to say how many ATP coins it is worth, so energies from different processes and different cell types can be compared directly.
 
@@ -220,7 +239,7 @@ $$M = \frac{\Delta G_{ATP}}{N_A\,k_B\,T} = 20.9405$$
 $$\varepsilon_{floor} = \frac{1}{1 + e^{M}} = 8.0471e-10$$
 **What it is.** The smallest error a record held by one coin's energy barrier can have against thermal kicks (Boltzmann odds e^(−M)).
 **What it does.** It is the left end of the scale. Below it a cell can no longer hold its identity, so nothing reads there. On the restore balance (equation 9) the floor sits at (1 + ε_floor)/3 = 0.3333333336, a hair above ⅓.
-**Tag.** DERIVED.
+**Tag.** DERIVED given I1 and I4 (the two-state odds of a barrier of M).
 
 **What it lets you do.** Know the left end of every gauge before you read anything. A reading cannot fall below the floor; a cell whose record approached it could no longer keep its identity, so the floor marks where reading stops.
 
@@ -236,17 +255,17 @@ $$\varepsilon_{floor} = \frac{1}{1 + e^{M}} = 8.0471e-10$$
 
 The work of one restore is one methyl transfer, one SAM, which costs two ATP coins:
 $$W = 2M = 41.8811$$
-A push of size W restores a lost mark this many times for every time it fails (the slow-write rule: undriven over driven first-passage time):
+The restore drives a lost mark to completion with work W; a loss is the same thermal passage with no work done. With each rate the inverse of its mean first-passage time (identification I2), the restores per loss are the undriven passage time over the driven one (the slow-write rule):
 $$\frac{g}{f} = \frac{W/2}{1 - (1 - e^{-W})/W} = 21.4528$$
 So a maintained methylated CpG carries the steady-state maintenance error
 $$\varepsilon_{law} = \frac{1}{1 + g/f} = 0.0445379\quad\Rightarrow\quad \text{level} = 1-\varepsilon_{law} = 95.55\,\%$$
 **What it is.** The reference point of the scale: the level a maintained site must hold, predicted from physics, not read from control samples.
 **What it does.** It is the "1" of every maintenance reading. A sample's maintenance error rate is read as its measured error over this one (through its laboratory term): 1 = as the law predicts; above 1 = more writing toward the ceiling; below 1 = less writing toward the floor.
-**Tag.** DERIVED.
+**Tag.** DERIVED given I1 and I2; the first-passage algebra itself is exact.
 
 **What it lets you do.** Know what a maintained CpG must read, in any cell, from physics: 95.55 % methylated. This is the reference point (the 1 on every maintenance gauge), and the operating range around it, so one sample is read against the law and not against other people.
 
-**How it works, step by step.** A restore uses one SAM, made from two ATP, so the push is W = 2M = 41.88 coins' worth of kicks. A push of size x restores a lost mark (x/2) / (1 − (1 − e^(−x))/x) times for every time it fails (the slow-write rule): at x = 41.88 that is 20.941 / 0.97612 = 21.45. The steady-state maintenance error is the share of failures, 1/(1 + 21.45) = 0.04454, so the level is 95.55 %. A sample's maintenance reading is its observed error over this, after its laboratory's one measured term (0.9193 for the atlas laboratory). Its operating range is 2√(SE² + W_p²) in ln, with W_p = 0.04 the measured person-to-person width: before counting error, 0.923 to 1.083.
+**How it works, step by step.** A restore uses one SAM, made from two ATP, so the push is W = 2M = 41.88 coins' worth of kicks. A push of size x restores a lost mark (x/2) / (1 − (1 − e^(−x))/x) times for every time it fails (the slow-write rule): at x = 41.88 that is 20.941 / 0.97612 = 21.45. The steady-state maintenance error is the share of failures, 1/(1 + 21.45) = 0.04454, so the level is 95.55 %. A sample's maintenance reading is its observed error over this, after its laboratory's one measured term (1 for the atlas laboratory). Its operating range is 2√(SE² + W_p²) in ln, with W_p = 0.04 the measured person-to-person width: before counting error, 0.923 to 1.083.
 
 **Where it sits in IAMCell** (57 instruments, found from the code through the law pieces G_OVER_F, EPS_LAW, W, EPS_LAB, A_CONTROL_FREE, ATLAS_TERM_LAW, N_HELD, OPERATING_HALFWIDTH, SD_PERSON_LN_HELD, KAPPA_POOLED): *Fidelity Suite:* Read depth, Split-half reproducibility, Laboratory term, Reference integrity and provenance, Maintenance error rate at methylated CpGs, Maintenance error rate, Retention energy per methylated CpG, Thermodynamic efficiency of the methylation hold, ATP cost per restore, Hold alarm, Run lengths of consecutive losses, PMD fraction, Stray writing rate at unmethylated CpGs, Writer selectivity, Response of the unmethylated side to domain looseness, Active demethylation share, Stray-traffic power, Restore balance of the unmethylated record, Distance to maximum entropy, Island and PMD regions, Regions changed on the information sphere, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Angle to the reference atlas; angle between law and atlas, Held-versus-lost methylation balance, Law Sphere readings per tissue family, Differentially methylated blocks, Differentially methylated places, Per-CpG detection limit at sequencing depth, Region families, Windows of changed co-methylation and run lengths, Within-person change between two samples, Counter transfer, Normalized methylation entropy at identity CpGs, Array-transfer projection of the law, Derived physics in the array readings, Report safeguards: claim scan, scope, red flags; *Atlas:* Methylation state per CpG, Constitutively methylated background; *Deconvolution Suite:* Cell-type detection call with false-discovery control, Lineage-level fraction, Cell-type-specific matched filter, Deconvolution goodness of fit, Platform calibration line, Per-cell maintenance methylation fidelity in a mixture, Per-cell de novo methylation rate in a mixture, Sporadic de novo errors versus coordinated methylation blocks on one read, Stacked per-cell signal across marker CpGs, cfDNA fragment size profile, Nucleosome footprint at open chromatin, Nucleosome positioning sharpness by domain, Fragmentomics versus methylation discordance per cell, Unmethylated runs where every cell type is methylated, Each cell against the person's own other cells, Shared offset of all cells of one sample; *Reference Scale:* Gauge uncertainty from the ATP band.
 
@@ -261,7 +280,7 @@ $$\varphi = \frac{E_{hold}}{M} = 0.1464\qquad(\text{compact form }\ln M / M = 0.
 **What it is.** The energy that keeps each methylated mark in place, and the share of each ATP coin that ends up as that hold. The rest of the coin, 85.4 %, is dissipated as heat: that is the running cost of keeping the record.
 **What it does.** E_hold is the hold at the reference point; φ is the cell's maintenance efficiency. A paid pump can keep at most a third of what it pays (PUMP_CEILING = 1/3), and the cell keeps 0.146, well inside that bound.
 **Measured.** φ = 0.1473 ± 0.0057 measured against 0.1464 predicted: inside two standard errors.
-**Tag.** DERIVED.
+**Tag.** DERIVED given I4.
 
 **What it lets you do.** Put an energy and an efficiency on keeping the record: 3.066 k_BT (7.91 kJ/mol) per mark, 14.6 % of each coin. Methylation becomes a cost that can be set against the cell's energy budget (ATP state, methyl-donor supply), and a measured efficiency (the Law Sphere's φ) can be compared with the law's.
 
@@ -280,11 +299,11 @@ $$E(x, L) = E_{hold} - Q_{cell}\,(1-L)\,\ln\frac{x}{l^*},\qquad \varepsilon(x, L
 **What it is.** l* = 1/e is the stationary point of the looseness term x ln x (its slope vanishes there): the looseness at which a site holds exactly E_hold. Looser domains hold less; a looser cell feels it less.
 **What it does.** It gives every site its own expected level from its own neighborhood. The field draws partially methylated domains by segmentation with chosen cut-offs; here the boundary is a constant of the law.
 **Measured.** The domain amount, 2φ = 0.2928, met blind on unread libraries (0.291, range 0.257–0.310); the cell's own amount over Q_cell (1 − L) read 0.970 (0.923–1.000) blind, inside its bar 0.95–1.05.
-**Tag.** DERIVED.
+**Tag.** DERIVED given I3 (the strength Q_cell) and I5 (the amount 2φ, met blind); l* = 1/e is the stationary point of the looseness term.
 
 **What it lets you do.** Give every CpG its own expected level from its own neighborhood, and draw the boundary of loose (partially methylated) domains at a constant, 1/e, instead of a segmentation threshold someone chose.
 
-**How it works, step by step.** A site's hold is E(x, L) = E_hold − Q_cell (1 − L) ln(x / l*), with x its domain's looseness and L the cell's loose share. At x = l* = 1/e = 0.3679, the log is zero and the site holds exactly E_hold. Worked example, a looser domain x = 0.6 in a cell with L = 0: ln(0.6 / 0.3679) = 0.489; E = 3.066 − 0.3489 × 0.489 = 2.895 k_BT; steady-state maintenance error 1/(1 + e^2.895) = 0.0524, level 94.8 %. The same site in a cell with L = 0.5 feels half the pull: E = {NB_E5:.3f}, error {NB_EPS5:.4f}.
+**How it works, step by step.** A site's hold is E(x, L) = E_hold − Q_cell (1 − L) ln(x / l*), with x its domain's looseness and L the cell's loose share. At x = l* = 1/e = 0.3679, the log is zero and the site holds exactly E_hold. Worked example, a looser domain x = 0.6 in a cell with L = 0: ln(0.6 / 0.3679) = 0.489; E = 3.066 − 0.3489 × 0.489 = 2.895 k_BT; steady-state maintenance error 1/(1 + e^2.895) = 0.0524, level 94.8 %. The same site in a cell with L = 0.5 feels half the pull: E = 2.981, error 0.0483.
 
 **Where it sits in IAMCell** (48 instruments, found from the code through the law pieces L_STAR, E_DOMAIN, EPS_DOMAIN, LSTAR_OF_E0, DRIVE_COEF, DRIVE_SLOPE, DEDW_2M): *Fidelity Suite:* Read depth, Reference integrity and provenance, Maintenance error rate at methylated CpGs, Maintenance error rate, Thermodynamic efficiency of the methylation hold, Push lost per e-fold of domain looseness, Run lengths of consecutive losses, PMD fraction, Retention energy per CpG, Response of the unmethylated side to domain looseness, Active demethylation share, Stray-traffic power, Distance to maximum entropy, Island and PMD regions, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Overdispersion of maintenance error between regions, Differentially methylated blocks, Per-CpG detection limit at sequencing depth, Region families, Windows of changed co-methylation and run lengths, Derived physics in the array readings, Report safeguards: claim scan, scope, red flags, Distance between methylation states; *Atlas:* Reference methylation level per CpG, Laboratory-term calibration of the held-CpG methylation level, PMDs and HMDs, Per-cell reference, Atlas dictionary, Law fingerprint per library; *Deconvolution Suite:* Cell-type detection call with false-discovery control, Lineage-level fraction, Cell-type-specific matched filter, Deconvolution goodness of fit, Platform calibration line, Methylation-level deconvolution with physics-based reference channels, Anomalous read detection, then tissue of origin, Per-cell maintenance methylation fidelity in a mixture, Per-cell de novo methylation rate in a mixture, Stacked per-cell signal across marker CpGs, Unknown cell type, cfDNA fragment size profile, Nucleosome footprint at open chromatin, Nucleosome positioning sharpness by domain, Fragmentomics versus methylation discordance per cell, Unmethylated runs where every cell type is methylated; *Reference Scale:* Gauge uncertainty from the ATP band.
 
@@ -306,18 +325,19 @@ How the steady-state maintenance error moves with looseness (a cell with L = 0):
 <details><summary><b>6. The unmethylated side — keeping sites clear</b></summary>
 
 At CpGs the cell keeps unmethylated, the writer makes one selection step whose strength comes from the same coin. At the turning point l* it is
-$$\ln D(l^*) = E_{hold} + 1 = 4.06585\qquad(D = 58.31)$$
-(the + 1 is the gradient of the looseness term, d(x ln x)/dx = 1, at a fully loose domain). At a site's own neighborhood:
-$$\ln D(x, L) = \ln D(l^*) + \kappa\,Q_{cell}\,(1-L)\,\big(1 - \ln(x/l^*)\big),\qquad \text{stray mark rate} = \frac{1}{1 + D}$$
-**What it is.** How strongly an unmethylated site is kept clear: the odds against a stray mark appearing. At l*, a stray mark appears at about 1 call in 59 reads.
+$$\ln D_0 = E_{hold} + 1 = 4.06585\qquad(D_0 = 58.31)$$
+(the + 1 is the gradient of the looseness term, d(x ln x)/dx = 1, at a fully loose domain). D_0 is the selection strength before the cell's own unmethylated amount n_b = κ Q_cell (1 − L). At a site's own neighborhood:
+$$\ln D(x, L) = \ln D_0 + \kappa\,Q_{cell}\,(1-L)\,\big(1 - \ln(x/l^*)\big),\qquad \text{stray mark rate} = \frac{1}{1 + D}$$
+At the turning point x = l* the log vanishes and ln D(l*, L) = ln D_0 + n_b. For the typical cell (Q_cell (1 − L) = 2φ, κ = 0.806 pooled): n_b = 0.2360, ln D(l*) = 4.3019, D = 73.8.
+**What it is.** How strongly an unmethylated site is kept clear: the odds against a stray mark appearing. At l* in the typical cell, a stray mark appears at about 1 call in 75 (rate 0.0134); with no unmethylated amount of its own (n_b = 0) it would be 1 in 59.
 **What it does.** It is the reference point of every de novo (writing) reading: islands stay clear because of it, and a sample's stray marks are read against it.
-**Tag.** DERIVED (κ, the cell's coupling, is measured per cell type).
+**Tag.** DERIVED given I6; κ, the cell's coupling, is measured per cell type (measured by role).
 
 **What it lets you do.** Know why CpG islands stay clear and how often a stray mark should appear on them: the expected level of every unmethylated CpG, from the same coin, so a gain of methylation is read against physics and not against a control group.
 
-**How it works, step by step.** At sites the cell keeps clear, the de novo writer makes one selection step against marking. Its strength at the reference looseness is ln D = E_hold + 1 = 4.066, so D = 58.3, and the stray level is 1/(1 + D) = 0.0169: about 1 call in 59. Away from l* the selection strengthens or weakens with the neighborhood (pooled κ = 0.806): at x = 0.6, L = 0 the stray level is {STRAY_06:.4f}; at x = 0.2 it is {STRAY_02:.4f}. A sample's de novo reading is its observed stray level over this.
+**How it works, step by step.** At sites the cell keeps clear, the de novo writer makes one selection step against marking. Its strength at the reference looseness is ln D = E_hold + 1 = 4.066, so D = 58.3, and the stray level is 1/(1 + D) = 0.0169: about 1 call in 59. Away from l* the selection strengthens or weakens with the neighborhood (pooled κ = 0.806): at x = 0.6, L = 0 the stray level is 0.0146; at x = 0.2 it is 0.0108. A sample's de novo reading is its observed stray level over this.
 
-**Where it sits in IAMCell** (51 instruments, found from the code through the law pieces LND_LEVEL, LND_LAW, LND_SHIFT, LND_DOMAIN, LND_AT_LSTAR, STRAY_DOMAIN, NB_BARE, Q_BARE, SD_PERSON_LND_BARE): *Fidelity Suite:* Laboratory term, Reference integrity and provenance, Thermodynamic efficiency of the methylation hold, Run lengths of consecutive losses, PMD fraction, Stray writing rate at unmethylated CpGs, Writer selectivity, De novo methylation deviation score, Response of the unmethylated side to domain looseness, Active demethylation share, Stray-traffic power, Stray hypermethylation at never-marked CpG islands, Restore balance of the unmethylated record, Distance to maximum entropy, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Differentially methylated places, Per-CpG detection limit at sequencing depth, Windows of changed co-methylation and run lengths, Within-person change between two samples, Plasma all-bare-site background, Array-transfer projection of the law, Derived physics in the array readings, Report safeguards: claim scan, scope, red flags, Distance between methylation states; *Atlas:* Methylation state per CpG, Reference methylation level per CpG, Laboratory-term calibration of the held-CpG methylation level, PMDs and HMDs, Per-cell reference, Atlas dictionary, Law fingerprint per library; *Deconvolution Suite:* Cell-type detection call with false-discovery control, Lineage-level fraction, Cell-type-specific matched filter, Deconvolution goodness of fit, Platform calibration line, Methylation-level deconvolution with physics-based reference channels, Anomalous read detection, then tissue of origin, Per-cell maintenance methylation fidelity in a mixture, Per-cell de novo methylation rate in a mixture, Sporadic de novo errors versus coordinated methylation blocks on one read, Stacked per-cell signal across marker CpGs, Unknown cell type, cfDNA fragment size profile, Nucleosome footprint at open chromatin, Nucleosome positioning sharpness by domain, Fragmentomics versus methylation discordance per cell, Each cell against the person's own other cells, Shared offset of all cells of one sample.
+**Where it sits in IAMCell** (51 instruments, found from the code through the law pieces LND_LEVEL, LND_LAW, LND_SHIFT, LND_DOMAIN, LND_AT_LSTAR, STRAY_DOMAIN, NB_BARE, Q_BARE, SD_PERSON_LND_BARE): *Fidelity Suite:* Laboratory term, Reference integrity and provenance, Thermodynamic efficiency of the methylation hold, Run lengths of consecutive losses, PMD fraction, Stray writing rate at unmethylated CpGs, Writer selectivity, De novo methylation rate on IAM's Law, Response of the unmethylated side to domain looseness, Active demethylation share, Stray-traffic power, Stray hypermethylation at never-marked CpG islands, Restore balance of the unmethylated record, Distance to maximum entropy, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Differentially methylated places, Per-CpG detection limit at sequencing depth, Windows of changed co-methylation and run lengths, Within-person change between two samples, Plasma all-bare-site background, Array-transfer projection of the law, Derived physics in the array readings, Report safeguards: claim scan, scope, red flags, Distance between methylation states; *Atlas:* Methylation state per CpG, Reference methylation level per CpG, Laboratory-term calibration of the held-CpG methylation level, PMDs and HMDs, Per-cell reference, Atlas dictionary, Law fingerprint per library; *Deconvolution Suite:* Cell-type detection call with false-discovery control, Lineage-level fraction, Cell-type-specific matched filter, Deconvolution goodness of fit, Platform calibration line, Methylation-level deconvolution with physics-based reference channels, Anomalous read detection, then tissue of origin, Per-cell maintenance methylation fidelity in a mixture, Per-cell de novo methylation rate in a mixture, Sporadic de novo errors versus coordinated methylation blocks on one read, Stacked per-cell signal across marker CpGs, Unknown cell type, cfDNA fragment size profile, Nucleosome footprint at open chromatin, Nucleosome positioning sharpness by domain, Fragmentomics versus methylation discordance per cell, Each cell against the person's own other cells, Shared offset of all cells of one sample.
 
 
 </details>
@@ -328,7 +348,7 @@ $$\ln D(x, L) = \ln D(l^*) + \kappa\,Q_{cell}\,(1-L)\,\big(1 - \ln(x/l^*)\big),\
 $$\varepsilon_{ceiling} = \tfrac12$$
 **What it is.** Every identity site at a coin flip: the cell's record written as fully as it can be. On the restore balance it is ⅔.
 **What it does.** It is the right end of the scale. Right of the reference point means **more** writing, filling toward the full surface; cancer sits there and has not lost its identity. Beyond the ceiling is system collapse.
-**Tag.** DERIVED.
+**Tag.** DERIVED: the sudden limit of the slow-write rule (odds 1).
 
 **What it lets you do.** Know the right end of every gauge: how far a cell can go toward more writing. A reading's distance to the ceiling says how much of its identity surface is still held; cancer sits right of 1 and keeps its identity.
 
@@ -349,7 +369,7 @@ $$\tfrac13\big(0 + \tfrac14 + 1\big) - \big(\tfrac12\big)^2 = \tfrac16,\qquad\te
 **What it does.** When a person is compared with themself (one organ against their own other cells, or two samples a year apart), the sixth cancels and the comparison narrows:
 $$\text{half-width within a person} = 2\sqrt{SE^2 + \tfrac56 W_p^2 (1 + 1/K)}$$
 A single reading against 1 keeps the full person width.
-**Tag.** DERIVED.
+**Tag.** IAM IDENTIFICATION for the equal weight on the three dyad states; with the binomial weights (¼, ½, ¼) of two independent strands the variance is ⅛, so the ⅙ rests on that premise and on the person-to-person measurement in section 6.
 
 **What it lets you do.** Follow one person over time, or compare one organ with the same person's other cells, with a narrower band: the person's own share cancels, so a real change is seen sooner.
 
@@ -361,12 +381,12 @@ A single reading against 1 keeps the full person width.
 </details>
 
 
-<details><summary><b>9. The restore balance</b></summary>
+<details><summary><b>9. The restore balance (the dyad); its form is Koide's</b></summary>
 
 $$Q_{cell} = \frac{1 + \text{lost}/\text{held}}{3} = \frac{1 + 1/(g/f)}{3} = 0.348871$$
 **What it is.** Each restore read as a balance between what is held and what is lost. It sits at ⅓ when nothing is lost (the floor's end) and at ⅔ at a coin flip (the ceiling's end); the maintained cell sits at 0.3489.
 **What it does.** It is the bridge between the hold and the neighborhood: it sets how strongly domain looseness weakens the hold (equation 5), how strongly it shifts the unmethylated side (equation 6), and how many coins per restore a looser domain loses (the drive coefficient, 0.7152).
-**Tag.** DERIVED given the IAM identification.
+**Tag.** DERIVED given I3; the form is Koide's (Koide 1982, 1983; Foot 1994).
 
 **What it lets you do.** Read a cell's record the way an operator reads a grid: one number between ⅓ (every loss restored) and ⅔ (a coin flip) that says where the restore loop stands, the same balance at every scale of the law.
 
@@ -375,7 +395,6 @@ $$Q_{cell} = \frac{1 + \text{lost}/\text{held}}{3} = \frac{1 + 1/(g/f)}{3} = 0.3
 **Where it sits in IAMCell** (14 instruments, found from the code through the law pieces Q_CELL, BALANCE_AT_FLOOR, N_TYPICAL): *Fidelity Suite:* Read depth, Maintenance error rate, Push lost per e-fold of domain looseness, PMD fraction, Retention energy per CpG, Active demethylation share, Stray-traffic power, Restore balance of the unmethylated record, Angle to the reference atlas; angle between law and atlas, Held-versus-lost methylation balance, Region families, Counter transfer; *Atlas:* Reference methylation level per CpG; *Reference Scale:* Gauge uncertainty from the ATP band.
 
 ---
-
 
 </details>
 
@@ -529,7 +548,7 @@ IAM's Law makes the same first-law statement for every surface that holds a reco
 The cell's equations of state use only the first law at the cell's own surface, with the free energy of ATP and the cell's temperature. The record constraint behind the cosmic history E(a) = e^(1−1/a) is an **IAM IDENTIFICATION** (a premise), stated as such in the long-form derivation; the cell's equations do not use it.
 
 
-*Generated from the law module (fingerprint 7082720aa0eea9c2) by eos_doc.py; the prose from IAM-Web table eos_text.*
+*Generated from the law module (fingerprint 10bb95e62e9052a3) by eos_doc.py; the prose from IAM-Web table eos_text.*
 
 ---
 
@@ -601,7 +620,7 @@ The cell's equations of state use only the first law at the cell's own surface, 
 | iamatlas_celltype_markers_v0_2.json | 200,311 | `e63d518f7cb08656` | JSON, keys: artifact_id, source_atlas, source_sha256, selection_method, selection_criterion, algorithm_provenance, n_top_per_celltype, n_celltypes, celltype_to_class, H_min_by_class, build_date, build_session ... | no chain code |
 | iamatlas_celltype_markers_v0_3_TRIAL.json | 353,405 | `76b8f82a2b3da578` | JSON, keys: markers_by_celltype, report. version v0_3_TRIAL; built 2026-09-22 | no chain code |
 | percell_exclusivity_v0.json | 20,373 | `bdbd8c3431f7dba6` | JSON, keys: entries | no chain code |
-| twin_family_thresholds_v1.json | 1,258 | `ac7163ee1aaddfa7` | JSON, keys: twin_r, cross_source_r, cross_source_low_coverage, cross_source_high_coverage, min_separating_loci, sep_delta, min_celltype_coverage, n_celltype_markers_per_celltype. version v1; built 2026-09-27 | dev_comp_methods.py, stage_atlas_u3.py |
+| twin_family_thresholds_v1.json | 1,258 | `ac7163ee1aaddfa7` | JSON, keys: twin_r, cross_source_r, cross_source_low_coverage, cross_source_high_coverage, min_separating_loci, sep_delta, min_celltype_coverage, n_celltype_markers_per_celltype. version v1; built 2026-09-27 | stage_atlas_u3.py, stage_comp_methods.py |
 
 </details>
 
@@ -643,9 +662,9 @@ The cell's equations of state use only the first law at the cell's own surface, 
 
 | File | Bytes | sha256 (first 16) | What is inside | Named in |
 |---|---|---|---|---|
-| dev_foreign_placenta_EPIC_v1.json | 287,112 | `667a984418e3d35d` | JSON, keys: version, label, name, template_arrays, sites, template, blood_profiles, rule, n_extra_sites | dev_stages.py, wire_checks_rows.py |
+| dev_foreign_placenta_EPIC_v1.json | 287,112 | `667a984418e3d35d` | JSON, keys: version, label, name, template_arrays, sites, template, blood_profiles, rule, n_extra_sites | stage_toolkit.py, wire_checks_rows.py |
 | dev_metA_450K_neutrophils_v0.json | 84,847 | `fef7a8e25f1ce960` | JSON, keys: version, label, date, platform, rule, refs, sites, floor, precision_heldout, note | no chain code |
-| dev_selftare_450K_v0.json | 2,250,363 | `333d655115b9ad24` | JSON, keys: version, label, date, rule, ref_anchors, sets | dev_stages.py, stage_t_selftare.py |
+| dev_selftare_450K_v0.json | 2,250,363 | `333d655115b9ad24` | JSON, keys: version, label, date, rule, ref_anchors, sets | stage_t_selftare.py, stage_toolkit.py |
 
 </details>
 
@@ -679,7 +698,7 @@ The cell's equations of state use only the first law at the cell's own surface, 
 
 | File | Bytes | sha256 (first 16) | What is inside | Named in |
 |---|---|---|---|---|
-| readings_v1.json | 52,875 | `6d8821cfe906c731` | JSON, keys: version, families, readings, sha256_12 | stage_iamrcell.py, wire_checks.py |
+| readings_v1.json | 52,203 | `f673a87aa8aa6e21` | JSON, keys: version, families, readings, sha256_12 | stage_iamrcell.py, wire_checks.py |
 
 </details>
 
@@ -738,10 +757,10 @@ The cell's equations of state use only the first law at the cell's own surface, 
 | File | Bytes | sha256 (first 16) | What is inside | Named in |
 |---|---|---|---|---|
 | README.md | 1,032 | `4a5c007c4f3d1b49` | - | stage_iamcell_atlas.py, wire_checks.py |
-| blood_composition_EPIC_v1.json | 573,241 | `6ad3dfb0e01a70ee` | JSON, keys: version, date, groups, markers, mu_markers, profiles_at_neutrophil_sites, neutrophil_sites, group_of_cell, rule | conductor_v3.py, dev_comp_methods.py, dev_stages.py, reference_globes.py, release_check_v3.py, report_globe_v4.py, run_sample.py, stage_a_composition_v2.py, stage_atlas_u3.py |
-| metA_floors_v1_2_ALLCELLS_development.json | 1,769,692 | `6e4b66b7541d880b` | JSON, keys: version, rule, platforms | conductor_v3.py, dev_stages.py, release_check_v3.py, report_v3.py, report_v4.py, run_sample.py, stage_m_met_a.py |
-| metA_floors_v1_3.json | 85,068 | `2f64f8846f8a4b0d` | JSON, keys: version, date, platforms, change | conductor_v3.py, dev_stages.py, release_check_v3.py, report_v3.py, report_v4.py, run_sample.py, stage_m_met_a.py |
-| metA_floors_v1_3_loo.csv | 439 | `73f090a7004bc7c7` | text table, 7 lines; header: platform,cell,ref,A_loo,A_loo_frozen_sites | conductor_v3.py, dev_stages.py, release_check_v3.py, report_v3.py, report_v4.py, run_sample.py, stage_m_met_a.py |
+| blood_composition_EPIC_v1.json | 573,241 | `6ad3dfb0e01a70ee` | JSON, keys: version, date, groups, markers, mu_markers, profiles_at_neutrophil_sites, neutrophil_sites, group_of_cell, rule | conductor_v3.py, reference_globes.py, release_check_v3.py, report_globe_v4.py, run_sample.py, stage_a_composition_v2.py, stage_atlas_u3.py, stage_comp_methods.py, stage_toolkit.py |
+| metA_floors_v1_2_ALLCELLS_development.json | 1,769,692 | `6e4b66b7541d880b` | JSON, keys: version, rule, platforms | conductor_v3.py, release_check_v3.py, report_v3.py, report_v4.py, run_sample.py, stage_m_met_a.py, stage_toolkit.py |
+| metA_floors_v1_3.json | 85,068 | `2f64f8846f8a4b0d` | JSON, keys: version, date, platforms, change | conductor_v3.py, release_check_v3.py, report_v3.py, report_v4.py, run_sample.py, stage_m_met_a.py, stage_toolkit.py |
+| metA_floors_v1_3_loo.csv | 439 | `73f090a7004bc7c7` | text table, 7 lines; header: platform,cell,ref,A_loo,A_loo_frozen_sites | conductor_v3.py, release_check_v3.py, report_v3.py, report_v4.py, run_sample.py, stage_m_met_a.py, stage_toolkit.py |
 | neutrophil_reference_v1_1.json | 944,048 | `a03531f07369d90b` | JSON, keys: version, date, platform, sites_ordered, profiles_mean_beta, neutrophil_H_mean, neutrophil_H_sd_shrunk, clustering_block, healthy_clustering_LOO, healthy_clustering_median, n_neutrophils, sources ... | conductor_v3.py, release_check_v3.py, report_globe_v4.py, report_v3.py, run_sample.py |
 | neutrophil_reference_v1_2.json | 944,490 | `820c9b1ecf824561` | JSON, keys: version, date, platform, sites_ordered, profiles_mean_beta, neutrophil_H_mean, neutrophil_H_sd_shrunk, clustering_block, healthy_clustering_LOO, healthy_clustering_median, n_neutrophils, sources ... | conductor_v3.py, release_check_v3.py, report_globe_v4.py, report_v3.py, run_sample.py |
 | noise_gate_EPIC_v1.json | 857 | `825f64f7b6c7077a` | JSON, keys: version, date, N_max, rule, provenance, noise_sites_file, noise_sites_sha256, status | conductor_v3.py, report_v3.py, run_sample.py |
@@ -763,7 +782,7 @@ The cell's equations of state use only the first law at the cell's own surface, 
 |---|---|---|---|---|
 | README.md | 625 | `01de8c678d7ce9e9` | - | stage_iamcell_atlas.py, wire_checks.py |
 | build_healpix_mapping.py | 2,847 | `d48345b2fd2b2011` | - | no chain code |
-| iamatlas_cpg_to_healpix_nside128.npz | 3,525,243 | `df9d0e56e6e74ac1` | arrays: cpg_id (483092,), pixel (483092,), nside (), n_missing (), chr_key (483092,) | dev_stages.py, stage_4_6_patient_cmb.py |
+| iamatlas_cpg_to_healpix_nside128.npz | 3,525,243 | `df9d0e56e6e74ac1` | arrays: cpg_id (483092,), pixel (483092,), nside (), n_missing (), chr_key (483092,) | stage_4_6_patient_cmb.py, stage_toolkit.py |
 | presence_floors_v1.json | 408 | `8028199c8ffbd981` | JSON, keys: floors | stage_4_6_patient_cmb.py |
 
 </details>
@@ -811,29 +830,29 @@ The cell's equations of state use only the first law at the cell's own surface, 
 | File | Bytes | sha256 (first 16) | What is inside | Named in |
 |---|---|---|---|---|
 | README.md | 233 | `485a824863ea355b` | - | stage_iamcell_atlas.py, wire_checks.py |
-| array_sites.json | 570 | `047a9bf0c289d3e1` | JSON, keys: cells, sites, sites_with_a_cpg, sites_with_every_cell, stems, layout, left_out, command, label | run_sample.py, stage_metaa_atlas.py, stage_seq_atlas.py |
+| array_sites.json | 570 | `047a9bf0c289d3e1` | JSON, keys: cells, sites, sites_with_a_cpg, sites_with_every_cell, stems, layout, left_out, command, label | stage_metaa_atlas.py, stage_seq_atlas.py |
 | donor_sd_part1.parquet | 22,048,282 | `ce7876da7306d780` | table: 813,951 rows x 19 columns (adipocytes, aorta endothelium, b cells, bladder epithelium, breast basal epithelium, breast luminal epithelium, cardiomyocyte, cd4 t cells ...) | no chain code |
 | donor_sd_part2.parquet | 20,961,988 | `55e33d801ac47f1a` | table: 813,951 rows x 19 columns (gastric body epithelium, gastric fundus epithelium, granulocytes, heart fibroblasts, hepatocyte, kidney glomerular endothelium, kidney glomerular epithelium, kidney tubular endothelium ...) | no chain code |
 | donor_sd_part3.parquet | 23,656,950 | `502ea631629f3b4f` | table: 813,951 rows x 19 columns (oligodendrocytes, pancreas endothelium, pancreatic acinar, pancreatic alpha, pancreatic beta, pancreatic delta, pancreatic duct, prostate epithelium ...) | no chain code |
 | meth_part1.parquet | 15,665,863 | `2ac0f089e573d0d2` | table: 813,951 rows x 19 columns (adipocytes, aorta endothelium, b cells, bladder epithelium, breast basal epithelium, breast luminal epithelium, cardiomyocyte, cd4 t cells ...) | stage_metaa_atlas.py |
 | meth_part2.parquet | 15,385,492 | `85a4316dd1ed7e6f` | table: 813,951 rows x 19 columns (gastric body epithelium, gastric fundus epithelium, granulocytes, heart fibroblasts, hepatocyte, kidney glomerular endothelium, kidney glomerular epithelium, kidney tubular endothelium ...) | no chain code |
 | meth_part3.parquet | 16,141,656 | `a2081ffea021f8d6` | table: 813,951 rows x 19 columns (oligodendrocytes, pancreas endothelium, pancreatic acinar, pancreatic alpha, pancreatic beta, pancreatic delta, pancreatic duct, prostate epithelium ...) | no chain code |
-| mu_part1.parquet | 20,614,746 | `67654319806c3385` | table: 813,951 rows x 19 columns (adipocytes, aorta endothelium, b cells, bladder epithelium, breast basal epithelium, breast luminal epithelium, cardiomyocyte, cd4 t cells ...) | run_sample.py |
+| mu_part1.parquet | 20,614,746 | `67654319806c3385` | table: 813,951 rows x 19 columns (adipocytes, aorta endothelium, b cells, bladder epithelium, breast basal epithelium, breast luminal epithelium, cardiomyocyte, cd4 t cells ...) | no chain code |
 | mu_part2.parquet | 20,431,974 | `bed1be1d8564dd1c` | table: 813,951 rows x 19 columns (gastric body epithelium, gastric fundus epithelium, granulocytes, heart fibroblasts, hepatocyte, kidney glomerular endothelium, kidney glomerular epithelium, kidney tubular endothelium ...) | no chain code |
 | mu_part3.parquet | 20,172,011 | `bd69f722e3f2590c` | table: 813,951 rows x 19 columns (oligodendrocytes, pancreas endothelium, pancreatic acinar, pancreatic alpha, pancreatic beta, pancreatic delta, pancreatic duct, prostate epithelium ...) | no chain code |
 | reads_part1.parquet | 15,586,627 | `a296c77b45fa0004` | table: 813,951 rows x 19 columns (adipocytes, aorta endothelium, b cells, bladder epithelium, breast basal epithelium, breast luminal epithelium, cardiomyocyte, cd4 t cells ...) | no chain code |
 | reads_part2.parquet | 15,447,559 | `97993d7748e3e182` | table: 813,951 rows x 19 columns (gastric body epithelium, gastric fundus epithelium, granulocytes, heart fibroblasts, hepatocyte, kidney glomerular endothelium, kidney glomerular epithelium, kidney tubular endothelium ...) | no chain code |
 | reads_part3.parquet | 15,885,471 | `d4747eda6181d25a` | table: 813,951 rows x 19 columns (oligodendrocytes, pancreas endothelium, pancreatic acinar, pancreatic alpha, pancreatic beta, pancreatic delta, pancreatic duct, prostate epithelium ...) | no chain code |
-| deconv_reference_mk_dev.json | 587 | `a6d90c0067d4d59f` | JSON, keys: cells, sites_with_all_cells, markers, per_cell, sd_floor, left_out, output, flag, command, label | run_sample.py, stage_metaa_atlas.py, stage_seq_atlas.py |
-| deconv_reference_mk_dev.parquet | 1,480,171 | `99dc316337834ded` | table: 5,799 rows x 117 columns (probe, adipocytes/mu, aorta endothelium/mu, b cells/mu, bladder epithelium/mu, breast basal epithelium/mu, breast luminal epithelium/mu, cardiomyocyte/mu ...) | run_sample.py, stage_metaa_atlas.py, stage_seq_atlas.py |
-| deconv_reference_v1.json | 504 | `19fa391c2f1fab82` | JSON, keys: cells, sites_with_all_cells, markers, per_cell, sd_floor, left_out, output, command, label | run_sample.py, stage_metaa_atlas.py, stage_seq_atlas.py |
-| deconv_reference_v1.parquet | 1,469,647 | `167fd67da0641383` | table: 5,699 rows x 115 columns (probe, adipocytes/mu, aorta endothelium/mu, b cells/mu, bladder epithelium/mu, breast basal epithelium/mu, breast luminal epithelium/mu, cardiomyocyte/mu ...) | run_sample.py, stage_metaa_atlas.py, stage_seq_atlas.py |
-| floor_sites_v1.json | 477 | `f2495f1653475f43` | JSON, keys: rule, cells, sites, by_side, output, command, label | run_sample.py, stage_metaa_atlas.py, stage_seq_atlas.py |
-| floor_sites_v1.parquet | 744,339 | `ec4ab241a03463df` | table: 46,947 rows x 3 columns (probe, cpg, side) | run_sample.py, stage_metaa_atlas.py, stage_seq_atlas.py |
-| held_reference_v1.json | 8,110 | `0ada27780229572d` | JSON, keys: cells, tiles, output, samples_file, command, label | run_sample.py, stage_seq_atlas.py |
-| held_reference_v1.parquet | 25,370,374 | `e16235966f95a8a3` | table: 14,133 rows x 629 columns (chrom, tile, adipocytes/iso, adipocytes/opp, adipocytes/iso_dA, adipocytes/opp_dA, adipocytes/iso_dB, adipocytes/opp_dB ...) | run_sample.py, stage_seq_atlas.py |
-| input_floors_v1.json | 328 | `11234269d2895f6d` | JSON, keys: inputs, output, command, label | run_sample.py, stage_seq_atlas.py |
-| input_floors_v1.parquet | 7,853 | `6a78fee8eddd61ac` | table: 156 rows x 5 columns (gsm, cell, half, floor, calls) | run_sample.py, stage_seq_atlas.py |
+| deconv_reference_mk_dev.json | 587 | `a6d90c0067d4d59f` | JSON, keys: cells, sites_with_all_cells, markers, per_cell, sd_floor, left_out, output, flag, command, label | stage_metaa_atlas.py, stage_seq_atlas.py |
+| deconv_reference_mk_dev.parquet | 1,480,171 | `99dc316337834ded` | table: 5,799 rows x 117 columns (probe, adipocytes/mu, aorta endothelium/mu, b cells/mu, bladder epithelium/mu, breast basal epithelium/mu, breast luminal epithelium/mu, cardiomyocyte/mu ...) | stage_metaa_atlas.py, stage_seq_atlas.py |
+| deconv_reference_v1.json | 504 | `19fa391c2f1fab82` | JSON, keys: cells, sites_with_all_cells, markers, per_cell, sd_floor, left_out, output, command, label | stage_metaa_atlas.py, stage_seq_atlas.py |
+| deconv_reference_v1.parquet | 1,469,647 | `167fd67da0641383` | table: 5,699 rows x 115 columns (probe, adipocytes/mu, aorta endothelium/mu, b cells/mu, bladder epithelium/mu, breast basal epithelium/mu, breast luminal epithelium/mu, cardiomyocyte/mu ...) | stage_metaa_atlas.py, stage_seq_atlas.py |
+| floor_sites_v1.json | 477 | `f2495f1653475f43` | JSON, keys: rule, cells, sites, by_side, output, command, label | stage_metaa_atlas.py, stage_seq_atlas.py |
+| floor_sites_v1.parquet | 744,339 | `ec4ab241a03463df` | table: 46,947 rows x 3 columns (probe, cpg, side) | stage_metaa_atlas.py, stage_seq_atlas.py |
+| held_reference_v1.json | 8,110 | `0ada27780229572d` | JSON, keys: cells, tiles, output, samples_file, command, label | stage_seq_atlas.py |
+| held_reference_v1.parquet | 25,370,374 | `e16235966f95a8a3` | table: 14,133 rows x 629 columns (chrom, tile, adipocytes/iso, adipocytes/opp, adipocytes/iso_dA, adipocytes/opp_dA, adipocytes/iso_dB, adipocytes/opp_dB ...) | stage_seq_atlas.py |
+| input_floors_v1.json | 328 | `11234269d2895f6d` | JSON, keys: inputs, output, command, label | stage_seq_atlas.py |
+| input_floors_v1.parquet | 7,853 | `6a78fee8eddd61ac` | table: 156 rows x 5 columns (gsm, cell, half, floor, calls) | stage_seq_atlas.py |
 | README.md | 1,026 | `58fe108b0ac46e38` | - | stage_iamcell_atlas.py, wire_checks.py |
 | positions.npz | 3,004,213 | `03f7cd47c8169ceb` | arrays: unit (237850,), X (237850, 3) | run_sample.py, stage_law_sphere.py, stage_seq_atlas.py, stage_where_shape.py |
 | seq_sphere_ref_part1.parquet | 9,625,010 | `36e92831b3e7c65b` | table: 59,463 rows x 121 columns (unit, kind, top_type, region, direction, adipocytes/level, adipocytes/held, aorta endothelium/level ...) | stage_law_sphere.py |
@@ -844,16 +863,16 @@ The cell's equations of state use only the first law at the cell's own surface, 
 | units.npz | 144,396 | `e202f6d8875bad50` | arrays: isl_first (27718,), isl_last (27718,), block (1,), n_cpg (1,), n_islands (1,) | build_where_tables.py, run_sample.py, stage_law_sphere.py, stage_metaa_atlas.py, stage_where_shape.py |
 | unused_islands_v1.json | 54,806 | `43ea322c9a9f2123` | JSON, keys: about, version, basis, units, off_array, atlas_stray_by_type, atlas_calls_by_type | run_sample.py |
 | README.md | 255 | `b70311b0aeed6f66` | - | stage_iamcell_atlas.py, wire_checks.py |
-| metaa_donor_counts_v1.parquet | 12,776,758 | `bf326f8664ac127f` | table: 905,266 rows x 7 columns (cell, probe, cpg, gsm, half, m, n) | run_sample.py, stage_seq_atlas.py |
+| metaa_donor_counts_v1.parquet | 12,776,758 | `bf326f8664ac127f` | table: 905,266 rows x 7 columns (cell, probe, cpg, gsm, half, m, n) | stage_seq_atlas.py |
 | README.md | 250 | `3e9971e01a417bb8` | - | stage_iamcell_atlas.py, wire_checks.py |
-| metaa_half_counts_v1.parquet | 5,543,063 | `14b1d5097404cd2e` | table: 326,633 rows x 7 columns (cell, probe, cpg, mA, nA, mB, nB) | run_sample.py, stage_seq_atlas.py |
+| metaa_half_counts_v1.parquet | 5,543,063 | `14b1d5097404cd2e` | table: 326,633 rows x 7 columns (cell, probe, cpg, mA, nA, mB, nB) | stage_seq_atlas.py |
 | README.md | 1,548 | `157c632282e6ca83` | - | stage_iamcell_atlas.py, wire_checks.py |
-| metaa_inner_reference_t3.json | 447 | `99437d38429270ac` | JSON, keys: trimmed_rows, rows_left_out, rows, cells, output, command, label | run_sample.py, stage_metaa_atlas.py, stage_seq_atlas.py |
-| metaa_inner_reference_t3.parquet | 5,538,290 | `d07f46168f37facc` | table: 326,553 rows x 8 columns (cell, probe, cpg, meth_inner, reads_inner, meth_end, reads_end, donors) | run_sample.py, stage_metaa_atlas.py, stage_seq_atlas.py |
-| metaa_inner_reference_v1.json | 670 | `de96764c6e347231` | JSON, keys: trimmed_rows, rows_left_out, rows, cells, output, command, label | run_sample.py, stage_metaa_atlas.py, stage_seq_atlas.py |
-| metaa_inner_reference_v1.parquet | 5,609,489 | `88d3cd49cc7e8492` | table: 326,417 rows x 8 columns (cell, probe, cpg, meth_inner, reads_inner, meth_end, reads_end, donors) | run_sample.py, stage_metaa_atlas.py, stage_seq_atlas.py |
-| metaa_seq_reference_v1.json | 2,207 | `30666e57c383fc92` | JSON, keys: cells, rows, per_cell, skipped_not_in_v21, output, command, label | run_sample.py, stage_metaa_atlas.py, stage_seq_atlas.py |
-| metaa_seq_reference_v1.parquet | 8,345,056 | `85b1ed6ce0f3b7aa` | table: 326,633 rows x 13 columns (cpg, cell, probe, donors, reads, meth, level, spread ...) | run_sample.py, stage_metaa_atlas.py, stage_seq_atlas.py |
+| metaa_inner_reference_t3.json | 447 | `99437d38429270ac` | JSON, keys: trimmed_rows, rows_left_out, rows, cells, output, command, label | stage_metaa_atlas.py, stage_seq_atlas.py |
+| metaa_inner_reference_t3.parquet | 5,538,290 | `d07f46168f37facc` | table: 326,553 rows x 8 columns (cell, probe, cpg, meth_inner, reads_inner, meth_end, reads_end, donors) | stage_metaa_atlas.py, stage_seq_atlas.py |
+| metaa_inner_reference_v1.json | 670 | `de96764c6e347231` | JSON, keys: trimmed_rows, rows_left_out, rows, cells, output, command, label | stage_metaa_atlas.py, stage_seq_atlas.py |
+| metaa_inner_reference_v1.parquet | 5,609,489 | `88d3cd49cc7e8492` | table: 326,417 rows x 8 columns (cell, probe, cpg, meth_inner, reads_inner, meth_end, reads_end, donors) | stage_metaa_atlas.py, stage_seq_atlas.py |
+| metaa_seq_reference_v1.json | 2,207 | `30666e57c383fc92` | JSON, keys: cells, rows, per_cell, skipped_not_in_v21, output, command, label | stage_metaa_atlas.py, stage_seq_atlas.py |
+| metaa_seq_reference_v1.parquet | 8,345,056 | `85b1ed6ce0f3b7aa` | table: 326,633 rows x 13 columns (cpg, cell, probe, donors, reads, meth, level, spread ...) | stage_metaa_atlas.py, stage_seq_atlas.py |
 | README.md | 256 | `04b1491668406e1f` | - | stage_iamcell_atlas.py, wire_checks.py |
 | README.md | 230 | `448cf1dd1b5c07dc` | - | stage_iamcell_atlas.py, wire_checks.py |
 | donor_sd_part1.parquet | 22,048,282 | `ce7876da7306d780` | table: 813,951 rows x 19 columns (adipocytes, aorta endothelium, b cells, bladder epithelium, breast basal epithelium, breast luminal epithelium, cardiomyocyte, cd4 t cells ...) | no chain code |
@@ -865,7 +884,7 @@ The cell's equations of state use only the first law at the cell's own surface, 
 | mu_lo_part1.parquet | 23,266,379 | `61309123dc0212fd` | table: 813,951 rows x 19 columns (adipocytes, aorta endothelium, b cells, bladder epithelium, breast basal epithelium, breast luminal epithelium, cardiomyocyte, cd4 t cells ...) | no chain code |
 | mu_lo_part2.parquet | 23,294,372 | `78cd97b06dbd5c9c` | table: 813,951 rows x 19 columns (gastric body epithelium, gastric fundus epithelium, granulocytes, heart fibroblasts, hepatocyte, kidney glomerular endothelium, kidney glomerular epithelium, kidney tubular endothelium ...) | no chain code |
 | mu_lo_part3.parquet | 24,016,869 | `005643fe2674e7a9` | table: 813,951 rows x 19 columns (oligodendrocytes, pancreas endothelium, pancreatic acinar, pancreatic alpha, pancreatic beta, pancreatic delta, pancreatic duct, prostate epithelium ...) | no chain code |
-| mu_part1.parquet | 24,173,849 | `8a3c9b9484823989` | table: 813,951 rows x 19 columns (adipocytes, aorta endothelium, b cells, bladder epithelium, breast basal epithelium, breast luminal epithelium, cardiomyocyte, cd4 t cells ...) | run_sample.py |
+| mu_part1.parquet | 24,173,849 | `8a3c9b9484823989` | table: 813,951 rows x 19 columns (adipocytes, aorta endothelium, b cells, bladder epithelium, breast basal epithelium, breast luminal epithelium, cardiomyocyte, cd4 t cells ...) | no chain code |
 | mu_part2.parquet | 23,908,702 | `652af132a8467519` | table: 813,951 rows x 19 columns (gastric body epithelium, gastric fundus epithelium, granulocytes, heart fibroblasts, hepatocyte, kidney glomerular endothelium, kidney glomerular epithelium, kidney tubular endothelium ...) | no chain code |
 | mu_part3.parquet | 24,591,696 | `23d5698c3dd2988a` | table: 813,951 rows x 19 columns (oligodendrocytes, pancreas endothelium, pancreatic acinar, pancreatic alpha, pancreatic beta, pancreatic delta, pancreatic duct, prostate epithelium ...) | no chain code |
 | mu_se_part1.parquet | 21,540,182 | `87922bf41a5d0ecc` | table: 813,951 rows x 19 columns (adipocytes, aorta endothelium, b cells, bladder epithelium, breast basal epithelium, breast luminal epithelium, cardiomyocyte, cd4 t cells ...) | no chain code |
@@ -875,7 +894,7 @@ The cell's equations of state use only the first law at the cell's own surface, 
 | sphere_cols.json | 301 | `e88203f71fbcd8ac` | JSON, keys: cells, one_donor_counting_only, level, range | stage_seq_atlas.py |
 | sphere_cols_build.json | 536 | `02cedd7d395f37fa` | JSON, keys: cells, one_donor_counting_only, level, range, command, label | no chain code |
 | README.md | 249 | `3766e36c1d6676c0` | - | stage_iamcell_atlas.py, wire_checks.py |
-| terr_half_counts_v1.parquet | 19,400,699 | `5fe496614606d976` | table: 3,818,202 rows x 6 columns (cell, probe, mA, nA, mB, nB) | run_sample.py, stage_metaa_atlas.py, stage_seq_atlas.py |
+| terr_half_counts_v1.parquet | 19,400,699 | `5fe496614606d976` | table: 3,818,202 rows x 6 columns (cell, probe, mA, nA, mB, nB) | stage_metaa_atlas.py, stage_seq_atlas.py |
 
 </details>
 
@@ -884,7 +903,7 @@ The cell's equations of state use only the first law at the cell's own surface, 
 | File | Bytes | sha256 (first 16) | What is inside | Named in |
 |---|---|---|---|---|
 | atlas_ruler_v1.json | 16,284,339 | `d633b40358fba1c7` | JSON, keys: version, label, rule, n, ref_anchors, sets, design, inputs | build_atlas_ruler.py, stage_metaa_atlas.py, stage_t_selftare.py |
-| selftare_typeII_EPIC_v1.json | 9,982,764 | `652906dff10a0c33` | JSON, keys: version, label, date, rule, n, n_typeII_new, ref_arrays, ref_anchors, sets, ref_value, design, source_arrays ... | dev_stages.py, release_check_v3.py, stage_t_selftare.py |
+| selftare_typeII_EPIC_v1.json | 9,982,764 | `652906dff10a0c33` | JSON, keys: version, label, date, rule, n, n_typeII_new, ref_arrays, ref_anchors, sets, ref_value, design, source_arrays ... | release_check_v3.py, stage_t_selftare.py, stage_toolkit.py |
 
 </details>
 
@@ -950,10 +969,10 @@ The cell's equations of state use only the first law at the cell's own surface, 
 | mu_lo_part1.parquet | 35,306,569 | `725185f82078e65c` | table: 813,951 rows x 27 columns (CMP (bone marrow), GMP (bone marrow), HSC (bone marrow), L-MPP (bone marrow), MEP (bone marrow), MPP (bone marrow), adipocytes, aorta endothelium ...) | no chain code |
 | mu_lo_part2.parquet | 37,175,551 | `89f622c61666b38d` | table: 813,951 rows x 26 columns (effector memory cd8 t cells, embryonic stem cells, endometrium epithelium, eosinophils, erythrocyte progenitors, fallopien tubes epithelium, gastric antrum epithelium, gastric body epithelium ...) | no chain code |
 | mu_lo_part3.parquet | 37,203,284 | `93fb04b70320ae61` | table: 813,951 rows x 26 columns (naive cd8 t cells, neutrophils, nk cells, oligodendrocyte precursors, oligodendrocytes, pancreas endothelium, pancreatic acinar, pancreatic alpha ...) | no chain code |
-| mu_part1.parquet | 35,358,049 | `df4a73657da71e4c` | table: 813,951 rows x 27 columns (CMP (bone marrow), GMP (bone marrow), HSC (bone marrow), L-MPP (bone marrow), MEP (bone marrow), MPP (bone marrow), adipocytes, aorta endothelium ...) | run_sample.py |
+| mu_part1.parquet | 35,358,049 | `df4a73657da71e4c` | table: 813,951 rows x 27 columns (CMP (bone marrow), GMP (bone marrow), HSC (bone marrow), L-MPP (bone marrow), MEP (bone marrow), MPP (bone marrow), adipocytes, aorta endothelium ...) | no chain code |
 | mu_part2.parquet | 37,200,090 | `f1542d1e40647245` | table: 813,951 rows x 26 columns (effector memory cd8 t cells, embryonic stem cells, endometrium epithelium, eosinophils, erythrocyte progenitors, fallopien tubes epithelium, gastric antrum epithelium, gastric body epithelium ...) | no chain code |
 | mu_part3.parquet | 37,242,684 | `91d89da680bd23bd` | table: 813,951 rows x 26 columns (naive cd8 t cells, neutrophils, nk cells, oligodendrocyte precursors, oligodendrocytes, pancreas endothelium, pancreatic acinar, pancreatic alpha ...) | no chain code |
-| sites.parquet | 2,836,049 | `fb5673f981cb508e` | table: 813,951 rows x 1 columns (cpg) | build_atlas_ruler.py, build_chain_sequence.py, build_where_tables.py, conductor_v3.py, dev_stages.py, info_sphere_viewer.py, reference_globes.py, release_check_v4.py, report_figs_v4.py, report_globe_v4.py, report_v3.py, report_v4.py, run_sample.py, stage_0_intake.py, stage_array_law.py, stage_atlas_commission.py, stage_atlas_u1.py, stage_atlas_u2.py, stage_atlas_u3.py, stage_deconv_v21.py, stage_groupa.py, stage_info_sphere.py, stage_m_met_a.py, stage_metaa_atlas.py, stage_provisional.py, stage_q2_globe.py, stage_seq_atlas.py, stage_seq_values.py, stage_t_selftare.py, stage_v4.py, wire_checks.py, wire_checks_array_atlas.py, wire_checks_owed.py, wire_checks_rows2.py |
+| sites.parquet | 2,836,049 | `fb5673f981cb508e` | table: 813,951 rows x 1 columns (cpg) | build_atlas_ruler.py, build_chain_sequence.py, build_where_tables.py, conductor_v3.py, info_sphere_viewer.py, reference_globes.py, release_check_v4.py, report_figs_v4.py, report_globe_v4.py, report_v3.py, report_v4.py, run_sample.py, stage_0_intake.py, stage_array_law.py, stage_atlas_commission.py, stage_atlas_u1.py, stage_atlas_u2.py, stage_atlas_u3.py, stage_deconv_v21.py, stage_groupa.py, stage_info_sphere.py, stage_m_met_a.py, stage_metaa_atlas.py, stage_provisional.py, stage_q2_globe.py, stage_seq_atlas.py, stage_seq_values.py, stage_t_selftare.py, stage_toolkit.py, stage_v4.py, wire_checks.py, wire_checks_array_atlas.py, wire_checks_owed.py, wire_checks_rows2.py |
 | sites_key_hg38.json | 566 | `2059631da81b3eba` | JSON, keys: rule, source_url, source_sha256, sites, written | stage_seq_values.py |
 | sites_key_hg38.parquet | 9,838,388 | `69520d2f1e860fd1` | table: 786,902 rows x 3 columns (probe, chrom_hg38, beg0_hg38) | stage_seq_values.py |
 | sites_sequencing_key.parquet | 10,031,051 | `9b2a6635227b87fe` | table: 813,951 rows x 4 columns (probe, chrom_hg19, pos_hg19, loyfer_cpg_index) | build_where_tables.py, run_sample.py, stage_array_law.py, stage_metaa_atlas.py, stage_provisional.py, stage_q2_globe.py, stage_seq_atlas.py, stage_seq_values.py, wire_checks_owed.py, wire_checks_rows2.py |
