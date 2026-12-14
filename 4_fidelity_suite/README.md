@@ -214,7 +214,7 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 - Derived physics in the array readings (law levels through the array transfer, pooled sites) — in use
 - Array self-tare: the array's own fixed sites put its levels on the reference arrays' scale — in use
 
-**Statistics and uncertainty** (8)
+**Statistics and uncertainty** (9)
 
 - Within-person change between two samples — in use
 - Group shift (two groups of one series) — in use
@@ -224,6 +224,7 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 - Measurement uncertainty (GUM) — in use
 - Jackknife errors — in use
 - Report safeguards: claim scan, scope, red flags — in use
+- The sample's results report: every result in its place, with its gauge and operating range — in use
 
 ## The equations of state in plain words
 
@@ -703,7 +704,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 </details>
 
-<details><summary>Statistics and uncertainty (8)</summary>
+<details><summary>Statistics and uncertainty (9)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
@@ -715,6 +716,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 | Measurement uncertainty (GUM) | Applies the Guide to the expression of uncertainty in measurement to every verdict, with expanded uncertainty at coverage factor k = 2, so each result is judged against its bar within its stated uncertainty. | STATISTICS | in use |
 | Jackknife errors | Gives each reading its uncertainty from the data themselves by leave-one-block-out resampling, without assuming a distribution. | STATISTICS | in use |
 | Report safeguards: claim scan, scope, red flags | - | - | in use |
+| The sample's results report: every result in its place, with its gauge and operating range | A measurement is only useful when it reaches the reader with its uncertainty and its limits. Without one report built from the full list of results, readings that the chain computes are lost on the way to the page (when this report was first built, 64 of 396 results had never reached a page). The re | - | in use |
 
 </details>
 

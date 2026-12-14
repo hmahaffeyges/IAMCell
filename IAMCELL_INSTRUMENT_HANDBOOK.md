@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the project's single record (fingerprint a1f19a88848307ae; law module 10bb95e62e9052a3). One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the project's single record (fingerprint 3c303175833b115b; law module 10bb95e62e9052a3). One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 <a id="contents"></a>
 ## Contents
@@ -288,6 +288,7 @@
   - [Per-unit readings (per-unit system)](#row-t23)
   - [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](#row-h10)
   - [Report safeguards: claim scan, scope, red flags](#row-s02)
+  - [The sample's results report: every result in its place, with its gauge and operating range](#row-s03)
 - [5.2 What sets each cell type's own level: every input tested](#tested)
 
 **[6. Everything IAMCell reports](#part-6)**
@@ -817,16 +818,16 @@ Each row is one thing the chain calculates: the question it answers, its equatio
 <a id="numbers"></a>
 ### IAMCell by the numbers
 
-Counted from the chain's code and records each time this Handbook is built. **The code:** 115 modules; 1,439 functions (1,008 public, the rest internal helpers of their module), plus 158 small helpers defined inside other functions; 22,420 lines of code, 4,218 lines of documentation inside the code and 884 comment lines (blank lines not counted). **The checks:** 112 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 197 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](#sec-accepts)); 213 reference files, each with the instruments that read it. **What comes out:** 396 reportable results in all: 305 on the sequencing route and 151 on the array route (some on both); by kind 74 identification, 191 readings on IAM's Law, 49 locations, 13 fragment readings and 69 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](#results) and has its place in every sample's report; the run also records 266 settings and run details beside them.
+Counted from the chain's code and records each time this Handbook is built. **The code:** 115 modules; 1,440 functions (1,009 public, the rest internal helpers of their module), plus 158 small helpers defined inside other functions; 22,444 lines of code, 4,223 lines of documentation inside the code and 884 comment lines (blank lines not counted). **The checks:** 113 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 198 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](#sec-accepts)); 213 reference files, each with the instruments that read it. **What comes out:** 396 reportable results in all: 305 on the sequencing route and 151 on the array route (some on both); by kind 74 identification, 191 readings on IAM's Law, 49 locations, 13 fragment readings and 69 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](#results) and has its place in every sample's report; the run also records 266 settings and run details beside them.
 
 | Part of the chain | Modules | Functions | Public | Inner helpers | Lines of code | Lines of documentation | Comment lines |
 |---|---|---|---|---|---|---|---|
 | the instruments (stage modules) | 63 | 874 | 675 | 58 | 11,559 | 2,757 | 479 |
-| the one button and the report | 13 | 199 | 102 | 32 | 4,864 | 389 | 214 |
-| the planted checks | 14 | 213 | 130 | 54 | 3,809 | 641 | 116 |
+| the one button and the report | 13 | 199 | 102 | 32 | 4,869 | 389 | 214 |
+| the planted checks | 14 | 214 | 131 | 54 | 3,828 | 646 | 116 |
 | the chain's tools | 8 | 29 | 12 | 3 | 343 | 50 | 8 |
 | other chain modules | 17 | 124 | 89 | 11 | 1,845 | 381 | 67 |
-| **Total** | **115** | **1,439** | **1,008** | **158** | **22,420** | **4,218** | **884** |
+| **Total** | **115** | **1,440** | **1,009** | **158** | **22,444** | **4,223** | **884** |
 
 
 
@@ -10114,6 +10115,7 @@ How every number gets its uncertainty and every test its pass line.
 | [Per-unit readings (per-unit system)](#row-t23) | How far is a reading from its reference, in units of the reference? | DERIVED |
 | [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](#row-h10) | How far do the floor, the reference point and the ceiling move across the measured range of the ATP free energy? | derived values at a measured input's band |
 | [Report safeguards: claim scan, scope, red flags](#row-s02) | Does every report claim only what its readings support? | rule |
+| [The sample's results report: every result in its place, with its gauge and operating range](#row-s03) | What did this sample show, on every one of IAMCell's results, and where does each reading sit against the law and against the same person? | rule |
 
 <a id="row-i01"></a>
 ### Within-person change between two samples
@@ -10454,6 +10456,46 @@ On planted data with a platform line, the jackknife alone came out about 6% low 
 **In the chain.** [report_v3.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/report_v3.py)
 
 **What it produces.** [Report safeguards](#res-report-safeguards); [Claim scan](#res-report-safeguards-claim-scan); [Red flags](#res-report-safeguards-red-flags).
+
+[Back to contents](#contents)
+
+<a id="row-s03"></a>
+### The sample's results report: every result in its place, with its gauge and operating range
+
+**Basis:** rule
+
+**Question.** What did this sample show, on every one of IAMCell's results, and where does each reading sit against the law and against the same person?
+
+**Purpose.** A measurement is only useful when it reaches the reader with its uncertainty and its limits. Without one report built from the full list of results, readings that the chain computes are lost on the way to the page (when this report was first built, 64 of 396 results had never reached a page). The report is that list, filled from one sample.
+
+**Equation.** `placed(r) for every r in the 396 results; for a reading on the law: band against the law 1 x exp(+/- 2 sqrt(u^2 + W^2)); band against the same person's earlier sample 1 x exp(+/- 2 sqrt(u^2 + (5/6) W^2 (1 + 1/K))), K = 1; u = SE / reading`  
+*Symbols:* {'u': "the reading's own relative standard error, from the sample's counts", 'W': 'the person-to-person width: 0.040 (methylated side), 0.080 (unmethylated side)', '5/6': "the person's own sixth cancels between two samples of one person", 'K': 'the number of samples or cells compared with (1 for an earlier sample)'}
+
+**What it does.** Each run of the one button writes, beside its bundle, one self-contained report. It lists every result IAMCell reports under its kind and route, gives each one's value at a glance, and then gives each its entry: read on this sample (value, uncertainty, the gauge from floor through 1 to the full surface, the two operating ranges), not assessed on this run with the run's own reason, or a result of the other route. The Globe and the Information Sphere appear as pictures and in the turnable viewers.
+
+**How it works.** report_hb.render reads the bundle and report_catalog.json (generated from the same list of results as this Handbook); resolve finds each result, under each cell's name for per-cell results and in the run's layers file for the Sphere's layers; gauge_block and bands draw each reading on the law's scale from the law module's own marks and half-widths; report_globes draws the two spheres. Nothing is computed: every number is the chain's.
+
+**Why it is built this way.** The list of results is one record, so the Handbook and every report carry the same results in the same order; a result added to the chain without a place in the report stops the build.
+
+**How it was tested.** Planted check W_REPORT_PLACES: every one of the 396 results placed; a reading planted at 1 reads inside its range; one at 1.30 reads as an exceedance right of 1; the same-person band for two samples is wider than the band against the law; per-cell fields resolve under every cell's name. Read on the real plasma pd01 (268 results read) and the synthetic full mix.
+
+**How to change or replicate it.** CLAIM_SCAN and red_flags in report_v3.py; the v4 checks in report_v4.py; the rebuilt report's builder (private). Re-run release_check_v4.py. The list of forbidden words is one regular expression shared by the v3 and v4 builders, so a change made there applies to both. The scope statement and the red flags must be rebuilt in the report generated from the report specification, each with a planted claim that must be caught; release_check_v4.py is then re-run (V4 and V11 check the report's sections and explained stops).
+
+**What is new against the field.** A report whose every reading on the law carries a scale set by physics (floor, 1, full surface) and an operating range from the sample's own counts and one measured width, rather than a comparison with control samples.
+
+**In cosmology.** *The Planck Legacy Archive's product pages and the Explanatory Supplement's per-product description: each delivered map and number listed with its units, its uncertainty and the pipeline step that produced it.*.
+
+**Why cosmologists invented it.** Planck released dozens of maps and hundreds of numbers; without a product list tied to the pipeline, users could not tell which number came from where, or how far to trust it.
+
+**How IAMCell adapts it.** Each IAMCell result is a product: named, linked to the instrument that makes it and to its equation, and delivered with its uncertainty and, on the law's scale, its gauge.
+
+**In power-system terms.** *The control-room summary display* (same equation; no counterpart). Every meter in the station on one board, each with its operating limits marked, so an operator sees at once what is inside its limits and what has exceeded them.
+
+**Other inputs.** the bundle; the allowed-wording list
+
+**In the chain.** [report_v3.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/report_v3.py)
+
+**Beware.** The report shows what the bundle holds; a result the chain does not write on a route is shown as not assessed with its reason, and the showcase runs are the test that every result is written on at least one route.
 
 [Back to contents](#contents)
 
@@ -15712,7 +15754,7 @@ A suite, in the field's word (as in wgbstools); a reference measurement procedur
 
 **The fragment channel, from the same press.** With an aligned paired-end BAM of the library (`--fragment-bam` beside `--pat`, or `--bam` alone), the one button also reads where and how the DNA was cut: the fragment size profile (short 100-150 bp against long 151-220 bp; Cristiano et al. 2019), the nucleosome footprint at open chromatin (Snyder et al. 2016; Doebley et al. 2022) and the sharpness of nucleosome positioning. Each is read with established nucleosome geometry (147 bp core, 167 bp fragment) and organized by IAM's Law: in firm and loose regions, split at l* = 1/e by each region's looseness on the atlas. Each cell's fragment pattern is checked against its methylation on the same molecules, a second channel from the same DNA. The readings also test whether nucleosome positioning follows the domain's looseness; every fragment reading is checked on planted data with a known answer. With a methylation-only file the channel says it needs the BAM and gives no number.
 
-**In this database (110 rows):** [A01](#row-a01), [A02](#row-a02), [A03](#row-a03), [A04](#row-a04), [K04](#row-k04), [A05](#row-a05), [A06](#row-a06), [A07](#row-a07), [K07](#row-k07), [A08](#row-a08), [K09](#row-k09), [A10](#row-a10), [A11](#row-a11), [K11](#row-k11), [K12](#row-k12), [A13](#row-a13), [K15](#row-k15), [K21](#row-k21), [K22](#row-k22), [K23](#row-k23), [K24](#row-k24), [C01](#row-c01), [D01](#row-d01), [E01](#row-e01), [C02](#row-c02), [D02](#row-d02), [E02](#row-e02), [D03](#row-d03), [E03](#row-e03), [C04](#row-c04), [D04](#row-d04), [E04](#row-e04), [C05](#row-c05), [D05](#row-d05), [E05](#row-e05), [C06](#row-c06), [D06](#row-d06), [C07](#row-c07), [D07](#row-d07), [C08](#row-c08), [D08](#row-d08), [C09](#row-c09), [C10](#row-c10), [C11](#row-c11), [C12](#row-c12), [C13](#row-c13), [C14](#row-c14), [C15](#row-c15), [C16](#row-c16), [C17](#row-c17), [C18](#row-c18), [C20](#row-c20), [F01](#row-f01), [F02](#row-f02), [F03](#row-f03), [F04](#row-f04), [F05](#row-f05), [F06](#row-f06), [F07](#row-f07), [F08](#row-f08), [T12](#row-t12), [T16](#row-t16), [V01](#row-v01), [V02](#row-v02), [V03](#row-v03), [V04](#row-v04), [V05](#row-v05), [G01](#row-g01), [G02](#row-g02), [G03](#row-g03), [G04](#row-g04), [G05](#row-g05), [G07](#row-g07), [G08](#row-g08), [G09](#row-g09), [G10](#row-g10), [G12](#row-g12), [G13](#row-g13), [G14](#row-g14), [G15](#row-g15), [G16](#row-g16), [T02](#row-t02), [T04](#row-t04), [T05](#row-t05), [T06](#row-t06), [T11](#row-t11), [T20](#row-t20), [T21](#row-t21), [T22](#row-t22), [T32](#row-t32), [T34](#row-t34), [T35](#row-t35), [R01](#row-r01), [R02](#row-r02), [R03](#row-r03), [R06](#row-r06), [R07](#row-r07), [R09](#row-r09), [R10](#row-r10), [R11](#row-r11), [R12](#row-r12), [R13](#row-r13), [I01](#row-i01), [I02](#row-i02), [T08](#row-t08), [T09](#row-t09), [T10](#row-t10), [T17](#row-t17), [T18](#row-t18), [S02](#row-s02).
+**In this database (111 rows):** [A01](#row-a01), [A02](#row-a02), [A03](#row-a03), [A04](#row-a04), [K04](#row-k04), [A05](#row-a05), [A06](#row-a06), [A07](#row-a07), [K07](#row-k07), [A08](#row-a08), [K09](#row-k09), [A10](#row-a10), [A11](#row-a11), [K11](#row-k11), [K12](#row-k12), [A13](#row-a13), [K15](#row-k15), [K21](#row-k21), [K22](#row-k22), [K23](#row-k23), [K24](#row-k24), [C01](#row-c01), [D01](#row-d01), [E01](#row-e01), [C02](#row-c02), [D02](#row-d02), [E02](#row-e02), [D03](#row-d03), [E03](#row-e03), [C04](#row-c04), [D04](#row-d04), [E04](#row-e04), [C05](#row-c05), [D05](#row-d05), [E05](#row-e05), [C06](#row-c06), [D06](#row-d06), [C07](#row-c07), [D07](#row-d07), [C08](#row-c08), [D08](#row-d08), [C09](#row-c09), [C10](#row-c10), [C11](#row-c11), [C12](#row-c12), [C13](#row-c13), [C14](#row-c14), [C15](#row-c15), [C16](#row-c16), [C17](#row-c17), [C18](#row-c18), [C20](#row-c20), [F01](#row-f01), [F02](#row-f02), [F03](#row-f03), [F04](#row-f04), [F05](#row-f05), [F06](#row-f06), [F07](#row-f07), [F08](#row-f08), [T12](#row-t12), [T16](#row-t16), [V01](#row-v01), [V02](#row-v02), [V03](#row-v03), [V04](#row-v04), [V05](#row-v05), [G01](#row-g01), [G02](#row-g02), [G03](#row-g03), [G04](#row-g04), [G05](#row-g05), [G07](#row-g07), [G08](#row-g08), [G09](#row-g09), [G10](#row-g10), [G12](#row-g12), [G13](#row-g13), [G14](#row-g14), [G15](#row-g15), [G16](#row-g16), [T02](#row-t02), [T04](#row-t04), [T05](#row-t05), [T06](#row-t06), [T11](#row-t11), [T20](#row-t20), [T21](#row-t21), [T22](#row-t22), [T32](#row-t32), [T34](#row-t34), [T35](#row-t35), [R01](#row-r01), [R02](#row-r02), [R03](#row-r03), [R06](#row-r06), [R07](#row-r07), [R09](#row-r09), [R10](#row-r10), [R11](#row-r11), [R12](#row-r12), [R13](#row-r13), [I01](#row-i01), [I02](#row-i02), [T08](#row-t08), [T09](#row-t09), [T10](#row-t10), [T17](#row-t17), [T18](#row-t18), [S02](#row-s02), [S03](#row-s03).
 
 **Methods and data credited.** Methods from cosmic-microwave-background analysis, named as their field names them: **HEALPix** equal-area pixelization (Górski K.M. et al. 2005, ApJ 622:759; healpy: Zonca A. et al. 2019, JOSS 4:1298; 'Some of the results in this paper have been derived using the HEALPix package'); **pseudo-C_ℓ / MASTER** power spectrum of a masked map (Hivon E. et al. 2002, ApJ 567:2); **Minkowski functionals** for the shapes of departing regions (Mecke, Buchert & Wagner 1994; Schmalzing & Górski 1998); **monopole and dipole** of the departure map; **half-mission (split-half) null tests** and difference maps (Planck Collaboration 2020, A&A 641:A3); block-shuffle nulls (Künsch 1989). Field methods credited as published: epiTOC2 mitotic clock sites, Repli-seq replication timing, stochastic epigenetic mutation load, DMR calling with Benjamini-Hochberg control, Bland-Altman agreement (1986), JCGM 100:2008 (GUM).
 

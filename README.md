@@ -1091,7 +1091,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 </details>
 
-<details><summary>Statistics and uncertainty (10)</summary>
+<details><summary>Statistics and uncertainty (11)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
@@ -1105,6 +1105,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 | Per-unit readings (per-unit system) | Expresses every sequencing score as the reading divided by the law's derived reference, so 1 is the reference point and each score states directly how far left or right of it the cell sits. | DERIVED | in use |
 | Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy) | - | - | in use |
 | Report safeguards: claim scan, scope, red flags | - | - | in use |
+| The sample's results report: every result in its place, with its gauge and operating range | A measurement is only useful when it reaches the reader with its uncertainty and its limits. Without one report built from the full list of results, readings that the chain computes are lost on the way to the page (when this report was first built, 64 of 396 results had never reached a page). The re | - | in use |
 
 </details>
 
