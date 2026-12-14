@@ -59,7 +59,7 @@ Current methods compare: a sample is read against control samples chosen for the
 
 - Atlas column calibration flag — in use
 
-**Atlas layers** (26)
+**Atlas layers** (37)
 
 - Per-CpG methylation level, atlas layout (74 cell types) — in use
 - Methylation state per CpG (methylated / unmethylated / intermediate) — in use
@@ -87,11 +87,21 @@ Current methods compare: a sample is read against control samples chosen for the
 - Law fingerprint per library — in use
 - Signal stacking with brilliance weights — in use
 - Fragment channel: size, footprint, fuzziness — in use
-
-**Methylation arrays** (2)
-
-- reference methylome for arrays (79 types) — in use
 - Posterior reference for arrays (Markov chain Monte Carlo, No-U-Turn sampler) — in use
+- IAM-Atlas v2.1: per-site level of 79 cell types (the array reference) — in use
+- IAM-Atlas v2.1: the 95 % range of every reference value — in use
+- IAM-Atlas v2.1: donor spread per site (the next person, not only the average) — in use
+- IAM-Atlas v2.1: convergence certificate and observation count at every value — in use
+- IAM-Atlas v2.1: the site table and its genome keys — in use
+- IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere) — in use
+- IAM-Atlas v2.1: sex-chromosome sites — in use
+- IAM-Atlas v2.1: the measured line from array levels to sequencing levels — in use
+- IAM-Atlas v2.1: the reference band of the CpG-island and domain readings on sequencing — in use
+- IAM-Atlas v2.1: uncertainty maps (where the atlas is unsure) — in use
+
+**Methylation arrays** (1)
+
+- Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it — in use
 
 ## Methods brought from cosmic-microwave-background analysis
 
@@ -265,7 +275,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 
 | File | Bytes | sha256 (first 16) | What is inside | Named in |
 |---|---|---|---|---|
-| readings_v1.json | 52,203 | `f673a87aa8aa6e21` | JSON, keys: version, families, readings, sha256_12 | stage_iamrcell.py, wire_checks.py |
+| readings_v1.json | 51,805 | `13914c9213bf33d6` | JSON, keys: version, families, readings, sha256_12 | stage_iamrcell.py, wire_checks.py |
 
 </details>
 

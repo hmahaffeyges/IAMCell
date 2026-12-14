@@ -698,7 +698,7 @@ The cell's equations of state use only the first law at the cell's own surface, 
 
 | File | Bytes | sha256 (first 16) | What is inside | Named in |
 |---|---|---|---|---|
-| readings_v1.json | 52,203 | `f673a87aa8aa6e21` | JSON, keys: version, families, readings, sha256_12 | stage_iamrcell.py, wire_checks.py |
+| readings_v1.json | 51,805 | `13914c9213bf33d6` | JSON, keys: version, families, readings, sha256_12 | stage_iamrcell.py, wire_checks.py |
 
 </details>
 

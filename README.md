@@ -243,24 +243,24 @@ Each section opens with a click. Every table is generated from the same records 
 
 #### Sample data
 
-| Option | Takes | What the chain does with it | What it cannot give | Runs on the branch |
-|---|---|---|---|---|
-| `--grn` | the array's green-channel raw file (IDAT, .gz allowed), given with --red: Illumina EPIC v1, EPIC v2 or 450K, read from the file's header | EPIC v1 and 450K: Stage 0 custody, detection and control-probe checks, Stage 1 calibration (methylprep 1.7.1, pinned manifests); EPIC v2: the same detection limits (SeSAMe's pOOBAH) and the same control-probe checks, calibration by SeSAMe, replicate probes averaged onto EPIC v1 names; then every array reading on the IAM-Atlas v2.1 sites the array carries | 450K covers fewer of the atlas's sites; the coverage gate states how many. Arrays carry no molecules: the molecule readings (counter, coupling, run lengths, origin) do not apply | EPIC v1 and EPIC v2: 47 public whole-blood DNAs run on both platforms (GSE286313), being read now; 450K and EPIC v1 sorted cells: 27 held-out atlas arrays (25 cell types) through the isolated-cells route on the branch, 25 read to the end and 2 stopped at intake with their reason; the Deconvolver's top call was the array's own cell type in 23 of 25 |
-| `--red` | the array's red-channel raw file (IDAT, .gz allowed), given with --grn | as --grn | as --grn | not yet confirmed end to end |
-| `--betas` | a table of methylation values per array site (CSV: site id, value) read as an array sample; the Deconvolver and every array reading run on it | every array reading on the values as given | no custody or control-probe checks (no raw files); the calibration that produced the values is the provider's | not yet confirmed end to end |
-| `--pat` | a molecule file of a bisulfite or enzymatic sequencing library (wgbstools .pat or .pat.gz, hg19 CpG numbering): every molecule with its CpG pattern | every sequencing reading: intake and sex from chrX/chrY, the Deconvolver on Atlas_IAMCell v3, each cell scored on IAM's Law, the whole-sample count read by origin, the Law Sphere, the Locator, regions, the window reader | no fragment ends or lengths (give --fragment-bam beside it for the fragment family) | synthetic whole-genome samples with known answers (planted and at the law), run end to end; real samples: not yet |
-| `--geo-pat` | a GEO sample accession (GSM...) whose molecule file is fetched and read as --pat | as --pat | only samples GEO publishes as .pat files | not yet confirmed end to end |
-| `--geo-dir` | where --geo-pat files are written (default: a temporary folder) | - | - | not yet confirmed end to end |
-| `--bam` | an aligned bisulfite or enzymatic sequencing BAM (bwa-meth or Bismark), given with --ref-fasta; the chain counts the molecules itself | as --pat, plus the fragment family from the same file when it is paired-end, and the conversion rate from non-CpG cytosines | - | not yet confirmed end to end |
-| `--ref-fasta` | the indexed reference FASTA the --bam was aligned to | - | - | not yet confirmed end to end |
-| `--assembly` | the genome build of --bam (hg19; mm10 is read for counts only) | - | - | not yet confirmed end to end |
-| `--fragment-bam` | an aligned paired-end BAM of the same library as --pat, read only for fragment ends and lengths (size profile, nucleosome footprint, positioning sharpness, and their check against the Deconvolver's shares); with --bam that same file is read | the fragment family | - | not yet confirmed end to end |
-| `--coverage` | a per-CpG methylation file: Bismark coverage (.cov), a CpG table (chrom, position, methylated, all reads) or a bedGraph of levels | every reading made from per-CpG counts: the Deconvolver, regions, the globes, the residual sky | the molecule readings (counter, coupling, run lengths, origin): the file keeps no molecule linkage; the report says so | not yet: the same library as molecules and as a coverage file is in the route-map run |
-| `--coverage-format` | the --coverage file's format: auto (read from its first line), bismark-cov, cpg-table or level-bedgraph | - | - | not yet confirmed end to end |
-| `--genome` | the genome build of --coverage positions: hg19, or hg38 (moved to hg19 with the UCSC chain) | - | - | not yet confirmed end to end |
-| `--cpg-bed` | the hg19 CpG dictionary (CpG.bed.gz of the aligner index release hg19-bwameth-index-v1); needed with --coverage (or IAM_CPG_BED) | - | - | not yet confirmed end to end |
-| `--alignment-qc` | a JSON from the alignment step with its conversion rate and duplicate fraction, read by intake | - | - | not yet confirmed end to end |
-| `--seq-beta` | a .beta file of per-CpG counts (hg19 CpG numbering), or CALL.bw,COV.bw, a GRCh38 bigWig pair of per-CpG levels and coverage: read as the sample's values at IAM-Atlas v2.1's sites; every reading but those that need molecules (IAM-A, the counter); with --seq-values N, sites with fewer than N reads have no value | turned on by the one button itself | - | not yet confirmed end to end |
+| Option | Takes | What the chain does with it | What it cannot give |
+|---|---|---|---|
+| `--grn` | the array's green-channel raw file (IDAT, .gz allowed), given with --red: Illumina EPIC v1, EPIC v2 or 450K, read from the file's header | EPIC v1 and 450K: Stage 0 custody, detection and control-probe checks, Stage 1 calibration (methylprep 1.7.1, pinned manifests); EPIC v2: the same detection limits (SeSAMe's pOOBAH) and the same control-probe checks, calibration by SeSAMe, replicate probes averaged onto EPIC v1 names; then every array reading on the IAM-Atlas v2.1 sites the array carries | 450K covers fewer of the atlas's sites; the coverage gate states how many. Arrays carry no molecules: the molecule readings (counter, coupling, run lengths, origin) do not apply |
+| `--red` | the array's red-channel raw file (IDAT, .gz allowed), given with --grn | as --grn | as --grn |
+| `--betas` | a table of methylation values per array site (CSV: site id, value) read as an array sample; the Deconvolver and every array reading run on it | every array reading on the values as given | no custody or control-probe checks (no raw files); the calibration that produced the values is the provider's |
+| `--pat` | a molecule file of a bisulfite or enzymatic sequencing library (wgbstools .pat or .pat.gz, hg19 CpG numbering): every molecule with its CpG pattern | every sequencing reading: intake and sex from chrX/chrY, the Deconvolver on Atlas_IAMCell v3, each cell scored on IAM's Law, the whole-sample count read by origin, the Law Sphere, the Locator, regions, the window reader | no fragment ends or lengths (give --fragment-bam beside it for the fragment family) |
+| `--geo-pat` | a GEO sample accession (GSM...) whose molecule file is fetched and read as --pat | as --pat | only samples GEO publishes as .pat files |
+| `--geo-dir` | where --geo-pat files are written (default: a temporary folder) | - | - |
+| `--bam` | an aligned bisulfite or enzymatic sequencing BAM (bwa-meth or Bismark), given with --ref-fasta; the chain counts the molecules itself | as --pat, plus the fragment family from the same file when it is paired-end, and the conversion rate from non-CpG cytosines | - |
+| `--ref-fasta` | the indexed reference FASTA the --bam was aligned to | - | - |
+| `--assembly` | the genome build of --bam (hg19; mm10 is read for counts only) | - | - |
+| `--fragment-bam` | an aligned paired-end BAM of the same library as --pat, read only for fragment ends and lengths (size profile, nucleosome footprint, positioning sharpness, and their check against the Deconvolver's shares); with --bam that same file is read | the fragment family | - |
+| `--coverage` | a per-CpG methylation file: Bismark coverage (.cov), a CpG table (chrom, position, methylated, all reads) or a bedGraph of levels | every reading made from per-CpG counts: the Deconvolver, regions, the globes, the residual sky | the molecule readings (counter, coupling, run lengths, origin): the file keeps no molecule linkage; the report says so |
+| `--coverage-format` | the --coverage file's format: auto (read from its first line), bismark-cov, cpg-table or level-bedgraph | - | - |
+| `--genome` | the genome build of --coverage positions: hg19, or hg38 (moved to hg19 with the UCSC chain) | - | - |
+| `--cpg-bed` | the hg19 CpG dictionary (CpG.bed.gz of the aligner index release hg19-bwameth-index-v1); needed with --coverage (or IAM_CPG_BED) | - | - |
+| `--alignment-qc` | a JSON from the alignment step with its conversion rate and duplicate fraction, read by intake | - | - |
+| `--seq-beta` | a .beta file of per-CpG counts (hg19 CpG numbering), or CALL.bw,COV.bw, a GRCh38 bigWig pair of per-CpG levels and coverage: read as the sample's values at IAM-Atlas v2.1's sites; every reading but those that need molecules (IAM-A, the counter); with --seq-values N, sites with fewer than N reads have no value | turned on by the one button itself | - |
 
 #### About the sample
 
@@ -408,7 +408,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 | Route | Takes | Where | What it does | Machine | Note |
 |---|---|---|---|---|---|
-| split_align | FASTQ in SRA (by run accession) | .github/workflows/split_align.yml with Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_gh.sh | reads fetched in blocks from SRA (fastq-dump), aligned by bwa-meth to hg19 + lambda + pUC19 on up to 20 GitHub machines (the index streamed from the release hg19-bwameth-index-v1 and checked against its SHA256SUMS), duplicates marked, molecules written as .pat per chunk and merged (merge_pats.py), then read once by the one button | GitHub, up to 20 machines; a 30-60 GB run in a few hours | to finish: a researcher's own FASTQ files as well as SRA accessions; the one button called with no development option |
+| split_align | FASTQ in SRA (by run accession) | .github/workflows/split_align.yml with Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_gh.sh | reads fetched in blocks from SRA (fastq-dump), aligned by bwa-meth to hg19 + lambda + pUC19 on up to 20 GitHub machines (the index streamed from the release hg19-bwameth-index-v1 and checked against its SHA256SUMS), duplicates marked, molecules written as .pat per chunk and merged (merge_pats.py), then read once by the one button | GitHub, up to 20 machines; a 30-60 GB run in a few hours | takes SRA run accessions; the one button then reads the merged molecule file |
 | cov_read | published per-CpG tables (Bismark .cov, CpG tables) | .github/workflows/cov_read.yml with a committed job script | the hg19 CpG dictionary taken once from the index release (checksum verified), each table written onto the chain's CpG numbering and read by the one button, one sample per job | GitHub | now also the one button's own --coverage option |
 | geo_pat | GEO molecule files | .github/workflows/geo_pat.yml; the one button's --geo-pat | the .pat file fetched from GEO by accession and read as --pat | GitHub (the researcher's own fork) or the researcher's own machine | - |
 | my_samples | IDAT pairs in a repository folder | .github/workflows/my_samples.yml | each IDAT pair in the folder read by the one button | GitHub | to update: it still offers same-run control references (the retired tare) and names older specimen words |
@@ -560,7 +560,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 | File | Bytes | sha256 (first 16) | What is inside | Named in |
 |---|---|---|---|---|
-| readings_v1.json | 52,203 | `f673a87aa8aa6e21` | JSON, keys: version, families, readings, sha256_12 | stage_iamrcell.py, wire_checks.py |
+| readings_v1.json | 51,805 | `13914c9213bf33d6` | JSON, keys: version, families, readings, sha256_12 | stage_iamrcell.py, wire_checks.py |
 
 </details>
 
@@ -885,7 +885,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 </details>
 
-<details><summary>Atlas layers (26)</summary>
+<details><summary>Atlas layers (37)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
@@ -915,14 +915,28 @@ No specimen is refused for its type. Each word below was sent through the intake
 | Law fingerprint per library | Reads each reference library on the law with the same chain that reads a sample, so that every atlas cell type has its own readings on the law's scale; tested, these readings are set by the cell type and name the cell well above chance. | DERIVED | in use |
 | Signal stacking with brilliance weights | Adds the evidence for one cell type over all its markers, weighting each by its informativeness, so that a cell present at a small share in a cfDNA mixture becomes visible. | DERIVED | in use |
 | Fragment channel: size, footprint, fuzziness | Reads cfDNA fragmentomics beside methylation (the short-to-long ratio, the nucleosome footprint at open chromatin and the sharpness of nucleosome positioning), split by PMD and HMD. | NONE | in use |
+| Posterior reference for arrays (Markov chain Monte Carlo, No-U-Turn sampler) | Fits the array atlas as a Bayesian hierarchical model (Markov chain Monte Carlo, No-U-Turn sampler), giving each cell type at each array CpG a posterior level with its interval and each source study its own offset, so array deconvolution and scoring carry the reference's uncertainty. | STATISTICS | in use |
+| IAM-Atlas v2.1: per-site level of 79 cell types (the array reference) | - | CALIBRATION | in use |
+| IAM-Atlas v2.1: the 95 % range of every reference value | - | CALIBRATION | in use |
+| IAM-Atlas v2.1: donor spread per site (the next person, not only the average) | - | CALIBRATION | in use |
+| IAM-Atlas v2.1: convergence certificate and observation count at every value | - | CALIBRATION | in use |
+| IAM-Atlas v2.1: the site table and its genome keys | - | CALIBRATION | in use |
+| IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere) | - | CALIBRATION | in use |
+| IAM-Atlas v2.1: sex-chromosome sites | - | CALIBRATION | in use |
+| IAM-Atlas v2.1: the measured line from array levels to sequencing levels | - | CALIBRATION | in use |
+| IAM-Atlas v2.1: the reference band of the CpG-island and domain readings on sequencing | - | CALIBRATION | in use |
+| IAM-Atlas v2.1: uncertainty maps (where the atlas is unsure) | - | CALIBRATION | in use |
 
 </details>
 
-<details><summary>Deconvolution toolkit (41)</summary>
+<details><summary>Deconvolution toolkit (43)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
-| Cell-type composition (deconvolution, cell-type proportions) | Splits a mixed sample, such as plasma cfDNA, into the share of DNA from each cell type with an error on every share, so that a change in mixture is never read as a change in a cell's operating point. It runs before any cell type is scored on the law: identify by address first, then score by performa | DERIVED | in use |
+| The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3) | Splits a mixed sample, such as plasma cfDNA, into the share of DNA from each cell type with an error on every share, so that a change in mixture is never read as a change in a cell's operating point. It runs before any cell type is scored on the law: identify by address first, then score by performa | DERIVED | in use |
+| The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1) | Deconvolves a bulk array sample into the shares of each blood or atlas cell type at the atlas marker CpGs (non-negative least squares against reference profiles), answering which cells are present before each one is scored on IAM's Law. | CALIBRATION | in use |
+| Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2) | Brings the array route to the same identification order and evidence-family confirmation as sequencing, so per-cell readings on arrays rest on confirmed cells. | IAM-Atlas v2.1 (measured on purified cells) | in use |
+| Array composition (constrained internal linear combination) | Separates an array sample into its component cell types by weighting probes to isolate each type (needlet internal linear combination), answering which cells are present before each is scored. | STATISTICS | in use |
 | Cell-type detection call with false-discovery control (Benjamini-Hochberg q) | Decides which of the atlas's 74 searched cell types can be called present in a deconvolved sample, using a two-error bar per type and Benjamini-Hochberg false-discovery control so that types are not reported present by chance across a many-type search. | DERIVED | in use |
 | Small-share credible interval | Gives a 5-95 % credible interval, bounded at zero, for a cell type whose share sits near the edge of the simplex, so that rare contributors to cfDNA are called or excluded on an honest one-sided range rather than a mean plus or minus a standard deviation. | DERIVED | in use |
 | Lineage-level fraction (cell types the reference cannot separate) | Pools cell types whose reference signatures are too correlated to separate into one lineage and reports the lineage's combined share of cfDNA, so that downstream scoring rests on a share the data can actually resolve. | DERIVED | in use |
@@ -960,7 +974,6 @@ No specimen is refused for its type. Each word below was sent through the intake
 | Evidence families: the confirmation rule for each candidate cell | Turns many readings into one honest decision, counting agreement across independent families rather than within one. | none (a decision rule) | in use |
 | Identification side by side: every tool's finding for each candidate cell | Lets a researcher see, cell by cell, which tools agree and whether the agreement is independent. | the Deconvolver's share | in use |
 | Every flagged place side by side, named with its genes | Turns the readings' location information into one researcher-facing list of places and genes. | IAM's Law expected point at each place | in use |
-| Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2) | Brings the array route to the same identification order and evidence-family confirmation as sequencing, so per-cell readings on arrays rest on confirmed cells. | IAM-Atlas v2.1 (measured on purified cells) | in use |
 | The nucleosome footprint as a witness of a called cell's presence | Evidence family 3 (different physics): confirms or refutes a called cell from how its chromatin protects DNA, with no methylation involved. | the dip the cell's share predicts | in use |
 | Fragment places: footprint blocks and size bins, named with their genes | Gives the fragment channel the same place-by-place, gene-named output as the other readings. | each block's flanks; the genome's other bins | in use |
 
@@ -1058,23 +1071,21 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 </details>
 
-<details><summary>Methylation arrays (14)</summary>
+<details><summary>Methylation arrays (12)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
 | Array intake QC (control probes, detection p, bead counts, call rate, sex) | Gates every array input (an IDAT pair from HM450K, EPIC v1 or EPIC v2, or a beta table already calibrated at Stage 1) on file integrity, platform match to the header, control probes, detection p, bead counts, reference-CpG coverage and specimen label, so quality problems never pass into calibration, | STATISTICS | in use |
 | noob background and dye-bias calibration; SNP-probe array noise read | Converts raw IDAT fluorescence into per-CpG beta values by removing background (noob) and dye bias and rescaling the probe designs, and reads the array's own noise floor from its SNP genotyping probes, so every later array reading starts from corrected beta values. | CALIBRATION | in use |
 | Array noise index and gate | Reads how far the array's SNP genotyping probes blur away from their three expected genotype clusters (0, 0.5, 1) and blocks deconvolution and scoring on any array whose noise exceeds the range seen on the laboratory's reference arrays. | CALIBRATION | in use |
-| Cell-type composition from arrays | Deconvolves a bulk array sample into the shares of each blood or atlas cell type at the atlas marker CpGs (non-negative least squares against reference profiles), answering which cells are present before each one is scored on IAM's Law. | CALIBRATION | in use |
-| reference methylome for arrays (79 types) | Holds the array-platform reference methylome: the per-CpG methylation level for each of 79 cell and tissue types pooled from 21 source studies, with its person-to-person and laboratory-to-laboratory spread, used to identify and deconvolve a sample's cells before any site is scored on IAM's Law. | CALIBRATION | in use |
+| Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it | Holds the array-platform reference methylome: the per-CpG methylation level for each of 79 cell and tissue types pooled from 21 source studies, with its person-to-person and laboratory-to-laboratory spread, used to identify and deconvolve a sample's cells before any site is scored on IAM's Law. | CALIBRATION | in use |
 | Normalized methylation entropy at identity CpGs (arrays) | Compares the normalized methylation entropy at an array's identity CpGs with the reference entropy level set by IAM's Law and carried through the array's own transfer, showing whether identity CpGs sit at, left of or right of the reference point without a same-run control. | DERIVED | in use |
 | Spatial clustering of departures (arrays) | Tests whether departures from the reference level at array CpG probes clump along the genome into domains (as in partially methylated domains) rather than scattering probe by probe, telling coordinated domain-level writing apart from single-site noise. | TO BE READ ON THE LAW | in use |
 | Array globe of per-CpG departure from atlas | Displays, for every array CpG, the departure of its methylation level from the atlas reference in reference widths, averaged in blocks of ten sites, so regions of departure are visible across the genome before per-cell scoring; a display, not a scored measurement. | TO BE READ ON THE LAW | in use |
 | Fisher-Rao distance from the expected reference state (arrays) | Measures, on array platforms, how far each CpG site group has moved from the law-derived reference methylation level as a Fisher-Rao distance, so movement near full methylation and near zero is weighted correctly rather than read as a flat beta difference. | DERIVED | in use |
 | Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law) | Carries the law's predicted held-site level (1 - eps) and unmethylated-site level (1/(1 + D)) through a specific array's own hybridization line and noise, and reports the angle by which the array's island and shore readings fall off that line, so a platform or batch issue is seen before any CpG is r | CALIBRATION | in use |
 | Derived physics in the array readings (law levels through the array transfer, pooled sites) | Plans to pool the array probes in each CpG island through the islands meter and read the law's domain levels (hold fraction, stray fraction, held-coin count) directly, placing array readings on the same operating range and exceedance scale as sequencing without a control cohort. | DERIVED | in use |
-| Posterior reference for arrays (Markov chain Monte Carlo, No-U-Turn sampler) | Fits the array atlas as a Bayesian hierarchical model (Markov chain Monte Carlo, No-U-Turn sampler), giving each cell type at each array CpG a posterior level with its interval and each source study its own offset, so array deconvolution and scoring carry the reference's uncertainty. | STATISTICS | in use |
-| Array composition (constrained internal linear combination) | Separates an array sample into its component cell types by weighting probes to isolate each type (needlet internal linear combination), answering which cells are present before each is scored. | STATISTICS | in use |
+| Array self-tare: the array's own fixed sites put its levels on the reference arrays' scale | Puts every array on one level scale from its own known sites before any reading, so a run's offset and stretch per probe design are not read as biology. | CALIBRATION | in use |
 | Foreign DNA template fit, arrays | - | - | in use |
 
 </details>
