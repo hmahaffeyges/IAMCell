@@ -61,7 +61,7 @@ Current methods compare: a sample is read against control samples chosen for the
 
 - Calibrated uncertainty of each share — in use
 
-**Deconvolution toolkit** (38)
+**Deconvolution toolkit** (39)
 
 - Cell-type composition (deconvolution, cell-type proportions) — in use
 - Cell-type detection call with false-discovery control (Benjamini-Hochberg q) — in use
@@ -101,6 +101,7 @@ Current methods compare: a sample is read against control samples chosen for the
 - Evidence families: the confirmation rule for each candidate cell — in use
 - Identification side by side: every tool's finding for each candidate cell — in use
 - Every flagged place side by side, named with its genes — in use
+- Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2) — in use
 
 **Methylation arrays** (3)
 
@@ -279,7 +280,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 
 </details>
 
-<details><summary>Deconvolution toolkit (38)</summary>
+<details><summary>Deconvolution toolkit (39)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
@@ -321,6 +322,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 | Evidence families: the confirmation rule for each candidate cell | Turns many readings into one honest decision, counting agreement across independent families rather than within one. | none (a decision rule) | in use |
 | Identification side by side: every tool's finding for each candidate cell | Lets a researcher see, cell by cell, which tools agree and whether the agreement is independent. | the Deconvolver's share | in use |
 | Every flagged place side by side, named with its genes | Turns the readings' location information into one researcher-facing list of places and genes. | IAM's Law expected point at each place | in use |
+| Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2) | Brings the array route to the same identification order and evidence-family confirmation as sequencing, so per-cell readings on arrays rest on confirmed cells. | IAM-Atlas v2.1 (measured on purified cells) | in use |
 
 </details>
 

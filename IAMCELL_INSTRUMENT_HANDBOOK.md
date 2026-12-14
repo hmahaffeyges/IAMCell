@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the chain's instrument record (record fingerprint 6f8a9612deba7d7e; law module 10bb95e62e9052a3). Generated, never edited by hand. One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the chain's instrument record (record fingerprint b63dacf73ec67089; law module 10bb95e62e9052a3). Generated, never edited by hand. One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 Every row is one thing the chain calculates: the question it answers, its equation, what it means in the field's terms, which pieces of IAM's Law it uses, what else goes in, whether it is derived or measured (and, if measured, why the law cannot give it), where it sits in the chain, and the evidence.
 
@@ -23,7 +23,7 @@ T. [Every input tested for each cell type](#tested)
 1. [IAM's Law: what each piece determines](#law)
 2. [Sample quality: the instrument's meters and calibrations](#sec-meters) (26 rows)
 3. [The atlas (Atlas_IAMCell_v3) and its tools](#sec-atlas) (26 rows)
-4. [The Deconvolver and its tools](#sec-deconvolver) (38 rows)
+4. [The Deconvolver and its tools](#sec-deconvolver) (39 rows)
 5. [Readings on IAM's Law: maintenance, de novo writing and entropy](#sec-law_readings) (31 rows)
 6. [The Information Sphere (Law Sphere)](#sec-sphere) (15 rows)
 7. [The Globe and the Locator: where along the genome](#sec-globe) (25 rows)
@@ -130,6 +130,7 @@ This is not stochastic information theory. There, a methylation pattern is a sta
 | 6 | Witness: the restore balance on the cell's own molecules (family 3) | a source confirmed by its physical signature (the thermal SZ spectral shape) | Why here: reads how the record is kept, not where its marks sit. Why invented: a signature only the source's physics produces tells it from noise. | IAM's derived law | [B37](#row-b37) |
 | 6 | The evidence-family rule: family 1 must hold, and family 2 or 3 must back the cell | catalog validation and reliability classes | Why here: same-marker tools agree even on false cells; only independent evidence confirms. Why invented: a catalog is useful only when each entry's reliability is known. | statistics (decision rule) | [B38](#row-b38) |
 | 6 | Every tool's finding for each candidate cell, side by side, grouped by family | the comparison of Commander, NILC, SEVEM and SMICA | Why here: shows the researcher which tools agree and whether the agreement is independent. Why invented: agreement across methods with different assumptions is the test of robustness. | statistics (comparison) | [B39](#row-b39) |
+| 6 | Arrays: the same order and family rule with the witnesses an array can give (masks, call, marker halves, birthmarks at probes, the Sphere on probes) | the same pipeline run on a different instrument (LFI beside HFI) | Why here: array results must rest on confirmed cells like sequencing results. Why invented: running one validated pipeline on each instrument makes their results comparable and states each instrument's limits. | statistics, on the atlas's measured levels | [B41](#row-b41) |
 | 7 | Each confirmed cell scored on IAM's Law, through the same masks, calibration and noise | photometry through one common mask and noise model | Why here: each confirmed cell is scored through the same masks, calibration and noise. Why invented: photometry through one common mask and noise model keeps fluxes comparable. | IAM's derived law sets the reference point, floor and ceiling; statistics sets only the error bars | [B16](#row-b16), [B17](#row-b17), [F03](#row-f03) |
 | 7 | The whole sample as a summary line | the full-sky power spectrum | Why here: one line for the whole sample, never the answer. Why invented: the power spectrum summarizes the whole sky. | IAM's derived law | [F07](#row-f07) |
 | 7 | Every flagged place side by side, named with its genes | multi-frequency cross-identification of sources by position | Why here: most readings are also locators; places flagged by several readings, named with their genes, are leads to where an unnamed writer is. Why invented: independent detections at one position, matched to a known catalog, identify what is there. | IAM's derived law (each flag) with statistics | [B40](#row-b40) |
@@ -143,7 +144,7 @@ This is not stochastic information theory. There, a methylation pattern is a sta
 |---|---|---|---|---|---|---|
 | [Sample quality: the instrument's meters and calibrations](#sec-meters) | 26 | 20 | 6 | 0 | 0 | 0 |
 | [The atlas (Atlas_IAMCell_v3) and its tools](#sec-atlas) | 26 | 26 | 0 | 0 | 0 | 0 |
-| [The Deconvolver and its tools](#sec-deconvolver) | 38 | 35 | 3 | 0 | 0 | 0 |
+| [The Deconvolver and its tools](#sec-deconvolver) | 39 | 36 | 3 | 0 | 0 | 0 |
 | [Readings on IAM's Law: maintenance, de novo writing and entropy](#sec-law_readings) | 31 | 27 | 4 | 0 | 0 | 0 |
 | [The Information Sphere (Law Sphere)](#sec-sphere) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [The Globe and the Locator: where along the genome](#sec-globe) | 25 | 22 | 3 | 0 | 0 | 0 |
@@ -368,7 +369,7 @@ Reference-based cell-type deconvolution, in the field's terms; component separat
 
 **What is new.** Existing deconvolvers (meth_atlas, UXM, CelFiE, CelFEER, cfNOMe, MetDecode, EpiDISH, methylCC, MethylResolver) separate a mixture against measured references and stop at the shares. This one uses a physically derived reference, and after identifying the cells it reads each one's maintenance and de novo writing on the law, which is what plasma-based detection of a single organ needs.
 
-**In this database (42 rows):** [K20](#row-k20), [B01](#row-b01), [B02](#row-b02), [B03](#row-b03), [B04](#row-b04), [B05](#row-b05), [B06](#row-b06), [B07](#row-b07), [B09](#row-b09), [B10](#row-b10), [B12](#row-b12), [B13](#row-b13), [B14](#row-b14), [B15](#row-b15), [B16](#row-b16), [B17](#row-b17), [B18](#row-b18), [B19](#row-b19), [B20](#row-b20), [B21](#row-b21), [B22](#row-b22), [B23](#row-b23), [B24](#row-b24), [B25](#row-b25), [B26](#row-b26), [B27](#row-b27), [B28](#row-b28), [B29](#row-b29), [B30](#row-b30), [B31](#row-b31), [B32](#row-b32), [B33](#row-b33), [B34](#row-b34), [B35](#row-b35), [B36](#row-b36), [B37](#row-b37), [B38](#row-b38), [B39](#row-b39), [B40](#row-b40), [R04](#row-r04), [T33](#row-t33), [J03](#row-j03).
+**In this database (43 rows):** [K20](#row-k20), [B01](#row-b01), [B02](#row-b02), [B03](#row-b03), [B04](#row-b04), [B05](#row-b05), [B06](#row-b06), [B07](#row-b07), [B09](#row-b09), [B10](#row-b10), [B12](#row-b12), [B13](#row-b13), [B14](#row-b14), [B15](#row-b15), [B16](#row-b16), [B17](#row-b17), [B18](#row-b18), [B19](#row-b19), [B20](#row-b20), [B21](#row-b21), [B22](#row-b22), [B23](#row-b23), [B24](#row-b24), [B25](#row-b25), [B26](#row-b26), [B27](#row-b27), [B28](#row-b28), [B29](#row-b29), [B30](#row-b30), [B31](#row-b31), [B32](#row-b32), [B33](#row-b33), [B34](#row-b34), [B35](#row-b35), [B36](#row-b36), [B37](#row-b37), [B38](#row-b38), [B39](#row-b39), [B40](#row-b40), [B41](#row-b41), [R04](#row-r04), [T33](#row-t33), [J03](#row-j03).
 
 **Methods and data credited.** Reference-based deconvolution: Moss J. et al. (2018) Nat. Commun. 9:5068 (meth_atlas); Loyfer N. et al. (2023) Nature 613:355 (UXM, fragment-level); Caggiano C. et al. (2021) Nat. Commun. 12:2717 (CelFiE, unknown components). Bounded least squares: Lawson & Hanson (1974). False discovery rate: Benjamini & Hochberg (1995). Methods from cosmic-microwave-background analysis: **constrained internal linear combination** (Remazeilles, Delabrouille & Cardoso 2011, MNRAS 410:2481), the matched filter that keeps one component and nulls named others; **needlet internal linear combination** (Delabrouille et al. 2009, A&A 493:835) for array composition; **stacking**; **blind component separation** for the reference-free column; **Markov chain Monte Carlo** for bounded small shares (Lewis & Bridle 2002); **null tests**. Fragmentomics, named as published: DELFI (Cristiano S. et al. 2019, Nature 570:385), windowed protection score (Snyder M.W. et al. 2016, Cell 164:57), Griffin (Doebley A.-L. et al. 2022, Nat. Commun. 13:7475), NucleoATAC (Schep A.N. et al. 2015, Genome Res. 25:1757).
 
@@ -553,7 +554,7 @@ Every candidate input tested as a source of each cell type's own maintenance lev
 <a id="toc"></a>
 ## Full table of contents
 
-Every row in this document, 185 in all, by section: its id, its name (a link to its entry), what it answers, its basis and its status. The table and the entries are generated from the same record, and the build refuses to write the document if a row is missing from either. Rows with all four explanations written (how it works, why it is built this way, how it was tested, how to change or replicate it): 181 of 185.
+Every row in this document, 186 in all, by section: its id, its name (a link to its entry), what it answers, its basis and its status. The table and the entries are generated from the same record, and the build refuses to write the document if a row is missing from either. Rows with all four explanations written (how it works, why it is built this way, how it was tested, how to change or replicate it): 182 of 186.
 
 
 **2. [Sample quality: the instrument's meters and calibrations](#sec-meters)** (26 rows)
@@ -618,7 +619,7 @@ Every row in this document, 185 in all, by section: its id, its name (a link to 
 | `AT27` | [Signal stacking with brilliance weights](#row-at27) | Adds the evidence for one cell type over all its markers, weighting each by its informativeness, so that a cell present at a small share in a cfDNA mixture... | DERIVED | IN THE CHAIN |
 | `AT28` | [Fragment channel: size, footprint, fuzziness](#row-at28) | Reads cfDNA fragmentomics beside methylation (the short-to-long ratio, the nucleosome footprint at open chromatin and the sharpness of nucleosome... | MEASURED | IN THE CHAIN |
 
-**4. [The Deconvolver and its tools](#sec-deconvolver)** (38 rows)
+**4. [The Deconvolver and its tools](#sec-deconvolver)** (39 rows)
 
 | Id | Name | What it answers | Basis | Status |
 |---|---|---|---|---|
@@ -660,6 +661,7 @@ Every row in this document, 185 in all, by section: its id, its name (a link to 
 | `B38` | [Evidence families: the confirmation rule for each candidate cell](#row-b38) | Turns many readings into one honest decision, counting agreement across independent families rather than within one. | STATISTICS (decision rule) | IN THE CHAIN |
 | `B39` | [Identification side by side: every tool's finding for each candidate cell](#row-b39) | Lets a researcher see, cell by cell, which tools agree and whether the agreement is independent. | STATISTICS (comparison) | IN THE CHAIN |
 | `B40` | [Every flagged place side by side, named with its genes](#row-b40) | Turns the readings' location information into one researcher-facing list of places and genes. | IAM'S DERIVED LAW (each flag) with statistics (calls) | IN THE CHAIN |
+| `B41` | [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](#row-b41) | Brings the array route to the same identification order and evidence-family confirmation as sequencing, so per-cell readings on arrays rest on confirmed cells. | STATISTICS (on the atlas's measured levels) | IN THE CHAIN |
 
 **5. [Readings on IAM's Law: maintenance, de novo writing and entropy](#sec-law_readings)** (31 rows)
 
@@ -2995,6 +2997,7 @@ Which cells are present and in what share; then each cell scored on IAM's Law in
 | [Evidence families: the confirmation rule for each candidate cell](#row-b38) | Is the cell's presence backed by evidence independent of the call, rather than by several methods reading the same markers? | STATISTICS (decision rule) | IN THE CHAIN |
 | [Identification side by side: every tool's finding for each candidate cell](#row-b39) | For each candidate cell, what did every identification tool find, and where do they agree? | STATISTICS (comparison) | IN THE CHAIN |
 | [Every flagged place side by side, named with its genes](#row-b40) | Where in the genome do the readings depart from the law, which readings flag each place, and which genes sit there? | IAM'S DERIVED LAW (each flag) with statistics (calls) | IN THE CHAIN |
+| [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](#row-b41) | On an array sample, which cells are present, confirmed by the evidence an array can give? | STATISTICS (on the atlas's measured levels) | IN THE CHAIN |
 
 <a id="row-b01"></a>
 ### Cell-type composition (deconvolution, cell-type proportions)
@@ -4523,6 +4526,52 @@ Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](#prior-deconvolution)
 
 **Beware.** Readings over whole sets (never-marked islands, the Globe's totals, loose and highly methylated domains per cell, fragment runs and blocks) are listed beside the table with their totals until their place-by-place maps join it. The unmethylated runs' z is counting only.
+
+<a id="row-b41"></a>
+### Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)
+
+`B41` · **STATISTICS (on the atlas's measured levels)** · IN THE CHAIN
+
+**Read against.** IAM-Atlas v2.1 (measured on purified cells): the array transfer curve that would place the law's levels on arrays is not solved
+
+**Question.** On an array sample, which cells are present, confirmed by the evidence an array can give?
+
+**Purpose.** Brings the array route to the same identification order and evidence-family confirmation as sequencing, so per-cell readings on arrays rest on confirmed cells.
+
+**Equation.** `the call (B31-B34) on IAM-Atlas v2.1 with probes on chrX, chrY and unplaced set aside and the unknown-cell column; witnesses: marker halves (B35) and birthmarks at probes (family 2), the Sphere's with-and-without angle on probes outside the call (B36, family 3); the family rule (B38); each probe 100 effective calls where a count is needed`  
+*Symbols:* probe: one array site with one level; effective calls: 100 per probe (SD 0.05 at one half)
+
+**What it does.** An array measures one level per probe, with no reads and no molecules. Identification follows the same order as on sequencing with what an array supports: masks, noise weights, the call with every confirmation tool, then the independent witnesses from other CpGs and from the Sphere. Molecule witnesses, the law fingerprint and the calibration line are not available on arrays, and the record says so.
+
+**IAM's Law used.** The Sphere's expected state from the atlas's levels in the sample's shares.
+
+**How it works.** Probes are set aside by chromosome through the atlas's key; the signed-off weighted fit runs on the rest with the unknown column; confirmation, posterior, lineages, second method, reliability, confidence map and halves follow; the stack reads identifiers at keyed probes; the Sphere test reads probes outside the call's markers.
+
+**Why it is built this way.** The same order and rule on both platforms make array and sequencing results comparable cell by cell.
+
+**How it was tested.** W_ARRAY_ID: on a planted array atlas the chrX probes are set aside, exactly the three planted cells are called with every share inside its interval (0.6002, 0.3005, 0.0993 against 0.6, 0.3, 0.1), each shows in both halves, all three are confirmed and a false cell is not.
+
+**How to change or replicate it.** ARRAY_PLANCK_ORDER in stage_v4.py; ARRAY_NEFF and MASKED_CHROMS in stage_array_identify.py.
+
+**What is new against the field.** Published array deconvolution reports shares from one fit; presence confirmed across independent evidence on arrays is new.
+
+**In cosmology.** *the same component-separation and validation pipeline applied to a different instrument (Planck's LFI beside HFI; WMAP beside Planck)*.
+
+**Why cosmologists invented it.** Different instruments see the same sky with different noise and systematics; cosmologists ran the same validated pipeline on each so their results could be compared and combined, and each instrument's limits were stated.
+
+**How IAMCell adapts it.** The instrument is the array platform: one level per probe, no reads; the pipeline keeps every stage the array supports and records the stages it cannot run.
+
+**In power-system terms.** *the same protection scheme on an older substation* (analogy). The same relay logic, with the meters that substation has.
+
+**Other inputs.** the array's levels; IAM-Atlas v2.1 (levels, spreads); the probe-to-CpG key; atlas v3 stable identifiers
+
+**Derivation.** No new law.
+
+**Credit.** This work; methods are credited within the relevant sections of this entry.
+
+**Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](#prior-deconvolution)
+
+**Beware.** No calibration line until the array transfer curve is solved; no molecule witnesses; 100 effective calls per probe is an operational choice for the witnesses' counting errors (the jackknife errors carry the real spread).
 
 <a id="sec-law_readings"></a>
 ## 5. Readings on IAM's Law: maintenance, de novo writing and entropy
