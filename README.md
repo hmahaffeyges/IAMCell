@@ -929,7 +929,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 </details>
 
-<details><summary>Deconvolution toolkit (43)</summary>
+<details><summary>Deconvolution toolkit (44)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
@@ -972,6 +972,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 | The Information Sphere's with-and-without test for each candidate cell | Evidence family 3 (different physics and geometry): a genome-wide test of presence on a different metric, from data the call never read. | IAM's Law expected state with and without the cell | in use |
 | The restore balance on a candidate cell's own molecules | Evidence family 3 (different physics): reads how the record is kept, not where its marks sit. | IAM's Law balance for the cell | in use |
 | Evidence families: the confirmation rule for each candidate cell | Turns many readings into one honest decision, counting agreement across independent families rather than within one. | none (a decision rule) | in use |
+| Is each called cell needed? Its share at its own unmethylated runs | - | - | in use |
 | Identification side by side: every tool's finding for each candidate cell | Lets a researcher see, cell by cell, which tools agree and whether the agreement is independent. | the Deconvolver's share | in use |
 | Every flagged place side by side, named with its genes | Turns the readings' location information into one researcher-facing list of places and genes. | IAM's Law expected point at each place | in use |
 | The nucleosome footprint as a witness of a called cell's presence | Evidence family 3 (different physics): confirms or refutes a called cell from how its chromatin protects DNA, with no methylation involved. | the dip the cell's share predicts | in use |

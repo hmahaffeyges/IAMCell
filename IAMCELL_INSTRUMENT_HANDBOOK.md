@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the project's single record (fingerprint 87e6a62b7837b350; law module 10bb95e62e9052a3). One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the project's single record (fingerprint a1f19a88848307ae; law module 10bb95e62e9052a3). One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 <a id="contents"></a>
 ## Contents
@@ -182,6 +182,7 @@
   - [The Information Sphere's with-and-without test for each candidate cell](#row-b36)
   - [The restore balance on a candidate cell's own molecules](#row-b37)
   - [Evidence families: the confirmation rule for each candidate cell](#row-b38)
+  - [Is each called cell needed? Its share at its own unmethylated runs](#row-b44)
   - [Identification side by side: every tool's finding for each candidate cell](#row-b39)
   - [Every flagged place side by side, named with its genes](#row-b40)
   - [The nucleosome footprint as a witness of a called cell's presence](#row-b42)
@@ -292,15 +293,18 @@
 **[6. Everything IAMCell reports](#part-6)**
 
 - [6.1 The gauge: how every reading on IAM's Law is placed](#gauge)
-- [6.2 The operating range: how the middle band is set](#band)
-- [6.3 Everything IAMCell reports](#results)
+- [6.2 How the reference point 1 is set, step by step](#refpoint)
+- [6.3 The operating range: how the middle band is set](#band)
+- [6.4 Everything IAMCell reports](#results)
   - **Identification: which cells are present**
   - [Birthmark stack on array probes](#res-array-identifier-stack)
+  - [Is each called cell needed? (arrays)](#res-array-needed)
   - [Sphere with-and-without witness (arrays)](#res-array-sphere)
     - [Sphere witness per cell (arrays)](#res-array-sphere-cells)
   - [Confirmation across evidence families](#res-candidate-witnesses)
     - [Each called cell's witnesses and verdict](#res-candidate-witnesses-cells)
     - [Laboratory split witness](#res-candidate-witnesses-laboratory-split)
+    - [Is each called cell needed? (sequencing)](#res-candidate-witnesses-needed)
     - [Cells not confirmed](#res-candidate-witnesses-not-confirmed)
     - [Reliability by injection](#res-candidate-witnesses-reliability-by-injection)
     - [Restore-balance witness](#res-candidate-witnesses-restore-balance)
@@ -323,6 +327,7 @@
     - [Each called cell's own stacked evidence (z)](#res-cell-shares-confirmation-z)
     - [Signed-off array solver's shares](#res-cell-shares-main-solver-beside)
     - [Reading name](#res-cell-shares-reading)
+    - [Refit without cells not needed](#res-cell-shares-refit)
     - [Unknown-cell share](#res-cell-shares-unknown-cell)
   - [Composition on arrays (the array Deconvolver)](#res-cell-shares-blood6)
     - [Fit with every atlas cell (arrays)](#res-cell-shares-blood6-all-cell-fit)
@@ -617,6 +622,7 @@
     - [U/X/M molecule fractions on the law](#res-fragment-channel-uxm)
     - [Fragment-length windows](#res-fragment-channel-windows)
   - **The run's own meters, intake and calibration**
+  - [Array's own fixed-probe line](#res-array-needed-line)
   - [CpGs this array can report](#res-array-visibility-n-cpgs)
   - [Probes placed on a CpG](#res-array-visibility-probes-keyed)
   - [Probes with a value](#res-array-visibility-probes-with-value)
@@ -811,16 +817,16 @@ Each row is one thing the chain calculates: the question it answers, its equatio
 <a id="numbers"></a>
 ### IAMCell by the numbers
 
-Counted from the chain's code and records each time this Handbook is built: 113 modules, 1,555 functions (1,114 public), 25,990 lines of code; 111 planted checks with known answers; 196 instruments and tools described here; 50 pieces of IAM's Law; 213 reference files; and 386 results reported per sample (70 identification, 186 readings on IAM's Law, 49 locations, and the fragment, meter and calibration results).
+Counted from the chain's code and records each time this Handbook is built. **The code:** 115 modules; 1,439 functions (1,008 public, the rest internal helpers of their module), plus 158 small helpers defined inside other functions; 22,420 lines of code, 4,218 lines of documentation inside the code and 884 comment lines (blank lines not counted). **The checks:** 112 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 197 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](#sec-accepts)); 213 reference files, each with the instruments that read it. **What comes out:** 396 reportable results in all: 305 on the sequencing route and 151 on the array route (some on both); by kind 74 identification, 191 readings on IAM's Law, 49 locations, 13 fragment readings and 69 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](#results) and has its place in every sample's report; the run also records 266 settings and run details beside them.
 
-| Part of the chain | Modules | Functions | Public | Lines of code |
-|---|---|---|---|---|
-| the instruments (stage modules) | 63 | 927 | 723 | 14,229 |
-| the one button and the report | 11 | 196 | 101 | 4,712 |
-| the planted checks | 14 | 265 | 178 | 4,430 |
-| the chain's tools | 8 | 32 | 15 | 393 |
-| other chain modules | 17 | 135 | 97 | 2,226 |
-| **Total** | **113** | **1,555** | **1,114** | **25,990** |
+| Part of the chain | Modules | Functions | Public | Inner helpers | Lines of code | Lines of documentation | Comment lines |
+|---|---|---|---|---|---|---|---|
+| the instruments (stage modules) | 63 | 874 | 675 | 58 | 11,559 | 2,757 | 479 |
+| the one button and the report | 13 | 199 | 102 | 32 | 4,864 | 389 | 214 |
+| the planted checks | 14 | 213 | 130 | 54 | 3,809 | 641 | 116 |
+| the chain's tools | 8 | 29 | 12 | 3 | 343 | 50 | 8 |
+| other chain modules | 17 | 124 | 89 | 11 | 1,845 | 381 | 67 |
+| **Total** | **115** | **1,439** | **1,008** | **158** | **22,420** | **4,218** | **884** |
 
 
 
@@ -4761,6 +4767,7 @@ Which cells are present and in what share. Two Deconvolvers share one order (mas
 | [The Information Sphere's with-and-without test for each candidate cell](#row-b36) | Does the whole genome, outside the call's own markers, sit closer to the law's expected state with this cell present than without it? | IAM'S DERIVED LAW (expected levels) with statistics (jackknife error) |
 | [The restore balance on a candidate cell's own molecules](#row-b37) | At the cell's own unique held runs, do the molecules read as this cell keep the law's maintained balance of restores to losses, and are they there? | IAM'S DERIVED LAW |
 | [Evidence families: the confirmation rule for each candidate cell](#row-b38) | Is the cell's presence backed by evidence independent of the call, rather than by several methods reading the same markers? | STATISTICS (decision rule) |
+| [Is each called cell needed? Its share at its own unmethylated runs](#row-b44) | Does a called cell actually carry its share where only it can leave a trace, or is it standing in for a tissue the atlas does not hold, or for a relative? | None |
 | [Identification side by side: every tool's finding for each candidate cell](#row-b39) | For each candidate cell, what did every identification tool find, and where do they agree? | STATISTICS (comparison) |
 | [Every flagged place side by side, named with its genes](#row-b40) | Where in the genome do the readings depart from the law, which readings flag each place, and which genes sit there? | IAM'S DERIVED LAW (each flag) with statistics (calls) |
 | [The nucleosome footprint as a witness of a called cell's presence](#row-b42) | Does the plasma's fragment coverage dip at a called cell's own open chromatin as deeply as its share predicts? | STATISTICS (on measured runs) |
@@ -4893,7 +4900,7 @@ Reference build: stage_deconv_tools.law_reference and law_reference_v3; LAW_REFE
 
 **Derivation.** No new law.
 
-**What it produces.** [Birthmark stack on array probes](#res-array-identifier-stack); [Sphere with-and-without witness (arrays)](#res-array-sphere); [Sphere witness per cell (arrays)](#res-array-sphere-cells); [Confirmation across evidence families](#res-candidate-witnesses); [Cell-type composition (the Deconvolver's shares)](#res-cell-shares); [Composition on arrays (the array Deconvolver)](#res-cell-shares-blood6); [Identification side by side](#res-identification-compare); [Identification side by side](#res-identification-compare-cells); [Every flagged place, side by side](#res-where-compare); [Places flagged by two or more readings](#res-where-compare-places-flagged-by-two-or-more); [Readings without places](#res-where-compare-unplaced).
+**What it produces.** [Birthmark stack on array probes](#res-array-identifier-stack); [Array's own fixed-probe line](#res-array-needed-line); [Sphere with-and-without witness (arrays)](#res-array-sphere); [Sphere witness per cell (arrays)](#res-array-sphere-cells); [Confirmation across evidence families](#res-candidate-witnesses); [Cell-type composition (the Deconvolver's shares)](#res-cell-shares); [Composition on arrays (the array Deconvolver)](#res-cell-shares-blood6); [Identification side by side](#res-identification-compare); [Identification side by side](#res-identification-compare-cells); [Every flagged place, side by side](#res-where-compare); [Places flagged by two or more readings](#res-where-compare-places-flagged-by-two-or-more); [Readings without places](#res-where-compare-unplaced).
 
 **Credit.** This work; methods are credited within the relevant sections of this entry.
 
@@ -6464,6 +6471,44 @@ Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](#prior-deconvolution)
 
 **Beware.** Where a family has no witness on the input (no molecules on arrays, no BAM for fragments) it cannot back a cell; the table shows which families were available.
+
+[Back to contents](#contents)
+
+<a id="row-b44"></a>
+### Is each called cell needed? Its share at its own unmethylated runs
+
+**Basis:** None
+
+**Question.** Does a called cell actually carry its share where only it can leave a trace, or is it standing in for a tissue the atlas does not hold, or for a relative?
+
+**Equation.** `z = (pi_own - s) / sqrt(se_s^2 + se_pi^2), se_pi = sqrt(phi pi_own (1 - pi_own) / n); needed when z >= -2`  
+*Symbols:* {'pi_own': "the cell's molecule share at its own unmethylated runs (runs every other atlas cell keeps methylated)", 's': 'its called share', 'se_s': "the share's SE, from its 95 % interval (width / 3.92)", 'n': 'molecules read there', 'phi': 'the copy overdispersion from the read halves'}
+
+**What it does.** At a run that every other atlas cell keeps methylated, unmethylated molecules can only come from that cell or from a tissue the atlas does not hold. A cell that is truly present carries its share there; a lookalike called because it partly resembles an unnamed tissue, or a relative called beside the true cell, carries far less. A cell more than 2 combined standard errors short is not confirmed, the call is refitted once without it (the unknown-cell column takes its share), and every reading that uses the shares is read again. On arrays the same test reads the cell's share at the probes where only it is unmethylated, on the array's own fixed-probe line, so the platform's offset is not read as a cell.
+
+**IAM's Law used.** none directly: it decides which cells are scored on the law
+
+**How it works.** stage_witnesses.needed per cell after the witnesses; stage_seq_atlas.drop_cells and one refit in the one button; arrays: stage_array_identify.array_needed and own_probe_line before the array readings.
+
+**Why it is built this way.** The family vote counted witnesses that reuse the call's markers or atlas; this test uses the one place in the genome where the answer cannot come from another named cell, and it is decisive.
+
+**How it was tested.** Planted check W_ID_NEEDED (two true cells pass, a lookalike at 0.03 fails at z = -3.1, fewer than 30 molecules is not assessable, the reference loses only the dropped column). On the full-atlas known answer it fails exactly the two absent cells (z -2.58, -2.62) and passes every planted cell.
+
+**What is new against the field.** A decisive per-cell test of necessity at the genome's cell-exclusive unmethylated runs, followed by a refit, before any cell is scored.
+
+**In cosmology.** *Planck's source-catalog reliability: a candidate is kept only if the flux it needs is found in an independent map at its own position*.
+
+**Why cosmologists invented it.** A component-separation fit can assign signal to a template that only resembles the true source; checking the needed flux where only that source can contribute removes such false sources.
+
+**How IAMCell adapts it.** The independent map is the cell's own unmethylated runs, read on molecules (sequencing) or probes (arrays).
+
+**In power-system terms.** *load verification at a dedicated meter* (same job). A load named in a model must show its current on its own feeder meter; a load that appears only in the model fit is removed and the fit rerun.
+
+**Other inputs.** each called cell's unmethylated-side reading at its own runs (each cell on the law), the call's shares and intervals; on arrays the probe levels and the atlas levels
+
+**What it produces.** [Is each called cell needed? (arrays)](#res-array-needed); [Array's own fixed-probe line](#res-array-needed-line); [Is each called cell needed? (sequencing)](#res-candidate-witnesses-needed); [Refit without cells not needed](#res-cell-shares-refit).
+
+**Beware.** A true cell at a share near its error can fall 2 SE short by chance (about 2.5 % per cell); a cell with fewer than 30 molecules at its own runs is not tested.
 
 [Back to contents](#contents)
 
@@ -10478,8 +10523,47 @@ Every reading on the law is a ratio: what the sample shows over what the law exp
 
 [Back to contents](#contents)
 
+<a id="refpoint"></a>
+## 6.2 How the reference point 1 is set, step by step
+
+No control sample sets the 1. **Where the 1 comes from.** A methylated CpG is a paid hold: each restore is pushed by one ATP coin, M = ΔG_ATP / k_BT = 20.94 thermal kicks at the cell's temperature, applied as the slow-write rule at x = 2M. The hold's restore-to-loss odds are g/f = 21.45, so the energy held per mark is E_hold = k_BT ln(g/f) = 3.066 k_BT and the error it allows is ε = 1 / (1 + g/f) = 0.04454: about one maintained methylated site in 22.5 lost at any moment, the share of each coin delivered as hold φ = E_hold / M = 0.1464. This is derived from M alone, nothing fitted to methylation data (long form 1e.6). Measured beside it, before the derivation existed: 3.08 k_BT and φ = 0.147 across 56 purified cell types (153 libraries). Read blind on a laboratory never read before (54 libraries of sorted blood, each type's bar written first by the GUM at k = 2), the type readings sit at a median 0.997 of it. On the atlas laboratory's own held-only molecules, read through the counter's exact expectation, the laboratory's term is 1 (0.992, 95 % 0.975 to 1.013). The same 1 then applies to every CpG of every cell type: the atlas gives each type's identity (which CpGs it holds, keeps unmethylated or keeps loose, measured on purified cells), and the law gives each CpG's reference level at that type's own layout (long form 1e.19).
+
+For every reading on IAM's Law the chain then computes what the law expects for this sample, at its own CpGs, from its own molecules, in its own cell shares, and divides what the sample shows by that expectation. A sample that writes exactly as the law gives reads 1 by construction. Five steps, run in this order by the one button:
+
+1. **Identify first.** The Deconvolver calls which cells are present and in what share, after the masks, the calibration line, the noise weighting and the confirmation of every called cell (each must be needed: its share at its own unmethylated runs). Only confirmed cells are scored; the sample's shares s_c enter every expectation below.
+2. **The law's level at every CpG.** For each cell type c, Atlas_IAMCell v3 carries the law's level at every one of its 28.2 million CpGs, derived from one ATP coin (M = ΔG_ATP / k_BT = 20.94) and the cell's own layout: a held CpG at 1 − ε(x, L), with ε(x, L) = 1 / (1 + exp(E_hold − Q_cell (1 − L) ln(x / l*))), E_hold = 3.066 kT, Q_cell = 0.3489, l* = 1/e, x the CpG's domain looseness and L the cell's loose share; an unmethylated CpG at the writer's selection error 1 / (1 + D). At l* the steady-state maintenance error is the law's 0.04454 per site. The sample's expected level is e_i = Σ_c s_c level_c,i.
+3. **Through the same counter.** The expectation is passed through exactly the rule that counts the sample (the counter's exact expectation, stage_law_sphere.expect_v3): for each of the sample's own qualifying molecules, at its own CpGs, length and neighbors, the law's expected number of isolated losses. The laboratory's term T enters here, on held calls only (q = T ε); for the atlas laboratory T = 1. Nothing is fitted.
+4. **The reading is counted over expected.** Maintenance error rate (hold against the law) = counted isolated losses / the law's expected isolated losses, on the same molecules. Each reading on the law is built the same way (table below). If the sample writes at the law's level, numerator and denominator are the same quantity and the reading is 1.
+5. **Its uncertainty from its own counts.** The standard error comes from the sample's own counts: for the maintenance error, se(ln ε) = 1 / √(N_opp ε), N_opp the sample's own held-error opportunities (a lower bound, since losses on one molecule are not independent), widened by the copy overdispersion read from its two random read halves. At an atlas library's full depth (55 million opportunities) it is 0.0006; at the intake floor (100,000 opportunities) 0.015.
+
+| Reading | What the sample gives | What the law gives (the 1) | The marks: floor · full surface |
+|---|---|---|---|
+| Maintenance error rate, whole sample (hold against the law) | isolated losses counted on held molecules | the same molecules' expected isolated losses, T ε(x, L) on held calls, in the sample's shares | FLOOR / (T ε) · 0.5 / (T ε) (6.68 to 12.42 with the sample's looseness) |
+| Each cell's maintenance error rate | that cell's steady-state maintenance error at runs held only by it, its molecules' origin share fitted | the law's ε at those runs | as above |
+| De novo writing (unmethylated side) | the sample's writer selection step D, from its own unmethylated line read at l* = 1/e | the law's D at this sample: ln D_law = LND_LAW(NB_BARE(κ, L), L, L_ref) | read on the odds scale through FLOOR and the coin flip |
+| Each cell's unmethylated side | its stray rate q at runs only it keeps unmethylated | the law's mean 1 / (1 + D_i) at those runs | as above |
+| Methylation entropy at identity CpGs | Σ H_i, each CpG's read entropy | Σ E_i, the exact binomial expected entropy at the law's level and the CpG's own calls | the same sum at the floor · at a coin flip at every identity CpG (3.03 for neutrophils; each cell type its own) |
+| Restore balance Q | (1 + lost/held) / 3 counted | Q_cell = (1 + 1/(g/f)) / 3 = 0.3489 | printed beside the law's value |
+| Angle to the law (the Sphere) | the Fisher–Rao angle between the sample's state and the law's expected state | 0 (on the law); the counting floor at this depth is printed beside | an angle, not a ratio |
+
+**The band around 1** is then set as an operating limit, at coverage k = 2 (the Guide to the Expression of Uncertainty in Measurement): half-width in ln = 2 √(u² + W²), u = SE / reading, the sample's own relative uncertainty from step 5, and W the person-to-person width, measured once by role on the atlas's purified libraries: 0.040 in ln on the methylated side (49 purity-cleaned libraries in 14 cell types, one number for every type) and 0.080 in ln of D on the unmethylated side (purified libraries at purity 0.85 or more). W is the only measured input of the band; the 1 itself is derived. W is how far one person's library of a cell type sits from its type's middle (per type 0.013 to 0.079, one number for every type at this depth of data). It was checked against every other cause and each was closed: it is not counting noise, not the library's own meter (conversion, held and unmethylated calls), not the type's loose share, coupling or steady-state maintenance error, not age or sex, and not a shared ATP coin per person. It is measured once, as an engineer measures a fleet's normal operating variation around its design point: a property of the people the scale is used on, not a gap in the law (long form 1e.15).
+
+**The person's sixth.** One sixth of the person-to-person variance (PERSON_SHARE = 1/6) is the person's own offset, the same in all of their cell types; it is derived from the dyad's three states (no tag, one tag, two tags: variance 1/6), fixed before any data were read, and it met its bars on the deep atlas (31 persons, 93 libraries): methylated side +0.178 (+0.044 to +0.338), unmethylated side +0.184 (+0.025 to +0.354), both consistent with 1/6; on a second laboratory (12 persons) its methylated side is consistent too. Its uses:
+
+- one sample against the law: the full W (across people, all of it applies);
+- one cell against K of the person's own other cells, or a later sample against an earlier one (K = 1): the sixth is shared and cancels, 2 √(u² + (5/6) W² (1 + 1/K)). For two samples (K = 1) this band is wider than against the law, because both samples carry their own five sixths; it is narrower only when one cell is compared with six or more of the person's own cells;
+- all cells of one sample moving together: 2 √(u² + W²/6 + (5/6) W² / K); beyond it the cause is the laboratory, the handling or the whole person rather than one organ.
+
+A reading outside its band is an exceedance: re-checked and monitored, never a diagnosis. Right of 1 is more writing (toward the full surface); left is less (toward the floor).
+
+
+**Terms** (long form 1h.112, 1h.114): the 1 is the reference point; the floor 1/(1 + e^M) is the lower fixed point and the full surface (a coin flip at every identity CpG) the upper fixed point; the law's expected value at a CpG is its reference level; around 1, the normal operating range with its operating limits; a reading beyond a limit is an exceedance. The derivation in full: long form 1e.6 (the reference point), 1e.15 (the operating range), 1e.16 (the person's sixth), 1e.19 (the law at every CpG).
+
+
+[Back to contents](#contents)
+
 <a id="band"></a>
-## 6.2 The operating range: how the middle band is set
+## 6.3 The operating range: how the middle band is set
 
 The band around 1 is the normal operating range, set by calculation as an engineer sets an operating limit. It has two parts, combined at coverage k = 2 as the Guide to the Expression of Uncertainty in Measurement combines uncertainties ([OPERATING_HALFWIDTH](#law-operating-halfwidth)):
 
@@ -10488,9 +10572,9 @@ The band around 1 is the normal operating range, set by calculation as an engine
 
 Half-width = 2 sqrt(SE^2 + W^2) in ln. For a well-read sample (SE 0.011) on the maintenance side it is 0.083, about +/- 9 % around 1. A reading beyond it is an exceedance: re-checked and monitored, never a diagnosis.
 
-**The person's sixth.** One sixth of the person-to-person variation is a person's own offset, carried across all of their cell types ([PERSON_SHARE](#law-person-share)). It comes from the double helix: a CpG's record has three states (no tag, one tag, two tags), and a quantity spread evenly over them has variance 1/6. A single reading against 1 uses the full width, because across people all of it applies. When a person is compared with themself, the sixth cancels and the band narrows:
+**The person's sixth.** One sixth of the person-to-person variation is a person's own offset, carried across all of their cell types ([PERSON_SHARE](#law-person-share)). It comes from the double helix: a CpG's record has three states (no tag, one tag, two tags), and a quantity spread evenly over them has variance 1/6. A single reading against 1 uses the full width, because across people all of it applies. When a person is compared with themself, the sixth is shared and cancels; the band is then:
 
-- one cell against the person's own other cells, or a later sample against an earlier one: 2 sqrt(SE^2 + (5/6) W^2 (1 + 1/K)) ([WITHIN_PERSON_HALFWIDTH](#law-within-person-halfwidth));
+- one cell against K of the person's own other cells, or a later sample against an earlier one (K = 1): 2 sqrt(SE^2 + (5/6) W^2 (1 + 1/K)) ([WITHIN_PERSON_HALFWIDTH](#law-within-person-halfwidth)). For two samples (K = 1) it is wider than the band against the law, since both samples carry their own five sixths; it is narrower only when one cell is compared with six or more of the person's own cells;
 - all cells of one sample moving together: 2 sqrt(SE^2 + W^2/6 + (5/6) W^2 / K); beyond it the cause is the laboratory, the handling or the whole person rather than one organ ([SHARED_OFFSET_HALFWIDTH](#law-shared-offset-halfwidth)).
 
 **Readings not on the law** (the run's own meters, shares, places) are reported with their own uncertainty and limits; each entry below says which kind it is.
@@ -10499,9 +10583,9 @@ Half-width = 2 sqrt(SE^2 + W^2) in ln. For a well-read sample (SE 0.011) on the 
 [Back to contents](#contents)
 
 <a id="results"></a>
-## 6.3 Everything IAMCell reports
+## 6.4 Everything IAMCell reports
 
-Every result the chain writes for a sample: 386 results, each with its key in the run's bundle, the routes that produce it, and the instrument that computes it. Readings on IAM's Law are placed on the gauge (above); the others are reported with their own uncertainty and limits. Values each result records about how it was computed are listed under it. Every result is drawn from the chain's own output on sequencing and array runs and from its code for the BAM-only fragment readings; a check refuses the Handbook when a result the chain writes is missing here.
+Every result the chain writes for a sample: 390 results, each with its key in the run's bundle, the routes that produce it, and the instrument that computes it. Readings on IAM's Law are placed on the gauge (above); the others are reported with their own uncertainty and limits. Values each result records about how it was computed are listed under it. Every result is drawn from the chain's own output on sequencing and array runs and from its code for the BAM-only fragment readings; a check refuses the Handbook when a result the chain writes is missing here.
 
 
 <a id="res-kind-identification"></a>
@@ -10536,6 +10620,16 @@ Every result the chain writes for a sample: 386 results, each with its key in th
 Each called cell's identifier sites from Atlas_IAMCell v3 that an array probe carries, stacked into one signal per cell; an evidence-family-2 witness on arrays.
 
 **Computed by.** [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](#row-b41).
+
+
+<a id="res-array-needed"></a>
+#### Is each called cell needed? (arrays)
+
+`array_needed` · arrays
+
+Each called cell's share at the probes where only it is unmethylated, on the array's own fixed-probe line (B44, B41).
+
+**Computed by.** [Is each called cell needed? Its share at its own unmethylated runs](#row-b44).
 
 
 <a id="res-array-sphere"></a>
@@ -10592,6 +10686,16 @@ Every witness by evidence family and the family rule's verdict, with the reason 
 Whether the cell holds up when the atlas's laboratories are split.
 
 **Computed by.** [Candidate witnesses (independent evidence for each called cell before its scores are reported)](#row-b34); [The Information Sphere's with-and-without test for each candidate cell](#row-b36); [The restore balance on a candidate cell's own molecules](#row-b37).
+
+
+<a id="res-candidate-witnesses-needed"></a>
+##### Is each called cell needed? (sequencing)
+
+`candidate_witnesses.needed` · sequencing
+
+Each called cell's share at its own unmethylated runs against its called share, z and the verdict (B44).
+
+**Computed by.** [Is each called cell needed? Its share at its own unmethylated runs](#row-b44).
 
 
 <a id="res-candidate-witnesses-not-confirmed"></a>
@@ -10854,6 +10958,16 @@ The reading's name in the bundle.
 **Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](#row-b01).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
+
+
+<a id="res-cell-shares-refit"></a>
+##### Refit without cells not needed
+
+`cell_shares.refit` · sequencing and arrays
+
+The cells dropped, the rule and the first call; the shares after the refit (B44).
+
+**Computed by.** [Is each called cell needed? Its share at its own unmethylated runs](#row-b44).
 
 
 <a id="res-cell-shares-unknown-cell"></a>
@@ -14404,6 +14518,16 @@ The CpGs one 167 bp cell-free fragment can carry together.
 ### The run's own meters, intake and calibration
 
 
+<a id="res-array-needed-line"></a>
+#### Array's own fixed-probe line
+
+`array_needed.line` · arrays
+
+The array's level scale on its own fixed probes (offset a and gain g), so the platform's offset is not read as a cell.
+
+**Computed by.** [Is each called cell needed? Its share at its own unmethylated runs](#row-b44); [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](#row-b41).
+
+
 <a id="res-array-visibility-n-cpgs"></a>
 #### CpGs this array can report
 
@@ -15517,7 +15641,7 @@ Reference-based cell-type deconvolution, in the field's terms; component separat
 
 **What is new.** Existing deconvolvers (meth_atlas, UXM, CelFiE, CelFEER, cfNOMe, MetDecode, EpiDISH, methylCC, MethylResolver) separate a mixture against measured references and stop at the shares. This one uses a physically derived reference, and after identifying the cells it reads each one's maintenance and de novo writing on the law, which is what plasma-based detection of a single organ needs.
 
-**In this database (45 rows):** [K20](#row-k20), [B01](#row-b01), [R04](#row-r04), [B41](#row-b41), [T33](#row-t33), [B02](#row-b02), [B03](#row-b03), [B04](#row-b04), [B05](#row-b05), [B06](#row-b06), [B07](#row-b07), [B09](#row-b09), [B10](#row-b10), [B12](#row-b12), [B13](#row-b13), [B14](#row-b14), [B15](#row-b15), [B16](#row-b16), [B17](#row-b17), [B18](#row-b18), [B19](#row-b19), [B20](#row-b20), [B21](#row-b21), [B22](#row-b22), [B23](#row-b23), [B24](#row-b24), [B25](#row-b25), [B26](#row-b26), [B27](#row-b27), [B28](#row-b28), [B29](#row-b29), [B30](#row-b30), [B31](#row-b31), [B32](#row-b32), [B33](#row-b33), [B34](#row-b34), [B35](#row-b35), [B36](#row-b36), [B37](#row-b37), [B38](#row-b38), [B39](#row-b39), [B40](#row-b40), [B42](#row-b42), [B43](#row-b43), [J03](#row-j03).
+**In this database (46 rows):** [K20](#row-k20), [B01](#row-b01), [R04](#row-r04), [B41](#row-b41), [T33](#row-t33), [B02](#row-b02), [B03](#row-b03), [B04](#row-b04), [B05](#row-b05), [B06](#row-b06), [B07](#row-b07), [B09](#row-b09), [B10](#row-b10), [B12](#row-b12), [B13](#row-b13), [B14](#row-b14), [B15](#row-b15), [B16](#row-b16), [B17](#row-b17), [B18](#row-b18), [B19](#row-b19), [B20](#row-b20), [B21](#row-b21), [B22](#row-b22), [B23](#row-b23), [B24](#row-b24), [B25](#row-b25), [B26](#row-b26), [B27](#row-b27), [B28](#row-b28), [B29](#row-b29), [B30](#row-b30), [B31](#row-b31), [B32](#row-b32), [B33](#row-b33), [B34](#row-b34), [B35](#row-b35), [B36](#row-b36), [B37](#row-b37), [B38](#row-b38), [B44](#row-b44), [B39](#row-b39), [B40](#row-b40), [B42](#row-b42), [B43](#row-b43), [J03](#row-j03).
 
 **Methods and data credited.** Reference-based deconvolution: Moss J. et al. (2018) Nat. Commun. 9:5068 (meth_atlas); Loyfer N. et al. (2023) Nature 613:355 (UXM, fragment-level); Caggiano C. et al. (2021) Nat. Commun. 12:2717 (CelFiE, unknown components). Bounded least squares: Lawson & Hanson (1974). False discovery rate: Benjamini & Hochberg (1995). Methods from cosmic-microwave-background analysis: **constrained internal linear combination** (Remazeilles, Delabrouille & Cardoso 2011, MNRAS 410:2481), the matched filter that keeps one component and nulls named others; **needlet internal linear combination** (Delabrouille et al. 2009, A&A 493:835) for array composition; **stacking**; **blind component separation** for the reference-free column; **Markov chain Monte Carlo** for bounded small shares (Lewis & Bridle 2002); **null tests**. Fragmentomics, named as published: DELFI (Cristiano S. et al. 2019, Nature 570:385), windowed protection score (Snyder M.W. et al. 2016, Cell 164:57), Griffin (Doebley A.-L. et al. 2022, Nat. Commun. 13:7475), NucleoATAC (Schep A.N. et al. 2015, Genome Res. 25:1757).
 
