@@ -61,7 +61,7 @@ Current methods compare: a sample is read against control samples chosen for the
 
 - Calibrated uncertainty of each share — in use
 
-**Deconvolution toolkit** (39)
+**Deconvolution toolkit** (41)
 
 - Cell-type composition (deconvolution, cell-type proportions) — in use
 - Cell-type detection call with false-discovery control (Benjamini-Hochberg q) — in use
@@ -102,6 +102,8 @@ Current methods compare: a sample is read against control samples chosen for the
 - Identification side by side: every tool's finding for each candidate cell — in use
 - Every flagged place side by side, named with its genes — in use
 - Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2) — in use
+- The nucleosome footprint as a witness of a called cell's presence — in use
+- Fragment places: footprint blocks and size bins, named with their genes — in use
 
 **Methylation arrays** (3)
 
@@ -280,7 +282,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 
 </details>
 
-<details><summary>Deconvolution toolkit (39)</summary>
+<details><summary>Deconvolution toolkit (41)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
@@ -323,6 +325,8 @@ Methods that do not come from cosmology: where each comes from, what it does her
 | Identification side by side: every tool's finding for each candidate cell | Lets a researcher see, cell by cell, which tools agree and whether the agreement is independent. | the Deconvolver's share | in use |
 | Every flagged place side by side, named with its genes | Turns the readings' location information into one researcher-facing list of places and genes. | IAM's Law expected point at each place | in use |
 | Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2) | Brings the array route to the same identification order and evidence-family confirmation as sequencing, so per-cell readings on arrays rest on confirmed cells. | IAM-Atlas v2.1 (measured on purified cells) | in use |
+| The nucleosome footprint as a witness of a called cell's presence | Evidence family 3 (different physics): confirms or refutes a called cell from how its chromatin protects DNA, with no methylation involved. | the dip the cell's share predicts | in use |
+| Fragment places: footprint blocks and size bins, named with their genes | Gives the fragment channel the same place-by-place, gene-named output as the other readings. | each block's flanks; the genome's other bins | in use |
 
 </details>
 

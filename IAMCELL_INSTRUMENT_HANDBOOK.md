@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the chain's instrument record (record fingerprint b63dacf73ec67089; law module 10bb95e62e9052a3). Generated, never edited by hand. One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the chain's instrument record (record fingerprint dc605c68abcc4b31; law module 10bb95e62e9052a3). Generated, never edited by hand. One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 Every row is one thing the chain calculates: the question it answers, its equation, what it means in the field's terms, which pieces of IAM's Law it uses, what else goes in, whether it is derived or measured (and, if measured, why the law cannot give it), where it sits in the chain, and the evidence.
 
@@ -23,7 +23,7 @@ T. [Every input tested for each cell type](#tested)
 1. [IAM's Law: what each piece determines](#law)
 2. [Sample quality: the instrument's meters and calibrations](#sec-meters) (26 rows)
 3. [The atlas (Atlas_IAMCell_v3) and its tools](#sec-atlas) (26 rows)
-4. [The Deconvolver and its tools](#sec-deconvolver) (39 rows)
+4. [The Deconvolver and its tools](#sec-deconvolver) (41 rows)
 5. [Readings on IAM's Law: maintenance, de novo writing and entropy](#sec-law_readings) (31 rows)
 6. [The Information Sphere (Law Sphere)](#sec-sphere) (15 rows)
 7. [The Globe and the Locator: where along the genome](#sec-globe) (25 rows)
@@ -131,9 +131,11 @@ This is not stochastic information theory. There, a methylation pattern is a sta
 | 6 | The evidence-family rule: family 1 must hold, and family 2 or 3 must back the cell | catalog validation and reliability classes | Why here: same-marker tools agree even on false cells; only independent evidence confirms. Why invented: a catalog is useful only when each entry's reliability is known. | statistics (decision rule) | [B38](#row-b38) |
 | 6 | Every tool's finding for each candidate cell, side by side, grouped by family | the comparison of Commander, NILC, SEVEM and SMICA | Why here: shows the researcher which tools agree and whether the agreement is independent. Why invented: agreement across methods with different assumptions is the test of robustness. | statistics (comparison) | [B39](#row-b39) |
 | 6 | Arrays: the same order and family rule with the witnesses an array can give (masks, call, marker halves, birthmarks at probes, the Sphere on probes) | the same pipeline run on a different instrument (LFI beside HFI) | Why here: array results must rest on confirmed cells like sequencing results. Why invented: running one validated pipeline on each instrument makes their results comparable and states each instrument's limits. | statistics, on the atlas's measured levels | [B41](#row-b41) |
+| 6 | Witness: the nucleosome footprint at the cell's own unmethylated runs (family 3; BAM inputs) | calibration on the brightest source and confirmation at an independent band | Why here: confirms or refutes each called cell from nuclease protection, with no methylation involved. Why invented: a detection confirmed in a band with different physics cannot share the first band's noise or systematics. | statistics, on measured runs | [B42](#row-b42) |
 | 7 | Each confirmed cell scored on IAM's Law, through the same masks, calibration and noise | photometry through one common mask and noise model | Why here: each confirmed cell is scored through the same masks, calibration and noise. Why invented: photometry through one common mask and noise model keeps fluxes comparable. | IAM's derived law sets the reference point, floor and ceiling; statistics sets only the error bars | [B16](#row-b16), [B17](#row-b17), [F03](#row-f03) |
 | 7 | The whole sample as a summary line | the full-sky power spectrum | Why here: one line for the whole sample, never the answer. Why invented: the power spectrum summarizes the whole sky. | IAM's derived law | [F07](#row-f07) |
 | 7 | Every flagged place side by side, named with its genes | multi-frequency cross-identification of sources by position | Why here: most readings are also locators; places flagged by several readings, named with their genes, are leads to where an unnamed writer is. Why invented: independent detections at one position, matched to a known catalog, identify what is there. | IAM's derived law (each flag) with statistics | [B40](#row-b40) |
+| 7 | Fragment places: footprint blocks and size bins in the table of flagged places | independent observables mapped and cross-matched by position | Why here: the fragment channel gets the same gene-named places as the other readings. Why invented: places flagged by independent physics are the strongest leads. | statistics, on measured runs | [B43](#row-b43) |
 
 "IAM's derived law" means the value comes from physics (one ATP's free energy at the cell's temperature), not from samples. "Measured" means read once on the atlas's purified cells. "Statistics" means noise, uncertainty and decision rules around those values.
 
@@ -144,7 +146,7 @@ This is not stochastic information theory. There, a methylation pattern is a sta
 |---|---|---|---|---|---|---|
 | [Sample quality: the instrument's meters and calibrations](#sec-meters) | 26 | 20 | 6 | 0 | 0 | 0 |
 | [The atlas (Atlas_IAMCell_v3) and its tools](#sec-atlas) | 26 | 26 | 0 | 0 | 0 | 0 |
-| [The Deconvolver and its tools](#sec-deconvolver) | 39 | 36 | 3 | 0 | 0 | 0 |
+| [The Deconvolver and its tools](#sec-deconvolver) | 41 | 38 | 3 | 0 | 0 | 0 |
 | [Readings on IAM's Law: maintenance, de novo writing and entropy](#sec-law_readings) | 31 | 27 | 4 | 0 | 0 | 0 |
 | [The Information Sphere (Law Sphere)](#sec-sphere) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [The Globe and the Locator: where along the genome](#sec-globe) | 25 | 22 | 3 | 0 | 0 | 0 |
@@ -369,7 +371,7 @@ Reference-based cell-type deconvolution, in the field's terms; component separat
 
 **What is new.** Existing deconvolvers (meth_atlas, UXM, CelFiE, CelFEER, cfNOMe, MetDecode, EpiDISH, methylCC, MethylResolver) separate a mixture against measured references and stop at the shares. This one uses a physically derived reference, and after identifying the cells it reads each one's maintenance and de novo writing on the law, which is what plasma-based detection of a single organ needs.
 
-**In this database (43 rows):** [K20](#row-k20), [B01](#row-b01), [B02](#row-b02), [B03](#row-b03), [B04](#row-b04), [B05](#row-b05), [B06](#row-b06), [B07](#row-b07), [B09](#row-b09), [B10](#row-b10), [B12](#row-b12), [B13](#row-b13), [B14](#row-b14), [B15](#row-b15), [B16](#row-b16), [B17](#row-b17), [B18](#row-b18), [B19](#row-b19), [B20](#row-b20), [B21](#row-b21), [B22](#row-b22), [B23](#row-b23), [B24](#row-b24), [B25](#row-b25), [B26](#row-b26), [B27](#row-b27), [B28](#row-b28), [B29](#row-b29), [B30](#row-b30), [B31](#row-b31), [B32](#row-b32), [B33](#row-b33), [B34](#row-b34), [B35](#row-b35), [B36](#row-b36), [B37](#row-b37), [B38](#row-b38), [B39](#row-b39), [B40](#row-b40), [B41](#row-b41), [R04](#row-r04), [T33](#row-t33), [J03](#row-j03).
+**In this database (45 rows):** [K20](#row-k20), [B01](#row-b01), [B02](#row-b02), [B03](#row-b03), [B04](#row-b04), [B05](#row-b05), [B06](#row-b06), [B07](#row-b07), [B09](#row-b09), [B10](#row-b10), [B12](#row-b12), [B13](#row-b13), [B14](#row-b14), [B15](#row-b15), [B16](#row-b16), [B17](#row-b17), [B18](#row-b18), [B19](#row-b19), [B20](#row-b20), [B21](#row-b21), [B22](#row-b22), [B23](#row-b23), [B24](#row-b24), [B25](#row-b25), [B26](#row-b26), [B27](#row-b27), [B28](#row-b28), [B29](#row-b29), [B30](#row-b30), [B31](#row-b31), [B32](#row-b32), [B33](#row-b33), [B34](#row-b34), [B35](#row-b35), [B36](#row-b36), [B37](#row-b37), [B38](#row-b38), [B39](#row-b39), [B40](#row-b40), [B41](#row-b41), [B42](#row-b42), [B43](#row-b43), [R04](#row-r04), [T33](#row-t33), [J03](#row-j03).
 
 **Methods and data credited.** Reference-based deconvolution: Moss J. et al. (2018) Nat. Commun. 9:5068 (meth_atlas); Loyfer N. et al. (2023) Nature 613:355 (UXM, fragment-level); Caggiano C. et al. (2021) Nat. Commun. 12:2717 (CelFiE, unknown components). Bounded least squares: Lawson & Hanson (1974). False discovery rate: Benjamini & Hochberg (1995). Methods from cosmic-microwave-background analysis: **constrained internal linear combination** (Remazeilles, Delabrouille & Cardoso 2011, MNRAS 410:2481), the matched filter that keeps one component and nulls named others; **needlet internal linear combination** (Delabrouille et al. 2009, A&A 493:835) for array composition; **stacking**; **blind component separation** for the reference-free column; **Markov chain Monte Carlo** for bounded small shares (Lewis & Bridle 2002); **null tests**. Fragmentomics, named as published: DELFI (Cristiano S. et al. 2019, Nature 570:385), windowed protection score (Snyder M.W. et al. 2016, Cell 164:57), Griffin (Doebley A.-L. et al. 2022, Nat. Commun. 13:7475), NucleoATAC (Schep A.N. et al. 2015, Genome Res. 25:1757).
 
@@ -554,7 +556,7 @@ Every candidate input tested as a source of each cell type's own maintenance lev
 <a id="toc"></a>
 ## Full table of contents
 
-Every row in this document, 186 in all, by section: its id, its name (a link to its entry), what it answers, its basis and its status. The table and the entries are generated from the same record, and the build refuses to write the document if a row is missing from either. Rows with all four explanations written (how it works, why it is built this way, how it was tested, how to change or replicate it): 182 of 186.
+Every row in this document, 188 in all, by section: its id, its name (a link to its entry), what it answers, its basis and its status. The table and the entries are generated from the same record, and the build refuses to write the document if a row is missing from either. Rows with all four explanations written (how it works, why it is built this way, how it was tested, how to change or replicate it): 184 of 188.
 
 
 **2. [Sample quality: the instrument's meters and calibrations](#sec-meters)** (26 rows)
@@ -619,7 +621,7 @@ Every row in this document, 186 in all, by section: its id, its name (a link to 
 | `AT27` | [Signal stacking with brilliance weights](#row-at27) | Adds the evidence for one cell type over all its markers, weighting each by its informativeness, so that a cell present at a small share in a cfDNA mixture... | DERIVED | IN THE CHAIN |
 | `AT28` | [Fragment channel: size, footprint, fuzziness](#row-at28) | Reads cfDNA fragmentomics beside methylation (the short-to-long ratio, the nucleosome footprint at open chromatin and the sharpness of nucleosome... | MEASURED | IN THE CHAIN |
 
-**4. [The Deconvolver and its tools](#sec-deconvolver)** (39 rows)
+**4. [The Deconvolver and its tools](#sec-deconvolver)** (41 rows)
 
 | Id | Name | What it answers | Basis | Status |
 |---|---|---|---|---|
@@ -662,6 +664,8 @@ Every row in this document, 186 in all, by section: its id, its name (a link to 
 | `B39` | [Identification side by side: every tool's finding for each candidate cell](#row-b39) | Lets a researcher see, cell by cell, which tools agree and whether the agreement is independent. | STATISTICS (comparison) | IN THE CHAIN |
 | `B40` | [Every flagged place side by side, named with its genes](#row-b40) | Turns the readings' location information into one researcher-facing list of places and genes. | IAM'S DERIVED LAW (each flag) with statistics (calls) | IN THE CHAIN |
 | `B41` | [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](#row-b41) | Brings the array route to the same identification order and evidence-family confirmation as sequencing, so per-cell readings on arrays rest on confirmed cells. | STATISTICS (on the atlas's measured levels) | IN THE CHAIN |
+| `B42` | [The nucleosome footprint as a witness of a called cell's presence](#row-b42) | Evidence family 3 (different physics): confirms or refutes a called cell from how its chromatin protects DNA, with no methylation involved. | STATISTICS (on measured runs) | IN THE CHAIN |
+| `B43` | [Fragment places: footprint blocks and size bins, named with their genes](#row-b43) | Gives the fragment channel the same place-by-place, gene-named output as the other readings. | STATISTICS (on measured runs and bins) | IN THE CHAIN |
 
 **5. [Readings on IAM's Law: maintenance, de novo writing and entropy](#sec-law_readings)** (31 rows)
 
@@ -2998,6 +3002,8 @@ Which cells are present and in what share; then each cell scored on IAM's Law in
 | [Identification side by side: every tool's finding for each candidate cell](#row-b39) | For each candidate cell, what did every identification tool find, and where do they agree? | STATISTICS (comparison) | IN THE CHAIN |
 | [Every flagged place side by side, named with its genes](#row-b40) | Where in the genome do the readings depart from the law, which readings flag each place, and which genes sit there? | IAM'S DERIVED LAW (each flag) with statistics (calls) | IN THE CHAIN |
 | [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](#row-b41) | On an array sample, which cells are present, confirmed by the evidence an array can give? | STATISTICS (on the atlas's measured levels) | IN THE CHAIN |
+| [The nucleosome footprint as a witness of a called cell's presence](#row-b42) | Does the plasma's fragment coverage dip at a called cell's own open chromatin as deeply as its share predicts? | STATISTICS (on measured runs) | IN THE CHAIN |
+| [Fragment places: footprint blocks and size bins, named with their genes](#row-b43) | Where along the genome do the plasma's fragments show open chromatin of a particular cell, or a shift toward shorter or longer fragments? | STATISTICS (on measured runs and bins) | IN THE CHAIN |
 
 <a id="row-b01"></a>
 ### Cell-type composition (deconvolution, cell-type proportions)
@@ -4572,6 +4578,98 @@ Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](#prior-deconvolution)
 
 **Beware.** No calibration line until the array transfer curve is solved; no molecule witnesses; 100 effective calls per probe is an operational choice for the witnesses' counting errors (the jackknife errors carry the real spread).
+
+<a id="row-b42"></a>
+### The nucleosome footprint as a witness of a called cell's presence
+
+`B42` · **STATISTICS (on measured runs)** · IN THE CHAIN
+
+**Read against.** the dip the cell's share predicts: a present cell's dip scales with its share
+
+**Question.** Does the plasma's fragment coverage dip at a called cell's own open chromatin as deeply as its share predicts?
+
+**Purpose.** Evidence family 3 (different physics): confirms or refutes a called cell from how its chromatin protects DNA, with no methylation involved.
+
+**Equation.** `dip_k = 1 - center density / flank density at cell k's unique unmethylated runs; full = dip_ref / share_ref (the brightest confirmed cell); supports when dip_k >= 2 SE and dip_k >= share_k x full - 2 SE; against when dip_k < share_k x full - 2 SE`  
+*Symbols:* dip_k: the coverage dip (fragment_channel.F2.cells[k].footprint) with its counting SE; share_k: the Deconvolver's share; full: the dip of a pure cell, calibrated in the sample
+
+**What it does.** Where a cell type keeps its chromatin open, nucleosomes are absent and the DNA there is cut, so fewer plasma fragments cover it. Each cell's unique unmethylated runs are open in that cell alone. A cell really present at share f leaves a dip about f times the dip a pure cell leaves; a cell called by mistake leaves none. The full dip is read in the same sample on its brightest confirmed cell, so the witness needs no outside calibration.
+
+**IAM's Law used.** None (nuclease protection, independent of the methylation call); the runs come from the atlas's unmethylated runs.
+
+**How it works.** The fragment channel counts fragment midpoints in a 121 bp center and in flanks at every unique run of every cell; the witness reads each called cell's pooled dip, calibrates the full dip on the largest confirmed cell and compares.
+
+**Why it is built this way.** Calibrating on the sample's own brightest cell removes the library's protection depth and size selection from the comparison.
+
+**How it was tested.** W_FRAG_PLACES leg (c): at about 30x, A (0.7) calibrates, B (0.3) supports at 27 SE, and a false cell C called at 0.2 reads 16.6 SE below its prediction and is no longer confirmed.
+
+**How to change or replicate it.** FOOTPRINT_Z in stage_witnesses.py; CENTRE_BP and FLANK_BP in stage_fragments.py.
+
+**What is new against the field.** Published fragmentomics estimates tissue shares from coverage; using the footprint to confirm or refute each methylation-called cell, calibrated in the sample, is new.
+
+**In cosmology.** *calibration on the brightest source and confirmation at an independent band*.
+
+**Why cosmologists invented it.** Planck set relative gains on its brightest calibrators and confirmed sources at independent frequencies, because a detection in one band can be noise or a systematic while a second band with different physics cannot share it.
+
+**How IAMCell adapts it.** The independent band is nuclease protection rather than methylation, and the calibrator is the sample's own brightest confirmed cell.
+
+**In power-system terms.** *checking a unit by its load signature* (analogy). A generator on paper is checked by whether the current it should draw appears on its feeder.
+
+**Other inputs.** a BAM (fragment ends); atlas v3 per-cell unique unmethylated runs (percell_ref_v3); the Deconvolver's shares; the confirmed cells
+
+**Derivation.** No new law.
+
+**Credit.** Snyder et al. 2016 (window protection score); Doebley et al. 2022 (Griffin); Cristiano et al. 2019 (DELFI); Benjamini and Hochberg 1995; this work for the law-free calibration and the family rule.
+
+**Prior art.** cfDNA fragmentation: the window protection score maps nucleosome footprints and informs tissue of origin (Snyder et al. 2016); genome-wide fragment-size profiles in 5 Mb windows detect cancer (DELFI, Cristiano et al. 2019); Griffin and related nucleosome-profiling tools. [what this adds](#prior-fragmentomics)
+
+**Beware.** Needs fragment ends (BAM); bisulfite shortens fragments, so enzymatic (EM-seq) libraries are preferred; a cell whose unique runs are few gives a wide SE.
+
+<a id="row-b43"></a>
+### Fragment places: footprint blocks and size bins, named with their genes
+
+`B43` · **STATISTICS (on measured runs and bins)** · IN THE CHAIN
+
+**Read against.** each block's flanks; the genome's other bins: the reference is the sample itself
+
+**Question.** Where along the genome do the plasma's fragments show open chromatin of a particular cell, or a shift toward shorter or longer fragments?
+
+**Purpose.** Gives the fragment channel the same place-by-place, gene-named output as the other readings.
+
+**Equation.** `footprint blocks: each cell's runs pooled per 1 Mb, center count ~ Binomial(n, cw/(cw+fw)) under no dip, one-sided, BH 5 %; size bins: z = (short share - median of bins) / max(binomial sd, 1.4826 MAD), two-sided, BH 5 %`  
+*Symbols:* cw, fw: center and flank widths; n: fragments near the block's runs; MAD: the bins' median absolute deviation
+
+**What it does.** Two fragment readings become places. A block of a cell's runs whose coverage dips shows where that cell's chromatin is open in this plasma; a dip at the runs of a cell the call did not name is a lead to an unnamed tissue. A 5 Mb bin with more short fragments than the genome's other bins shows more open, more cut chromatin there. Both join the table of flagged places, named with their genes, beside the methylation readings.
+
+**IAM's Law used.** None directly (nuclease protection); the size split by the law's l* stays in the size profile.
+
+**How it works.** Per-run counts are kept by the footprint reading and pooled per cell in 1 Mb blocks; the size profile's 5 Mb bins are judged against the bins' own spread; both lists are named through the gene library.
+
+**Why it is built this way.** Pooling gives the footprint power at plasma depth; the empirical null keeps the size bins from flagging the whole genome when counts are large.
+
+**How it was tested.** W_FRAG_PLACES legs (a), (b), (d): at about 30x all 54 of A's blocks and 49 of B's are called and none of the absent cell's; exactly the three planted size bins are called; both sources appear in the where table.
+
+**How to change or replicate it.** FOOTPRINT_BLOCK_BP, PLACES_FDR and PLACES_MAX in stage_fragments.py.
+
+**What is new against the field.** Footprint and size places sorted beside methylation places in one gene-named table is new.
+
+**In cosmology.** *maps from independent observables cross-matched by position (the thermal SZ map beside the CMB maps; source lists matched across bands)*.
+
+**Why cosmologists invented it.** Different observables of one sky are mapped separately and compared place by place, because a place flagged by independent physics is far more likely real and the combination says what is there.
+
+**How IAMCell adapts it.** The observables are nuclease protection (footprint blocks) and fragment length (size bins), cross-matched with the methylation readings in one gene-named table.
+
+**In power-system terms.** *fault location on the one-line diagram* (analogy). Each relay's alarm is drawn at its substation so alarms from different relays at one place are seen together.
+
+**Other inputs.** a BAM; atlas v3 unique runs; the gene library
+
+**Derivation.** No new law.
+
+**Credit.** Snyder et al. 2016 (window protection score); Doebley et al. 2022 (Griffin); Cristiano et al. 2019 (DELFI); Benjamini and Hochberg 1995; this work for the law-free calibration and the family rule.
+
+**Prior art.** cfDNA fragmentation: the window protection score maps nucleosome footprints and informs tissue of origin (Snyder et al. 2016); genome-wide fragment-size profiles in 5 Mb windows detect cancer (DELFI, Cristiano et al. 2019); Griffin and related nucleosome-profiling tools. [what this adds](#prior-fragmentomics)
+
+**Beware.** Footprint blocks have limited power at low depth (about one block in ten for a 0.56 dip at 3x; every block at 30x); size bins read chromatin state, not identity.
 
 <a id="sec-law_readings"></a>
 ## 5. Readings on IAM's Law: maintenance, de novo writing and entropy
