@@ -261,11 +261,11 @@ What this allows:
 
 | Quantity | What it says about the cell | Rows |
 |---|---|---|
-| Loose share L | how much of its territory runs near the coin flip (its partially methylated domains) | [C14](#row-c14) |
-| Maintenance error rate on the law | how well its held sites keep their marks, against the law's expected losses (1 on the law, right of 1 more writing); its retention energy in k_BT | [C01](#row-c01), [C04](#row-c04), [B16](#row-b16) |
+| Loose share L | how much of its region runs near the coin flip (its partially methylated domains) | [C14](#row-c14) |
+| Maintenance error rate on the law | how well its maintained methylated sites keep their marks, against the law's expected losses (1 on the law, right of 1 more writing); its retention energy in k_BT | [C01](#row-c01), [C04](#row-c04), [B16](#row-b16) |
 | Held slope (drive slope) | how strongly domain looseness costs it hold | [C07](#row-c07), [C13](#row-c13) |
 | D and the stray writing rate | how rarely it writes by mistake at sites it keeps unmethylated, and how that changes with looseness | [D01](#row-d01), [D02](#row-d02), [D03](#row-d03), [B17](#row-b17) |
-| κ and the stray power t | how the unmethylated side answers its domain compared with the held side | [D04](#row-d04), [D06](#row-d06) |
+| κ and the stray power t | how the unmethylated side answers its domain compared with the methylated side | [D04](#row-d04), [D06](#row-d06) |
 | Writer/eraser share e = 1 + t − κ | how much of its upkeep is active erasing | [D05](#row-d05) |
 | Strays at never-marked islands | its writing noise on islands no cell type writes, after the run's meter is removed | [D07](#row-d07) |
 | Restore balance | how its restores stand against its losses: 1/3 a perfect hold, 2/3 a coin flip | [F07](#row-f07), [D08](#row-d08) |
@@ -281,18 +281,18 @@ What this allows:
 
 | IAMCell | What the field calls it |
 |---|---|
-| Held side, held sites | methylated CpGs kept by maintenance methylation (DNMT1 after each division) |
-| Held error | maintenance failure; at the read level, discordant reads (PDR) |
-| Unmethylated side, bare sites | CpGs the cell keeps unmethylated: CpG islands, active promoters |
-| Strays | aberrant or spurious de novo methylation; epimutations |
-| Writer / eraser | DNMT1, DNMT3A and DNMT3B / TET enzymes (active demethylation) |
-| D | how selective the writer is against marking an unmethylated site (about 60 to 80 to 1) |
-| Loose territory, L | partially methylated domains (PMDs), the PMD fraction |
-| Strays on unused islands | CpG island hypermethylation, a classic early sign in cancer |
-| Hemi-methylation at held sites | P_H = 2ε(1 − ε) = 0.085 on the law, strands independent; published single-copy loci 4-7 %, repeats 9-14 % |
-| The laboratory's term | a calibration certificate: one constant per laboratory and protocol |
-| The operating range | a measurement uncertainty interval (GUM, k = 2): the counting part plus the person-to-person width |
-| Exceedance | a reading outside the operating range: re-checked and monitored, never a diagnosis |
+| `Held side, held sites` | methylated CpGs kept by maintenance methylation (DNMT1 after each division) |
+| `Held error` | maintenance failure; at the read level, discordant reads (PDR) |
+| `Unmethylated side, bare sites` | CpGs the cell keeps unmethylated: CpG islands, active promoters |
+| `Strays` | aberrant or spurious de novo methylation; epimutations |
+| `Writer / eraser` | DNMT1, DNMT3A and DNMT3B / TET enzymes (active demethylation) |
+| `D` | how selective the writer is against marking an unmethylated site (about 60 to 80 to 1) |
+| `Loose territory, L` | partially methylated domains (PMDs), the PMD fraction |
+| `Strays on unused islands` | CpG island hypermethylation, a classic early sign in cancer |
+| `Hemi-methylation at held sites` | P_H = 2ε(1 − ε) = 0.085 on the law, strands independent; published single-copy loci 4-7 %, repeats 9-14 % |
+| `The laboratory's term` | a calibration certificate: one constant per laboratory and protocol |
+| `The operating range` | a measurement uncertainty interval (GUM, k = 2): the counting part plus the person-to-person width |
+| `Exceedance` | a reading outside the operating range: re-checked and monitored, never a diagnosis |
 
 ## What IAMCell is, and how one sample is read
 

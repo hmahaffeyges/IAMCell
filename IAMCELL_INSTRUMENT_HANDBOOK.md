@@ -887,18 +887,18 @@ What this allows:
 
 | IAMCell | What the field calls it |
 |---|---|
-| Methylated side, maintained methylated sites | methylated CpGs kept by maintenance methylation (DNMT1 after each division) |
-| Steady-state maintenance error | maintenance failure; at the read level, discordant reads (PDR) |
-| Unmethylated side, unmethylated sites | CpGs the cell keeps unmethylated: CpG islands, active promoters |
-| Strays | aberrant or spurious de novo methylation; epimutations |
-| Writer / eraser | DNMT1, DNMT3A and DNMT3B / TET enzymes (active demethylation) |
-| D | how selective the writer is against marking an unmethylated site (about 60 to 80 to 1) |
-| Loose domain, L | partially methylated domains (PMDs), the PMD fraction |
-| Strays on unused islands | CpG island hypermethylation, a classic early sign in cancer |
-| Hemi-methylation at maintained methylated sites | P_H = 2ε(1 − ε) = 0.085 on the law, strands independent; published single-copy loci 4-7 %, repeats 9-14 % |
-| The laboratory's term | a calibration certificate: one constant per laboratory and protocol |
-| The operating range | a measurement uncertainty interval (GUM, k = 2): the counting part plus the person-to-person width |
-| Exceedance | a reading outside the operating range: re-checked and monitored, never a diagnosis |
+| `Held side, held sites` | methylated CpGs kept by maintenance methylation (DNMT1 after each division) |
+| `Held error` | maintenance failure; at the read level, discordant reads (PDR) |
+| `Unmethylated side, bare sites` | CpGs the cell keeps unmethylated: CpG islands, active promoters |
+| `Strays` | aberrant or spurious de novo methylation; epimutations |
+| `Writer / eraser` | DNMT1, DNMT3A and DNMT3B / TET enzymes (active demethylation) |
+| `D` | how selective the writer is against marking an unmethylated site (about 60 to 80 to 1) |
+| `Loose territory, L` | partially methylated domains (PMDs), the PMD fraction |
+| `Strays on unused islands` | CpG island hypermethylation, a classic early sign in cancer |
+| `Hemi-methylation at held sites` | P_H = 2ε(1 − ε) = 0.085 on the law, strands independent; published single-copy loci 4-7 %, repeats 9-14 % |
+| `The laboratory's term` | a calibration certificate: one constant per laboratory and protocol |
+| `The operating range` | a measurement uncertainty interval (GUM, k = 2): the counting part plus the person-to-person width |
+| `Exceedance` | a reading outside the operating range: re-checked and monitored, never a diagnosis |
 
 
 [Back to contents](#contents)
@@ -1041,7 +1041,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](#row-d03)
 
-**Readings that use it.** [De novo score vs the cell type's reference D (sigma)](#rd-d03)
+**Readings that use it.** [De novo score vs the cell type's reference D (sigma)](#row-d03)
 
 
 <a id="law-sd-person-ln-held"></a>
@@ -1076,7 +1076,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [Run lengths of consecutive losses (processive vs distributive)](#row-c12); [Epimutation load (stochastic epigenetic mutations, SEM load)](#row-g02)
 
-**Readings that use it.** [Error floor (least error one ATP buys)](#rd-h02)
+**Readings that use it.** Error floor (least error one ATP buys)
 
 
 <a id="law-w"></a>
@@ -1098,7 +1098,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [Methylation state per CpG (methylated / unmethylated / intermediate)](#row-at02); [Unmethylated runs where every cell type is methylated (loss side of score first)](#row-b28); [Changed places vs reference chance-call allowance](#row-g14); [Normalized methylation entropy at identity CpGs (arrays)](#row-r06)
 
-**Readings that use it.** [Restore-to-loss odds](#rd-h06)
+**Readings that use it.** Restore-to-loss odds
 
 
 <a id="law-eps-law"></a>
@@ -1110,7 +1110,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [Bisulfite non-conversion rate (CpH, lambda spike-in)](#row-a05); [Islands meter (library false-call floor)](#row-a07); [M-bias / read-end damage](#row-a08); [Split-half reproducibility (noise-corrected)](#row-a10); [Laboratory term (instrument calibration to the law)](#row-a11); [Array dye bias, background and probe-type normalization](#row-k22); [Copy overdispersion (read-half phi)](#row-k24); [Methylation state per CpG (methylated / unmethylated / intermediate)](#row-at02); [Constitutively methylated background](#row-at24); [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](#row-b01); [Platform calibration line (offset and gain of methylation levels)](#row-b07); [Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style)](#row-b23); [Mixture check (second lineage above its limit)](#row-b26); [Unmethylated runs where every cell type is methylated (loss side of score first)](#row-b28); [Identification preparation (masks, calibration line and read-half noise before the call)](#row-b31); [Maintenance error rate (raw), interior lone losses on held reads](#row-c02); [Hold alarm (steady-state maintenance error vs reference, in sigma)](#row-c08); [Steady-state maintenance error by molecule length and by CpG distance](#row-c09); [Loss over-dispersion across molecules](#row-c10); [Run lengths of consecutive losses (processive vs distributive)](#row-c12); [Late- vs early-replication hypomethylation](#row-c17); [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](#row-f01); [Regions changed on the information sphere](#row-f02); [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](#row-f06); [Epimutation load (stochastic epigenetic mutations, SEM load)](#row-g02); [Windows of changed co-methylation and run lengths (2 kb and 10 kb)](#row-g13); [Changed places vs reference chance-call allowance](#row-g14); [Normalized methylation entropy at identity CpGs (arrays)](#row-r06); [Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law)](#row-r11); [Group shift (two groups of one series)](#row-i02)
 
-**Readings that use it.** [reference maintenance error from M (before eraser)](#rd-h04)
+**Readings that use it.** reference maintenance error from M (before eraser)
 
 
 <a id="law-e-hold"></a>
@@ -1122,7 +1122,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [Laboratory term (instrument calibration to the law)](#row-a11); [Reference methylation level per CpG](#row-at03); [Deconvolution goodness of fit (residual, unexplained signal)](#row-b06); [Steady-state maintenance error by molecule length and by CpG distance](#row-c09); [Retention energy per CpG (map, kT)](#row-c20); [Windows of changed co-methylation and run lengths (2 kb and 10 kb)](#row-g13)
 
-**Readings that use it.** [reference retention energy](#rd-h05)
+**Readings that use it.** reference retention energy
 
 
 <a id="law-phi"></a>
@@ -1166,7 +1166,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [Split-half reproducibility (noise-corrected)](#row-a10); [Array dye bias, background and probe-type normalization](#row-k22); [Copy overdispersion (read-half phi)](#row-k24); [Reference methylation level per CpG](#row-at03); [Cell-type consistency check (law fingerprint check)](#row-b20); [Push lost per e-fold of domain looseness (drive slope)](#row-c07); [Restore balance of the unmethylated record](#row-d08); [Loss over-dispersion across molecules](#row-c10); [PMD fraction (loose share L)](#row-c14); [Retention energy per CpG (map, kT)](#row-c20); [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](#row-f01); [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](#row-f06); [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](#row-f07); [Windows of changed co-methylation and run lengths (2 kb and 10 kb)](#row-g13); [Group shift (two groups of one series)](#row-i02)
 
-**Readings that use it.** [Restore balance of held versus lost (per unit, per tissue job, whole)](#rd-f07); [The cell's restore balance](#rd-h07)
+**Readings that use it.** [Restore balance of held versus lost (per unit, per tissue job, whole)](#row-f07); The cell's restore balance
 
 
 <a id="law-n-typical"></a>
@@ -1250,7 +1250,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [Reference methylation level per CpG](#row-at03); [PMDs and HMDs (loose and highly methylated domains)](#row-at11); [cfDNA fragment size profile (fragmentomics, DELFI short/long ratio)](#row-b22)
 
-**Readings that use it.** [Domain intercept](#rd-h08)
+**Readings that use it.** Domain intercept
 
 
 <a id="law-lnd-level"></a>
@@ -1262,7 +1262,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [Laboratory term (instrument calibration to the law)](#row-a11); [Methylation state per CpG (methylated / unmethylated / intermediate)](#row-at02); [Reference methylation level per CpG](#row-at03); [Law fingerprint per library](#row-at26); [Platform calibration line (offset and gain of methylation levels)](#row-b07); [Identification preparation (masks, calibration line and read-half noise before the call)](#row-b31); [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](#row-d03); [Restore balance of the unmethylated record](#row-d08)
 
-**Readings that use it.** [De novo score vs the cell type's reference D (sigma)](#rd-d03)
+**Readings that use it.** [De novo score vs the cell type's reference D (sigma)](#row-d03)
 
 
 ### The law functions the instruments call
@@ -1277,7 +1277,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [Laboratory term (instrument calibration to the law)](#row-a11); [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](#row-b16); [Maintenance error rate at methylated CpGs (observed over the law)](#row-c01)
 
-**Readings that use it.** [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](#rd-b16); [Maintenance error rate at methylated CpGs (observed / law)](#rd-c01)
+**Readings that use it.** [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](#row-b16); [Maintenance error rate at methylated CpGs (observed / law)](#row-c01)
 
 
 <a id="law-coins-of-push"></a>
@@ -1289,7 +1289,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [ATP cost per restore (coins paid per mark restored)](#row-c06)
 
-**Readings that use it.** [ATP cost per restore (energy per error correction)](#rd-c06)
+**Readings that use it.** [ATP cost per restore (energy per error correction)](#row-c06)
 
 
 <a id="law-drive-slope"></a>
@@ -1311,7 +1311,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [Genetic sex from the molecules](#row-a02); [CpG-density standardization](#row-k15); [Reference methylation level per CpG](#row-at03); [Laboratory-term calibration of the held-CpG methylation level](#row-at04); [Borrowed noise for thin cells](#row-at07); [PMDs and HMDs (loose and highly methylated domains)](#row-at11); [Per-cell reference](#row-at19); [Atlas dictionary (one entry per cell type)](#row-at25); [Law fingerprint per library](#row-at26); [Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](#row-b05); [Methylation-level deconvolution with physics-based reference channels](#row-b13); [Anomalous read detection, then tissue of origin (score first, identify after)](#row-b15); [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](#row-b16); [Cell-type consistency check (law fingerprint check)](#row-b20); [Unknown cell type (reference-free deconvolution catch-all column)](#row-b21); [Nucleosome positioning sharpness by domain (fuzziness)](#row-b24); [Unmethylated runs where every cell type is methylated (loss side of score first)](#row-b28); [Maintenance error rate at methylated CpGs (observed over the law)](#row-c01); [Distance to maximum entropy (headroom)](#row-e03); [Error in firm vs loose (intermediate) tiles](#row-c13); [Whole-sample maintenance error in a mixture](#row-c18); [Retention energy per CpG (map, kT)](#row-c20); [Angle to the law's predicted state, and its alarm over the counting floor](#row-f03); [State fidelity to the law (cos^2)](#row-f04); [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](#row-f05); [Law Sphere readings per tissue family (Jobs)](#row-f08); [Distance between methylation states (Fisher-Rao, Bhattacharyya)](#row-t12); [Overdispersion of maintenance error between regions](#row-g03); [Differentially methylated blocks (genome globe; on X/Y separately)](#row-g05); [Large-scale tilt of the departure map (monopole, dipole)](#row-g16); [noob background and dye-bias calibration; SNP-probe array noise read](#row-r02); [Array globe of per-CpG departure from atlas](#row-r09); [Derived physics in the array readings (law levels through the array transfer, pooled sites)](#row-r12)
 
-**Readings that use it.** [Methylation-level deconvolution with physics-based reference channels](#rd-b13); [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](#rd-b16); [Maintenance error rate at methylated CpGs (observed / law)](#rd-c01); [Distance to maximum entropy (headroom)](#rd-e03); [Angle to the law's predicted state, and its alarm over the counting floor](#rd-f03); [State fidelity to the law (cos^2)](#rd-f04); [Bhattacharyya coefficient (power-factor reading)](#rd-f05)
+**Readings that use it.** [Methylation-level deconvolution with physics-based reference channels](#row-b13); [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](#row-b16); [Maintenance error rate at methylated CpGs (observed / law)](#row-c01); [Distance to maximum entropy (headroom)](#row-e03); [Angle to the law's predicted state, and its alarm over the counting floor](#row-f03); [State fidelity to the law (cos^2)](#row-f04); [Bhattacharyya coefficient (power-factor reading)](#row-f05)
 
 
 <a id="law-e-domain"></a>
@@ -1323,7 +1323,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [Array probe coverage](#row-at14); [Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](#row-b05); [Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style)](#row-b23); [Loss over-dispersion across molecules](#row-c10); [Late- vs early-replication hypomethylation](#row-c17); [Retention energy per CpG (map, kT)](#row-c20); [noob background and dye-bias calibration; SNP-probe array noise read](#row-r02); [Derived physics in the array readings (law levels through the array transfer, pooled sites)](#row-r12)
 
-**Readings that use it.** [Domain intercept](#rd-h08)
+**Readings that use it.** Domain intercept
 
 
 <a id="law-e-of-eps"></a>
@@ -1335,7 +1335,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [Retention energy per methylated CpG](#row-c04); [Retention energy per CpG (map, kT)](#row-c20)
 
-**Readings that use it.** [Retention energy per methylated CpG](#rd-c04)
+**Readings that use it.** [Retention energy per methylated CpG](#row-c04)
 
 
 <a id="law-kappa-of"></a>
@@ -1357,7 +1357,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [Writer selectivity (odds against writing a unmethylated site)](#row-d02)
 
-**Readings that use it.** [Writer selectivity (odds against writing a unmethylated site)](#rd-d02)
+**Readings that use it.** [Writer selectivity (odds against writing a unmethylated site)](#row-d02)
 
 
 <a id="law-lnd-domain"></a>
@@ -1379,7 +1379,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [Genetic sex from the molecules](#row-a02); [Laboratory-term calibration of the held-CpG methylation level](#row-at04); [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](#row-d03)
 
-**Readings that use it.** [De novo score vs the cell type's reference D (sigma)](#rd-d03)
+**Readings that use it.** [De novo score vs the cell type's reference D (sigma)](#row-d03)
 
 
 <a id="law-lnd-shift"></a>
@@ -1391,7 +1391,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [Anomalous read detection, then tissue of origin (score first, identify after)](#row-b15); [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](#row-d03); [Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law)](#row-r11)
 
-**Readings that use it.** [De novo score vs the cell type's reference D (sigma)](#rd-d03)
+**Readings that use it.** [De novo score vs the cell type's reference D (sigma)](#row-d03)
 
 
 <a id="law-lstar-of-e0"></a>
@@ -1421,7 +1421,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [Borrowed noise for thin cells](#row-at07); [Cell-type consistency check (law fingerprint check)](#row-b20); [Restore balance of the unmethylated record](#row-d08); [Run lengths of consecutive losses (processive vs distributive)](#row-c12); [PMD fraction (loose share L)](#row-c14); [Law Sphere readings per tissue family (Jobs)](#row-f08); [Derived physics in the array readings (law levels through the array transfer, pooled sites)](#row-r12)
 
-**Readings that use it.** [Domain intercept](#rd-h08)
+**Readings that use it.** Domain intercept
 
 
 <a id="law-odds-of-push"></a>
@@ -1433,7 +1433,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [ATP cost per restore (coins paid per mark restored)](#row-c06)
 
-**Readings that use it.** [ATP cost per restore (energy per error correction)](#rd-c06)
+**Readings that use it.** [ATP cost per restore (energy per error correction)](#row-c06)
 
 
 <a id="law-phi-of-odds"></a>
@@ -1445,7 +1445,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [Thermodynamic efficiency of the methylation hold (phi)](#row-c05)
 
-**Readings that use it.** [Thermodynamic efficiency (share of ATP kept as hold)](#rd-c05)
+**Readings that use it.** [Thermodynamic efficiency (share of ATP kept as hold)](#row-c05)
 
 
 <a id="law-q-bare"></a>
@@ -1467,7 +1467,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Instruments that use it.** [CpG-density standardization](#row-k15); [Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)](#row-k21); [Array dye bias, background and probe-type normalization](#row-k22); [PMDs and HMDs (loose and highly methylated domains)](#row-at11); [Array probe coverage](#row-at14); [Per-cell reference](#row-at19); [Atlas dictionary (one entry per cell type)](#row-at25); [Methylation-level deconvolution with physics-based reference channels](#row-b13); [Per-cell de novo methylation rate in a mixture (bare score per cell)](#row-b17); [Sporadic de novo errors versus coordinated methylation blocks on one read](#row-b18); [Unknown cell type (reference-free deconvolution catch-all column)](#row-b21); [Identification preparation (masks, calibration line and read-half noise before the call)](#row-b31); [Stray writing rate at unmethylated CpGs (1/(1+D))](#row-d01); [Distance to maximum entropy (headroom)](#row-e03); [Response of the unmethylated side to domain looseness (kappa)](#row-d04); [Stray hypermethylation at never-marked CpG islands (array and off-array)](#row-d07); [PMD fraction (loose share L)](#row-c14); [Late- vs early-replication hypomethylation](#row-c17); [Angle to the law's predicted state, and its alarm over the counting floor](#row-f03); [State fidelity to the law (cos^2)](#row-f04); [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](#row-f05); [Law Sphere readings per tissue family (Jobs)](#row-f08); [Distance between methylation states (Fisher-Rao, Bhattacharyya)](#row-t12); [Large-scale tilt of the departure map (monopole, dipole)](#row-g16); [Array globe of per-CpG departure from atlas](#row-r09)
 
-**Readings that use it.** [Methylation-level deconvolution with physics-based reference channels](#rd-b13); [Per-cell de novo methylation rate in a mixture](#rd-b17); [De novo methylation rate at unmethylated CpGs (stray writing)](#rd-d01); [Distance to maximum entropy (headroom)](#rd-e03); [Angle to the law's predicted state, and its alarm over the counting floor](#rd-f03); [State fidelity to the law (cos^2)](#rd-f04); [Bhattacharyya coefficient (power-factor reading)](#rd-f05)
+**Readings that use it.** [Methylation-level deconvolution with physics-based reference channels](#row-b13); [Per-cell de novo methylation rate in a mixture](#row-b17); [De novo methylation rate at unmethylated CpGs (stray writing)](#row-d01); [Distance to maximum entropy (headroom)](#row-e03); [Angle to the law's predicted state, and its alarm over the counting floor](#row-f03); [State fidelity to the law (cos^2)](#row-f04); [Bhattacharyya coefficient (power-factor reading)](#row-f05)
 
 
 <a id="law-eps-lab"></a>
@@ -12106,8 +12106,6 @@ Every reading of the run gathered by family with its value, units and reference,
 **Computed by.** [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](#row-h10).
 
 **Equation (Gauge uncertainty from the ATP band).** `every law value at DG_ATP = 53.5 and 61.7 kJ/mol`
-
-**IAM's Law used.** [DG_ATP_BAND](#law-dg-atp-band). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Also records.** `platform`, `readings_sha256_12`, `readings_version`.
 
