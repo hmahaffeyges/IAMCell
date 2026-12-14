@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the chain's instrument record (record fingerprint dfa3a83baf0a460f; law module 10bb95e62e9052a3). Generated, never edited by hand. One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the chain's instrument record (record fingerprint 6f8a9612deba7d7e; law module 10bb95e62e9052a3). Generated, never edited by hand. One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 Every row is one thing the chain calculates: the question it answers, its equation, what it means in the field's terms, which pieces of IAM's Law it uses, what else goes in, whether it is derived or measured (and, if measured, why the law cannot give it), where it sits in the chain, and the evidence.
 
@@ -23,7 +23,7 @@ T. [Every input tested for each cell type](#tested)
 1. [IAM's Law: what each piece determines](#law)
 2. [Sample quality: the instrument's meters and calibrations](#sec-meters) (26 rows)
 3. [The atlas (Atlas_IAMCell_v3) and its tools](#sec-atlas) (26 rows)
-4. [The Deconvolver and its tools](#sec-deconvolver) (32 rows)
+4. [The Deconvolver and its tools](#sec-deconvolver) (38 rows)
 5. [Readings on IAM's Law: maintenance, de novo writing and entropy](#sec-law_readings) (31 rows)
 6. [The Information Sphere (Law Sphere)](#sec-sphere) (15 rows)
 7. [The Globe and the Locator: where along the genome](#sec-globe) (25 rows)
@@ -93,40 +93,46 @@ This is not stochastic information theory. There, a methylation pattern is a sta
 7. **Stage 6, Validate.** A cell is kept only when evidence independent of its fitted share supports it.
 8. **Stage 7, Measure.** Only confirmed cells are measured, through the same masks, calibration and noise.
 
-| Stage | Item | Planck / CMB counterpart | Rests on | In the Handbook |
-|---|---|---|---|---|
-| 0 | Reference level at every CpG, for every cell type | the Planck Sky Model: a physical model of each component | IAM's derived law: each level from one ATP's free energy at 310 K and the cell's own layout; the layout is measured | [AT03](#row-at03), [AT01](#row-at01) |
-| 0 | Noise maps: donor halves and read halves, and the person-to-person variance | half-mission and half-ring noise maps | measured on the atlas's libraries; their difference is the person term | [AT05](#row-at05), [AT06](#row-at06), [AT07](#row-at07) |
-| 0 | Covariance along the genome | the noise covariance matrix | measured | [AT08](#row-at08) |
-| 0 | Brilliance and birthmarks (each cell's identifying CpGs and their weight) | the source templates and beam | measured | [AT09](#row-at09), [AT10](#row-at10) |
-| 0 | Masks (sex chromosomes, chrM, allelic sites) | the Galactic and point-source masks | genome annotation | [AT16](#row-at16) |
-| 0 | Domains, unmethylated regions (UMRs), DNA methylation valleys and unique runs | regions of the sky map | the domain boundary is IAM's derived law (1/e); the runs are measured layout | [AT11](#row-at11), [AT12](#row-at12) |
-| 0 | The Globe's pixels (one address per region, the same for every sample) | HEALPix pixelization | geometry | [T02](#row-t02) |
-| 0 | Simulation set and known-answer runs: planted samples drawn from the atlas and the law, read end to end to measure the pipeline's bias and coverage | the FFP10 end-to-end simulations (they validate the pipeline and calibrate its errors; they are not run on each map) | IAM's derived law plus measured layout | [AT21](#row-at21) |
-| 1 | Masks applied to the identifying CpGs, before calibration | the Galactic plane masked before calibration on the dipole | genome annotation | [AT16](#row-at16), [B31](#row-b31) |
-| 2 | Platform calibration line (the null channel): level read = a + b x the law's level, on CpGs every cell holds alike | gain from the orbital dipole, whose size is known from physics | IAM's derived law gives the expected levels on those CpGs; a and b are measured in the sample itself | [B07](#row-b07), [AT24](#row-at24), [B31](#row-b31) |
-| 2 | Calibration certificate: offset, gain, unmethylated admixture and the held-call loss ratio, each with its error | the calibration uncertainty budget | measured | [B07](#row-b07), [AT04](#row-at04) |
-| 3 | The sample's own noise from its two read halves, with a null test | half-ring difference maps and null tests | statistics (counting) | [AT06](#row-at06), [B31](#row-b31) |
-| 3 | Person-to-person spread in each CpG's weight | the noise model's sky-signal term | measured | [AT05](#row-at05) |
-| 3 | Covariance along the genome in every interval (block bootstrap) | noise covariance in the error budget | statistics | [AT08](#row-at08) |
-| 4 | Each cell detected by its own stacked evidence, independent of its share | matched filtering (Mexican-hat wavelet) for compact sources | statistics, on levels the law fixes | [B19](#row-b19), [AT27](#row-at27), [B32](#row-b32) |
-| 4 | Look-elsewhere control over all 74 cell types | false-detection control in the source catalogs | statistics | [B02](#row-b02), [T20](#row-t20) |
-| 4 | Reliability by injection: the fitted mixture redrawn at the sample's own read depth | Monte Carlo quality assessment by injecting sources | statistics, on the law's model of this sample | [B32](#row-b32) |
-| 5 | The Deconvolver on the law's levels, with an unknown-cell column | Commander: components with physical spectra | IAM's derived law levels; the fit is statistics | [B13](#row-b13), [B01](#row-b01), [B10](#row-b10), [B21](#row-b21) |
-| 5 | A second method beside it (unconstrained inverse-variance solution) | NILC beside Commander | statistics | [B32](#row-b32) |
-| 5 | Confidence map: CpGs the named cells cannot explain | Commander's chi-square confidence mask | statistics | [B33](#row-b33), [B06](#row-b06) |
-| 5 | The Globe's departure map in the fitted shares | the residual map | IAM's derived law (the expected point per region) | [G05](#row-g05), [G01](#row-g01) |
-| 6 | Faint shares read with the bounded posterior: detected, or an upper limit | CosmoMC's bounded intervals (the banana) | statistics | [B03](#row-b03) |
-| 6 | Cells the data cannot separate, reported together | degenerate components and Fisher directions | statistics | [B04](#row-b04) |
-| 6 | Witness: birthmarks stacked with brilliance weights | stacking | statistics with measured weights | [B19](#row-b19), [AT27](#row-at27) |
-| 6 | Witness: the cell's matched filter (constrained ILC) | constrained ILC | statistics | [B05](#row-b05) |
-| 6 | Witness: the cell's own unique runs and valleys | the source's own pixels | IAM's derived law levels | [B28](#row-b28), [AT12](#row-at12) |
-| 6 | Witness: molecules read by origin | none | IAM's derived law levels per molecule | [B12](#row-b12) |
-| 6 | Witness: the law's numbers name the cell type (law fingerprint) | none | IAM's derived law | [AT26](#row-at26), [B20](#row-b20) |
-| 6 | Witness: each molecule assigned over the present cells, and fragments on aligned read inputs | a second frequency band | measured fragment physics | [B12](#row-b12), [AT28](#row-at28) |
-| 6 | Witness: sibling markers that separate it from a cell of its own lineage | none | statistics, on the atlas's measured levels | [B14](#row-b14) |
-| 7 | Each confirmed cell scored on IAM's Law, through the same masks, calibration and noise | photometry through one common mask and noise model | IAM's derived law sets the reference point, floor and ceiling; statistics sets only the error bars | [B16](#row-b16), [B17](#row-b17), [F03](#row-f03) |
-| 7 | The whole sample as a summary line | the full-sky power spectrum | IAM's derived law | [F07](#row-f07) |
+| Stage | Item | Planck / CMB counterpart | Purpose | Rests on | In the Handbook |
+|---|---|---|---|---|---|
+| 0 | Reference level at every CpG, for every cell type | the Planck Sky Model: a physical model of each component | Why here: every reading needs a reference level fixed before any sample is seen. Why invented: Planck built a physical sky model so components could be separated by physics, not fitted from the data being tested. | IAM's derived law: each level from one ATP's free energy at 310 K and the cell's own layout; the layout is measured | [AT03](#row-at03), [AT01](#row-at01) |
+| 0 | Noise maps: donor halves and read halves, and the person-to-person variance | half-mission and half-ring noise maps | Why here: errors must reflect real person-to-person and read noise. Why invented: data splits give the noise directly from the data, without trusting a model of the instrument. | measured on the atlas's libraries; their difference is the person term | [AT05](#row-at05), [AT06](#row-at06), [AT07](#row-at07) |
+| 0 | Covariance along the genome | the noise covariance matrix | Why here: neighboring CpGs depart together, so independent-site errors are too small. Why invented: correlated noise inflates false detections unless its covariance is in the error budget. | measured | [AT08](#row-at08) |
+| 0 | Brilliance and birthmarks (each cell's identifying CpGs and their weight) | the source templates and beam | Why here: each cell needs identifying CpGs whose weight is known. Why invented: a source's expected shape (template, beam) is what a matched filter looks for. | measured | [AT09](#row-at09), [AT10](#row-at10) |
+| 0 | Masks (sex chromosomes, chrM, allelic sites) | the Galactic and point-source masks | Why here: sites where a one-half level does not mean the law's coin flip would bias calibration. Why invented: the Galactic plane is too bright to calibrate on and is masked first. | genome annotation | [AT16](#row-at16) |
+| 0 | Domains, unmethylated regions (UMRs), DNA methylation valleys and unique runs | regions of the sky map | Why here: domains and runs are where cells differ in how they keep their record. Why invented: the sky is read in regions with different physics. | the domain boundary is IAM's derived law (1/e); the runs are measured layout | [AT11](#row-at11), [AT12](#row-at12) |
+| 0 | The Globe's pixels (one address per region, the same for every sample) | HEALPix pixelization | Why here: every sample is mapped onto the same addresses, so places can be compared. Why invented: HEALPix gives equal-area pixels so every part of the sky is treated alike. | geometry | [T02](#row-t02) |
+| 0 | Simulation set and known-answer runs: planted samples drawn from the atlas and the law, read end to end to measure the pipeline's bias and coverage | the FFP10 end-to-end simulations (they validate the pipeline and calibrate its errors; they are not run on each map) | Why here: the pipeline's bias and coverage are measured on samples with known answers. Why invented: FFP10 validated Planck's pipeline end to end before the real data were trusted. | IAM's derived law plus measured layout | [AT21](#row-at21) |
+| 1 | Masks applied to the identifying CpGs, before calibration | the Galactic plane masked before calibration on the dipole | Why here: masks must act before the calibration that would be biased by them. Why invented: Planck masked the Galactic plane before calibrating on the dipole. | genome annotation | [AT16](#row-at16), [B31](#row-b31) |
+| 2 | Platform calibration line (the null channel): level read = a + b x the law's level, on CpGs every cell holds alike | gain from the orbital dipole, whose size is known from physics | Why here: the laboratory's offset and gain, and the plasma background, are read on a signal the law fixes, before any cell is named. Why invented: the orbital dipole, known from the spacecraft's velocity, gives a calibration independent of the sky. | IAM's derived law gives the expected levels on those CpGs; a and b are measured in the sample itself | [B07](#row-b07), [AT24](#row-at24), [B31](#row-b31) |
+| 2 | Calibration certificate: offset, gain, unmethylated admixture and the held-call loss ratio, each with its error | the calibration uncertainty budget | Why here: every later error carries the calibration's uncertainty. Why invented: a calibration is only usable with its uncertainty budget. | measured | [B07](#row-b07), [AT04](#row-at04) |
+| 3 | The sample's own noise from its two read halves, with a null test | half-ring difference maps and null tests | Why here: the sample's own noise weights every marker, and the null test checks the noise model. Why invented: half-ring differences measure noise directly and expose anything that is not noise. | statistics (counting) | [AT06](#row-at06), [B31](#row-b31) |
+| 3 | Person-to-person spread in each CpG's weight | the noise model's sky-signal term | Why here: markers that vary between people must weigh less. Why invented: the sky signal itself is a noise term for a component it is not. | measured | [AT05](#row-at05) |
+| 3 | Covariance along the genome in every interval (block bootstrap) | noise covariance in the error budget | Why here: intervals must carry the correlation along the genome. Why invented: correlated noise must be in every error bar. | statistics | [AT08](#row-at08) |
+| 4 | Each cell detected by its own stacked evidence, independent of its share | matched filtering (Mexican-hat wavelet) for compact sources | Why here: a cell must be seen by its own evidence, not only by its share. Why invented: matched filtering finds compact sources by their expected shape. | statistics, on levels the law fixes | [B19](#row-b19), [AT27](#row-at27), [B32](#row-b32) |
+| 4 | Look-elsewhere control over all 74 cell types | false-detection control in the source catalogs | Why here: testing 74 cell types invites false detections by chance. Why invented: false-detection control keeps a catalog's reliability known. | statistics | [B02](#row-b02), [T20](#row-t20) |
+| 4 | Reliability by injection: the fitted mixture redrawn at the sample's own read depth | Monte Carlo quality assessment by injecting sources | Why here: how often a cell at this share and depth would be found. Why invented: injecting sources into the real maps measures completeness and reliability. | statistics, on the law's model of this sample | [B32](#row-b32) |
+| 5 | The Deconvolver on the law's levels, with an unknown-cell column | Commander: components with physical spectra | Why here: shares are separated on the law's levels with an unknown-cell column for unmodeled writing. Why invented: Commander separates components with physical models. | IAM's derived law levels; the fit is statistics | [B13](#row-b13), [B01](#row-b01), [B10](#row-b10), [B21](#row-b21) |
+| 5 | A second method beside it (unconstrained inverse-variance solution) | NILC beside Commander | Why here: a second method with different assumptions shows the answer does not hinge on one method. Why invented: NILC needs no model of the other components. | statistics | [B32](#row-b32) |
+| 5 | Confidence map: CpGs the named cells cannot explain | Commander's chi-square confidence mask | Why here: markers the named cells cannot explain are where an unnamed writer shows. Why invented: the chi-square mask removes pixels where the model breaks down. | statistics | [B33](#row-b33), [B06](#row-b06) |
+| 5 | The Globe's departure map in the fitted shares | the residual map | Why here: regions departing from the law in the fitted shares. Why invented: the residual map shows what the model leaves. | IAM's derived law (the expected point per region) | [G05](#row-g05), [G01](#row-g01) |
+| 6 | Faint shares read with the bounded posterior: detected, or an upper limit | CosmoMC's bounded intervals (the banana) | Why here: faint shares near zero need a detection or an honest upper limit. Why invented: bounded posteriors respect a physical wall. | statistics | [B03](#row-b03) |
+| 6 | Cells the data cannot separate, reported together | degenerate components and Fisher directions | Why here: lineage relatives may be inseparable on the markers. Why invented: Fisher analysis reports what the data can separate. | statistics | [B04](#row-b04) |
+| 6 | Witness: birthmarks stacked with brilliance weights | stacking | Why here: an independent witness from CpGs the call did not use. Why invented: stacking detects sources too faint to see singly. | statistics with measured weights | [B19](#row-b19), [AT27](#row-at27) |
+| 6 | Witness: the cell's matched filter (constrained ILC) | constrained ILC | Why here: a same-marker check with a different method. Why invented: constrained ILC recovers one component and nulls others. | statistics | [B05](#row-b05) |
+| 6 | Witness: the cell's own unique runs and valleys | the source's own pixels | Why here: a present cell must show at its own unique runs and valleys. Why invented: a source must appear in its own pixels. | IAM's derived law levels | [B28](#row-b28), [AT12](#row-at12) |
+| 6 | Witness: molecules read by origin | none | Why here: molecules carry which marks sit together, which levels lose. Why invented: no counterpart; this is information a map does not carry. | IAM's derived law levels per molecule | [B12](#row-b12) |
+| 6 | Witness: the law's numbers name the cell type (law fingerprint) | none | Why here: the cell's rates on the law name its type by how it runs, not where. Why invented: no counterpart. | IAM's derived law | [AT26](#row-at26), [B20](#row-b20) |
+| 6 | Witness: each molecule assigned over the present cells, and fragments on aligned read inputs | a second frequency band | Why here: fragments are a separate physical channel. Why invented: a second frequency band sees a source through different physics. | measured fragment physics | [B12](#row-b12), [AT28](#row-at28) |
+| 6 | Witness: sibling markers that separate it from a cell of its own lineage | none | Why here: lineage relatives are separated at the markers that tell them apart. Why invented: no counterpart. | statistics, on the atlas's measured levels | [B14](#row-b14) |
+| 6 | Witness: the call on two disjoint halves of the identifying CpGs (evidence family 2) | half-mission and half-ring maps; jackknife null tests | Why here: a cell's presence must be carried by both halves of its markers, not by chance in a few. Why invented: data split in time give independent noise, so a real signal shows in both halves. | statistics, on the law's levels | [B35](#row-b35) |
+| 6 | Witness: the Information Sphere's angle with and without the cell, outside the call's markers (family 3) | the change in chi-square when a component is removed from the sky model | Why here: a genome-wide test on a different metric, from data the call never read. Why invented: a component is kept only when the data demand it, not because an extra parameter improves the fit. | IAM's derived law (expected state) with statistics (jackknife) | [B36](#row-b36) |
+| 6 | Witness: the restore balance on the cell's own molecules (family 3) | a source confirmed by its physical signature (the thermal SZ spectral shape) | Why here: reads how the record is kept, not where its marks sit. Why invented: a signature only the source's physics produces tells it from noise. | IAM's derived law | [B37](#row-b37) |
+| 6 | The evidence-family rule: family 1 must hold, and family 2 or 3 must back the cell | catalog validation and reliability classes | Why here: same-marker tools agree even on false cells; only independent evidence confirms. Why invented: a catalog is useful only when each entry's reliability is known. | statistics (decision rule) | [B38](#row-b38) |
+| 6 | Every tool's finding for each candidate cell, side by side, grouped by family | the comparison of Commander, NILC, SEVEM and SMICA | Why here: shows the researcher which tools agree and whether the agreement is independent. Why invented: agreement across methods with different assumptions is the test of robustness. | statistics (comparison) | [B39](#row-b39) |
+| 7 | Each confirmed cell scored on IAM's Law, through the same masks, calibration and noise | photometry through one common mask and noise model | Why here: each confirmed cell is scored through the same masks, calibration and noise. Why invented: photometry through one common mask and noise model keeps fluxes comparable. | IAM's derived law sets the reference point, floor and ceiling; statistics sets only the error bars | [B16](#row-b16), [B17](#row-b17), [F03](#row-f03) |
+| 7 | The whole sample as a summary line | the full-sky power spectrum | Why here: one line for the whole sample, never the answer. Why invented: the power spectrum summarizes the whole sky. | IAM's derived law | [F07](#row-f07) |
+| 7 | Every flagged place side by side, named with its genes | multi-frequency cross-identification of sources by position | Why here: most readings are also locators; places flagged by several readings, named with their genes, are leads to where an unnamed writer is. Why invented: independent detections at one position, matched to a known catalog, identify what is there. | IAM's derived law (each flag) with statistics | [B40](#row-b40) |
 
 "IAM's derived law" means the value comes from physics (one ATP's free energy at the cell's temperature), not from samples. "Measured" means read once on the atlas's purified cells. "Statistics" means noise, uncertainty and decision rules around those values.
 
@@ -137,7 +143,7 @@ This is not stochastic information theory. There, a methylation pattern is a sta
 |---|---|---|---|---|---|---|
 | [Sample quality: the instrument's meters and calibrations](#sec-meters) | 26 | 20 | 6 | 0 | 0 | 0 |
 | [The atlas (Atlas_IAMCell_v3) and its tools](#sec-atlas) | 26 | 26 | 0 | 0 | 0 | 0 |
-| [The Deconvolver and its tools](#sec-deconvolver) | 32 | 29 | 3 | 0 | 0 | 0 |
+| [The Deconvolver and its tools](#sec-deconvolver) | 38 | 35 | 3 | 0 | 0 | 0 |
 | [Readings on IAM's Law: maintenance, de novo writing and entropy](#sec-law_readings) | 31 | 27 | 4 | 0 | 0 | 0 |
 | [The Information Sphere (Law Sphere)](#sec-sphere) | 15 | 15 | 0 | 0 | 0 | 0 |
 | [The Globe and the Locator: where along the genome](#sec-globe) | 25 | 22 | 3 | 0 | 0 | 0 |
@@ -362,7 +368,7 @@ Reference-based cell-type deconvolution, in the field's terms; component separat
 
 **What is new.** Existing deconvolvers (meth_atlas, UXM, CelFiE, CelFEER, cfNOMe, MetDecode, EpiDISH, methylCC, MethylResolver) separate a mixture against measured references and stop at the shares. This one uses a physically derived reference, and after identifying the cells it reads each one's maintenance and de novo writing on the law, which is what plasma-based detection of a single organ needs.
 
-**In this database (36 rows):** [K20](#row-k20), [B01](#row-b01), [B02](#row-b02), [B03](#row-b03), [B04](#row-b04), [B05](#row-b05), [B06](#row-b06), [B07](#row-b07), [B09](#row-b09), [B10](#row-b10), [B12](#row-b12), [B13](#row-b13), [B14](#row-b14), [B15](#row-b15), [B16](#row-b16), [B17](#row-b17), [B18](#row-b18), [B19](#row-b19), [B20](#row-b20), [B21](#row-b21), [B22](#row-b22), [B23](#row-b23), [B24](#row-b24), [B25](#row-b25), [B26](#row-b26), [B27](#row-b27), [B28](#row-b28), [B29](#row-b29), [B30](#row-b30), [B31](#row-b31), [B32](#row-b32), [B33](#row-b33), [B34](#row-b34), [R04](#row-r04), [T33](#row-t33), [J03](#row-j03).
+**In this database (42 rows):** [K20](#row-k20), [B01](#row-b01), [B02](#row-b02), [B03](#row-b03), [B04](#row-b04), [B05](#row-b05), [B06](#row-b06), [B07](#row-b07), [B09](#row-b09), [B10](#row-b10), [B12](#row-b12), [B13](#row-b13), [B14](#row-b14), [B15](#row-b15), [B16](#row-b16), [B17](#row-b17), [B18](#row-b18), [B19](#row-b19), [B20](#row-b20), [B21](#row-b21), [B22](#row-b22), [B23](#row-b23), [B24](#row-b24), [B25](#row-b25), [B26](#row-b26), [B27](#row-b27), [B28](#row-b28), [B29](#row-b29), [B30](#row-b30), [B31](#row-b31), [B32](#row-b32), [B33](#row-b33), [B34](#row-b34), [B35](#row-b35), [B36](#row-b36), [B37](#row-b37), [B38](#row-b38), [B39](#row-b39), [B40](#row-b40), [R04](#row-r04), [T33](#row-t33), [J03](#row-j03).
 
 **Methods and data credited.** Reference-based deconvolution: Moss J. et al. (2018) Nat. Commun. 9:5068 (meth_atlas); Loyfer N. et al. (2023) Nature 613:355 (UXM, fragment-level); Caggiano C. et al. (2021) Nat. Commun. 12:2717 (CelFiE, unknown components). Bounded least squares: Lawson & Hanson (1974). False discovery rate: Benjamini & Hochberg (1995). Methods from cosmic-microwave-background analysis: **constrained internal linear combination** (Remazeilles, Delabrouille & Cardoso 2011, MNRAS 410:2481), the matched filter that keeps one component and nulls named others; **needlet internal linear combination** (Delabrouille et al. 2009, A&A 493:835) for array composition; **stacking**; **blind component separation** for the reference-free column; **Markov chain Monte Carlo** for bounded small shares (Lewis & Bridle 2002); **null tests**. Fragmentomics, named as published: DELFI (Cristiano S. et al. 2019, Nature 570:385), windowed protection score (Snyder M.W. et al. 2016, Cell 164:57), Griffin (Doebley A.-L. et al. 2022, Nat. Commun. 13:7475), NucleoATAC (Schep A.N. et al. 2015, Genome Res. 25:1757).
 
@@ -547,7 +553,7 @@ Every candidate input tested as a source of each cell type's own maintenance lev
 <a id="toc"></a>
 ## Full table of contents
 
-Every row in this document, 179 in all, by section: its id, its name (a link to its entry), what it answers, its basis and its status. The table and the entries are generated from the same record, and the build refuses to write the document if a row is missing from either. Rows with all four explanations written (how it works, why it is built this way, how it was tested, how to change or replicate it): 175 of 179.
+Every row in this document, 185 in all, by section: its id, its name (a link to its entry), what it answers, its basis and its status. The table and the entries are generated from the same record, and the build refuses to write the document if a row is missing from either. Rows with all four explanations written (how it works, why it is built this way, how it was tested, how to change or replicate it): 181 of 185.
 
 
 **2. [Sample quality: the instrument's meters and calibrations](#sec-meters)** (26 rows)
@@ -612,7 +618,7 @@ Every row in this document, 179 in all, by section: its id, its name (a link to 
 | `AT27` | [Signal stacking with brilliance weights](#row-at27) | Adds the evidence for one cell type over all its markers, weighting each by its informativeness, so that a cell present at a small share in a cfDNA mixture... | DERIVED | IN THE CHAIN |
 | `AT28` | [Fragment channel: size, footprint, fuzziness](#row-at28) | Reads cfDNA fragmentomics beside methylation (the short-to-long ratio, the nucleosome footprint at open chromatin and the sharpness of nucleosome... | MEASURED | IN THE CHAIN |
 
-**4. [The Deconvolver and its tools](#sec-deconvolver)** (32 rows)
+**4. [The Deconvolver and its tools](#sec-deconvolver)** (38 rows)
 
 | Id | Name | What it answers | Basis | Status |
 |---|---|---|---|---|
@@ -648,6 +654,12 @@ Every row in this document, 179 in all, by section: its id, its name (a link to 
 | `B32` | [Candidate confirmation by its own evidence (reliability by injection, second method)](#row-b32) | Is each cell the Deconvolver calls really present, or is it absorbing signal nothing else explains? | statistics on the law's reference | IN THE CHAIN |
 | `B33` | [Marker confidence map (where the named cells cannot explain the sample)](#row-b33) | At which markers does the fit of the named cells fail, where an unnamed cell would show? | statistics | IN THE CHAIN |
 | `B34` | [Candidate witnesses (independent evidence for each called cell before its scores are reported)](#row-b34) | Do the chain's other readings agree that each called cell is present? | statistics | IN THE CHAIN |
+| `B35` | [Marker halves: the call on two disjoint halves of the identifying CpGs](#row-b35) | Evidence family 2 (different CpGs): shows that a called cell's presence is carried by both halves of its markers, not by chance in a few. | STATISTICS (on the law's levels) | IN THE CHAIN |
+| `B36` | [The Information Sphere's with-and-without test for each candidate cell](#row-b36) | Evidence family 3 (different physics and geometry): a genome-wide test of presence on a different metric, from data the call never read. | IAM'S DERIVED LAW (expected levels) with statistics (jackknife error) | IN THE CHAIN |
+| `B37` | [The restore balance on a candidate cell's own molecules](#row-b37) | Evidence family 3 (different physics): reads how the record is kept, not where its marks sit. | IAM'S DERIVED LAW | IN THE CHAIN |
+| `B38` | [Evidence families: the confirmation rule for each candidate cell](#row-b38) | Turns many readings into one honest decision, counting agreement across independent families rather than within one. | STATISTICS (decision rule) | IN THE CHAIN |
+| `B39` | [Identification side by side: every tool's finding for each candidate cell](#row-b39) | Lets a researcher see, cell by cell, which tools agree and whether the agreement is independent. | STATISTICS (comparison) | IN THE CHAIN |
+| `B40` | [Every flagged place side by side, named with its genes](#row-b40) | Turns the readings' location information into one researcher-facing list of places and genes. | IAM'S DERIVED LAW (each flag) with statistics (calls) | IN THE CHAIN |
 
 **5. [Readings on IAM's Law: maintenance, de novo writing and entropy](#sec-law_readings)** (31 rows)
 
@@ -894,7 +906,7 @@ T x eps: the law's steady-state maintenance error multiplied by the laboratory's
 
 **Normal operating range** · `OPERATING_HALFWIDTH(SE, W) = 2 * exp(0.5 * log(SE ** 2 + W ** 2))`
 
-2 x sqrt(SE^2 + W^2): the half-width, in ln, of the operating range around the reference point, from the sample's own metering uncertainty SE and the person-to-person width W at k = 2 (GUM). A reading beyond it is an exceedance to re-check, never a diagnosis. *Used by:* inside the law
+2 x sqrt(SE^2 + W^2): the half-width, in ln, of the operating range around the reference point, from the sample's own metering uncertainty SE and the person-to-person width W at k = 2 (GUM). A reading beyond it is an exceedance to re-check, never a diagnosis. *Used by:* [The restore balance on a candidate cell's own molecules](#row-b37)
 
 **Half-width of a reading against the same person** · `WITHIN_PERSON_HALFWIDTH(SE, W, K) = 2 * exp(0.5 * log(SE ** 2 + (1 - PERSON_SHARE) * W ** 2 * (1 + 1 / K)))`
 
@@ -2541,6 +2553,12 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **What is new against the field.** Excluding sex chromosomes, blacklisted regions and imprinted or allele-specific sites is common practice (ENCODE blacklists; imprinting catalogs), credited. This row adds an allelic-candidate mask called from the atlas itself across all cell types, applied before every law reading, with the reason stated in the law's terms: an allelic one half is a fact of the genome, not the upper fixed point.
 
+**In cosmology.** *the Galactic and point-source masks*.
+
+**Why cosmologists invented it.** Regions where the model is unreliable are removed before analysis so they cannot bias the result.
+
+**How IAMCell adapts it.** chrX, chrY, chrM and allelic candidates set aside before calibration and before the call.
+
 **In power-system terms.** *points excluded from the estimator for known non-standard configuration* (same job). Points whose reading reflects a known special configuration are set aside so the estimator does not misread them. Sex chromosomes, mitochondrial DNA and allelic sites, which read near one half by their two alleles, are set aside so the law does not read them as a coin flip.
 
 **Other inputs.** genome annotation; atlas levels
@@ -2690,6 +2708,12 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 **How to change or replicate it.** A generator (planted shares, the atlas noise layers, the covariance by lag, the counter format) and a check in wire_checks.CHECKS that runs it through run_sample.py and compares every share and score with the key at k = 2 are not yet in place. No planted check yet covers which cells, depths and planted departures are used. Until it exists, recovery is shown family by family.
 
 **What is new against the field.** In silico mixtures with known proportions are the field's standard validation of deconvolution (CelFiE, cfSort and others use simulated or spiked-in mixtures), and end-to-end injection and recovery is standard in cosmology pipelines, credited. This row adds planting on the law's levels, so that the recovered quantity is a distance from the law's reference point as well as a share. The method itself is established.
+
+**In cosmology.** *the FFP10 end-to-end simulations*.
+
+**Why cosmologists invented it.** Planck's pipeline was validated, and its errors calibrated, on full simulations of the instrument and sky, because only simulations with known inputs show what the pipeline does to real-like data.
+
+**How IAMCell adapts it.** Synthetic samples drawn from the atlas and the law with known shares, read end to end by the one button.
 
 **In power-system terms.** *study cases with a known answer read through the energy management system* (same job). Planted events with known answers are run through the control system to confirm it reports them correctly. Synthetic plasma with known shares and scores, built from the atlas and its noise maps, is read through the whole chain to check recovery within uncertainty.
 
@@ -2965,6 +2989,12 @@ Which cells are present and in what share; then each cell scored on IAM's Law in
 | [Candidate confirmation by its own evidence (reliability by injection, second method)](#row-b32) | Is each cell the Deconvolver calls really present, or is it absorbing signal nothing else explains? | statistics on the law's reference | IN THE CHAIN |
 | [Marker confidence map (where the named cells cannot explain the sample)](#row-b33) | At which markers does the fit of the named cells fail, where an unnamed cell would show? | statistics | IN THE CHAIN |
 | [Candidate witnesses (independent evidence for each called cell before its scores are reported)](#row-b34) | Do the chain's other readings agree that each called cell is present? | statistics | IN THE CHAIN |
+| [Marker halves: the call on two disjoint halves of the identifying CpGs](#row-b35) | Does each called cell show in both halves of the identifying CpGs, with shares that agree, so its presence does not rest on chance in one set of markers? | STATISTICS (on the law's levels) | IN THE CHAIN |
+| [The Information Sphere's with-and-without test for each candidate cell](#row-b36) | Does the whole genome, outside the call's own markers, sit closer to the law's expected state with this cell present than without it? | IAM'S DERIVED LAW (expected levels) with statistics (jackknife error) | IN THE CHAIN |
+| [The restore balance on a candidate cell's own molecules](#row-b37) | At the cell's own unique held runs, do the molecules read as this cell keep the law's maintained balance of restores to losses, and are they there? | IAM'S DERIVED LAW | IN THE CHAIN |
+| [Evidence families: the confirmation rule for each candidate cell](#row-b38) | Is the cell's presence backed by evidence independent of the call, rather than by several methods reading the same markers? | STATISTICS (decision rule) | IN THE CHAIN |
+| [Identification side by side: every tool's finding for each candidate cell](#row-b39) | For each candidate cell, what did every identification tool find, and where do they agree? | STATISTICS (comparison) | IN THE CHAIN |
+| [Every flagged place side by side, named with its genes](#row-b40) | Where in the genome do the readings depart from the law, which readings flag each place, and which genes sit there? | IAM'S DERIVED LAW (each flag) with statistics (calls) | IN THE CHAIN |
 
 <a id="row-b01"></a>
 ### Cell-type composition (deconvolution, cell-type proportions)
@@ -3075,6 +3105,12 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **What is new against the field.** Posterior intervals for cell fractions exist: decemedip reports MCMC credible intervals for MeDIP-seq deconvolution and CelFiE fits a Bayesian model by EM. The sampling of a parameter near a hard boundary follows cosmological parameter estimation (Lewis and Bridle 2002, CosmoMC). This row adds a zero-bounded 5-95 % interval per cell on the same fit and reference the Deconvolver uses, printed beside the k = 2 interval rather than replacing it.
 
+**In cosmology.** *CosmoMC's bounded posteriors (the banana-shaped intervals)*.
+
+**Why cosmologists invented it.** Parameters near a physical boundary (a share cannot be negative) need posteriors that respect the wall; a symmetric error bar crosses it. Cosmologists sample the posterior to report a detection or an honest upper limit.
+
+**How IAMCell adapts it.** Each faint share read on the simplex posterior: detected when at least 2 posterior SD above zero, otherwise an upper limit.
+
 **In power-system terms.** *confidence bound on an estimated quantity at its limit* (same job (link weak: for review)). A quantity that cannot go below zero, such as the output of a unit near minimum, is reported with a one-sided bound rather than a symmetric error bar. A cell share near zero is reported with an interval bounded at zero, so a rare contributor is called or excluded on an honest range.
 
 **Other inputs.** Dirichlet prior parameters over the simplex of cell-type shares; sequencing read counts at cell-type-specific marker CpGs; MCMC sampler settings (chain length, burn-in, boundary handling) from stage_deconv_tools.py
@@ -3113,6 +3149,12 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **What is new against the field.** The field already pools cell types that a reference cannot separate, usually by fixed groups chosen in advance (for example group references built as the mean of inseparable cell types in marker-discovery work), and identifiability through Fisher information is classical (R. A. Fisher). This row adds a grouping read from each sample's own share covariance, so the lineages follow the sample's depth, with the group's share and error reported beside each cell's.
 
+**In cosmology.** *degenerate parameter directions and the Fisher matrix*.
+
+**Why cosmologists invented it.** Some parameter combinations are constrained while each alone is not; Fisher analysis finds those directions so results are reported for what the data can separate.
+
+**How IAMCell adapts it.** Cells the data cannot tell apart are reported together as a lineage, with the combination that is measured.
+
 **In power-system terms.** *observable islands (states the measurements cannot separate are merged)* (same job). Observability analysis finds where the meters cannot tell two states apart and reports the combination they can see. Cell types whose reference patterns are too alike to separate in this sample are joined into one lineage, and the lineage's combined share is reported.
 
 **Other inputs.** laboratory's cell-type reference panel (methylation reference matrix) and the per-type fractions f_g from the deconvolution fit, both specific to the reference/platform used; grouping of correlated, unresolved columns comes from an identifiability diagnostic on that matrix (weak-direction/Fisher information analysis) rather than from any law constant.
@@ -3149,6 +3191,12 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 **How to change or replicate it.** ilc_v3 and _brill_weights in stage_deconv_tools.py; the brilliance layer (tier1 brill10) read by marker_layout; the sibling groups come from lineages_v3 (LINEAGE_RHO). Rerun W_IDENT_SHARES and W_IDENT_READ. The sibling set comes from lineages_v3, so LINEAGE_RHO also changes which relatives are nulled; without the atlas layout the weights fall back to inverse variance alone, and this is noted. Changing the brilliance layer requires rebuilding that atlas layer and its manifest, since the atlas reader rejects a file that differs from its manifest. After the checks pass, re-read the stored samples with run_sample.py so every bundle carries the changed reading.
 
 **What is new against the field.** The constrained internal linear combination is a cosmic microwave background component-separation method (Remazeilles, Delabrouille and Cardoso 2011; Tegmark, de Oliveira-Costa and Hamilton 2003). No prior application of a constrained ILC or matched filter to cell types in methylation deconvolution is known. This addition provides a per-cell share that nulls the cell's inseparable siblings and the offset, with an exact error, reported alongside the joint fit.
+
+**In cosmology.** *the internal linear combination (ILC) and its constrained form*.
+
+**Why cosmologists invented it.** ILC recovers a component with a known spectrum by the minimum-variance weighting of the channels, with no model of the others; the constrained form also nulls chosen contaminants.
+
+**How IAMCell adapts it.** Each cell's matched filter over the identifying CpGs, a second method that needs no model of the other cells.
 
 **In power-system terms.** *relay sequence filter (unit response to the wanted component, nulls on the others)* (same job). A digital relay's filter passes the component it protects on with unit gain and places zeros on the components it must ignore, such as the DC offset. The matched filter passes one cell type with unit response and nulls its close relatives and the instrument's offset, using the mixture's full covariance.
 
@@ -3223,6 +3271,12 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 **How to change or replicate it.** LINE_APPLIED, platform_meter, and fit_v3 are in stage_deconv_tools.py; the laboratory correction is in stage_conv_corr.py, called from read() (site_counts, lab_ref). W_PLATFORM_METER and W_IDENT_SHARES are rerun after a change. Setting LINE_APPLIED to true applies the line inside the fit, so the shares and the line are then solved together, with the line's error carried into each share; this is the older behavior. The current approach keeps one correction and meters the line separately. The laboratory correction's reference is loaded by stage_conv_corr.load_ref. After the checks pass, rerun run_sample.py so every sample carries the changed reading. No planted check yet covers this reading until it is confirmed in use.
 
 **What is new against the field.** Normalizing methylation levels across platforms and laboratories is established; normalization methods are benchmarked together with deconvolution (Nature Communications, 2024). The null-channel idea is credited to symmetrical components (Fortescue) and the LISA null channel. This row adds a per-sample reading of the offset and gain left after one correction, on the atlas's scale, with its uncertainty. A line that departs from a = 0, b = 1 is recorded as a residual of the correction, not used to rescale the sample.
+
+**In cosmology.** *calibration on the orbital dipole*.
+
+**Why cosmologists invented it.** The orbital dipole's amplitude is set by the spacecraft's known velocity, so it gives an absolute calibration independent of any astrophysical assumption. Cosmologists use it because a calibration on a signal known from physics cannot be biased by the sky being measured.
+
+**How IAMCell adapts it.** The known signal is the law's level at CpGs every cell holds alike (and every cell keeps unmethylated); the line a + b times the law's level gives the laboratory's offset and gain, and the plasma background with it.
 
 **In power-system terms.** *transducer zero-and-span (offset and gain) calibration* (same equation). A transducer's reading is mapped to the true value by an offset and a gain, set against reference points that do not depend on the quantity being measured. The platform line maps a run's reported level to the true methylated fraction by an offset and a gain, pinned on a channel blind to CpG and cell identity, so no writing activity can bend the calibration.
 
@@ -3302,6 +3356,12 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **What is new against the field.** Learning unknown components jointly across samples is published: CelFiE estimates the methylation patterns and proportions of one or more unknown cell types across individuals (Caggiano et al. 2021); MetDecode learns unknown contributors on the fly from cfDNA; CelFEER carries the idea to reads. If wired, this row would add nothing beyond them except running on the law-level v3 markers. The chain's own contribution here is the per-sample unknown column set by the law.
 
+**In cosmology.** *a free component for emission the model does not name*.
+
+**Why cosmologists invented it.** Component separation keeps a term for emission the named components do not describe, so unmodeled signal does not distort them.
+
+**How IAMCell adapts it.** The unknown-cell column, always in the fit: unexplained writing goes there instead of into the named cells.
+
 **In power-system terms.** *estimation of an unmetered load class from many feeder snapshots* (same job). Where one class of load has no meters, its profile is estimated jointly from many snapshots, each with its own share. One reference-free column, shared by many plasmas and solved with each plasma's shares, would capture a cell type the atlas lacks (planned, not wired).
 
 **Other inputs.** 33 reference plasma samples (code-check cohort); simulated-recovery check: hidden 15% component recovered with profile correlation r=0.80 and estimated share 0.155; weaker recovery at a 5% hidden share with only 12 samples; runs performed with and without the megakaryocyte column in the atlas; on the 33 reference plasmas the solved unknown share is about 3% and its profile is blood-like (no missing cell type signal).
@@ -3378,6 +3438,12 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 **How to change or replicate it.** Law constants EPS_DOMAIN, EPS_LAB and STRAY_DOMAIN, with inputs ATLAS_TERM_LAW and KAPPA_POOLED, are computed in stage_law_constants.py from the law's measured inputs. In stage_deconv_tools.py: law_reference, law_reference_v3, LAW_REFERENCE_MAIN; the atlas layout is read by marker_layout (cls, x250, dictionary L and kappa). Checks W_LAWREF, W_LAWREF_MAIN and W_IDENT_READ are then rerun. A cell without its own L keeps its measured levels; a cell without its own kappa takes the pooled value and is listed in kappa_pooled_cells. Setting LAW_REFERENCE_MAIN to false returns the main fit to the measured reference, with the law channel read alongside it. Law values are not typed directly into a stage: a change to a law constant is made in stage_law_constants.py, computed from the law's measured inputs, and the chain's checks are rerun.
 
 **What is new against the field.** Every published deconvolution reference (MethAtlas, UXM, CelFiE, cfSort, MetDecode) is measured on sorted cells or tissues, and CelFiE re-estimates its reference from the samples. No published reference methylation levels derived from a physical law exist. This adds that reference, cell by cell at its own layout, with the measured-level reference read beside it on every sample.
+
+**In cosmology.** *Commander: components with physical models*.
+
+**Why cosmologists invented it.** Commander fits each sky component with a physical model of its spectrum, so the separation rests on physics rather than on the data's statistics alone.
+
+**How IAMCell adapts it.** Each cell type's levels come from the law (its steady-state maintenance error and stray level at its own layout), so the Deconvolver separates components with physical reference levels.
 
 **In power-system terms.** *weighted least-squares state estimation on the network model* (same equation). The estimator fits bus states to measurements weighted by their accuracy, with expected values computed from the network model rather than history. The share fit is the same weighted least squares (with shares never negative and summing to one), and its reference levels at held and unmethylated CpGs come from the law at each cell's own layout.
 
@@ -3616,6 +3682,12 @@ Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 
 **How to change or replicate it.** stack_z and _brill_weights in stage_deconv_tools.py; the brilliance layer from the atlas. Rerun W_IDENT_SHARES and W_IDENT_READ. Without the atlas layout the weights fall back to the reference contrast times the fit's fixed weight, and stack_weight records which was used. Any change must keep the weights independent of the sample's levels, or the null mean will move off zero. After the checks pass, re-read the stored samples with run_sample.py so every bundle carries the changed reading. No planted check yet covers this.
 
 **What is new against the field.** Stacking many faint signals with fixed weights is a cosmology practice (stacked maps, as in Planck analyses), and methylation deconvolution already pools markers into regions (UXM, CelFiE). This row adds a per-cell stacked residual taken after refitting the sample without that cell, with weights fixed by the atlas and not by the sample. It is read beside the share and the matched filter as a third look at the same cell.
+
+**In cosmology.** *stacking*.
+
+**Why cosmologists invented it.** Sources too faint to see one by one are detected by averaging the map at many known positions, weighted by their expected signal.
+
+**How IAMCell adapts it.** Each cell's stable birthmarks stacked with brilliance weights, genome-wide, outside the call's markers.
 
 **In power-system terms.** *detection of a small hidden injection from its residual signature* (same job (link weak: for review)). A small unmetered generator is found by projecting the estimator's residuals onto that generator's sensitivity pattern across many measurements. The other cells are fitted first, and what remains is summed over one cell's marker CpGs, each weighted by how well it sees that cell, to give one detection score.
 
@@ -4061,6 +4133,12 @@ Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 
 
 **How to change or replicate it.** OWED.
 
+**In cosmology.** *the Galactic mask, orbital-dipole calibration and half-ring noise (Planck's data processing)*.
+
+**Why cosmologists invented it.** Planck processed each detector's data before any sky component was separated: the bright Galactic plane masked, the gain set on the orbital dipole whose size is known from the spacecraft's velocity, and the noise measured from data splits. Every later step needed calibrated data with known noise.
+
+**How IAMCell adapts it.** Masks (sex chromosomes, chrM, allelic sites), the platform calibration line on CpGs whose levels the law fixes, and the sample's read halves, all before any cell is named.
+
 **Credit.** Planck 2018 results II-IV (masking, orbital-dipole calibration, half-mission noise)
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](#prior-deconvolution)
@@ -4089,6 +4167,12 @@ Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 
 **How it was tested.** W_ID_ORDER: true cells z 51, 17, 9, none rejected; reliability 1.0 each; second method agrees on all three
 
 **How to change or replicate it.** OWED.
+
+**In cosmology.** *matched filtering and Monte Carlo quality assessment (Planck's compact-source catalogs)*.
+
+**Why cosmologists invented it.** Compact sources were found with a matched filter tuned to the beam, and the source list's completeness and reliability were measured by injecting artificial sources into the real maps. Cosmologists inject sources because the detection pipeline's real behavior on real noise can only be known by testing it there.
+
+**How IAMCell adapts it.** Each called cell's own stacked contrast against what the other cells predict (z >= 2), its reliability by injection at the sample's own read depth, and the second method beside the call.
 
 **Credit.** Planck compact-source catalogs (PCCS2: injection reliability); Planck 2018 IV (several separation methods)
 
@@ -4119,6 +4203,12 @@ Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 
 
 **How to change or replicate it.** OWED.
 
+**In cosmology.** *Commander's chi-square confidence mask*.
+
+**Why cosmologists invented it.** Where the sky model cannot explain the data (chi-square too large), Commander's maps are masked, because a component solution is only trustworthy where the model fits.
+
+**How IAMCell adapts it.** Markers whose level the named cells, the unknown cell and the noise model cannot explain (|z| > 3.89) are flagged; in plasma they are where an unnamed writer shows, and the where table names them with their genes.
+
 **Credit.** Planck 2018 IV (confidence mask from the component fit's chi-square)
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](#prior-deconvolution)
@@ -4148,9 +4238,291 @@ Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 
 
 **How to change or replicate it.** OWED.
 
+**In cosmology.** *independent confirmation of catalog entries*.
+
+**Why cosmologists invented it.** Catalog entries were validated against independent evidence so that false detections could be removed and each entry carried a reliability.
+
+**How IAMCell adapts it.** Each candidate's witnesses grouped by evidence family (B38).
+
 **Credit.** Planck catalog validation by independent detections
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](#prior-deconvolution)
+
+<a id="row-b35"></a>
+### Marker halves: the call on two disjoint halves of the identifying CpGs
+
+`B35` · **STATISTICS (on the law's levels)** · IN THE CHAIN
+
+**Read against.** the call on the full set of markers: the halves test the full call's consistency; they do not replace it
+
+**Question.** Does each called cell show in both halves of the identifying CpGs, with shares that agree, so its presence does not rest on chance in one set of markers?
+
+**Purpose.** Evidence family 2 (different CpGs): shows that a called cell's presence is carried by both halves of its markers, not by chance in a few.
+
+**Equation.** `halves by alternating genome blocks of 10,000 CpG numbers; f_a, f_b = the signed-off fit on each half alone, se_a, se_b their inverse-variance errors; supports when f_a >= se_a and f_b >= se_b and |f_a - f_b| <= 2 sqrt(se_a^2 + se_b^2)`  
+*Symbols:* f_a, f_b: the cell's share in each half; se_a, se_b: their standard errors at the fitted mixture (the cells' person spread, the laboratory term, counting)
+
+**What it does.** The identifying CpGs are split into two halves that never share a genome block, so the halves do not share noise along the genome. Each half is fitted alone. Detection stays with the full call; the halves test consistency: a real cell shows in both halves with matching shares, while a cell that rests on a few noisy markers shows in one half only.
+
+**IAM's Law used.** Reads the law's levels at each cell's address (the Deconvolver's reference); no law piece is computed here.
+
+**How it works.** Marker numbers are grouped into blocks of 10,000 consecutive CpG numbers (about 1 Mb); even blocks form half A, odd blocks half B. The signed-off weighted non-negative fit runs on each half alone; each share's error comes from the inverse-variance matrix at the fitted mixture.
+
+**Why it is built this way.** Alternating blocks keep neighboring CpGs, which share person-to-person departures along the genome, in the same half, so the halves are close to independent. Requiring detection in each half at the full threshold would discard real faint cells, because each half carries only half the information.
+
+**How it was tested.** W_ID_ORDER leg (h): on the planted sky the three planted cells (0.667, 0.222, 0.111) show in both halves and the halves agree.
+
+**How to change or replicate it.** HALF_BLOCK in stage_seq_atlas.py sets the block size; the rule is in deconvolve_called (halves) and stage_witnesses (marker_halves).
+
+**What is new against the field.** Published cfDNA deconvolution reports one fit on one marker set; a split-marker consistency test as a required witness of presence is new to the field.
+
+**In cosmology.** *half-mission and half-ring maps (Planck), and jackknife null tests*.
+
+**Why cosmologists invented it.** Planck split its data in time (half-missions, half-rings) so each half carries independent noise. The halves' difference is pure noise if the sky signal is real and stable; any residual reveals a systematic or a chance fluctuation. Cosmologists invented these splits because a single map cannot tell signal from noise that happens to look like signal.
+
+**How IAMCell adapts it.** The split is in the genome, not in time: alternating 1 Mb blocks of the identifying CpGs. The signal tested is one cell's share, not a sky map, and the test is the halves' agreement plus the cell showing in each.
+
+**In power-system terms.** *redundant measurement sets* (analogy). A state estimate is trusted when two independent sets of meters give the same state.
+
+**Other inputs.** the sample's calibrated levels and effective calls at the identifying CpGs (identification stages 1 to 3); the Deconvolver's reference levels and spreads
+
+**Derivation.** No new law; a data split of the identifying CpGs.
+
+**Credit.** This work; methods are credited within the relevant sections of this entry.
+
+**Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](#prior-deconvolution)
+
+**Beware.** Each half has about 1.4 times the error of the whole, so a faint cell can fail to show in one half by chance; that is why the rule asks for at least 1 SE in each half and leaves detection to the full call.
+
+<a id="row-b36"></a>
+### The Information Sphere's with-and-without test for each candidate cell
+
+`B36` · **IAM'S DERIVED LAW (expected levels) with statistics (jackknife error)** · IN THE CHAIN
+
+**Read against.** IAM's Law expected state with and without the cell: the law fixes the expected level of every cell at every pixel, so with and without are both computed from physics
+
+**Question.** Does the whole genome, outside the call's own markers, sit closer to the law's expected state with this cell present than without it?
+
+**Purpose.** Evidence family 3 (different physics and geometry): a genome-wide test of presence on a different metric, from data the call never read.
+
+**Equation.** `on pixels with >= 10 calls holding none of the call's markers: T(w) = sum 4 n theta^2(b, E w), theta the Fisher-Rao (Bhattacharyya) angle; delta_k = T(w without k, renormalized) - T(w); z = delta_k / SE_jackknife over 40 genome blocks; supports when z >= 2`  
+*Symbols:* b: the sample's level at a pixel; n: its calls; E: each cell's expected level at that pixel from the law (expect_v3, e_cell); w: the cells' shares; theta: the angle on the Information Sphere
+
+**What it does.** The Law Sphere places the sample and the law's expected state on the same sphere. If a cell is really in the sample, removing it from the expected state moves the expected point away from the sample at pixels across the whole genome; if it is not, removing it changes nothing or brings the point closer. The test reads the rise of the angle, in chi-square form, outside the markers the call used, and judges it against its own spread across genome blocks.
+
+**IAM's Law used.** The law's expected level at every pixel, cell by cell (expect_v3 per-cell columns), and the Sphere's angle.
+
+**How it works.** expect_v3 keeps each cell's call-weighted expected level per pixel. For each cell the shares without it are renormalized and the angle sum recomputed. The pixels are ordered by genome and cut into 40 contiguous blocks; the delete-one jackknife over blocks gives the error, so person-to-person departures and overdispersion are in it.
+
+**Why it is built this way.** Pixels holding the call's markers are excluded, so the test reads data the call did not use. The jackknife over genome blocks makes the error honest without a noise model; renormalizing rather than refitting keeps the test a clean with-and-without comparison.
+
+**How it was tested.** W_ID_FAMILIES leg (a): on 30,000 planted pixels, removing each of three present cells raises the angle (z 125, 111, 36) and removing a false cell does not (z -13).
+
+**How to change or replicate it.** SPHERE_BLOCKS and SPHERE_MIN_CALLS in stage_id_families.py; ECELL_MAX in stage_law_sphere.py.
+
+**What is new against the field.** No published deconvolution checks a called cell against the whole genome outside its markers on an information-geometric metric.
+
+**In cosmology.** *the change in chi-square when a component is removed from the sky model (Planck's tests of whether each foreground component is required)*.
+
+**Why cosmologists invented it.** Component separation can always add components; Planck asked whether each one was required by comparing the fit's chi-square with and without it, and kept a component only when the data demanded it. Cosmologists use this likelihood comparison because a better fit from an extra parameter is not by itself evidence of a real component.
+
+**How IAMCell adapts it.** The fit statistic is the Law Sphere's angle (Fisher-Rao) to the law's expected state, read outside the call's markers, with its error from a jackknife over genome blocks instead of a simulation set.
+
+**In power-system terms.** *removing a unit from the state estimate* (analogy). Take a generator out of the model and see whether the measured voltages everywhere fit worse; a real unit's absence shows across the network.
+
+**Other inputs.** the sample's pixel counts (Law Sphere units); the law's expected point with each cell's own column (expect_v3, at most 40 cells); the call's marker list (excluded)
+
+**Derivation.** The angle is the Law Sphere's Fisher-Rao angle (long form, the Information Sphere); for small departures 4 n theta^2 equals the chi-square of the level.
+
+**Credit.** This work; methods are credited within the relevant sections of this entry.
+
+**Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](#prior-deconvolution)
+
+**Beware.** A false cell that absorbs a real unnamed cell's genome-wide signal can raise the angle when removed; the family rule requires an independent second witness for that reason. Needs per-cell columns, so at most 40 cells in the expected point.
+
+<a id="row-b37"></a>
+### The restore balance on a candidate cell's own molecules
+
+`B37` · **IAM'S DERIVED LAW** · IN THE CHAIN
+
+**Read against.** IAM's Law balance for the cell: the maintained balance is derived from M and the cell's looseness
+
+**Question.** At the cell's own unique held runs, do the molecules read as this cell keep the law's maintained balance of restores to losses, and are they there?
+
+**Purpose.** Evidence family 3 (different physics): reads how the record is kept, not where its marks sit.
+
+**Equation.** `balance = BALANCE_OF_EPS(loss_cell) = (1 + loss/(1 - loss))/3 against BALANCE_OF_EPS(loss_law); supports when |ln(loss_cell/loss_law)| <= OPERATING_HALFWIDTH(se/loss_cell, SD_PERSON_LN_HELD) and the molecules' share pi >= 2 SE`  
+*Symbols:* loss_cell: the held loss rate of the molecules read as the cell (each_cell.held); loss_law: the law's at the cell's looseness; pi: those molecules' share at the runs
+
+**What it does.** A cell that is present maintains its record at its own held runs: its molecules there run at about 21 restores per loss, the law's balance for that cell. A cell that is absent has no maintained record there; the runs carry the other cells' unmethylated state. The witness asks whether the molecules are there and whether they run on the law.
+
+**IAM's Law used.** BALANCE_OF_EPS (the held-versus-lost balance); the law's steady-state maintenance error at the cell's looseness; OPERATING_HALFWIDTH.
+
+**How it works.** Takes the per-cell held reading (the molecules at the cell's unique held runs read by origin, with an unnamed-cell component): their loss rate and its error, and their share. Converts both the read and the law's loss to the balance; checks the read is within the operating range of the law's and the share is above zero.
+
+**Why it is built this way.** Presence and maintenance are separate questions: the share says the molecules are there, the balance says they behave like a maintained record of that cell.
+
+**How it was tested.** W_ID_FAMILIES leg (b): molecules on the law with share 0.2 support; at three times the law's loss, or with no share, they do not.
+
+**How to change or replicate it.** stage_id_families.balance_witness; the law pieces in stage_law_constants.py.
+
+**What is new against the field.** No published method confirms a cell's presence by the dynamics of its own record.
+
+**In cosmology.** *a source confirmed by its physical signature rather than its position (e.g. a galaxy cluster confirmed by the thermal Sunyaev-Zel'dovich effect's own spectral shape)*.
+
+**Why cosmologists invented it.** A peak in a map can be anything; cosmologists confirm what it is by a signature its physics alone produces. The thermal SZ effect lowers the CMB below about 217 GHz and raises it above, a shape no other source has, so Planck's cluster catalog used that shape to tell clusters from noise and other sources.
+
+**How IAMCell adapts it.** The signature is dynamic, not spectral: the record's restore-to-loss balance, which the law fixes for each cell, read on the molecules at the cell's own runs.
+
+**In power-system terms.** *a unit's governor response* (analogy). A generator that is really online answers frequency deviations with its governor; a unit only on paper does not.
+
+**Other inputs.** each called cell's held reading at its unique runs (stage_percell_law: loss_cell, loss_law, se, pi, molecules)
+
+**Derivation.** The balance is the law's identity Q = (1 + lost/held)/3 (long form, the restore balance); at the law's steady-state maintenance error it equals Q_CELL.
+
+**Credit.** This work; methods are credited within the relevant sections of this entry.
+
+**Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](#prior-deconvolution)
+
+**Beware.** The balance is a one-to-one function of the loss rate, so it reads the same molecules as the cell's held score: it is a presence witness, not a second score. Needs at least 30 molecules at the cell's unique held runs. True dyads (both strands of one CpG) need hairpin or duplex bisulfite data; single-strand reads give the balance through the loss rate only.
+
+<a id="row-b38"></a>
+### Evidence families: the confirmation rule for each candidate cell
+
+`B38` · **STATISTICS (decision rule)** · IN THE CHAIN
+
+**Read against.** none (a decision rule): 
+
+**Question.** Is the cell's presence backed by evidence independent of the call, rather than by several methods reading the same markers?
+
+**Purpose.** Turns many readings into one honest decision, counting agreement across independent families rather than within one.
+
+**Equation.** `confirmed when family 1 holds (called, and the bounded posterior detects it) and at least one witness of family 2 or 3 supports it, with witnesses against in families 2 and 3 not outnumbering those for`  
+*Symbols:* family 1: second method, matched filter, tools' stack (same markers, different method); family 2: marker halves, birthmarks stacked, own unique runs, own valleys, sibling markers (different CpGs); family 3: law fingerprint, restore balance, Sphere with-and-without, molecules by origin, molecules assigned (different physics)
+
+**What it does.** Tools that read the same markers through the same model agree with each other even on false cells, so their agreement shows only that the answer does not hinge on one method. Independent evidence comes from other CpGs and from other physics. A cell is confirmed only when that independent evidence backs it; otherwise its scores are withheld with the reason.
+
+**IAM's Law used.** None directly; the families' witnesses use the law's levels, balance and expected state.
+
+**How it works.** Each witness is assigned to its family; family 1 is the call and the bounded posterior; the rule counts witnesses for and against in families 2 and 3.
+
+**Why it is built this way.** Requiring independent backing stops a false cell called by one marker set from being confirmed by other methods on the same markers, the failure seen on the full-mix known answer (four false candidates agreed across five same-marker tools).
+
+**How it was tested.** W_ID_FAMILIES leg (c): family 1 alone does not confirm; family 1 with one independent witness confirms; two independent witnesses against one does not; without family 1 nothing confirms.
+
+**How to change or replicate it.** stage_id_families.FAMILY (which family each witness belongs to) and verdict (the rule).
+
+**What is new against the field.** Published deconvolution reports shares without a presence decision across independent evidence.
+
+**In cosmology.** *catalog validation and reliability classes (Planck's compact-source and cluster catalogs)*.
+
+**Why cosmologists invented it.** A detection algorithm alone produces false sources. Planck validated its catalogs against independent evidence (other frequencies, external X-ray and optical data, internal consistency between methods) and gave each entry a reliability class, so users knew which detections were confirmed. Cosmologists built this because a catalog's value depends on knowing which entries to trust.
+
+**How IAMCell adapts it.** The independent evidence is grouped by what it shares with the call: other CpGs (family 2) and other physics (family 3); a cell is confirmed when family 1 holds and family 2 or 3 backs it.
+
+**In power-system terms.** *corroboration before a protection trip* (analogy). Protection trips on two independent relays, not on one relay seen through two displays.
+
+**Other inputs.** every witness for the cell (candidate_witnesses), the bounded posterior's reading (confirmation.banana)
+
+**Derivation.** No new law.
+
+**Credit.** This work; methods are credited within the relevant sections of this entry.
+
+**Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](#prior-deconvolution)
+
+**Beware.** Where a family has no witness on the input (no molecules on arrays, no BAM for fragments) it cannot back a cell; the table shows which families were available.
+
+<a id="row-b39"></a>
+### Identification side by side: every tool's finding for each candidate cell
+
+`B39` · **STATISTICS (comparison)** · IN THE CHAIN
+
+**Read against.** the Deconvolver's share: the call is the reference the other tools are compared with
+
+**Question.** For each candidate cell, what did every identification tool find, and where do they agree?
+
+**Purpose.** Lets a researcher see, cell by cell, which tools agree and whether the agreement is independent.
+
+**Equation.** `one row per candidate; each share-type reading x against the Deconvolver's share d: agree when |x - d| <= 2 sqrt(se_x^2 + se_d^2); agreement counted within each evidence family`  
+*Symbols:* d: the Deconvolver's called share; x, se_x: another tool's share and error
+
+**What it does.** Lays every identification tool's reading beside the others for each candidate cell, grouped by evidence family, with the Sphere and balance witnesses and the family verdict. It changes no result; it shows the researcher what each tool found.
+
+**IAM's Law used.** None directly.
+
+**How it works.** Collects each tool's per-cell reading from its own section; adds a row for every cell any tool names; compares each share-type reading with the Deconvolver's.
+
+**Why it is built this way.** Reading the tools side by side, not one at a time, is what showed that same-marker tools agree on false cells.
+
+**How it was tested.** W_ID_COMPARE: a planted record with a cell all tools agree on, one whose birthmark stack disagrees, and one named only by its birthmarks.
+
+**How to change or replicate it.** stage_compare.table and READ_FAMILY.
+
+**What is new against the field.** Side-by-side identification across independent evidence families is new to methylation deconvolution.
+
+**In cosmology.** *the comparison of Planck's four component-separation methods (Commander, NILC, SEVEM, SMICA)*.
+
+**Why cosmologists invented it.** Each separation method makes different assumptions; Planck published all four and compared them map against map, so differences revealed where results depended on assumptions. Cosmologists did this because agreement across methods with different assumptions is the test of robustness.
+
+**How IAMCell adapts it.** The comparison is per candidate cell rather than per pixel, and the methods are grouped by what data they share, so agreement between independent tools is told apart from agreement between tools reading the same markers.
+
+**In power-system terms.** *the operator's comparison display* (analogy). Every meter on one bus shown together, so a disagreeing meter stands out.
+
+**Other inputs.** cell_shares, deconv_tools, atlas_layers.identifier_stack, candidate_witnesses
+
+**Derivation.** No new law.
+
+**Credit.** This work; methods are credited within the relevant sections of this entry.
+
+**Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](#prior-deconvolution)
+
+**Beware.** A tool missing on an input leaves its column empty, with the reason.
+
+<a id="row-b40"></a>
+### Every flagged place side by side, named with its genes
+
+`B40` · **IAM'S DERIVED LAW (each flag) with statistics (calls)** · IN THE CHAIN
+
+**Read against.** IAM's Law expected point at each place: every flag is a departure from the law
+
+**Question.** Where in the genome do the readings depart from the law, which readings flag each place, and which genes sit there?
+
+**Purpose.** Turns the readings' location information into one researcher-facing list of places and genes.
+
+**Equation.** `one row per gene-library place; each reading that flags it (Locator loss and gain places, the Globe's called pixels, region families, unmethylated runs above the law's stray level, the confidence map's markers); places flagged by more readings first`  
+*Symbols:* place: a gene-library unit (chromosome, hg19 span, nearest genes RefSeq and UCSC, promoter or body, island context)
+
+**What it does.** Most readings are both a gauge and a locator: they score a departure from the law and say where it is. This table brings every place any reading flags into one list, names each with its genes, and puts places flagged independently by several readings first. In plasma those places are where an unnamed cell's writing would show, and the genes there are a lead to its tissue.
+
+**IAM's Law used.** Each flag is a departure from the law's expected point at that place.
+
+**How it works.** Collects each reading's places; names CpGs through the atlas's own CpG tables and the gene library, spans by overlap, pixel ids directly; merges by place and sorts by the number of readings.
+
+**Why it is built this way.** A place flagged by several independent readings is a stronger lead than a place flagged by one; one table shows that at a glance.
+
+**How it was tested.** W_WHERE_COMPARE: every place source on a planted record, the run caller on planted runs, and the real gene library naming chr17:42295862-42296000 as the UBTF promoter island.
+
+**How to change or replicate it.** stage_compare.where_table; stage_where naming functions; GLOBE_PLACES in stage_globe_v3.py; run_places in stage_atlas_layers.py.
+
+**What is new against the field.** A single list of places flagged by many independent law-referenced readings, named with genes, is new.
+
+**In cosmology.** *multi-frequency cross-identification of sources (Planck's catalogs matched across frequencies and with external catalogs by position)*.
+
+**Why cosmologists invented it.** A source seen at one frequency may be noise; the same position flagged at several frequencies, or matched to a known object in another survey, is far more likely real and tells what the object is. Cosmologists cross-matched by position because independent detections at one place are the strongest evidence and the matched catalog names the object.
+
+**How IAMCell adapts it.** The independent detections are the chain's readings (Locator, Globe, region families, unmethylated runs, confidence map) and the external catalog is the gene library, which names each place with its genes.
+
+**In power-system terms.** *the one-line diagram with every alarm* (analogy). All alarms from all relays drawn on one system map; substations with several alarms are looked at first.
+
+**Other inputs.** where (Locator), globe.places, where_regions, atlas_layers.bare_runs.places, cell_shares.confidence_map; the gene library where_units_v2
+
+**Derivation.** No new law.
+
+**Credit.** This work; methods are credited within the relevant sections of this entry.
+
+**Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](#prior-deconvolution)
+
+**Beware.** Readings over whole sets (never-marked islands, the Globe's totals, loose and highly methylated domains per cell, fragment runs and blocks) are listed beside the table with their totals until their place-by-place maps join it. The unmethylated runs' z is counting only.
 
 <a id="sec-law_readings"></a>
 ## 5. Readings on IAM's Law: maintenance, de novo writing and entropy

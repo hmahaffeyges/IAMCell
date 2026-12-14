@@ -61,7 +61,7 @@ Current methods compare: a sample is read against control samples chosen for the
 
 - Calibrated uncertainty of each share — in use
 
-**Deconvolution toolkit** (32)
+**Deconvolution toolkit** (38)
 
 - Cell-type composition (deconvolution, cell-type proportions) — in use
 - Cell-type detection call with false-discovery control (Benjamini-Hochberg q) — in use
@@ -95,6 +95,12 @@ Current methods compare: a sample is read against control samples chosen for the
 - Candidate confirmation by its own evidence (reliability by injection, second method) — in use
 - Marker confidence map (where the named cells cannot explain the sample) — in use
 - Candidate witnesses (independent evidence for each called cell before its scores are reported) — in use
+- Marker halves: the call on two disjoint halves of the identifying CpGs — in use
+- The Information Sphere's with-and-without test for each candidate cell — in use
+- The restore balance on a candidate cell's own molecules — in use
+- Evidence families: the confirmation rule for each candidate cell — in use
+- Identification side by side: every tool's finding for each candidate cell — in use
+- Every flagged place side by side, named with its genes — in use
 
 **Methylation arrays** (3)
 
@@ -273,7 +279,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 
 </details>
 
-<details><summary>Deconvolution toolkit (32)</summary>
+<details><summary>Deconvolution toolkit (38)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
@@ -309,6 +315,12 @@ Methods that do not come from cosmology: where each comes from, what it does her
 | Candidate confirmation by its own evidence (reliability by injection, second method) | Is each cell the Deconvolver calls really present, or is it absorbing signal nothing else explains? | statistics on the law's reference | in use |
 | Marker confidence map (where the named cells cannot explain the sample) | At which markers does the fit of the named cells fail, where an unnamed cell would show? | statistics | in use |
 | Candidate witnesses (independent evidence for each called cell before its scores are reported) | Do the chain's other readings agree that each called cell is present? | statistics | in use |
+| Marker halves: the call on two disjoint halves of the identifying CpGs | Evidence family 2 (different CpGs): shows that a called cell's presence is carried by both halves of its markers, not by chance in a few. | the call on the full set of markers | in use |
+| The Information Sphere's with-and-without test for each candidate cell | Evidence family 3 (different physics and geometry): a genome-wide test of presence on a different metric, from data the call never read. | IAM's Law expected state with and without the cell | in use |
+| The restore balance on a candidate cell's own molecules | Evidence family 3 (different physics): reads how the record is kept, not where its marks sit. | IAM's Law balance for the cell | in use |
+| Evidence families: the confirmation rule for each candidate cell | Turns many readings into one honest decision, counting agreement across independent families rather than within one. | none (a decision rule) | in use |
+| Identification side by side: every tool's finding for each candidate cell | Lets a researcher see, cell by cell, which tools agree and whether the agreement is independent. | the Deconvolver's share | in use |
+| Every flagged place side by side, named with its genes | Turns the readings' location information into one researcher-facing list of places and genes. | IAM's Law expected point at each place | in use |
 
 </details>
 
