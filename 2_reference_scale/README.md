@@ -101,7 +101,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 ## The equations of state of the methylome
 **IAMCell: Physics of Informational Fidelity & Metrology in the Methylome — a study sheet**
 
-*Every number below is computed from the chain's law module (generated from IAM-Web) on 2026-12-11; none is typed. The full derivations, with every step and argument, are in the long form ([IAM_LAW_DERIVATION_LONG_FORM.md](IAM_LAW_DERIVATION_LONG_FORM.md), shipped in this release).*
+*Every number below is computed from the chain's law module (generated from IAM-Web) on 2026-12-11; none is typed. The full derivations, with every step and argument, are in the long form (the long-form derivation; it is in final review and will be published complete, with a reproduction script anyone can run).*
 
 ---
 
