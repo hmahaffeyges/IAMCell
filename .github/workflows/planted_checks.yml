@@ -1,0 +1,34 @@
+name: planted-checks
+# Every planted check of the chain (MethylPhys/chain/wire_checks.py: each a sample with a known answer the chain must recover), run from this
+# repository, split over eight machines (check k of the list goes to machine k mod 8). Each machine's log is kept as an artifact.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the chain's environment
+        run: pip install -q -r MethylPhys/chain/requirements.txt
+      - name: Run this machine's share of the planted checks
+        working-directory: MethylPhys/chain
+        run: |
+          set -o pipefail
+          NAMES=$(python3 -c "import sys; sys.path.insert(0, '.'); import wire_checks as W; k = list(W.CHECKS); print(' '.join(k[i] for i in range(len(k)) if i % 8 == ${{ matrix.shard }}))")
+          echo "checks on this machine: $NAMES"
+          python3 wire_checks.py $NAMES 2>&1 | tee "$RUNNER_TEMP/planted_${{ matrix.shard }}.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: planted-${{ matrix.shard }}
+          path: ${{ runner.temp }}/planted_${{ matrix.shard }}.log
