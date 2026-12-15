@@ -158,9 +158,9 @@ $$M=\frac{\Delta G_{\rm ATP}}{N_A k_B T}=20.9405 .$$
 
 **(1e.2) The lower fixed point: a site held by the landscape alone.** Suppose a mark were held by a single energy wall of the full coin, $M\,k_BT$, with nothing paid afterwards. Two-state Boltzmann statistics (detailed balance) gives the share of time thermal kicks hold it in the wrong state:
 $$\varepsilon_{\min}=\frac{1}{1+e^{M}}=8.047e-10 ,$$
-one error in about 1.24e+09 sites, $H(\varepsilon_{\min})$ of order $10^{-8}$ bits per site. **DERIVED** (Boltzmann 1877; one coin). No cell comes near it: it is the least error one ATP can buy, the left end of the scale, below which a cell cannot hold its identity. In Koide units it is $Q=(1+\varepsilon_{\min})/3=0.3333333336$, the reversible end $1/3$ plus $e^{-M}/3$. Where it lives: `FLOOR`, `KOIDE_FLOOR`; IAM-Web `eq:FLOOR`, `eq:KOIDE_FLOOR`; book p6_08 eq:eps0, p6_02.
+one error in about 1.24e+09 sites, $H(\varepsilon_{\min})$ of order $10^{-8}$ bits per site. **DERIVED** (Boltzmann 1877; one coin). No cell comes near it: it is the least error one ATP can buy, the left end of the scale, below which a cell cannot hold its identity. In Koide units it is $Q=(1+\varepsilon_{\min})/3=0.3333333336$, the reversible end $1/3$ plus $e^{-M}/3$. Where it lives: `FLOOR`, `BALANCE_AT_FLOOR`; IAM-Web `eq:FLOOR`, `eq:BALANCE_AT_FLOOR`; book p6_08 eq:eps0, p6_02.
 
-**(1e.3) The upper fixed point: the full surface.** At the other end every identity site sits at a coin flip, $\varepsilon=0.5$, one full bit of uncertainty per site: the surface is completely written over. A record written suddenly, with no time to restore, keeps exactly one restore per loss: Koide's $Q=2/3$, 0.6667 (the sudden write of long form 1.6). **DERIVED.** Tumors sit to the right of the reference point, toward this end, without losing their identity: the tumor is the cell's new writing surface. Where it lives: `CEILING_EPS`, `KOIDE_SUDDEN`; IAM-Web `eq:CEILING_EPS`, `eq:KOIDE_SUDDEN`; book p6_06_gauge.
+**(1e.3) The upper fixed point: the full surface.** At the other end every identity site sits at a coin flip, $\varepsilon=0.5$, one full bit of uncertainty per site: the surface is completely written over. A record written suddenly, with no time to restore, keeps exactly one restore per loss: Koide's $Q=2/3$, 0.6667 (the sudden write of long form 1.6). **DERIVED.** Tumors sit to the right of the reference point, toward this end, without losing their identity: the tumor is the cell's new writing surface. Where it lives: `CEILING_EPS`, `BALANCE_AT_COIN_FLIP`; IAM-Web `eq:CEILING_EPS`, `eq:BALANCE_AT_COIN_FLIP`; book p6_06_gauge.
 
 **(1e.4) The price of one restore: two coins.** A held mark that has been lost is restored by one methyl transfer from S-adenosylmethionine (SAM). Making one SAM transfers the adenosyl group of one ATP to methionine and releases the three phosphates as triphosphate, cleaved to pyrophosphate and phosphate (the methionine adenosyltransferase reaction, PMC8315116); pyrophosphatase then hydrolyses the pyrophosphate. Both phosphoanhydride bonds of the ATP are spent, the standard count of two ATP equivalents for a reaction that releases pyrophosphate; adenylate kinase ($\mathrm{ATP}+\mathrm{AMP}\rightleftharpoons 2\,\mathrm{ADP}$) sets the exchange rate between those two bonds, so one SAM costs $2-\Delta G_{\rm AK}/\Delta G_{\rm ATP}$ coins, exactly two where adenylate kinase is at equilibrium (its measured constant is near 1). The work per restore is therefore
 $$W=2M\,k_BT=41.881\,k_BT .$$
@@ -226,8 +226,8 @@ So the operating range is metering uncertainty (derived, per sample) plus person
 | `eq:E_HOLD` | 1 | 1 | eq:E_HOLD > fp:Landauer |
 | `eq:FLOOR` | 1 | 2 | eq:FLOOR > law:2 |
 | `eq:G_OVER_F` | 1 | 1 | eq:G_OVER_F > fp:Landauer |
-| `eq:KOIDE_FLOOR` | 2 | 2 | eq:KOIDE_FLOOR > eq:Q_CELL > fp:Landauer |
-| `eq:KOIDE_SUDDEN` | 2 | 2 | eq:KOIDE_SUDDEN > eq:Q_CELL > fp:Landauer |
+| `eq:BALANCE_AT_FLOOR` | 2 | 2 | eq:BALANCE_AT_FLOOR > eq:Q_CELL > fp:Landauer |
+| `eq:BALANCE_AT_COIN_FLIP` | 2 | 2 | eq:BALANCE_AT_COIN_FLIP > eq:Q_CELL > fp:Landauer |
 | `eq:LND_LEVEL` | 1 | 1 | eq:LND_LEVEL > law:2 |
 | `eq:LND_SHIFT` | 1 | 1 | eq:LND_SHIFT > law:2 |
 | `eq:L_STAR` | 1 | 1 | eq:L_STAR > fp:Landauer |
@@ -695,7 +695,7 @@ Across domains: the one-budget form of 1e.11 is the same balance law the cosmic 
 
 **(1h.15) `eq:E_OF_EPS`.** E_OF_EPS(EPS) = ln((1 - EPS)/EPS): the energy held per mark, in kT, for a steady-state maintenance error EPS (Boltzmann's two-state odds) *Status:* DERIVED. *Derived or used in:* listed here (this entry carries its content). *Landauer:* 2 joins; *Boltzmann:* 1 joins. *Neighbors one out (2):* eq:E_HOLD, fp:Boltzmann; *two out:* 38.
 
-**(1h.16) `eq:FLOOR`.** FLOOR = 1 / (1 + exp(M)): the least error one coin can buy against thermal kicks: a record held by the landscape alone *Status:* DERIVED. *Derived or used in:* 1e.2, 1e.20. *Landauer:* 1 joins; *Boltzmann:* 2 joins. *Neighbors one out (7):* d:bare_D_from_lstar, d:reference_scale_terms, eq:KOIDE_FLOOR, eq:M, fp:Landauer, law:2, q:bare_boltzmann_level; *two out:* 58.
+**(1h.16) `eq:FLOOR`.** FLOOR = 1 / (1 + exp(M)): the least error one coin can buy against thermal kicks: a record held by the landscape alone *Status:* DERIVED. *Derived or used in:* 1e.2, 1e.20. *Landauer:* 1 joins; *Boltzmann:* 2 joins. *Neighbors one out (7):* d:bare_D_from_lstar, d:reference_scale_terms, eq:BALANCE_AT_FLOOR, eq:M, fp:Landauer, law:2, q:bare_boltzmann_level; *two out:* 58.
 
 **(1h.17) `eq:GAUGE_HIGH_HELD`.** GAUGE_HIGH_HELD(T, EPS) = CEILING_EPS / (T * EPS): a maintenance reading's ceiling mark: a coin flip read through the reading's own formula *Status:* —. *Derived or used in:* listed here (this entry carries its content). *Landauer:* no path joins; *Boltzmann:* no path joins. *Neighbors one out (0):* ; *two out:* 0.
 
@@ -713,9 +713,9 @@ Across domains: the one-budget form of 1e.11 is the same balance law the cosmic 
 
 **(1h.24) `eq:KAPPA_OF`.** KAPPA_OF(E, T) = (1 - E) + T: the unmethylated side's response from active demethylation (TET) share E and the traffic power T (link 3, eq:kappa_form) *Status:* DERIVED. *Derived or used in:* listed here (this entry carries its content). *Landauer:* 3 joins; *Boltzmann:* 2 joins. *Neighbors one out (1):* eq:kappa_form; *two out:* 13.
 
-**(1h.25) `eq:KOIDE_FLOOR`.** KOIDE_FLOOR = (1 + FLOOR) / 3: the floor in Koide units (Q - 1/3 = e^(-E/kT)/3) *Status:* DERIVED. *Derived or used in:* 1e.2, 1e.20. *Landauer:* 2 joins; *Boltzmann:* 2 joins. *Neighbors one out (3):* eq:FLOOR, eq:Q_CELL, law:4; *two out:* 41.
+**(1h.25) `eq:BALANCE_AT_FLOOR`.** BALANCE_AT_FLOOR = (1 + FLOOR) / 3: the floor in Koide units (Q - 1/3 = e^(-E/kT)/3) *Status:* DERIVED. *Derived or used in:* 1e.2, 1e.20. *Landauer:* 2 joins; *Boltzmann:* 2 joins. *Neighbors one out (3):* eq:FLOOR, eq:Q_CELL, law:4; *two out:* 41.
 
-**(1h.26) `eq:KOIDE_SUDDEN`.** KOIDE_SUDDEN = 2 / 3: a sudden write: one restore per loss, the coin flip *Status:* DERIVED. *Derived or used in:* 1e.3, 1e.20. *Landauer:* 2 joins; *Boltzmann:* 2 joins. *Neighbors one out (2):* eq:Q_CELL, law:4; *two out:* 36.
+**(1h.26) `eq:BALANCE_AT_COIN_FLIP`.** BALANCE_AT_COIN_FLIP = 2 / 3: a sudden write: one restore per loss, the coin flip *Status:* DERIVED. *Derived or used in:* 1e.3, 1e.20. *Landauer:* 2 joins; *Boltzmann:* 2 joins. *Neighbors one out (2):* eq:Q_CELL, law:4; *two out:* 36.
 
 **(1h.27) `eq:LK_FLUX`.** dS_flux = (-dE)/T_H = 8 pi^2 rho_m/H^4 = 3 Omega_m S_geo per e-fold (Cai-Kim flux at T_H; the 3 is d ln V/d ln r, one per spatial direction) *Status:* DERIVED (exact; LEDGER_HALF checks I2, I3, I7; re-checked by sympy 2026-12-07). *Derived or used in:* 1e.16 (the cosmic 1/6), long form 8.2. *Landauer:* 2 joins; *Boltzmann:* 3 joins. *Neighbors one out (3):* LK1, d:cell_ledger, law:8; *two out:* 27.
 
@@ -763,7 +763,7 @@ Across domains: the one-budget form of 1e.11 is the same balance law the cosmic 
 
 **(1h.49) `eq:Q_BARE`.** Q_BARE = (1 + exp(-LND_LEVEL - n_b))/3: Koide's number of the unwritten record at l* = 1/e (kept = unwritten, lost = a stray write, lost/kept = 1/D); with n_b at the sample's own value *Status:* DERIVED given the methylated side's identification (F621). *Derived or used in:* 1e.13, 1e.20. *Landauer:* 1 joins; *Boltzmann:* 1 joins. *Neighbors one out (9):* cal:K03, d:koide_curve, d:koide_one_budget, eq:LND_LEVEL, f:F621, fp:Boltzmann, fp:Landauer, q:bare_koide_place_b, tm:Q_bare_atlas; *two out:* 70.
 
-**(1h.50) `eq:Q_CELL`.** Q_CELL = (1 + 1 / G_OVER_F) / 3: Koide's balance for one restore, (1 + lost/held)/3 *Status:* DERIVED given the IAM identification. *Derived or used in:* 1e.7, 1e.20. *Landauer:* 1 joins; *Boltzmann:* 1 joins. *Neighbors one out (14):* at:AT03, cal:K19, d:a8_drive_from_domain, dc:B16, dc:B17, eq:DRIVE_COEF, eq:EPS_DOMAIN, eq:G_OVER_F, eq:KOIDE_FLOOR, eq:KOIDE_SUDDEN, fp:Boltzmann, fp:Landauer, law:4, tm:n0_qcell_blind; *two out:* 97.
+**(1h.50) `eq:Q_CELL`.** Q_CELL = (1 + 1 / G_OVER_F) / 3: Koide's balance for one restore, (1 + lost/held)/3 *Status:* DERIVED given the IAM identification. *Derived or used in:* 1e.7, 1e.20. *Landauer:* 1 joins; *Boltzmann:* 1 joins. *Neighbors one out (14):* at:AT03, cal:K19, d:a8_drive_from_domain, dc:B16, dc:B17, eq:DRIVE_COEF, eq:EPS_DOMAIN, eq:G_OVER_F, eq:BALANCE_AT_FLOOR, eq:BALANCE_AT_COIN_FLIP, fp:Boltzmann, fp:Landauer, law:4, tm:n0_qcell_blind; *two out:* 97.
 
 **(1h.51) `eq:SE_LND_COUNT`.** SE_LND_COUNT: the counting standard error of a sample's ln D, from its own bare line: sqrt(g^T (X^T W X)^-1 g), W the bins' stray counts (Poisson), g = (1, ln l*); per sample, no donors *Status:* DERIVED (counting statistics; checked on Poisson synthetics, F620). *Derived or used in:* 1e.15, 1e.20. *Landauer:* 2 joins; *Boltzmann:* 2 joins. *Neighbors one out (6):* cal:K12, cal:K24, d:bare_side_score, d:normal_operating_range, eq:L_STAR, f:F620; *two out:* 34.
 

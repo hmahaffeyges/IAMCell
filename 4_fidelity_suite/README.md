@@ -94,145 +94,142 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 
 ## Contents
 
-**Intake, meters and calibration** (25)
+**Intake, meters and calibration** (22)
 
-- Sample intake checks (file, genome build, conversion, coverage, duplicates) — in use
-- Genetic sex from the molecules — in use
-- Per-chromosome CpG coverage — in use
-- Read depth (calls per CpG, per unit) — in use
-- Conversion correction to the reference's scale (to_ref) — in use
-- Bisulfite non-conversion rate (CpH, lambda spike-in) — in use
-- Sequencing T>C error rate — in use
-- Islands meter (library false-call floor) — in use
-- Pile-up mask — in use
-- M-bias / read-end damage — in use
-- Variant guard (common-variant CpG mask) — in use
-- Split-half reproducibility (noise-corrected) — in use
-- Laboratory term (instrument calibration to the law) — in use
-- Genome build and sex chromosomes — in use
-- Counting band — in use
-- Reference integrity and provenance — in use
-- Counter transfer (the counting map's bend) — in use
-- Depth dilution correction (regression dilution of fitted slopes; attenuation correction after Spearman, errors-in-variables theory per Fuller 1987) — in use
-- CpG-density standardization — in use
-- Library purity rule for coefficients — in use
-- Plasma all-bare-site background (fully written fragments, unowned by any atlas cell) — in use
-- Array dye bias, background and probe-type normalization — in use
-- Array probe and sample quality — in use
-- Copy overdispersion (read-half phi) — in use
-- Metering uncertainty of every whole-sample reading (counting, and genome-block resampling) — in use
+- [Sample intake checks (file, genome build, conversion, coverage, duplicates)](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a01) — in use
+- [Genetic sex from the molecules](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a02) — in use
+- [Per-chromosome CpG coverage](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a03) — in use
+- [Read depth (calls per CpG, per unit)](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a04) — in use
+- [Conversion correction to the reference's scale (to_ref)](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k04) — in use
+- [Bisulfite non-conversion rate (CpH, lambda spike-in)](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a05) — in use
+- [Sequencing T>C error rate](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a06) — in use
+- [Islands meter (library false-call floor)](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07) — in use
+- [Pile-up mask](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k07) — in use
+- [M-bias / read-end damage](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a08) — in use
+- [Variant guard (common-variant CpG mask)](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k09) — in use
+- [Split-half reproducibility (noise-corrected)](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a10) — in use
+- [Laboratory term (instrument calibration to the law)](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a11) — in use
+- [Genome build and sex chromosomes](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k11) — in use
+- [Counting band](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k12) — in use
+- [Reference integrity and provenance](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a13) — in use
+- [CpG-density standardization](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k15) — in use
+- [Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k21) — in use
+- [Array dye bias, background and probe-type normalization](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k22) — in use
+- [Array probe and sample quality](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k23) — in use
+- [Copy overdispersion (read-half phi)](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24) — in use
+- [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25) — in use
 
 **Readings on IAM's Law** (31)
 
-- Maintenance error rate at methylated CpGs (observed over the law) — in use
-- Stray writing rate at unmethylated CpGs (1/(1+D)) — in use
-- Normalized methylation entropy at cell-identity CpGs — in use
-- Maintenance error rate (raw), interior lone losses on held reads — in use
-- Writer selectivity (odds against writing a unmethylated site) — in use
-- Methylation entropy ratio by genomic compartment — in use
-- De novo methylation rate on IAM's Law (D_law / D, with its operating range) — in use
-- Distance to maximum entropy (headroom) — in use
-- Retention energy per methylated CpG — in use
-- Response of the unmethylated side to domain looseness (kappa) — in use
-- Sensitivity: entropy shift per 1 % methylation loss — in use
-- Thermodynamic efficiency of the methylation hold (phi) — in use
-- Active demethylation share (TET share of losses, e) — in use
-- Island and PMD regions (entropy, level change) — in use
-- ATP cost per restore (coins paid per mark restored) — in use
-- Stray-traffic power (t) — in use
-- Push lost per e-fold of domain looseness (drive slope) — in use
-- Stray hypermethylation at never-marked CpG islands (array and off-array) — in use
-- Hold alarm (steady-state maintenance error vs reference, in sigma) — in use
-- Restore balance of the unmethylated record — in use
-- Steady-state maintenance error by molecule length and by CpG distance — in use
-- Loss over-dispersion across molecules — in use
-- Co-methylation loss between neighboring CpGs — in use
-- Run lengths of consecutive losses (processive vs distributive) — in use
-- Error in firm vs loose (intermediate) tiles — in use
-- PMD fraction (loose share L) — in use
-- U/X/M read fractions — in use
-- Mitotic clock (epiTOC2) gain and loss — in use
-- Late- vs early-replication hypomethylation — in use
-- Whole-sample maintenance error in a mixture — in use
-- Retention energy per CpG (map, kT) — in use
+- [Maintenance error rate at methylated CpGs (observed over the law)](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01) — in use
+- [Stray writing rate at unmethylated CpGs (1/(1+D))](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01) — in use
+- [Normalized methylation entropy at cell-identity CpGs](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01) — in use
+- [Maintenance error rate (raw), interior lone losses on held reads](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c02) — in use
+- [Writer selectivity (odds against writing a unmethylated site)](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02) — in use
+- [Methylation entropy ratio by genomic compartment](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e02) — in use
+- [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03) — in use
+- [Distance to maximum entropy (headroom)](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e03) — in use
+- [Retention energy per methylated CpG](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04) — in use
+- [Response of the unmethylated side to domain looseness (kappa)](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d04) — in use
+- [Sensitivity: entropy shift per 1 % methylation loss](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e04) — in use
+- [Thermodynamic efficiency of the methylation hold (phi)](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05) — in use
+- [Active demethylation share (TET share of losses, e)](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05) — in use
+- [Island and PMD regions (entropy, level change)](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e05) — in use
+- [ATP cost per restore (coins paid per mark restored)](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06) — in use
+- [Stray-traffic power (t)](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d06) — in use
+- [Push lost per e-fold of domain looseness (drive slope)](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07) — in use
+- [Stray hypermethylation at never-marked CpG islands (array and off-array)](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07) — in use
+- [Hold alarm (steady-state maintenance error vs reference, in sigma)](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c08) — in use
+- [Restore balance of the unmethylated record](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d08) — in use
+- [Steady-state maintenance error by molecule length and by CpG distance](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c09) — in use
+- [Loss over-dispersion across molecules](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10) — in use
+- [Co-methylation loss between neighboring CpGs](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c11) — in use
+- [Run lengths of consecutive losses (processive vs distributive)](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c12) — in use
+- [Error in firm vs loose (intermediate) tiles](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c13) — in use
+- [PMD fraction (loose share L)](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c14) — in use
+- [U/X/M read fractions](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c15) — in use
+- [Mitotic clock (epiTOC2) gain and loss](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c16) — in use
+- [Late- vs early-replication hypomethylation](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17) — in use
+- [Whole-sample maintenance error in a mixture](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c18) — in use
+- [Retention energy per CpG (map, kT)](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c20) — in use
 
 **The Law Sphere** (15)
 
-- Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945) — in use
-- Regions changed on the information sphere — in use
-- Angle to the law's predicted state, and its alarm over the counting floor — in use
-- State fidelity to the law (cos^2) — in use
-- Overlap with the law's predicted state (power factor; Bhattacharyya coefficient) — in use
-- Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922) — in use
-- Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome) — in use
-- Law Sphere readings per tissue family (Jobs) — in use
-- Distance between methylation states (Fisher-Rao, Bhattacharyya) — in use
-- Methylation entropy (Shannon entropy) — in use
-- Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M) — in use
-- Suddenness by region (where restores come in bursts rather than steadily) — in use
-- Copy-timing lag layer (the extra loss while the new strand waits for its marks) — in use
-- Coin size by cell type (ATP free energy per type) — in use
-- Methyl-donor pressure (SAM/SAH) by tissue — in use
+- [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f01) — in use
+- [Regions changed on the information sphere](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f02) — in use
+- [Angle to the law's predicted state, and its alarm over the counting floor](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f03) — in use
+- [State fidelity to the law (cos^2)](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f04) — in use
+- [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f05) — in use
+- [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f06) — in use
+- [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f07) — in use
+- [Law Sphere readings per tissue family (Jobs)](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f08) — in use
+- [Distance between methylation states (Fisher-Rao, Bhattacharyya)](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-t12) — in use
+- [Methylation entropy (Shannon entropy)](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-t16) — in use
+- [Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-v01) — in use
+- [Suddenness by region (where restores come in bursts rather than steadily)](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-v02) — in use
+- [Copy-timing lag layer (the extra loss while the new strand waits for its marks)](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-v03) — in use
+- [Coin size by cell type (ATP free energy per type)](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-v04) — in use
+- [Methyl-donor pressure (SAM/SAH) by tissue](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-v05) — in use
 
 **The Globe and the Locator** (25)
 
-- Spatial clustering of departures (entropy side, whole genome, own cell) — in use
-- Epimutation load (stochastic epigenetic mutations, SEM load) — in use
-- Overdispersion of maintenance error between regions — in use
-- Scale spectrum of the methylation departure map (pseudo-C_l / MASTER, Hivon et al. 2002) — in use
-- Differentially methylated blocks (genome globe; on X/Y separately) — in use
-- Differentially methylated places (DMRs), FDR-controlled with loss/gain direction — in use
-- Nearest gene, promoter/body, CpG context (island/shore/shelf/open sea) — in use
-- Array-blind regions — in use
-- Per-CpG detection limit at sequencing depth — in use
-- Region families (copy timing, clock, islands, domains runs) — in use
-- Windows of changed co-methylation and run lengths (2 kb and 10 kb) — in use
-- Changed places vs reference chance-call allowance — in use
-- Morphology of methylation-departure regions (Minkowski functionals) — in use
-- Large-scale tilt of the departure map (monopole, dipole) — in use
-- Equal-area genome map (HEALPix pixelization) — in use
-- Null tests (shuffled and sign-flipped) — in use
-- Scale of departures along the genome (angular power spectrum, MASTER) — in use
-- Shape of departing regions (Minkowski functionals) — in use
-- Mean and large-scale tilt of the departure map (monopole, dipole) — in use
-- False discovery rate (Benjamini-Hochberg) — in use
-- Mitotic clock CpGs (epiTOC2) — in use
-- Replication timing (Repli-seq) — in use
-- Block-shuffle null — in use
-- Index of dispersion — in use
-- Within-person comparison of two samples (difference imaging) — in use
+- [Spatial clustering of departures (entropy side, whole genome, own cell)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g01) — in use
+- [Epimutation load (stochastic epigenetic mutations, SEM load)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g02) — in use
+- [Overdispersion of maintenance error between regions](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g03) — in use
+- [Scale spectrum of the methylation departure map (pseudo-C_l / MASTER, Hivon et al. 2002)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g04) — in use
+- [Differentially methylated blocks (genome globe; on X/Y separately)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g05) — in use
+- [Differentially methylated places (DMRs), FDR-controlled with loss/gain direction](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g07) — in use
+- [Nearest gene, promoter/body, CpG context (island/shore/shelf/open sea)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g08) — in use
+- [Array-blind regions](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g09) — in use
+- [Per-CpG detection limit at sequencing depth](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g10) — in use
+- [Region families (copy timing, clock, islands, domains runs)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g12) — in use
+- [Windows of changed co-methylation and run lengths (2 kb and 10 kb)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g13) — in use
+- [Changed places vs reference chance-call allowance](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g14) — in use
+- [Morphology of methylation-departure regions (Minkowski functionals)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g15) — in use
+- [Large-scale tilt of the departure map (monopole, dipole)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g16) — in use
+- [Equal-area genome map (HEALPix pixelization)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t02) — in use
+- [Null tests (shuffled and sign-flipped)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t04) — in use
+- [Scale of departures along the genome (angular power spectrum, MASTER)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t05) — in use
+- [Shape of departing regions (Minkowski functionals)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t06) — in use
+- [Mean and large-scale tilt of the departure map (monopole, dipole)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t11) — in use
+- [False discovery rate (Benjamini-Hochberg)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t20) — in use
+- [Mitotic clock CpGs (epiTOC2)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t21) — in use
+- [Replication timing (Repli-seq)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t22) — in use
+- [Block-shuffle null](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t32) — in use
+- [Index of dispersion](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t34) — in use
+- [Within-person comparison of two samples (difference imaging)](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t35) — in use
 
 **Methylation arrays** (10)
 
-- Array intake QC (control probes, detection p, bead counts, call rate, sex) — in use
-- noob background and dye-bias calibration; SNP-probe array noise read — in use
-- Array noise index and gate — in use
-- Normalized methylation entropy at identity CpGs (arrays) — in use
-- Spatial clustering of departures (arrays) — in use
-- Array globe of per-CpG departure from atlas — in use
-- Fisher-Rao distance from the expected reference state (arrays) — in use
-- Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law) — in use
-- Derived physics in the array readings (law levels through the array transfer, pooled sites) — in use
-- Array self-tare: the array's own fixed sites put its levels on the reference arrays' scale — in use
+- [Array intake QC (control probes, detection p, bead counts, call rate, sex)](../5_IAMCell_Documents/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r01) — in use
+- [noob background and dye-bias calibration; SNP-probe array noise read](../5_IAMCell_Documents/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r02) — in use
+- [Array noise index and gate](../5_IAMCell_Documents/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r03) — in use
+- [Normalized methylation entropy at identity CpGs (arrays)](../5_IAMCell_Documents/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r06) — in use
+- [Spatial clustering of departures (arrays)](../5_IAMCell_Documents/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r07) — in use
+- [Array globe of per-CpG departure from atlas](../5_IAMCell_Documents/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r09) — in use
+- [Fisher-Rao distance from the expected reference state (arrays)](../5_IAMCell_Documents/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r10) — in use
+- [Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law)](../5_IAMCell_Documents/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r11) — in use
+- [Derived physics in the array readings (law levels through the array transfer, pooled sites)](../5_IAMCell_Documents/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r12) — in use
+- [Array self-tare: the array's own fixed sites put its levels on the reference arrays' scale](../5_IAMCell_Documents/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r13) — in use
 
 **Statistics and uncertainty** (9)
 
-- Within-person change between two samples — in use
-- Group shift (two groups of one series) — in use
-- Blind analysis and pre-registration — in use
-- End-to-end simulation (inject and recover) — in use
-- Cross-calibration of two methods (Bland-Altman) — in use
-- Measurement uncertainty (GUM) — in use
-- Jackknife errors — in use
-- Report safeguards: claim scan, scope, red flags — in use
-- The sample's results report: every result in its place, with its gauge and operating range — in use
+- [Within-person change between two samples](../5_IAMCell_Documents/handbook/HB_5_validation.md#row-i01) — in use
+- [Group shift (two groups of one series)](../5_IAMCell_Documents/handbook/HB_5_validation.md#row-i02) — in use
+- [Blind analysis and pre-registration](../5_IAMCell_Documents/handbook/HB_5_validation.md#row-t08) — in use
+- [End-to-end simulation (inject and recover)](../5_IAMCell_Documents/handbook/HB_5_validation.md#row-t09) — in use
+- [Cross-calibration of two methods (Bland-Altman)](../5_IAMCell_Documents/handbook/HB_5_validation.md#row-t10) — in use
+- [Measurement uncertainty (GUM)](../5_IAMCell_Documents/handbook/HB_5_validation.md#row-t17) — in use
+- [Jackknife errors](../5_IAMCell_Documents/handbook/HB_5_validation.md#row-t18) — in use
+- [Report safeguards: claim scan, scope, red flags](../5_IAMCell_Documents/handbook/HB_5_validation.md#row-s02) — in use
+- [The sample's results report: every result in its place, with its gauge and operating range](../5_IAMCell_Documents/handbook/HB_5_validation.md#row-s03) — in use
 
 ## The equations of state in plain words
 
 <details><summary><b>Show: The equations of state in plain words</b></summary>
 
 
-A methylated CpG is not a stored bit sitting still. It is a record kept alive by payment: the cell pays in ATP, at its own temperature, to put back the marks it loses. Given what one payment is worth, the equations say what the kept record must look like. In order (each in full in [IAM's Law](../IAMCELL_INSTRUMENT_HANDBOOK.md#law)):
+A methylated CpG is not a stored bit sitting still. It is a record kept alive by payment: the cell pays in ATP, at its own temperature, to put back the marks it loses. Given what one payment is worth, the equations say what the kept record must look like. In order (each in full in [IAM's Law](../5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law)):
 1. **The coin.** M = ΔG_ATP / (N_A k_B T) = 20.94: one ATP counted in thermal kicks at body temperature. This number and the temperature drive everything that follows.
 2. **The floor.** 1/(1 + e^M) = 8.05e-10: the best fidelity one coin could buy, the physical limit. Below it a cell cannot hold its identity.
 3. **The hold.** A methyl transfer costs one SAM, two coins. A push of that size restores a lost mark 21.45 times for every time it fails, so a maintained methylated CpG carries an error of 0.04454: a level of about 95.5 %, predicted from physics, not read off control samples.
@@ -263,18 +260,18 @@ What this allows:
 
 | Quantity | What it says about the cell | Rows |
 |---|---|---|
-| Loose share L | how much of its region runs near the coin flip (its partially methylated domains) | [C14](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c14) |
-| Maintenance error rate on the law | how well its maintained methylated sites keep their marks, against the law's expected losses (1 on the law, right of 1 more writing); its retention energy in k_BT | [C01](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01), [C04](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04), [B16](../handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16) |
-| Held slope (drive slope) | how strongly domain looseness costs it hold | [C07](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07), [C13](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c13) |
-| D and the stray writing rate | how rarely it writes by mistake at sites it keeps unmethylated, and how that changes with looseness | [D01](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01), [D02](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02), [D03](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03), [B17](../handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17) |
-| κ and the stray power t | how the unmethylated side answers its domain compared with the methylated side | [D04](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d04), [D06](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d06) |
-| Writer/eraser share e = 1 + t − κ | how much of its upkeep is active erasing | [D05](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05) |
-| Strays at never-marked islands | its writing noise on islands no cell type writes, after the run's meter is removed | [D07](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07) |
-| Restore balance | how its restores stand against its losses: 1/3 a perfect hold, 2/3 a coin flip | [F07](../handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f07), [D08](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d08) |
-| Entropy at identity CpGs, and headroom | how disordered its identity sites are, against the law and against the full surface | [E01](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01), [E03](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e03) |
-| Mitotic clock sites; copy timing | errors made heritable where the clock ticks; loss in late against early replicating DNA | [C16](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c16), [C17](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17) |
-| Coupling, loss runs, overdispersion | whether losses fall singly or together, evenly or on a few molecules, and the run's copy noise | [C10](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10), [C11](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c11), [C12](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c12), [K24](../handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24) |
-| Angle to the law, power factor | how far its whole record stands from the law's predicted state, in one geometry | [F03](../handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f03), [F05](../handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f05) |
+| Loose share L | how much of its region runs near the coin flip (its partially methylated domains) | [C14](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c14) |
+| Maintenance error rate on the law | how well its maintained methylated sites keep their marks, against the law's expected losses (1 on the law, right of 1 more writing); its retention energy in k_BT | [C01](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01), [C04](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04), [B16](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16) |
+| Held slope (drive slope) | how strongly domain looseness costs it hold | [C07](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07), [C13](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c13) |
+| D and the stray writing rate | how rarely it writes by mistake at sites it keeps unmethylated, and how that changes with looseness | [D01](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01), [D02](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02), [D03](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03), [B17](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17) |
+| κ and the stray power t | how the unmethylated side answers its domain compared with the methylated side | [D04](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d04), [D06](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d06) |
+| Writer/eraser share e = 1 + t − κ | how much of its upkeep is active erasing | [D05](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05) |
+| Strays at never-marked islands | its writing noise on islands no cell type writes, after the run's meter is removed | [D07](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07) |
+| Restore balance | how its restores stand against its losses: 1/3 a perfect hold, 2/3 a coin flip | [F07](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f07), [D08](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d08) |
+| Entropy at identity CpGs, and headroom | how disordered its identity sites are, against the law and against the full surface | [E01](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01), [E03](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e03) |
+| Mitotic clock sites; copy timing | errors made heritable where the clock ticks; loss in late against early replicating DNA | [C16](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c16), [C17](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17) |
+| Coupling, loss runs, overdispersion | whether losses fall singly or together, evenly or on a few molecules, and the run's copy noise | [C10](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10), [C11](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c11), [C12](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c12), [K24](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24) |
+| Angle to the law, power factor | how far its whole record stands from the law's predicted state, in one geometry | [F03](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f03), [F05](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f05) |
 
 
 </details>
@@ -317,18 +314,18 @@ IAM's Law supplies the expected value. Every maintained CpG has a steady-state m
 <details><summary><b>What happens to one sample, in order</b></summary>
 
 1. **The sample is read in.** Sequencing (molecule files, aligned reads or raw reads) or methylation arrays (450K, EPIC v1, EPIC v2, or level files). Every input and specimen route is listed in sop/INPUTS_AND_REFERENCES.md.
-2. **The run's own errors are measured first** ([sample quality](../handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#sec-meters)). Before any biology is read, the chain measures how this particular run distorts the numbers. It reads places where the right answer is already known: CpG islands that every cell type keeps unmethylated should read zero, so whatever they read is this run's own false-call rate. Conversion, sequencer miscalls, damage, duplicates and the run's own scatter are measured the same way. The readings are corrected for them, as a scale is zeroed before anything is weighed.
+2. **The run's own errors are measured first** ([sample quality](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#sec-meters)). Before any biology is read, the chain measures how this particular run distorts the numbers. It reads places where the right answer is already known: CpG islands that every cell type keeps unmethylated should read zero, so whatever they read is this run's own false-call rate. Conversion, sequencer miscalls, damage, duplicates and the run's own scatter are measured the same way. The readings are corrected for them, as a scale is zeroed before anything is weighed.
 3. **The sample is put on the law's scale.** Each laboratory's counter reads held marks with one constant factor of its own (its term), measured once on that laboratory's purified cells. It enters the law's expectation on held calls; for the atlas laboratory it is 1. Each molecule then carries its own expected value: its length, its CpGs each at its own neighborhood, and the cells present at their shares. There is no group average anywhere, which is why one thin plasma sample can be read.
-4. **The cells present are identified** ([identification](../handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#sec-deconvolver)). The steps follow Planck's order:
+4. **The cells present are identified** ([identification](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#sec-deconvolver)). The steps follow Planck's order:
    1. set aside markers that cannot be trusted;
    2. calibrate this sample's background;
    3. weigh each marker by its information;
    4. call the cells present, with an unknown-cell column for any tissue the atlas does not hold;
    5. confirm each one;
    6. map what the named cells cannot explain.
-5. **Each cell is scored on IAM's Law** ([readings on the law](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#sec-law_readings)). Each cell is scored at the places where only that cell is held, or only that cell is bare. The scores are its maintenance error rate (methylated side), its stray writing rate (unmethylated side) and its entropy, each against the law's reference for that cell.
-6. **Each cell is confirmed across independent evidence.** A cell counts as present when the call holds and evidence of another kind backs it: other CpGs (the two marker halves, its birthmarks), or other physics (the [Information Sphere](../handbook/HB_4_5_the_information_sphere_law_sphere.md#sec-sphere), the restore balance on its own molecules, its nucleosome footprint). Only confirmed cells' scores are reported. Any other cell is listed with its score withheld and the reason.
-7. **Changes are located along the genome** ([Globe and Locator](../handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#sec-globe)). Every place a reading flags is named with its genes and set beside the other readings in one table.
+5. **Each cell is scored on IAM's Law** ([readings on the law](../5_IAMCell_Documents/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#sec-law_readings)). Each cell is scored at the places where only that cell is held, or only that cell is bare. The scores are its maintenance error rate (methylated side), its stray writing rate (unmethylated side) and its entropy, each against the law's reference for that cell.
+6. **Each cell is confirmed across independent evidence.** A cell counts as present when the call holds and evidence of another kind backs it: other CpGs (the two marker halves, its birthmarks), or other physics (the [Information Sphere](../5_IAMCell_Documents/handbook/HB_4_5_the_information_sphere_law_sphere.md#sec-sphere), the restore balance on its own molecules, its nucleosome footprint). Only confirmed cells' scores are reported. Any other cell is listed with its score withheld and the reason.
+7. **Changes are located along the genome** ([Globe and Locator](../5_IAMCell_Documents/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#sec-globe)). Every place a reading flags is named with its genes and set beside the other readings in one table.
 8. **The report** gives each reading with its uncertainty, its operating range and its place on the scale.
 
 

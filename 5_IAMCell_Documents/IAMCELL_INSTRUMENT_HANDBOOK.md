@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the project's single record (fingerprint aee5fc2ad38a588f; law module 99ea3092b63a52f8). One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the project's single record (fingerprint e1e757f7d35d1533; law module 70f1a458b057ccfe). One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 <a id="contents"></a>
 ## Contents
@@ -39,8 +39,8 @@
   - [Maintenance efficiency, compact form (`PHI_COMPACT`)](#law-phi-compact)
   - [Restore balance (held plus lost) (`Q_CELL`)](#law-q-cell)
   - [Domain-term amount at a typical cell (`N_TYPICAL`)](#law-n-typical)
-  - [Lower fixed point in balance units (`KOIDE_FLOOR`)](#law-balance-floor)
-  - [Balance of a sudden write (`KOIDE_SUDDEN`)](#law-balance-sudden)
+  - [Lower fixed point in balance units (`BALANCE_AT_FLOOR`)](#law-balance-at-floor)
+  - [Balance of a sudden write (`BALANCE_AT_COIN_FLIP`)](#law-balance-at-coin-flip)
   - [Pump ceiling (`PUMP_CEILING`)](#law-pump-ceiling)
   - [Upper fixed point (the full surface) (`CEILING_EPS`)](#law-ceiling-eps)
   - [Hold gained per extra kick of push (`DEDW_2M`)](#law-dedw-2m)
@@ -841,16 +841,16 @@ Each row is one thing the chain calculates: the question it answers, its equatio
 <a id="numbers"></a>
 ### IAMCell by the numbers
 
-Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,479 functions (1,038 public, the rest internal helpers of their module), plus 165 small helpers defined inside other functions; 23,200 lines of code, 4,307 lines of documentation inside the code and 904 comment lines (blank lines not counted). **The checks:** 121 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 201 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts_every_input_specime.md#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 404 reportable results in all: 312 on the sequencing route and 152 on the array route (some on both); by kind 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
+Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,481 functions (1,040 public, the rest internal helpers of their module), plus 165 small helpers defined inside other functions; 23,227 lines of code, 4,312 lines of documentation inside the code and 904 comment lines (blank lines not counted). **The checks:** 122 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 201 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts_every_input_specime.md#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 404 reportable results in all: 312 on the sequencing route and 152 on the array route (some on both); by kind 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
 
 | Part of the chain | Modules | Functions | Public | Inner helpers | Lines of code | Lines of documentation | Comment lines |
 |---|---|---|---|---|---|---|---|
-| the instruments (stage modules) | 63 | 882 | 681 | 59 | 11,816 | 2,784 | 492 |
+| the instruments (stage modules) | 63 | 883 | 682 | 59 | 11,830 | 2,787 | 492 |
 | the one button and the report | 14 | 220 | 117 | 35 | 5,187 | 405 | 221 |
-| the planted checks | 14 | 224 | 139 | 57 | 4,009 | 687 | 116 |
+| the planted checks | 14 | 225 | 140 | 57 | 4,022 | 689 | 116 |
 | the chain's tools | 8 | 29 | 12 | 3 | 343 | 50 | 8 |
 | other chain modules | 17 | 124 | 89 | 11 | 1,845 | 381 | 67 |
-| **Total** | **116** | **1,479** | **1,038** | **165** | **23,200** | **4,307** | **904** |
+| **Total** | **116** | **1,481** | **1,040** | **165** | **23,227** | **4,312** | **904** |
 
 
 
@@ -1209,18 +1209,18 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 **What it means.** Two strands per CpG pair times the efficiency: the size of the looseness effect at a typical cell.
 
 
-<a id="law-balance-floor"></a>
-#### Lower fixed point in balance units (`KOIDE_FLOOR`)
+<a id="law-balance-at-floor"></a>
+#### Lower fixed point in balance units (`BALANCE_AT_FLOOR`)
 
-**Equation.** `KOIDE_FLOOR = (1 + FLOOR) / 3` = 0.333333
+**Equation.** `BALANCE_AT_FLOOR = (1 + FLOOR) / 3` = 0.333333
 
 **What it means.** The floor expressed as a restore balance (1 + floor)/3.
 
 
-<a id="law-balance-sudden"></a>
-#### Balance of a sudden write (`KOIDE_SUDDEN`)
+<a id="law-balance-at-coin-flip"></a>
+#### Balance of a sudden write (`BALANCE_AT_COIN_FLIP`)
 
-**Equation.** `KOIDE_SUDDEN = 2 / 3` = 0.666667
+**Equation.** `BALANCE_AT_COIN_FLIP = 2 / 3` = 0.666667
 
 **What it means.** 2/3: one restore per loss, a coin flip; the balance of the upper fixed point.
 

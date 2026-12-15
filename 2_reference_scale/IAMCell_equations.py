@@ -32,7 +32,7 @@ COSMIC_TELEMETRY = dict(   # the cosmic numbers the script prints beside the cel
 )
 
 # ---------------------------------------------------------------------------------------------------------------------------------
-# 0. TELEMETRY (GENERATED from the chain's law module, fingerprint 99ea3092b63a52f8, itself generated from the IAM-Web law nodes):
+# 0. TELEMETRY (GENERATED from the chain's law module, fingerprint 70f1a458b057ccfe, itself generated from the IAM-Web law nodes):
 #    the measured inputs from outside, with their sources. These are the ONLY numbers the cell's derivation takes from outside.
 # ---------------------------------------------------------------------------------------------------------------------------------
 TELEMETRY = dict(
@@ -61,10 +61,10 @@ def law(DG_ATP=TELEMETRY["DG_ATP"][0], T=TELEMETRY["T_CELL"][0]):
     L['E_HOLD'] = math.log(L['G_OVER_F'])   # [DERIVED] energy held per mark, the maintained hold (the reference point) (book p6_08 sec:middle_can
     L['PHI'] = L['E_HOLD'] / L['M']   # [DERIVED] the share of each coin delivered as hold (book p6_08 sec:middle_candidate)
     L['PHI_COMPACT'] = math.log(L['M']) / L['M']   # [DERIVED (approximation)] the strong-push compact form of PHI, within 1 %; printed beside PHI, never instead (book p
-    L['Q_CELL'] = (1 + 1 / L['G_OVER_F']) / 3   # [DERIVED given the IAM identification] Koide's balance for one restore, (1 + lost/held)/3 (book p4_15a)
+    L['Q_CELL'] = (1 + 1 / L['G_OVER_F']) / 3   # [DERIVED given the IAM identification] the restore balance for one restore, (1 + lost/held)/3 (book p4_15a)
     L['N_TYPICAL'] = 2 * L['PHI']   # [DERIVED given a measured input] the domain law's amount at the typical cell: one coin restores both strands of a CpG pair 
-    L['KOIDE_FLOOR'] = (1 + L['FLOOR']) / 3   # [DERIVED] the floor in Koide units (Q - 1/3 = e^(-E/kT)/3) (book p4_15a)
-    L['KOIDE_SUDDEN'] = 2 / 3   # [DERIVED] a sudden write: one restore per loss, the coin flip (book p4_15a)
+    L['BALANCE_AT_FLOOR'] = (1 + L['FLOOR']) / 3   # [DERIVED] the floor in balance units (Q - 1/3 = e^(-E/kT)/3) (book p4_15a)
+    L['BALANCE_AT_COIN_FLIP'] = 2 / 3   # [DERIVED] a sudden write: one restore per loss, the coin flip (book p4_15a)
     L['PUMP_CEILING'] = 1 / 3   # [DERIVED] a paid pump keeps at most 1/3 of what it pays (book p6_02)
     L['PERSON_SHARE'] = L['PUMP_CEILING'] / 2   # [DERIVED (F699)] the share of the person-to-person variance that a person carries across all their cell typ
     L['CEILING_EPS'] = 1 / 2   # [DERIVED] the full surface: every identity site at a coin flip (book p6_06_gauge)
@@ -422,7 +422,7 @@ def longform_check(path, L, T):
     want = {"M": f"{L['M']:.4f}", "E_HOLD": f"{L['E_HOLD']:.4f}", "EPS_LAW": f"{L['EPS_LAW']:.5f}", "PHI": f"{L['PHI']:.4f}", "G_OVER_F": f"{L['G_OVER_F']:.3f}",
             "PHI_COMPACT": f"{L['PHI_COMPACT']:.4f}", "Q_CELL": f"{L['Q_CELL']:.5f}", "N_TYPICAL": f"{L['N_TYPICAL']:.4f}", "L_STAR": f"{L['L_STAR']:.5f}",
             "DEDW_2M": f"{L['DEDW_2M']:.5f}", "DE_DC": f"{L['DE_DC']:.4f}", "DRIVE_COEF": f"{L['DRIVE_COEF']:.4f}", "LND_LEVEL": f"{L['LND_LEVEL']:.4f}",
-            "KOIDE_FLOOR": f"{L['KOIDE_FLOOR']:.10f}", "FLOOR": f"{L['FLOOR']:.3e}", "W": f"{L['W']:.3f}", "ONE_IN": f"{1 / L['EPS_LAW']:.1f}",
+            "BALANCE_AT_FLOOR": f"{L['BALANCE_AT_FLOOR']:.10f}", "FLOOR": f"{L['FLOOR']:.3e}", "W": f"{L['W']:.3f}", "ONE_IN": f"{1 / L['EPS_LAW']:.1f}",
             "HEMI_LAW": f"{hemi_independent(L['EPS_LAW']):.4f}", "DYAD_VAR": "0.166667", "H_REF": f"{H2(L['EPS_LAW']):.4f}"}
     for k, v in want.items(): check(f"long form prints {k} = {v}", v in s, path)
     bad = re.findall(r"@[A-Z_0-9]+@", s); check("long form has no unfilled value markers", not bad, str(bad[:3]))
@@ -457,8 +457,36 @@ def chain_check(d, L):
         check("the reference point at the chain's DG_ATP sits inside its band's range", min(Llo["EPS_LAW"], Lhi["EPS_LAW"]) <= L["EPS_LAW"] <= max(Llo["EPS_LAW"], Lhi["EPS_LAW"]), f"{L['EPS_LAW']:.5f}")
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--longform"); ap.add_argument("--chain"); ap.add_argument("--dg", type=float)
+    ap = argparse.ArgumentParser(description="Every equation of IAM's Law for the cell; --list names the law's pieces, --piece computes one.")
+    ap.add_argument("--longform"); ap.add_argument("--chain"); ap.add_argument("--dg", type=float, help="ATP free energy, J/mol (default: the measured value)")
+    ap.add_argument("--T", type=float, help="the cell's temperature, K (default: the measured value)")
+    ap.add_argument("--list", action="store_true", help="list every piece of the law: constants and functions")
+    ap.add_argument("--piece", help="compute one piece: its equation, what it is, the inputs it uses and its value")
+    ap.add_argument("--args", help="a law function's arguments, comma-separated in the order of its signature (for example --args 0.3,0.16)")
     a = ap.parse_args()
+    if a.list or a.piece:
+        import inspect
+        src = open(__file__, encoding="utf-8").read()
+        K = {m.group(1): (m.group(2).strip(), m.group(3).strip()) for m in re.finditer(r"^    L\['(\w+)'\] = (.*?)   # (.*)$", src, re.M)}
+        FN = {n: f for n, f in globals().items() if callable(f) and n.isupper() and n not in ("TELEMETRY",)}
+        if a.list:
+            print("CONSTANTS (derived from the measured inputs)"); [print(f"  {k:22s} {v[1][:110]}") for k, v in K.items()]
+            print("FUNCTIONS (each takes its arguments; --piece NAME --args ...)"); [print(f"  {n}{str(inspect.signature(f)).replace(', law_=None', '')}") for n, f in sorted(FN.items())]
+            print("MEASURED INPUTS"); [print(f"  {k:22s} {v[0]!r} {v[1]}") for k, v in TELEMETRY.items()]
+            return
+        L = law(*(x for x in ((a.dg if a.dg is not None else TELEMETRY["DG_ATP"][0]), (a.T if a.T is not None else TELEMETRY["T_CELL"][0]))))
+        n = a.piece.upper()
+        if n in K:
+            f, what = K[n]; used = sorted(set(re.findall(r"L\['(\w+)'\]", f)))
+            expr = f.replace("L['", "").replace("']", "")
+            print(f"{n} = {expr}"); print(f"  {what}"); print("  inputs: " + ", ".join(f"{u} = {L[u]:.10g}" for u in used)); print(f"  value: {L[n]:.10g}")
+        elif n in FN:
+            fn = FN[n]; print(fn.__doc__ or n)
+            if not a.args: sys.exit("give its arguments with --args, in the order " + str(inspect.signature(fn)).replace(", law_=None", ""))
+            vals = [float(x) for x in a.args.split(",")]; print(f"  value at {tuple(vals)}: {fn(*vals, law_=L):.10g}")
+        elif n in TELEMETRY: print(f"{n} = {TELEMETRY[n][0]!r} {TELEMETRY[n][1]}: a measured input ({TELEMETRY[n][2]})")
+        else: sys.exit(f"no piece named {n}; --list names them all")
+        return
     L, T = run(a.dg)
     print("TELEMETRY (measured inputs from outside)")
     for k, (v, u, s) in TELEMETRY.items(): print(f"  {k:16s} {v!r:>14} {u:10s} {s}")

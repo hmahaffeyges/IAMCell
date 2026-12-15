@@ -77,8 +77,8 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 
 **Statistics and uncertainty** (2)
 
-- Per-unit readings (per-unit system) — in use
-- Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy) — in use
+- [Per-unit readings (per-unit system)](../5_IAMCell_Documents/handbook/HB_5_validation.md#row-t23) — in use
+- [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](../5_IAMCell_Documents/handbook/HB_5_validation.md#row-h10) — in use
 
 ## Methods from information geometry, engineering and this work
 
@@ -548,7 +548,7 @@ IAM's Law makes the same first-law statement for every surface that holds a reco
 The cell's equations of state use only the first law at the cell's own surface, with the free energy of ATP and the cell's temperature. The record constraint behind the cosmic history E(a) = e^(1−1/a) is an **IAM IDENTIFICATION** (a premise), stated as such in the long-form derivation; the cell's equations do not use it.
 
 
-*Generated from the law module (fingerprint 99ea3092b63a52f8) by eos_doc.py; the prose from IAM-Web table eos_text.*
+*Generated from the law module (fingerprint 70f1a458b057ccfe) by eos_doc.py; the prose from IAM-Web table eos_text.*
 
 ---
 
