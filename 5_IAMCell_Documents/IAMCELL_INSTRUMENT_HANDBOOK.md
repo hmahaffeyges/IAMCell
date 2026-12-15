@@ -299,7 +299,7 @@
 - [6.2 How the reference point 1 is set, step by step](handbook/HB_6_everything_iamcell_reports.md#refpoint)
 - [6.3 The operating range: how the middle band is set](handbook/HB_6_everything_iamcell_reports.md#band)
 - [6.4 Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results)
-  - **Identification: which cells are present**
+  - [**Identification: which cells are present**](handbook/HB_6_everything_iamcell_reports.md#res-kind-identification)
   - [Birthmark stack on array probes](handbook/HB_6_everything_iamcell_reports.md#res-array-identifier-stack)
   - [Is each called cell needed? (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-array-needed)
   - [Sphere with-and-without witness (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-array-sphere)
@@ -376,7 +376,7 @@
     - [Mixture refusal](handbook/HB_6_everything_iamcell_reports.md#res-mixture-check-refusal)
   - [Array composition by matched combination (extras)](handbook/HB_6_everything_iamcell_reports.md#res-nilc)
   - [Trace blood-cell candidates](handbook/HB_6_everything_iamcell_reports.md#res-trace)
-  - **Readings on IAM's Law**
+  - [**Readings on IAM's Law**](handbook/HB_6_everything_iamcell_reports.md#res-kind-reading)
   - [Clustering of departures on the array map](handbook/HB_6_everything_iamcell_reports.md#res-array-clustering)
     - [Clustering ratio](handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-c)
     - [Clustering ratio, wide runs](handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-c-wide)
@@ -568,7 +568,7 @@
     - [Methyl-donor pressure](handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-donor-pressure)
     - [Dyad triple](handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-dyad-triple)
     - [Loose share L](handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-loose-share)
-  - **Location: where on the genome**
+  - [**Location: where on the genome**](handbook/HB_6_everything_iamcell_reports.md#res-kind-location)
   - [Array Globe: where on the genome the sample departs](handbook/HB_6_everything_iamcell_reports.md#res-array-globe)
     - [Array blocks called](handbook/HB_6_everything_iamcell_reports.md#res-array-globe-blocks)
     - [Array blocks changed](handbook/HB_6_everything_iamcell_reports.md#res-array-globe-blocks-changed)
@@ -620,7 +620,7 @@
     - [Sites read](handbook/HB_6_everything_iamcell_reports.md#res-where-shape-sites)
     - [Whole-sample shape reading](handbook/HB_6_everything_iamcell_reports.md#res-where-shape-whole)
     - [By window size](handbook/HB_6_everything_iamcell_reports.md#res-where-shape-windows)
-  - **Fragments**
+  - [**Fragments**](handbook/HB_6_everything_iamcell_reports.md#res-kind-fragments)
   - [The fragment channel](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel)
     - [Fragment size profile (short/long)](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-f1)
     - [Nucleosome footprint](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-f2)
@@ -634,7 +634,7 @@
     - [Sibling-pair molecule classes](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-siblings)
     - [U/X/M molecule fractions on the law](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-uxm)
     - [Fragment-length windows](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-windows)
-  - **The run's own meters, intake and calibration**
+  - [**The run's own meters, intake and calibration**](handbook/HB_6_everything_iamcell_reports.md#res-kind-the)
   - [Array's own fixed-probe line](handbook/HB_6_everything_iamcell_reports.md#res-array-needed-line)
   - [CpGs this array can report](handbook/HB_6_everything_iamcell_reports.md#res-array-visibility-n-cpgs)
   - [Probes placed on a CpG](handbook/HB_6_everything_iamcell_reports.md#res-array-visibility-probes-keyed)
@@ -708,7 +708,7 @@
     - [Reasons applied](handbook/HB_6_everything_iamcell_reports.md#res-set-aside-set-aside-from-readings)
   - [Probes detected (Stage 1)](handbook/HB_6_everything_iamcell_reports.md#res-stage1-detection)
   - [Probes carried forward](handbook/HB_6_everything_iamcell_reports.md#res-stage1-n-cpgs)
-  - **The run record**
+  - [**The run record**](handbook/HB_6_everything_iamcell_reports.md#res-kind-run)
   - [What every run records about itself](handbook/HB_6_everything_iamcell_reports.md#res-run-record)
 
 **[A. Annexes](handbook/HB_A_annexes.md#part-a)**
@@ -854,7 +854,7 @@ Counted from the chain's code and records each time this Handbook is built. **Th
 
 ### IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit ca248df each time the documents are built.
+Counted from the instrument's code and outputs at commit b4efa6b each time the documents are built.
 
 | | Count |
 |---|---:|
