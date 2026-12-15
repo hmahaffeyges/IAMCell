@@ -6,7 +6,6 @@ IAMCell has two uses. **Measuring a sample:** each cell is placed on the law's s
 |---|---|
 | [The two strands of a maintained CpG keep their marks independently](strands.md) | Prediction derived from M; measured on one cell type. |
 | [The neighborhood boundary sits at 1/e, and the instrument's counter bends what it sees](boundary.md) | Derived; confirmed by injection. |
-| [A laboratory's calibration acts on maintained sites only](labterm.md) | Measured. |
 | [A plasma sample carries much of each blood cell's own record, on molecules the cell's own unmethylated runs identify](routes.md) | Measured (counts of molecules by position on each route). |
 | [Arrays follow the law's levels on average, with offsets that belong to the cell type](arrays.md) | Measured; the source of the per-type offset is open. |
 
