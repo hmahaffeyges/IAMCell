@@ -145,7 +145,7 @@ Atlas_IAMCell v3 (28,217,448 CpGs, 74 cell types) is published on Zenodo ([10.52
 | `libraries` | tier 0 | 1 | 0.0 | the libraries used, with purity and donor halves | stage_atlas_layers, stage_lawprint |
 | `loose_domains` | tier 0 | 1 | 1.1 | the loose domains | stage_atlas_layers |
 | `percell_ref_v3` | tier 0 | 1 | 59.9 | each cell's unique runs with the other cells' law levels there (the per-cell score's reference) | the per-cell score (stage_percell_law), the Deconvolver's call |
-| `runs` | tier 0 | 1 | 77.7 | held and bare runs with context | stage_atlas_layers |
+| `runs` | tier 0 | 1 | 77.7 | held and unmethylated runs with their context | stage_atlas_layers |
 | `units_part` | tier 0 | 3 | 415.4 | the Law Sphere's unit count tables | the Law Sphere |
 | `brill10` | tier 1 | 25 | 4,000.5 | brilliance at 10 calls: how strongly the CpG names its cell (the stacking weight) | the Deconvolver's tools (stage_deconv_tools), stage_atlas_layers |
 | `c1` | tier 1 | 25 | 2,488.6 | noise map 1, its counting part | stage_iamcell_atlas |
@@ -158,7 +158,7 @@ Atlas_IAMCell v3 (28,217,448 CpGs, 74 cell types) is published on Zenodo ([10.52
 | `m` | tier 1 | 25 | 1,858.9 | methylated calls per cell (the layout, measured) | stage_iamcell_atlas |
 | `n` | tier 1 | 25 | 1,920.5 | calls per cell (the layout, measured) | stage_iamcell_atlas, the atlas ruler |
 | `sigma2` | tier 1 | 25 | 3,265.1 | person-to-person variance per CpG and cell | stage_iamcell_atlas, the per-cell score (stage_percell_law, stage_percell_sep) |
-| `sites` | tier 1 | 25 | 210.2 | territory, array visibility, mask bits, fragment window, catch-all states | the atlas ruler and the place tables |
+| `sites` | tier 1 | 25 | 210.2 | each CpG's genomic region class, array visibility, mask bits, fragment window and catch-all states | the atlas ruler and the place tables |
 | `x250` | tier 1 | 25 | 330.8 | domain looseness x 250 (loose where x > 1/e) | stage_atlas_layers, the Deconvolver's tools, the fragment channel |
 
 

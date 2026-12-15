@@ -178,7 +178,7 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 | [`2_reference_scale/`](2_reference_scale/README.md) | **IAMCell Reference Scale**: a physically derived reference scale for DNA methylation maintenance and de novo writing, computed from ATP free energy and temperature | in preparation |
 | [`3_deconvolution_suite/`](3_deconvolution_suite/README.md) | **IAMCell Deconvolution Suite**: the IAMCell Deconvolver, a physically referenced, cross-platform reference-based deconvolution method for DNA methylation sequencing and array data, with its toolkit | in preparation |
 | [`4_fidelity_suite/`](4_fidelity_suite/README.md) | **IAMCell Fidelity Suite**: physical-metrology software for single-sample measurement of DNA methylation maintenance and de novo fidelity, cell by cell, from sequencing and array data including plasma cfDNA | in preparation |
-| [`5_IAMCell_Documents/`](5_IAMCell_Documents/README.md) | **IAMCell Documents**: the Instrument Handbook, the SOP, the inputs and reference files, and what IAMCell has taught us | |
+| [`5_IAMCell_Documents/`](5_IAMCell_Documents/README.md) | **IAMCell Documents**: the Instrument Handbook, the inputs and reference files, and what IAMCell has taught us | |
 
 ## Published data (Zenodo)
 
