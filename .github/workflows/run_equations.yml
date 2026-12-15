@@ -1,0 +1,35 @@
+name: run-the-equations
+# Runs every equation of IAM's Law (2_reference_scale/IAMCell_equations.py) and checks every place the instrument applies the law against it
+# (2_reference_scale/checks/law_uses.py). Press "Run workflow" on the Actions page; the results page is kept as the run's artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      instrument_ref:
+        description: "the instrument's commit or branch to check"
+        default: "information-sphere"
+permissions:
+  contents: read
+jobs:
+  equations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: The instrument
+        run: |
+          git clone -q --filter=blob:none --no-checkout https://github.com/hmahaffeyges/IAM-Validation.git $RUNNER_TEMP/inst
+          cd $RUNNER_TEMP/inst && git sparse-checkout set Biological_Physics/MethylPhys/chain && git checkout -q ${{ inputs.instrument_ref }}
+          pip install -q numpy scipy pandas
+      - name: Every equation
+        run: python3 2_reference_scale/IAMCell_equations.py --chain $RUNNER_TEMP/inst/Biological_Physics/MethylPhys/chain | tee $RUNNER_TEMP/equations.txt
+      - name: Every place the instrument applies the law
+        run: python3 2_reference_scale/checks/law_uses.py $RUNNER_TEMP/inst/Biological_Physics/MethylPhys/chain 2_reference_scale/IAMCell_equations.py $RUNNER_TEMP/out | tee $RUNNER_TEMP/law_uses.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: equations-results
+          path: |
+            ${{ runner.temp }}/equations.txt
+            ${{ runner.temp }}/law_uses.txt
+            ${{ runner.temp }}/out/
