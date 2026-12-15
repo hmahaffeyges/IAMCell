@@ -852,6 +852,32 @@ Counted from the chain's code and records each time this Handbook is built. **Th
 | other chain modules | 17 | 124 | 89 | 11 | 1,845 | 381 | 67 |
 | **Total** | **116** | **1,481** | **1,040** | **165** | **23,227** | **4,312** | **904** |
 
+### IAMCell in numbers
+
+Counted from the instrument's code and outputs at commit ca248df each time the documents are built.
+
+| | Count |
+|---|---:|
+| Instruments and tools | 201 |
+| Pieces of IAM's Law | 50 |
+| Reportable results | 404 |
+| &nbsp;&nbsp;&nbsp;On the sequencing route | 312 |
+| &nbsp;&nbsp;&nbsp;On the array route | 152 |
+| &nbsp;&nbsp;&nbsp;Identification | 76 |
+| &nbsp;&nbsp;&nbsp;Readings on IAM's Law | 191 |
+| &nbsp;&nbsp;&nbsp;Locations | 51 |
+| &nbsp;&nbsp;&nbsp;Meter and calibration results | 73 |
+| &nbsp;&nbsp;&nbsp;Fragment readings | 13 |
+| &nbsp;&nbsp;&nbsp;From options | 23 |
+| Planted checks | 122 |
+| Options of the one button | 90 |
+| Routes into it | 5 |
+| Reference files | 215 |
+| Settings and run details | 263 |
+| Modules | 116 |
+| Public functions | 1,040 |
+| Lines of code | 23,227 |
+
 
 
 [Back to contents](#contents)
