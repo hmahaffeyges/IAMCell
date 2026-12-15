@@ -397,13 +397,13 @@
     - [Site groups past their limit](handbook/HB_6_everything_iamcell_reports.md#res-array-distance-site-groups)
     - [Angle, unmethylated side](handbook/HB_6_everything_iamcell_reports.md#res-array-distance-unmethylated-side)
     - [Angle over its reference, whole sample](handbook/HB_6_everything_iamcell_reports.md#res-array-distance-whole)
-  - [Entropy on the array (Met-A route)](handbook/HB_6_everything_iamcell_reports.md#res-array-entropy)
+  - [Entropy on the array](handbook/HB_6_everything_iamcell_reports.md#res-array-entropy)
     - [mean H expected bits](handbook/HB_6_everything_iamcell_reports.md#res-array-entropy-mean-h-expected-bits)
     - [mean H sample bits](handbook/HB_6_everything_iamcell_reports.md#res-array-entropy-mean-h-sample-bits)
     - [Entropy ratio on the array](handbook/HB_6_everything_iamcell_reports.md#res-array-entropy-ratio)
     - [Entropy ratio's error](handbook/HB_6_everything_iamcell_reports.md#res-array-entropy-ratio-se)
   - [Angle to the law's predicted state (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-array-law-projection)
-  - [Met-A against the atlas (extras)](handbook/HB_6_everything_iamcell_reports.md#res-atlas-e)
+  - [Methylation entropy against the atlas (extras)](handbook/HB_6_everything_iamcell_reports.md#res-atlas-e)
   - [IAM's Law on the unmethylated side](handbook/HB_6_everything_iamcell_reports.md#res-bare-side)
     - [De novo selectivity D](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-d)
     - [Loose share used](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-l)
@@ -539,13 +539,13 @@
     - [Its standard error](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-maintenance-error-rate-se)
     - [Operating range half-width (mixture)](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-operating-halfwidth-ln)
     - [Operating range (mixture)](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-operating-range)
-  - [Met-A against the atlas (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas)
-    - [Met-A against the atlas](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-a)
+  - [Methylation entropy against the atlas (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas)
+    - [Methylation entropy against the atlas](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-a)
     - [H ref atlas](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-h-ref-atlas)
     - [Levels at identity sites](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-levels-at-identity)
-    - [Met-A self-tare](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-selftare)
+    - [Methylation entropy self-tare](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-selftare)
     - [Sensitivity per 1 % loss](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-shift-per-1pct-loss)
-    - [Met-A values](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-values)
+    - [Methylation entropy values](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-values)
   - [Methylation entropy on the law](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy)
     - [Entropy readings beside](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-beside)
     - [Entropy by compartment](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-by-compartment)
@@ -553,7 +553,7 @@
     - [Entropy at identity CpGs](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity)
     - [Headroom to the full surface](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-headroom)
     - [Level change at identity CpGs](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-level-change)
-    - [Entropy ratio on the law (the old Met-A)](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio)
+    - [Entropy ratio on the law](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio)
     - [Ratio at the floor](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio-at-floor)
     - [Ratio at the full surface (the ceiling)](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio-at-full-surface)
     - [Its standard error](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio-se)
@@ -878,6 +878,37 @@ Counted from the instrument's code and outputs at commit ca248df each time the d
 | Modules | 116 |
 | Public functions | 1,040 |
 | Lines of code | 23,227 |
+
+### Terms used here
+
+IAMCell uses the field's words wherever the field has one. Where the idea is new, it keeps its own word, defined here with the field's nearest term.
+
+| Term | Meaning | Field's nearest term |
+|---|---|---|
+| **the coin (M)** | the free energy of one ATP counted in units of k_BT at the cell's temperature: M = ΔG_ATP / (N_A k_B T) = 20.94. Every fixed point of the scale follows from it. | ATP free energy of hydrolysis, ΔG_ATP / RT |
+| **steady-state maintenance error (ε)** | the chance that a maintained methylated CpG reads unmethylated at steady state: the balance of losses against restores, ε = 1/(1 + g/f) = 0.04454, from M alone. | related to, but not the same as, the per-division maintenance (copy) error measured from hairpin bisulfite data |
+| **restore** | one maintenance event that puts back a lost methyl mark; it costs one SAM, two ATP-equivalents. | maintenance methylation (DNMT1-UHRF1) |
+| **restore balance (g/f)** | restores per loss at a site: 21.45 for a maintained site. | none (new) |
+| **domain looseness (l)** | a measured number for each domain: the share of its CpGs that are not maintained. A site's hold turns over at l* = 1/e, a constant of the law, not a fitted cutoff. | PMD (partially methylated domain), which the field calls by segmentation as a yes/no; the domains past 1/e are the field's PMDs |
+| **loose share (L)** | the share of a sample's or cell type's CpGs that sit in loose domains (past 1/e). | PMD fraction (from segmentation) |
+| **floor** | the least error a single ATP can buy, 1/(1 + e^M) ≈ 8 × 10⁻¹⁰; below it a cell cannot keep its identity. | none (new) |
+| **reference point** | the value 1 on the scale: the level a maintained record must read, computed from M, not taken from control samples. | none; the field compares with control samples |
+| **ceiling (full surface)** | every identity site at a coin flip: the most writing a cell's record can carry. Right of the reference point means more writing. | none (new) |
+| **equations of state** | the relations that fix what a continuously paid record must read: a driven steady state, not equilibrium. | none (new) |
+| **power-system terms** | operating range, rating, load, power factor and angle are used beside the field's terms because the record behaves like a driven grid, paid continuously, with losses and restores. | none (analogy) |
+| **instrument** | a measurement procedure that returns a value traceable to a physical reference, with its uncertainty (the metrology sense); IAMCell's readings and scores are each made by one. | tool, pipeline step |
+| **the Deconvolver** | IAMCell's reference-based deconvolution: which cell types' DNA is in the sample and in what shares, with 95 % intervals, from the atlas's 74 purified cell types (sequencing) or 79 (arrays). | reference-based cell-type deconvolution |
+| **maintenance reading** | a cell's steady-state maintenance error read against IAM's Law, as a ratio: 1 at the reference point, left of 1 less writing, right of 1 more. | maintenance error rate, against control samples |
+| **de novo reading** | a cell's writing at sites it keeps unmethylated, read against IAM's Law the same way. | de novo methylation rate |
+| **methylation entropy reading** | the disorder of a cell's methylation at its identity sites, read against IAM's Law. | methylation entropy |
+| **clustering reading** | whether departures from the law gather in particular regions of the genome rather than spread evenly. | differentially methylated regions |
+| **operating range** | the band around 1 within which a reading on the law falls for a person without disease: twice the combined uncertainty of the sample's own measurement and the person-to-person spread. | reference interval |
+| **laboratory term** | one number per laboratory that places its libraries on the law's scale, measured once on that laboratory's own non-cancer samples. | batch correction |
+| **the Information Sphere** | a map of the genome's units that differ between cell types, laid out so that units behaving alike sit close together; each sample is drawn on it. | none (new) |
+| **the Globe** | every CpG of the genome on one equal-area map of the sphere (HEALPix), so samples and cell types can be compared site for site. | genome browser track |
+| **the Locator** | names where along the genome a departure sits: the region, the nearby genes and the CpG-island context. | region annotation |
+| **self-tare** | an array's own fixed sites, which every cell type holds alike, used to put its levels on the reference arrays' scale. | normalization |
+| **the one button** | the single command that reads a sample from intake to report. | pipeline run |
 
 
 

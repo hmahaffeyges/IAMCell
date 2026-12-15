@@ -1245,7 +1245,7 @@ The sample's angle over the reference angle; 1 when the sample sits where its ex
 
 
 <a id="res-array-entropy"></a>
-#### Entropy on the array (Met-A route)
+#### Entropy on the array
 
 `array_entropy` · arrays
 
@@ -1321,7 +1321,7 @@ The Fisher-Rao angle from the sample's array levels to the law's predicted state
 
 
 <a id="res-atlas-e"></a>
-#### Met-A against the atlas (extras)
+#### Methylation entropy against the atlas (extras)
 
 `atlas_e` · arrays · option (extras runner)
 
@@ -2993,7 +2993,7 @@ The range around 1.
 
 
 <a id="res-metaa-atlas"></a>
-#### Met-A against the atlas (arrays)
+#### Methylation entropy against the atlas (arrays)
 
 `metaa_atlas` · arrays · option (extras runner)
 
@@ -3005,7 +3005,7 @@ The entropy reading A at the cell's identity sites, read against IAM-Atlas v2.1 
 
 
 <a id="res-metaa-atlas-a"></a>
-##### Met-A against the atlas
+##### Methylation entropy against the atlas
 
 `metaa_atlas.A` · arrays · option (extras runner)
 
@@ -3019,7 +3019,7 @@ The entropy reading A against IAM-Atlas v2.1 (array route).
 
 `metaa_atlas.H_ref_atlas` · arrays · option (extras runner)
 
-Met-A against IAM-Atlas v2.1
+Methylation entropy reading against IAM-Atlas v2.1
 
 **Computed by.** [Normalized methylation entropy at cell-identity CpGs](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01); [Sensitivity: entropy shift per 1 % methylation loss](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e04).
 
@@ -3035,11 +3035,11 @@ The sample's levels at the cell's identity sites.
 
 
 <a id="res-metaa-atlas-selftare"></a>
-##### Met-A self-tare
+##### Methylation entropy self-tare
 
 `metaa_atlas.selftare` · arrays · option (extras runner)
 
-The same-run tare applied to Met-A.
+The same-run tare applied to Methylation entropy reading.
 
 **Computed by.** [Array self-tare: the array's own fixed sites put its levels on the reference arrays' scale](HB_4_7_the_array_route_450k_and_epic.md#row-r13).
 
@@ -3055,7 +3055,7 @@ How far A moves per 1 % methylation loss (E04).
 
 
 <a id="res-metaa-atlas-values"></a>
-##### Met-A values
+##### Methylation entropy values
 
 `metaa_atlas.values` · arrays · option (extras runner)
 
@@ -3167,7 +3167,7 @@ The sample's entropy over the law's reference entropy at the cells' identity CpG
 
 
 <a id="res-methylation-entropy-identity-ratio"></a>
-##### Entropy ratio on the law (the old Met-A)
+##### Entropy ratio on the law
 
 `methylation_entropy.identity.ratio` · sequencing
 

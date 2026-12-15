@@ -210,7 +210,7 @@ The same readings on methylation arrays.
 
 **Derivation.** Derived in the long form: 1e.5 (The slow-write rule: how much a paid restore holds); 1e.6 (The reference point: the maintained hold, from M alone). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**What it produces.** [Entropy on the array (Met-A route)](HB_6_everything_iamcell_reports.md#res-array-entropy); [mean H expected bits](HB_6_everything_iamcell_reports.md#res-array-entropy-mean-h-expected-bits); [mean H sample bits](HB_6_everything_iamcell_reports.md#res-array-entropy-mean-h-sample-bits); [Entropy ratio on the array](HB_6_everything_iamcell_reports.md#res-array-entropy-ratio); [Entropy ratio's error](HB_6_everything_iamcell_reports.md#res-array-entropy-ratio-se).
+**What it produces.** [Entropy on the array](HB_6_everything_iamcell_reports.md#res-array-entropy); [mean H expected bits](HB_6_everything_iamcell_reports.md#res-array-entropy-mean-h-expected-bits); [mean H sample bits](HB_6_everything_iamcell_reports.md#res-array-entropy-mean-h-sample-bits); [Entropy ratio on the array](HB_6_everything_iamcell_reports.md#res-array-entropy-ratio); [Entropy ratio's error](HB_6_everything_iamcell_reports.md#res-array-entropy-ratio-se).
 
 **Prior art.** Read-level methylation heterogeneity: methylation entropy (Xie et al. 2011), epipolymorphism (Landan et al. 2012), proportion of discordant reads (Landau et al. 2014); these measures are known to depend on the methylation level itself. [what this adds](HB_A_annexes.md#prior-entropy)
 
@@ -451,7 +451,7 @@ The same readings on methylation arrays.
 
 **Why it is measured, not derived.** The reference anchors belong to the reference arrays' laboratory and platform; they are a calibration, not a property of the cell.
 
-**What it produces.** [Met-A self-tare](HB_6_everything_iamcell_reports.md#res-metaa-atlas-selftare); [Self-tare II (alias)](HB_6_everything_iamcell_reports.md#res-selftare-ii).
+**What it produces.** [Methylation entropy self-tare](HB_6_everything_iamcell_reports.md#res-metaa-atlas-selftare); [Self-tare II (alias)](HB_6_everything_iamcell_reports.md#res-selftare-ii).
 
 **Beware.** Assumes a straight map per design between the fixed-low and fixed-high anchors; a curved response between them is not corrected (the forward array transfer is the route for that). The fixed sites come from blood purified groups (GSE110554), so a tissue that methylates one of them would move its anchor slightly.
 

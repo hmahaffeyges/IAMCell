@@ -70,6 +70,9 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 
 ## Terms used here
 
+<details><summary><b>Show: Terms used here</b></summary>
+
+
 IAMCell uses the field's words wherever the field has one. Where the idea is new, it keeps its own word, defined here with the field's nearest term.
 
 | Term | Meaning | Field's nearest term |
@@ -86,7 +89,22 @@ IAMCell uses the field's words wherever the field has one. Where the idea is new
 | **equations of state** | the relations that fix what a continuously paid record must read: a driven steady state, not equilibrium. | none (new) |
 | **power-system terms** | operating range, rating, load, power factor and angle are used beside the field's terms because the record behaves like a driven grid, paid continuously, with losses and restores. | none (analogy) |
 | **instrument** | a measurement procedure that returns a value traceable to a physical reference, with its uncertainty (the metrology sense); IAMCell's readings and scores are each made by one. | tool, pipeline step |
+| **the Deconvolver** | IAMCell's reference-based deconvolution: which cell types' DNA is in the sample and in what shares, with 95 % intervals, from the atlas's 74 purified cell types (sequencing) or 79 (arrays). | reference-based cell-type deconvolution |
+| **maintenance reading** | a cell's steady-state maintenance error read against IAM's Law, as a ratio: 1 at the reference point, left of 1 less writing, right of 1 more. | maintenance error rate, against control samples |
+| **de novo reading** | a cell's writing at sites it keeps unmethylated, read against IAM's Law the same way. | de novo methylation rate |
+| **methylation entropy reading** | the disorder of a cell's methylation at its identity sites, read against IAM's Law. | methylation entropy |
+| **clustering reading** | whether departures from the law gather in particular regions of the genome rather than spread evenly. | differentially methylated regions |
+| **operating range** | the band around 1 within which a reading on the law falls for a person without disease: twice the combined uncertainty of the sample's own measurement and the person-to-person spread. | reference interval |
+| **laboratory term** | one number per laboratory that places its libraries on the law's scale, measured once on that laboratory's own non-cancer samples. | batch correction |
+| **the Information Sphere** | a map of the genome's units that differ between cell types, laid out so that units behaving alike sit close together; each sample is drawn on it. | none (new) |
+| **the Globe** | every CpG of the genome on one equal-area map of the sphere (HEALPix), so samples and cell types can be compared site for site. | genome browser track |
+| **the Locator** | names where along the genome a departure sits: the region, the nearby genes and the CpG-island context. | region annotation |
+| **self-tare** | an array's own fixed sites, which every cell type holds alike, used to put its levels on the reference arrays' scale. | normalization |
+| **the one button** | the single command that reads a sample from intake to report. | pipeline run |
 
+
+
+</details>
 
 ### IAMCell by the numbers
 
@@ -317,7 +335,7 @@ Each section opens with a click. Every table is generated from the same records 
 | `--genome` | the genome build of --coverage positions: hg19, or hg38 (moved to hg19 with the UCSC chain) | - | - |
 | `--cpg-bed` | the hg19 CpG dictionary (CpG.bed.gz of the aligner index release hg19-bwameth-index-v1); needed with --coverage (or IAM_CPG_BED) | - | - |
 | `--alignment-qc` | a JSON from the alignment step with its conversion rate and duplicate fraction, read by intake | - | - |
-| `--seq-beta` | a .beta file of per-CpG counts (hg19 CpG numbering), or CALL.bw,COV.bw, a GRCh38 bigWig pair of per-CpG levels and coverage: read as the sample's values at IAM-Atlas v2.1's sites; every reading but those that need molecules (IAM-A, the counter); with --seq-values N, sites with fewer than N reads have no value | turned on by the one button itself | - |
+| `--seq-beta` | a .beta file of per-CpG counts (hg19 CpG numbering), or CALL.bw,COV.bw, a GRCh38 bigWig pair of per-CpG levels and coverage: read as the sample's values at IAM-Atlas v2.1's sites; every reading but those that need molecules (Maintenance reading, the counter); with --seq-values N, sites with fewer than N reads have no value | turned on by the one button itself | - |
 
 #### About the sample
 
@@ -334,7 +352,7 @@ Each section opens with a click. Every table is generated from the same records 
 | `--seq-chemistry` | the chemistry of the sequencing input (bisulfite or enzymatic conversion) |
 | `--seq-cell` | the cell type of a sorted or isolated sequenced sample, when known; otherwise the Deconvolver's main cell is used, never the specimen's words |
 | `--cell-panel` | the cells the Deconvolver splits the sample into: 'atlas' (every cell type of the reference atlas: Atlas_IAMCell v3 for sequencing, IAM-Atlas v2.1 for arrays) or 'blood' (the six blood cells) |
-| `--metaa-atlas` | the cell Met-A reads on an array sample (an IAM-Atlas v2.1 cell name, e.g. monocytes), against that cell in IAM-Atlas v2.1 on the self-tared values; without it a sorted or isolated sample's Met-A reads the cell the Deconvolver found most of; recorded as set by the operator |
+| `--metaa-atlas` | the cell Methylation entropy reading reads on an array sample (an IAM-Atlas v2.1 cell name, e.g. monocytes), against that cell in IAM-Atlas v2.1 on the self-tared values; without it a sorted or isolated sample's Methylation entropy reading reads the cell the Deconvolver found most of; recorded as set by the operator |
 
 #### An earlier sample of the same person
 
@@ -418,10 +436,10 @@ Each section opens with a click. Every table is generated from the same records 
 | `--law-vary` | with --build law-sphere-sweep or law-sphere-fit: the run-time input varied and its range, KEY=LO:HI:N |
 | `--law-vary-cell` | with --law-vary share=LO:HI:N: the cell whose share is varied |
 | `--genome-region` | with the genome globe: CpGs per region (default 1000) |
-| `--count-only` | with --pat: record Stage Q2's count (held losses and their opportunities) even where Stage Q0 stops an IAM-A reading; for building reference tables and for samples outside the atlas (cell lines, other species) |
+| `--count-only` | with --pat: record Stage Q2's count (held losses and their opportunities) even where Stage Q0 stops an Maintenance reading reading; for building reference tables and for samples outside the atlas (cell lines, other species) |
 | `--count-genome` | with --count-only: the genome the .pat file was made on (recorded) |
 | `--count-tiles` | with --count-only: also write the held losses tile by tile (2,000 consecutive CpGs per tile, in two independent halves of the molecules) |
-| `--count-sites` | with --count-only: also count the held losses only at a named set of CpGs, by Stage Q2's own rules (stage_q2_selfref.count_pat_sites): a cell's Met-A identity sites (e.g. neutrophils), islands (the islands region, loss and stray-mark sides), or epitoc2 (the mitotic clock's 163 CpGs and 25 CpGs either side); a comma list counts each set from the same file |
+| `--count-sites` | with --count-only: also count the held losses only at a named set of CpGs, by Stage Q2's own rules (stage_q2_selfref.count_pat_sites): a cell's Methylation entropy reading identity sites (e.g. neutrophils), islands (the islands region, loss and stray-mark sides), or epitoc2 (the mitotic clock's 163 CpGs and 25 CpGs either side); a comma list counts each set from the same file |
 
 </details>
 
@@ -753,7 +771,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 </details>
 
-<details><summary>Seq_Atlas: the sequencing atlas v1.x: held, floor and input references, Met-A reference, deconvolution reference, half and donor counts, Law Sphere and noise columns (66 files)</summary>
+<details><summary>Seq_Atlas: the sequencing atlas v1.x: held, floor and input references, Methylation entropy reading reference, deconvolution reference, half and donor counts, Law Sphere and noise columns (66 files)</summary>
 
 | File | Bytes | sha256 (first 16) | What is inside | Named in |
 |---|---|---|---|---|
@@ -1546,13 +1564,13 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 93. [Site groups past their limit](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-array-distance-site-groups)
 94. [Angle, unmethylated side](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-array-distance-unmethylated-side)
 95. [Angle over its reference, whole sample](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-array-distance-whole)
-96. [Entropy on the array (Met-A route)](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-array-entropy)
+96. [Entropy on the array](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-array-entropy)
 97. [mean H expected bits](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-array-entropy-mean-h-expected-bits)
 98. [mean H sample bits](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-array-entropy-mean-h-sample-bits)
 99. [Entropy ratio on the array](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-array-entropy-ratio)
 100. [Entropy ratio's error](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-array-entropy-ratio-se)
 101. [Angle to the law's predicted state (arrays)](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-array-law-projection)
-102. [Met-A against the atlas (extras)](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-atlas-e)
+102. [Methylation entropy against the atlas (extras)](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-atlas-e)
 103. [IAM's Law on the unmethylated side](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-bare-side)
 104. [De novo selectivity D](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-d)
 105. [Loose share used](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-l)
@@ -1688,13 +1706,13 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 235. [Its standard error](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-maintenance-error-rate-se)
 236. [Operating range half-width (mixture)](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-operating-halfwidth-ln)
 237. [Operating range (mixture)](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-operating-range)
-238. [Met-A against the atlas (arrays)](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas)
-239. [Met-A against the atlas](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-a)
+238. [Methylation entropy against the atlas (arrays)](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas)
+239. [Methylation entropy against the atlas](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-a)
 240. [H ref atlas](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-h-ref-atlas)
 241. [Levels at identity sites](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-levels-at-identity)
-242. [Met-A self-tare](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-selftare)
+242. [Methylation entropy self-tare](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-selftare)
 243. [Sensitivity per 1 % loss](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-shift-per-1pct-loss)
-244. [Met-A values](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-values)
+244. [Methylation entropy values](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-values)
 245. [Methylation entropy on the law](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy)
 246. [Entropy readings beside](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-beside)
 247. [Entropy by compartment](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-by-compartment)
@@ -1702,7 +1720,7 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 249. [Entropy at identity CpGs](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity)
 250. [Headroom to the full surface](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-headroom)
 251. [Level change at identity CpGs](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-level-change)
-252. [Entropy ratio on the law (the old Met-A)](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio)
+252. [Entropy ratio on the law](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio)
 253. [Ratio at the floor](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio-at-floor)
 254. [Ratio at the full surface (the ceiling)](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio-at-full-surface)
 255. [Its standard error](5_IAMCell_Documents/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio-se)

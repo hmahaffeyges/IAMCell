@@ -932,7 +932,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Credit.** Counting error and its propagation: Gauss; the guide to the expression of uncertainty in measurement (GUM, JCGM 100:2008) for the k = 2 coverage. Overdispersion: McCullagh and Nelder (1989). Block resampling of a dependent series: Kunsch (1989), the moving-block bootstrap; Efron (1979) for the bootstrap.
 
-**Beware.** The genome-block resample reads 0.78-0.80 of the true scatter for the angle readings on the planted Sphere (inside the bar, slightly narrow, as block resampling is with few blocks); the block length (500 units) is set, not derived. The counter's own readings (coupling, loss runs, tiles), the unmethylated side's (D, kappa, n_b, t, the drive slope), Met-A and the islands meter take their counting SEs from their own counts in their own stages, built next with planted checks.
+**Beware.** The genome-block resample reads 0.78-0.80 of the true scatter for the angle readings on the planted Sphere (inside the bar, slightly narrow, as block resampling is with few blocks); the block length (500 units) is set, not derived. The counter's own readings (coupling, loss runs, tiles), the unmethylated side's (D, kappa, n_b, t, the drive slope), Methylation entropy reading and the islands meter take their counting SEs from their own counts in their own stages, built next with planted checks.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
