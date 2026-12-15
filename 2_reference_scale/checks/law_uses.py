@@ -56,7 +56,7 @@ M = ["# Every place the instrument applies IAM's Law", "", f"{len(uses)} uses of
      f"Each law function was run in the instrument and in the equations script on the same worked examples; each constant compared.", "",
      "| Kind | Law piece | Arguments | Examples run | Largest relative difference | Result | Uses in the instrument |", "|---|---|---|---:|---:|---|---:|"]
 M += [f"| {k} | `{n}` | {a} | {nd} | {wd} | {st} | {cnt.get(n, 0)} |" for k, n, a, nd, wd, st in rows]
-M += ["", "Every use, with its file, line and function: `law_uses.csv`.", ""]
+M += ["", "Not computations, so not compared: `BAND` and `DG_ATP_BAND` (the measured inputs' bands) and `TAGS` (each piece's label).", "", "Every use, with its file, line and function: `law_uses.csv`.", ""]
 open(os.path.join(OUT, "law_uses.md"), "w").write("\n".join(M))
 print(f"uses {len(uses)}; names {len(cnt)}; files {len({u[0] for u in uses})}; functions checked {len(FUN)}; constants {len(CON)}; differ {bad}")
 for r in rows:

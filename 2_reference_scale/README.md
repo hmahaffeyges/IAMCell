@@ -554,6 +554,9 @@ The cell's equations of state use only the first law at the cell's own surface, 
 
 ## Run the equations yourself
 
+<details><summary><b>Show: Run the equations yourself</b></summary>
+
+
 Every equation above, every derived number and every check against measurement is computed by one standalone script in this folder, `IAMCell_equations.py` (Python 3 and numpy only). It starts from two exact SI constants, the cell's temperature and the free energy of one ATP, and prints each equation's value with its tag (derived, derived given a named identification, measured, measured by role, calibration), the derivation step it comes from in the long form (`IAM_LAW_DERIVATION_LONG_FORM.md`, also in this folder) and a PASS or FAIL for every check. It exits 1 if any check fails.
 
 ```
@@ -562,9 +565,18 @@ python3 IAMCell_equations.py                          # every equation, every de
 python3 IAMCell_equations.py --longform IAM_LAW_DERIVATION_LONG_FORM.md   # also confirm every number the long form prints
 python3 IAMCell_equations.py --chain PATH/TO/chain     # also compare with the chain's law module (stage_law_constants.py)
 python3 IAMCell_equations.py --dg 57100               # the whole law at another ATP free energy (J/mol)
+python3 IAMCell_equations.py --list                   # name every piece of the law: constants, functions, measured inputs
+python3 IAMCell_equations.py --piece PHI              # one piece: its equation, what it is, its inputs and its value
+python3 IAMCell_equations.py --piece EPS_DOMAIN --args 0.5,0.16   # a law function at your own arguments
+python3 checks/law_uses.py PATH/TO/chain IAMCell_equations.py OUT   # every place the instrument applies the law, checked against this script
 ```
 
+**Or press one button, with nothing installed:** on this repository's Actions page choose *run-the-equations* and press *Run workflow*. A GitHub machine runs every equation, confirms every number the long form prints, finds every place the instrument applies the law and checks each against the script, and keeps the results as the run's download.
+
 The script, the long form and the equations above are generated from one source; a copy that differs from it cannot be committed.
+
+
+</details>
 
 ## Details
 
