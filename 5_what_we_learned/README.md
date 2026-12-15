@@ -9,6 +9,4 @@ IAMCell has two uses. **Measuring a sample:** each cell is placed on the law's s
 | [A plasma sample carries much of each blood cell's own record, on molecules the cell's own unmethylated runs identify](routes.md) | Measured (counts of molecules by position on each route). |
 | [Arrays follow the law's levels on average, with offsets that belong to the cell type](arrays.md) | Measured; the source of the per-type offset is open. |
 
-Being measured now: how the marks along one molecule hang together with distance, and how often a molecule crosses the edge of a domain; why megakaryocytes are reached by almost no route; where the arrays' per-type offsets come from.
-
 Every page is generated from the same records as the Handbook and updated whenever a result is judged.

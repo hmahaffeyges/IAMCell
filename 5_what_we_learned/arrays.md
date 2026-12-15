@@ -22,8 +22,4 @@ Because the offsets repeat across platforms, they belong to the cell type, not t
 
 Reading archived array cohorts on the law's scale without a measured reference, once the per-type offset is explained.
 
-## Reproduce it
-
-Script in preparation for this folder.
-
 [Back to the list](README.md)

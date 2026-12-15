@@ -22,8 +22,4 @@ The boundary at 1/e stands. It also shows why an instrument should be calibrated
 
 Any method that reads methylation by counting molecules (mixed, unmethylated, methylated) inherits a transfer of this kind; it can be measured the same way.
 
-## Reproduce it
-
-Injection simulator: in preparation for this folder.
-
 [Back to the list](README.md)

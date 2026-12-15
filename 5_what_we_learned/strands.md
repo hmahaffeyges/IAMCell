@@ -24,6 +24,6 @@ Reading hemimethylation in other tissues and in aging; separating site choice fr
 
 ## Reproduce it
 
-The prediction: `python3 2_reference_scale/IAMCell_equations.py`. The single-cell read: script in preparation for this folder.
+python3 2_reference_scale/IAMCell_equations.py (the law's prediction of the half-marked share)
 
 [Back to the list](README.md)
