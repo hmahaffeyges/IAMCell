@@ -113,7 +113,7 @@ Counted from the chain's code at each release ([details in the Handbook](5_IAMCe
 - **The code:** 116 modules; 1,481 functions plus 165 inner helpers; 23,227 lines of code and 4,312 lines of in-code documentation; 122 planted checks, each a sample with a known answer the chain must recover.
 - **What goes in:** 90 options of the one button, 5 routes into it, and 215 reference files, each linked to the instruments that read it.
 - **What comes out:** 404 reportable results, 312 on the sequencing route and 152 on the array route (some on both). By kind: 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options. Beside them, 263 settings and run details.
-- **What is described:** 201 instruments and tools; 50 pieces of IAM's Law.
+- **What is described:** 201 instruments and tools; 49 pieces of IAM's Law.
 
 ## The equations of state of the methylome
 
@@ -205,7 +205,7 @@ Counted from the instrument's code and outputs at commit ca248df each time the d
 | | Count |
 |---|---:|
 | Instruments and tools | 201 |
-| Pieces of IAM's Law | 50 |
+| Pieces of IAM's Law | 49 |
 | Reportable results | 404 |
 | &nbsp;&nbsp;&nbsp;On the sequencing route | 312 |
 | &nbsp;&nbsp;&nbsp;On the array route | 152 |
@@ -1204,7 +1204,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 Every piece of IAM's Law the chain uses, every instrument and tool, and every result a sample's report can carry, in the order they appear in the [Instrument Handbook](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md). Open a list and follow any line to its full entry: a law piece to its equation, value and the instruments that use it; an instrument to its equation, inputs, tests and credits; a result to what it determines and the instrument that produces it.
 
 <details>
-<summary><b>The pieces of IAM's Law (50)</b></summary>
+<summary><b>The pieces of IAM's Law (49)</b></summary>
 
 1. [Boltzmann constant (`K_B`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-k-b) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece K_B`
 2. [Avogadro constant (`N_A`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-a) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece N_A`
@@ -1222,40 +1222,39 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 14. [Retention energy of a methylated CpG (`E_HOLD`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-hold) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece E_HOLD`
 15. [Maintenance efficiency (`PHI`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-phi) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PHI`
 16. [The person's share of the person-to-person variance (1/6) (`PERSON_SHARE`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-person-share) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PERSON_SHARE`
-17. [Maintenance efficiency, compact form (`PHI_COMPACT`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-phi-compact) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PHI_COMPACT`
-18. [Restore balance (held plus lost) (`Q_CELL`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-cell) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece Q_CELL`
-19. [Domain-term amount at a typical cell (`N_TYPICAL`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-typical) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece N_TYPICAL`
-20. [Lower fixed point in balance units (`BALANCE_AT_FLOOR`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-balance-at-floor) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece BALANCE_AT_FLOOR`
-21. [Balance of a sudden write (`BALANCE_AT_COIN_FLIP`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-balance-at-coin-flip) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece BALANCE_AT_COIN_FLIP`
-22. [Pump ceiling (`PUMP_CEILING`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-pump-ceiling) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PUMP_CEILING`
-23. [Upper fixed point (the full surface) (`CEILING_EPS`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-ceiling-eps) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece CEILING_EPS`
-24. [Hold gained per extra kick of push (`DEDW_2M`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-dedw-2m) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DEDW_2M`
-25. [Hold gained per extra coin (`DE_DC`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-de-dc) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DE_DC`
-26. [Coins lost per e-fold of domain looseness (`DRIVE_COEF`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-drive-coef) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DRIVE_COEF`
-27. [Reference domain looseness (1/e) (`L_STAR`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-l-star) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece L_STAR`
-28. [Reference de novo selectivity (before the cell's own amount) (`LND_LEVEL`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-level) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_LEVEL`
-29. [Maintenance error rate on the law (control-free) (`A_CONTROL_FREE`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-a-control-free) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece A_CONTROL_FREE`
-30. [Coins per restore from the push (`COINS_OF_PUSH`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-coins-of-push) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece COINS_OF_PUSH`
-31. [Push lost per e-fold of looseness at a sample's L (`DRIVE_SLOPE`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-drive-slope) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DRIVE_SLOPE`
-32. [Reference maintenance error at one CpG (`EPS_DOMAIN`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece EPS_DOMAIN`
-33. [Reference retention energy at one CpG (`E_DOMAIN`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece E_DOMAIN`
-34. [Retention energy from an observed error (`E_OF_EPS`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-of-eps) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece E_OF_EPS`
-35. [Response of the unmethylated side (`KAPPA_OF`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-kappa-of) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece KAPPA_OF`
-36. [De novo selectivity at the reference looseness (`LND_AT_LSTAR`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-at-lstar) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_AT_LSTAR`
-37. [De novo selectivity at one CpG (`LND_DOMAIN`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_DOMAIN`
-38. [The law's de novo selectivity for a sample (`LND_LAW`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-law) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_LAW`
-39. [Shift of selectivity with PMD fraction (`LND_SHIFT`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-shift) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_SHIFT`
-40. [Domain intercept from a sample's line (`LSTAR_OF_E0`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lstar-of-e0) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LSTAR_OF_E0`
-41. [Unmethylated-side amount (`NB_BARE`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-nb-bare) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece NB_BARE`
-42. [Methylated-side amount (`N_HELD`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-held) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece N_HELD`
-43. [Maintenance odds from a push (`ODDS_OF_PUSH`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-odds-of-push) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece ODDS_OF_PUSH`
-44. [Efficiency from observed odds (`PHI_OF_ODDS`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-phi-of-odds) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PHI_OF_ODDS`
-45. [Restore balance of the unmethylated side (`Q_BARE`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-bare) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece Q_BARE`
-46. [Reference de novo stray level at one CpG (`STRAY_DOMAIN`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece STRAY_DOMAIN`
-47. [Steady-state maintenance error as a laboratory reads it (`EPS_LAB`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-lab) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece EPS_LAB`
-48. [Normal operating range (`OPERATING_HALFWIDTH`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-operating-halfwidth) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece OPERATING_HALFWIDTH`
-49. [Half-width of a reading against the same person (`WITHIN_PERSON_HALFWIDTH`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-within-person-halfwidth) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece WITHIN_PERSON_HALFWIDTH`
-50. [Half-width of the mean of a sample's cells around 1 (`SHARED_OFFSET_HALFWIDTH`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-shared-offset-halfwidth) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece SHARED_OFFSET_HALFWIDTH`
+17. [Restore balance (held plus lost) (`Q_CELL`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-cell) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece Q_CELL`
+18. [Domain-term amount at a typical cell (`N_TYPICAL`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-typical) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece N_TYPICAL`
+19. [Lower fixed point in balance units (`BALANCE_AT_FLOOR`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-balance-at-floor) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece BALANCE_AT_FLOOR`
+20. [Balance of a sudden write (`BALANCE_AT_COIN_FLIP`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-balance-at-coin-flip) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece BALANCE_AT_COIN_FLIP`
+21. [Pump ceiling (`PUMP_CEILING`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-pump-ceiling) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PUMP_CEILING`
+22. [Upper fixed point (the full surface) (`CEILING_EPS`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-ceiling-eps) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece CEILING_EPS`
+23. [Hold gained per extra kick of push (`DEDW_2M`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-dedw-2m) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DEDW_2M`
+24. [Hold gained per extra coin (`DE_DC`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-de-dc) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DE_DC`
+25. [Coins lost per e-fold of domain looseness (`DRIVE_COEF`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-drive-coef) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DRIVE_COEF`
+26. [Reference domain looseness (1/e) (`L_STAR`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-l-star) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece L_STAR`
+27. [Reference de novo selectivity (before the cell's own amount) (`LND_LEVEL`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-level) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_LEVEL`
+28. [Maintenance error rate on the law (control-free) (`A_CONTROL_FREE`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-a-control-free) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece A_CONTROL_FREE`
+29. [Coins per restore from the push (`COINS_OF_PUSH`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-coins-of-push) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece COINS_OF_PUSH`
+30. [Push lost per e-fold of looseness at a sample's L (`DRIVE_SLOPE`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-drive-slope) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DRIVE_SLOPE`
+31. [Reference maintenance error at one CpG (`EPS_DOMAIN`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece EPS_DOMAIN`
+32. [Reference retention energy at one CpG (`E_DOMAIN`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece E_DOMAIN`
+33. [Retention energy from an observed error (`E_OF_EPS`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-of-eps) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece E_OF_EPS`
+34. [Response of the unmethylated side (`KAPPA_OF`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-kappa-of) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece KAPPA_OF`
+35. [De novo selectivity at the reference looseness (`LND_AT_LSTAR`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-at-lstar) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_AT_LSTAR`
+36. [De novo selectivity at one CpG (`LND_DOMAIN`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_DOMAIN`
+37. [The law's de novo selectivity for a sample (`LND_LAW`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-law) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_LAW`
+38. [Shift of selectivity with PMD fraction (`LND_SHIFT`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-shift) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_SHIFT`
+39. [Domain intercept from a sample's line (`LSTAR_OF_E0`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lstar-of-e0) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LSTAR_OF_E0`
+40. [Unmethylated-side amount (`NB_BARE`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-nb-bare) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece NB_BARE`
+41. [Methylated-side amount (`N_HELD`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-held) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece N_HELD`
+42. [Maintenance odds from a push (`ODDS_OF_PUSH`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-odds-of-push) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece ODDS_OF_PUSH`
+43. [Efficiency from observed odds (`PHI_OF_ODDS`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-phi-of-odds) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PHI_OF_ODDS`
+44. [Restore balance of the unmethylated side (`Q_BARE`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-bare) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece Q_BARE`
+45. [Reference de novo stray level at one CpG (`STRAY_DOMAIN`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece STRAY_DOMAIN`
+46. [Steady-state maintenance error as a laboratory reads it (`EPS_LAB`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-lab) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece EPS_LAB`
+47. [Normal operating range (`OPERATING_HALFWIDTH`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-operating-halfwidth) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece OPERATING_HALFWIDTH`
+48. [Half-width of a reading against the same person (`WITHIN_PERSON_HALFWIDTH`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-within-person-halfwidth) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece WITHIN_PERSON_HALFWIDTH`
+49. [Half-width of the mean of a sample's cells around 1 (`SHARED_OFFSET_HALFWIDTH`)](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#law-shared-offset-halfwidth) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece SHARED_OFFSET_HALFWIDTH`
 
 </details>
 

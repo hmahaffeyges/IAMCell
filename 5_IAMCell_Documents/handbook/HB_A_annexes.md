@@ -384,7 +384,7 @@ A small software package that anyone can use on its own: the scale's fixed point
 
 **What is new.** Methylation studies compare samples with controls, so the answer moves with the choice of controls and there is no zero and no scale. This package supplies the scale: one sample, one reading, its distance from the reference point and from the bounds, with its uncertainty.
 
-**In this database (2 rows, plus the 50 pieces of IAM's Law in [section 1](../IAMCELL_INSTRUMENT_HANDBOOK.md#law)):** [T23](HB_5_validation.md#row-t23), [H10](HB_5_validation.md#row-h10).
+**In this database (2 rows, plus the 49 pieces of IAM's Law in [section 1](../IAMCELL_INSTRUMENT_HANDBOOK.md#law)):** [T23](HB_5_validation.md#row-t23), [H10](HB_5_validation.md#row-h10).
 
 **Methods and data credited.** Landauer R. (1961) IBM J. Res. Dev. 5:183; the free energy of ATP hydrolysis in cells (measured band 53.5-61.7 kJ/mol; sources in the record); JCGM 100:2008 (GUM) for the uncertainty and the k = 2 ranges; the SI defining constants (2019).
 
