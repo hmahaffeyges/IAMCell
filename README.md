@@ -82,6 +82,16 @@ IAMCell uses the field's words wherever the field has one. Where the idea is new
 | **power-system terms** | operating range, rating, load, power factor and angle are used beside the field's terms because the record behaves like a driven grid, paid continuously, with losses and restores. | none (analogy) |
 | **instrument** | a measurement procedure that returns a value traceable to a physical reference, with its uncertainty (the metrology sense); IAMCell's readings and scores are each made by one. | tool, pipeline step |
 
+
+### IAMCell by the numbers
+
+Counted from the chain's code at each release ([details in the Handbook](IAMCELL_INSTRUMENT_HANDBOOK.md#numbers)).
+
+- **The code:** 116 modules; 1,469 functions plus 164 inner helpers; 22,942 lines of code and 4,279 lines of in-code documentation; 119 planted checks, each a sample with a known answer the chain must recover.
+- **What goes in:** 90 options of the one button, 5 routes into it, and 215 reference files, each linked to the instruments that read it.
+- **What comes out:** 404 reportable results, 312 on the sequencing route and 152 on the array route (some on both). By kind: 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options. Beside them, 263 settings and run details.
+- **What is described:** 200 instruments and tools; 50 pieces of IAM's Law.
+
 ## The equations of state of the methylome
 
 DNA methylation is not a static record: it is a continuously paid operation, governed by the laws of thermodynamics and by a candidate law of physics, IAM's Law. From two exact SI constants, the cell's temperature and the free energy of one ATP, the law gives the equations of state of this paid record. In brief:
