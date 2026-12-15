@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the project's single record (fingerprint fbda69ec9bd011a5; law module 10bb95e62e9052a3). One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the project's single record (fingerprint 1ee8192120e14493; law module 10bb95e62e9052a3). One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 <a id="contents"></a>
 ## Contents
@@ -357,6 +357,7 @@
     - [Read origin summary](#res-deconv-tools-read-origin)
     - [Unknown cell (tools)](#res-deconv-tools-unknown-cell)
   - [Direction of departure toward another cell type](#res-direction)
+  - [Stand-in null (in-sample)](#res-each-cell-standin-null)
   - [Foreign DNA template fit (extras)](#res-foreign)
     - [Foreign DNA called](#res-foreign-called)
     - [Foreign DNA share](#res-foreign-f)
@@ -827,16 +828,16 @@ Each row is one thing the chain calculates: the question it answers, its equatio
 <a id="numbers"></a>
 ### IAMCell by the numbers
 
-Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,468 functions (1,031 public, the rest internal helpers of their module), plus 162 small helpers defined inside other functions; 22,896 lines of code, 4,273 lines of documentation inside the code and 893 comment lines (blank lines not counted). **The checks:** 118 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 200 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 403 reportable results in all: 311 on the sequencing route and 152 on the array route (some on both); by kind 75 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
+Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,469 functions (1,032 public, the rest internal helpers of their module), plus 164 small helpers defined inside other functions; 22,942 lines of code, 4,279 lines of documentation inside the code and 894 comment lines (blank lines not counted). **The checks:** 119 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 200 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 404 reportable results in all: 312 on the sequencing route and 152 on the array route (some on both); by kind 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
 
 | Part of the chain | Modules | Functions | Public | Inner helpers | Lines of code | Lines of documentation | Comment lines |
 |---|---|---|---|---|---|---|---|
-| the instruments (stage modules) | 63 | 876 | 677 | 58 | 11,612 | 2,770 | 481 |
+| the instruments (stage modules) | 63 | 876 | 677 | 58 | 11,635 | 2,770 | 482 |
 | the one button and the report | 14 | 219 | 117 | 35 | 5,169 | 403 | 221 |
-| the planted checks | 14 | 220 | 136 | 55 | 3,927 | 669 | 116 |
+| the planted checks | 14 | 221 | 137 | 57 | 3,950 | 675 | 116 |
 | the chain's tools | 8 | 29 | 12 | 3 | 343 | 50 | 8 |
 | other chain modules | 17 | 124 | 89 | 11 | 1,845 | 381 | 67 |
-| **Total** | **116** | **1,468** | **1,031** | **162** | **22,896** | **4,273** | **893** |
+| **Total** | **116** | **1,469** | **1,032** | **164** | **22,942** | **4,279** | **894** |
 
 
 
@@ -6591,18 +6592,18 @@ Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 
 
 **Question.** Does a called cell actually carry its share where only it can leave a trace, or is it standing in for a tissue the atlas does not hold, or for a relative?
 
-**Equation.** `z = (pi_own - s) / sqrt(se_s^2 + se_pi^2), se_pi = sqrt(phi pi_own (1 - pi_own) / n); needed when z >= -2`  
+**Equation.** `z = (pi_own - s) / sqrt(se_s^2 + se_pi^2), se_pi = sqrt(phi pi_own (1 - pi_own) / n); needed when z >= -2; the stand-in state reads the sample's own null: pi_own ~ N(null_m, sqrt(se_pi^2 + null_sd^2)), null_m and null_sd from the same fit at the own runs of up to 24 uncalled cells`  
 *Symbols:* {'pi_own': "the cell's molecule share at its own unmethylated runs (runs every other atlas cell keeps methylated)", 's': 'its called share', 'se_s': "the share's SE, from its 95 % interval (width / 3.92)", 'n': 'molecules read there', 'phi': 'the copy overdispersion from the read halves'}
 
 **What it does.** At a run that every other atlas cell keeps methylated, unmethylated molecules can only come from that cell or from a tissue the atlas does not hold. A cell that is truly present carries its share there; a lookalike called because it partly resembles an unnamed tissue, or a relative called beside the true cell, carries far less. A cell more than 2 combined standard errors short is not confirmed, the call is refitted once without it (the unknown-cell column takes its share), and every reading that uses the shares is read again. On arrays the same test reads the cell's share at the probes where only it is unmethylated, on the array's own fixed-probe line, so the platform's offset is not read as a cell.
 
 **IAM's Law used.** none directly: it decides which cells are scored on the law
 
-**How it works.** stage_witnesses.needed per cell after the witnesses; stage_seq_atlas.drop_cells and one refit in the one button; arrays: stage_array_identify.array_needed and own_probe_line before the array readings.
+**How it works.** stage_witnesses.needed per cell after the witnesses; stage_seq_atlas.drop_cells and one refit in the one button; arrays: stage_array_identify.array_needed and own_probe_line before the array readings. The stand-in is the sample's own null: the same fit at the unmethylated runs of uncalled cells gives what a cell that is not there reads here (each_cell.standin_null).
 
 **Why it is built this way.** The family vote counted witnesses that reuse the call's markers or atlas; this test uses the one place in the genome where the answer cannot come from another named cell, and it is decisive.
 
-**How it was tested.** Planted check W_ID_NEEDED (two true cells pass, a lookalike at 0.03 fails at z = -3.1, fewer than 30 molecules is not assessable, the reference loses only the dropped column). On the full-atlas known answer it fails exactly the two absent cells (z -2.58, -2.62) and passes every planted cell.
+**How it was tested.** Planted check W_ID_NEEDED (two true cells pass, a lookalike at 0.03 fails at z = -3.1, fewer than 30 molecules is not assessable, the reference loses only the dropped column). On the full-atlas known answer it fails exactly the two absent cells (z -2.58, -2.62) and passes every planted cell. W_STANDIN_NULL: a residue of 0.004 fully unmethylated molecules no called cell owns; the null reads 0.0042; a stand-in called at 0.03 is refitted out against it (it passes against zero); present cells at readability 1 and 0.68 are kept. On the full-mix known answer the two absent cells (0.0052 and 0.0033 at their runs) pass against zero and fail against a null of 0.004.
 
 **What is new against the field.** A decisive per-cell test of necessity at the genome's cell-exclusive unmethylated runs, followed by a refit, before any cell is scored.
 
@@ -6616,7 +6617,7 @@ Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 
 
 **Other inputs.** each called cell's unmethylated-side reading at its own runs (each cell on the law), the call's shares and intervals; on arrays the probe levels and the atlas levels
 
-**What it produces.** [Is each called cell needed? (arrays)](#res-array-needed); [Array's own fixed-probe line](#res-array-needed-line); [Is each called cell needed? (sequencing)](#res-candidate-witnesses-needed); [Refit without cells not needed](#res-cell-shares-refit).
+**What it produces.** [Is each called cell needed? (arrays)](#res-array-needed); [Array's own fixed-probe line](#res-array-needed-line); [Is each called cell needed? (sequencing)](#res-candidate-witnesses-needed); [Refit without cells not needed](#res-cell-shares-refit); [Stand-in null (in-sample)](#res-each-cell-standin-null).
 
 **Beware.** A true cell at a share near its error can fall 2 SE short by chance (about 2.5 % per cell); a cell with fewer than 30 molecules at its own runs is not tested.
 
@@ -10736,7 +10737,7 @@ Half-width = 2 sqrt(SE^2 + W^2) in ln. For a well-read sample (SE 0.011) on the 
 <a id="results"></a>
 ## 6.4 Everything IAMCell reports
 
-Every result the chain writes for a sample: 397 results, each with its key in the run's bundle, the routes that produce it, and the instrument that computes it. Readings on IAM's Law are placed on the gauge (above); the others are reported with their own uncertainty and limits. Values each result records about how it was computed are listed under it. Every result is drawn from the chain's own output on sequencing and array runs and from its code for the BAM-only fragment readings; a check refuses the Handbook when a result the chain writes is missing here.
+Every result the chain writes for a sample: 398 results, each with its key in the run's bundle, the routes that produce it, and the instrument that computes it. Readings on IAM's Law are placed on the gauge (above); the others are reported with their own uncertainty and limits. Values each result records about how it was computed are listed under it. Every result is drawn from the chain's own output on sequencing and array runs and from its code for the BAM-only fragment readings; a check refuses the Handbook when a result the chain writes is missing here.
 
 
 <a id="res-kind-identification"></a>
@@ -11435,6 +11436,16 @@ The reference-free catch-all column in the tools.
 `direction` · arrays · option (extras runner)
 
 Whether the sample's departure points toward another cell type's pattern (extras runner option --dev-direction).
+
+
+<a id="res-each-cell-standin-null"></a>
+#### Stand-in null (in-sample)
+
+`each_cell.standin_null` · sequencing
+
+What a cell that is not there reads at its own unmethylated runs in this sample: the median and spread of the molecule-share fit at up to 24 uncalled cells.
+
+**Computed by.** [Is each called cell needed? Its share at its own unmethylated runs](#row-b44).
 
 
 <a id="res-foreign"></a>
