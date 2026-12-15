@@ -1805,7 +1805,7 @@ M, the floor, the reference hold, the law's steady-state maintenance error, the 
 
 **Computed by.** [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](HB_5_validation.md#row-h10).
 
-**Equation (Work per restore).** `W = 2M (one SAM = two ATP)`
+**Equation (Work per restore).** `W = 2M (one SAM = two ATP equivalents)`
 
 **Equation (reference maintenance error from M (before eraser)).** `eps_law = 1 / (1 + g/f)`
 

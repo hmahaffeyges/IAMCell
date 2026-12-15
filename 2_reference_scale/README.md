@@ -238,7 +238,7 @@ $$M = \frac{\Delta G_{ATP}}{N_A\,k_B\,T} = 20.9405$$
 
 $$\varepsilon_{floor} = \frac{1}{1 + e^{M}} = 8.0471e-10$$
 **What it is.** The smallest error a record held by one coin's energy barrier can have against thermal kicks (Boltzmann odds e^(−M)).
-**What it does.** It is the left end of the scale. Below it a cell can no longer hold its identity, so nothing reads there. On the restore balance (equation 9) the floor sits at (1 + ε_floor)/3 = 0.3333333336, a hair above ⅓.
+**What it does.** It is the left end of the scale. Below it a cell can no longer hold its identity, so nothing reads there. On the restore balance (equation 9) the floor sits at (1 + ε_floor/(1 − ε_floor))/3 = (1 + e^{−M})/3 = 0.3333333336, a hair above ⅓ (exact; the shorter (1 + ε_floor)/3 differs only at the 19th decimal).
 **Tag.** DERIVED given I1 and I4 (the two-state odds of a barrier of M).
 
 **What it lets you do.** Know the left end of every gauge before you read anything. A reading cannot fall below the floor; a cell whose record approached it could no longer keep its identity, so the floor marks where reading stops.
@@ -253,7 +253,7 @@ $$\varepsilon_{floor} = \frac{1}{1 + e^{M}} = 8.0471e-10$$
 
 <details><summary><b>3. The hold — restores per loss, and the steady-state maintenance error</b></summary>
 
-The work of one restore is one methyl transfer, one SAM, which costs two ATP coins:
+The work of one restore is one methyl transfer, one SAM, which costs two ATP equivalents:
 $$W = 2M = 41.8811$$
 The restore drives a lost mark to completion with work W; a loss is the same thermal passage with no work done. With each rate the inverse of its mean first-passage time (identification I2), the restores per loss are the undriven passage time over the driven one (the slow-write rule):
 $$\frac{g}{f} = \frac{W/2}{1 - (1 - e^{-W})/W} = 21.4528$$
@@ -265,7 +265,7 @@ $$\varepsilon_{law} = \frac{1}{1 + g/f} = 0.0445379\quad\Rightarrow\quad \text{l
 
 **What it lets you do.** Know what a maintained CpG must read, in any cell, from physics: 95.55 % methylated. This is the reference point (the 1 on every maintenance gauge), and the operating range around it, so one sample is read against the law and not against other people.
 
-**How it works, step by step.** A restore uses one SAM, made from two ATP, so the push is W = 2M = 41.88 coins' worth of kicks. A push of size x restores a lost mark (x/2) / (1 − (1 − e^(−x))/x) times for every time it fails (the slow-write rule): at x = 41.88 that is 20.941 / 0.97612 = 21.45. The steady-state maintenance error is the share of failures, 1/(1 + 21.45) = 0.04454, so the level is 95.55 %. A sample's maintenance reading is its observed error over this, after its laboratory's one measured term (1 for the atlas laboratory). Its operating range is 2√(SE² + W_p²) in ln, with W_p = 0.04 the measured person-to-person width: before counting error, 0.923 to 1.083.
+**How it works, step by step.** A restore uses one SAM, paid with two ATP equivalents, so the push is W = 2M = 41.88 kT. A push of size x restores a lost mark (x/2) / (1 − (1 − e^(−x))/x) times for every time it fails (the slow-write rule): at x = 41.88 that is 20.941 / 0.97612 = 21.45. The steady-state maintenance error is the share of failures, 1/(1 + 21.45) = 0.04454, so the level is 95.55 %. A sample's maintenance reading is its observed error over this, after its laboratory's one measured term (1 for the atlas laboratory). Its operating range is 2√(SE² + W_p²) in ln, with W_p = 0.04 the measured person-to-person width: before counting error, 0.923 to 1.083.
 
 **Where it sits in IAMCell** (58 instruments, found from the code through the law pieces G_OVER_F, EPS_LAW, W, EPS_LAB, A_CONTROL_FREE, ATLAS_TERM_LAW, N_HELD, OPERATING_HALFWIDTH, SD_PERSON_LN_HELD, KAPPA_POOLED): *Fidelity Suite:* Read depth, Split-half reproducibility, Laboratory term, Reference integrity and provenance, Maintenance error rate at methylated CpGs, Maintenance error rate, Retention energy per methylated CpG, Thermodynamic efficiency of the methylation hold, ATP cost per restore, Hold alarm, Run lengths of consecutive losses, PMD fraction, Stray writing rate at unmethylated CpGs, Writer selectivity, Response of the unmethylated side to domain looseness, Active demethylation share, Stray-traffic power, Restore balance of the unmethylated record, Distance to maximum entropy, Island and PMD regions, Regions changed on the information sphere, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Angle to the reference atlas; angle between law and atlas, Held-versus-lost methylation balance, Law Sphere readings per tissue family, Differentially methylated blocks, Differentially methylated places, Per-CpG detection limit at sequencing depth, Region families, Windows of changed co-methylation and run lengths, Within-person change between two samples, Counter transfer, Metering uncertainty of every whole-sample reading, Normalized methylation entropy at identity CpGs, Array-transfer projection of the law, Derived physics in the array readings, Report safeguards: claim scan, scope, red flags; *Atlas:* Methylation state per CpG, Constitutively methylated background; *Deconvolution Suite:* Cell-type detection call with false-discovery control, Lineage-level fraction, Cell-type-specific matched filter, Deconvolution goodness of fit, Platform calibration line, Per-cell maintenance methylation fidelity in a mixture, Per-cell de novo methylation rate in a mixture, Sporadic de novo errors versus coordinated methylation blocks on one read, Stacked per-cell signal across marker CpGs, cfDNA fragment size profile, Nucleosome footprint at open chromatin, Nucleosome positioning sharpness by domain, Fragmentomics versus methylation discordance per cell, Unmethylated runs where every cell type is methylated, Each cell against the person's own other cells, Shared offset of all cells of one sample; *Reference Scale:* Gauge uncertainty from the ATP band.
 
@@ -275,7 +275,7 @@ $$\varepsilon_{law} = \frac{1}{1 + g/f} = 0.0445379\quad\Rightarrow\quad \text{l
 
 <details><summary><b>4. The price of fidelity — the energy that holds a mark, and the share of each coin</b></summary>
 
-$$E_{hold} = \ln(g/f) = 3.06585\,k_BT \;=\; 7.91\ \text{kJ/mol}$$
+$$\frac{E_{hold}}{k_BT} = \ln(g/f) = 3.06585,\qquad E_{hold} = 3.06585\,k_BT \;=\; 7.91\ \text{kJ/mol}$$
 $$\varphi = \frac{E_{hold}}{M} = 0.1464\qquad(\text{compact form }\ln M / M = 0.1453)$$
 **What it is.** The energy that keeps each methylated mark in place, and the share of each ATP coin that ends up as that hold. The rest of the coin, 85.4 %, is dissipated as heat: that is the running cost of keeping the record.
 **What it does.** E_hold is the hold at the reference point; φ is the cell's maintenance efficiency. A paid pump can keep at most a third of what it pays (PUMP_CEILING = 1/3), and the cell keeps 0.146, well inside that bound.
@@ -425,7 +425,7 @@ $$Q_{cell} = \frac{1 + \text{lost}/\text{held}}{3} = \frac{1 + 1/(g/f)}{3} = 0.3
 |---|---|---|---|
 | M | `DG_ATP / (N_A * K_B * T_CELL)` | 20.9405 | one ATP's drive in thermal kicks at the cell's temperature |
 | FLOOR | `1 / (1 + exp(M))` | 8.04713e-10 | the least error one coin can buy against thermal kicks: a record held by the landscape alone |
-| W | `2 * M` | 41.8811 | the work per restore: one methyl transfer, one SAM, two ATP coins (adenylate kinase at equilibrium) |
+| W | `2 * M` | 41.8811 | the work per restore: one methyl transfer, one SAM, two ATP equivalents (adenylate kinase at equilibrium) |
 | G_OVER_F | `(W / 2) / (1 - (1 - exp(-W)) / W)` | 21.4528 | restore-to-loss odds of a driven passage: undriven over driven first-passage time (the slow-write rule) |
 | EPS_LAW | `1 / (1 + G_OVER_F)` | 0.0445379 | the law's steady-state maintenance error per site before active demethylation (TET) |
 | E_HOLD | `log(G_OVER_F)` | 3.06585 | energy held per mark, the maintained hold (the reference point) |
@@ -548,7 +548,7 @@ IAM's Law makes the same first-law statement for every surface that holds a reco
 The cell's equations of state use only the first law at the cell's own surface, with the free energy of ATP and the cell's temperature. The record constraint behind the cosmic history E(a) = e^(1−1/a) is an **IAM IDENTIFICATION** (a premise), stated as such in the long-form derivation; the cell's equations do not use it.
 
 
-*Generated from the law module (fingerprint 10bb95e62e9052a3) by eos_doc.py; the prose from IAM-Web table eos_text.*
+*Generated from the law module (fingerprint 99ea3092b63a52f8) by eos_doc.py; the prose from IAM-Web table eos_text.*
 
 ---
 

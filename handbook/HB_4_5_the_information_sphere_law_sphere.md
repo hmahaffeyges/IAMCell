@@ -547,9 +547,9 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Equation.** `SAM/SAH ratio; its free energy beside the two coins per restore`
 
-**What it does.** One SAM costs two ATP coins (derived); the donor's own ratio could shift the price per restore by tissue. Sealed test written, not run.
+**What it does.** One SAM costs two ATP equivalents (derived); the donor's own ratio could shift the price per restore by tissue. Sealed test written, not run.
 
-**How it works.** Not built. The reading would take the methyl donor's ratio SAM/SAH by tissue (published measurements; the enzymes making and clearing them, MAT2A and AHCY, as context) and compute its free energy per methyl transfer beside the two coins the law charges per restore (W = 2M; one SAM costs two ATP coins where adenylate kinase is at equilibrium, derived in the cell simulator). A tissue whose donor ratio shifts the price per restore would shift the push, and through the slow-write rule (ODDS_OF_PUSH) its steady-state maintenance error. A sealed test is written and not run.
+**How it works.** Not built. The reading would take the methyl donor's ratio SAM/SAH by tissue (published measurements; the enzymes making and clearing them, MAT2A and AHCY, as context) and compute its free energy per methyl transfer beside the two coins the law charges per restore (W = 2M; one SAM costs two ATP equivalents where adenylate kinase is at equilibrium, derived in the cell simulator). A tissue whose donor ratio shifts the price per restore would shift the push, and through the slow-write rule (ODDS_OF_PUSH) its steady-state maintenance error. A sealed test is written and not run.
 
 **Why it is built this way.** The law prices a restore in coins; if the donor's own pressure differs between tissues, the effective price per restore differs, and the hold with it. Reading it from measured SAM/SAH keeps the donor a measured input and the consequence derived, so a tissue difference in steady-state maintenance error could be traced to chemistry rather than absorbed into a calibration. Its result would be read on the same gauge as every other reading.
 
