@@ -41,7 +41,7 @@ Current methods compare: a sample is read against control samples chosen for the
 | **Whether a tissue's DNA in plasma is changed** | the shares say which tissues contribute; whether a tissue's DNA is altered is judged against control plasma | each cell type found is scored on the law at its own domain looseness, with no control plasma | a reading for each organ in one blood draw, on the same scale as tissue | planted per-cell checks met their bars; real plasma runs in progress |
 | **Disorder in the methylation record** | methylation entropy and related scores, read against control samples; no expected value for a maintained cell | the expected disorder of a maintained cell is fixed by the law (steady-state maintenance error 0.04454), so the same counts become a distance on the scale | disorder read as departure from a known value, not as rank among samples | planted known-answer check met on molecules drawn on the law |
 | **Telling person-to-person difference from counting noise** | replicate concordance across samples | split-half noise maps at every CpG (a cosmic-microwave-background method), separating the counting from the person | an uncertainty for each CpG that says how much is the person and how much is the measurement | built in the atlas (noise maps 1 and 2) |
-| **Change within one person** | a sample compared with population ranges | the person's own share of variance (one sixth, from the double helix) cancels against the person's own cells and earlier samples | a narrower, person-specific width for change over time and for one organ against the person's other cells | width 0.096 to 0.088 on the planted check; false calls 4.3 %, planted organ caught 97.7 % |
+| **Change within one person** | a sample compared with population ranges | the person's own share of variance (one sixth, from the double helix) cancels against the person's own cells and earlier samples | a person-specific width for change over time and for one organ against the person's other cells, narrower than between two different people (the person's sixth cancels) | width 0.096 to 0.088 on the planted check; false calls 4.3 %, planted organ caught 97.7 % |
 | **Where in the genome the methylation departs** | differentially methylated regions called between groups of samples | one sample read against the law at each place, by region family and along single molecules, each place named | places found in one sample without a comparison group, including regions arrays cannot see | planted windows: 10 of 10 called, none false |
 | **Whether one sample's maintenance is off** | a z-score against a matched control distribution | a z against the law's derived steady-state maintenance error, with the uncertainty from the sample's own molecules | an alarm for one sample with no control group | planted check: maintenance exact expectation reads 1.0002 ± 0.0046 on the law |
 | **What keeping the methylation costs** | maintenance fidelity as a probability per site; DNMT1 processivity measured in vitro | the share of each ATP kept as hold, and the ATP coins paid per restored mark, each against the law's reference (0.1464; two coins per restore) | a sample's maintenance stated in energy and bits, at the cell's own temperature | share of each ATP kept as hold: 0.1464 predicted, 0.1473 ± 0.0057 measured |
@@ -232,7 +232,7 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 <details><summary><b>Show: The equations of state in plain words</b></summary>
 
 
-A methylated CpG is not a stored bit sitting still. It is a record kept alive by payment: the cell pays in ATP, at its own temperature, to put back the marks it loses. Given what one payment is worth, the equations say what the kept record must look like. In order (each in full in [IAM's Law](#law)):
+A methylated CpG is not a stored bit sitting still. It is a record kept alive by payment: the cell pays in ATP, at its own temperature, to put back the marks it loses. Given what one payment is worth, the equations say what the kept record must look like. In order (each in full in [IAM's Law](../IAMCELL_INSTRUMENT_HANDBOOK.md#law)):
 1. **The coin.** M = ΔG_ATP / (N_A k_B T) = 20.94: one ATP counted in thermal kicks at body temperature. This number and the temperature drive everything that follows.
 2. **The floor.** 1/(1 + e^M) = 8.05e-10: the best fidelity one coin could buy, the physical limit. Below it a cell cannot hold its identity.
 3. **The hold.** A methyl transfer costs one SAM, two coins. A push of that size restores a lost mark 21.45 times for every time it fails, so a maintained methylated CpG carries an error of 0.04454: a level of about 95.5 %, predicted from physics, not read off control samples.
@@ -253,7 +253,7 @@ Reference materials and inter-laboratory studies (NIST's methylation standards, 
 
 What this allows:
 - **across laboratories:** each sample is read with its own laboratory's term, so both land on one scale;
-- **within one person:** the person's own sixth cancels, so the operating range is narrower;
+- **within one person:** the person's own sixth cancels, so a change is judged against a narrower range than a comparison between two different people (two samples: five thirds of W² instead of two W²), though wider than one sample read against the law alone;
 - **a single sample:** read against the law alone.
 
 ## What each quantity says about the cell
@@ -263,18 +263,18 @@ What this allows:
 
 | Quantity | What it says about the cell | Rows |
 |---|---|---|
-| Loose share L | how much of its region runs near the coin flip (its partially methylated domains) | [C14](#row-c14) |
-| Maintenance error rate on the law | how well its maintained methylated sites keep their marks, against the law's expected losses (1 on the law, right of 1 more writing); its retention energy in k_BT | [C01](#row-c01), [C04](#row-c04), [B16](#row-b16) |
-| Held slope (drive slope) | how strongly domain looseness costs it hold | [C07](#row-c07), [C13](#row-c13) |
-| D and the stray writing rate | how rarely it writes by mistake at sites it keeps unmethylated, and how that changes with looseness | [D01](#row-d01), [D02](#row-d02), [D03](#row-d03), [B17](#row-b17) |
-| κ and the stray power t | how the unmethylated side answers its domain compared with the methylated side | [D04](#row-d04), [D06](#row-d06) |
-| Writer/eraser share e = 1 + t − κ | how much of its upkeep is active erasing | [D05](#row-d05) |
-| Strays at never-marked islands | its writing noise on islands no cell type writes, after the run's meter is removed | [D07](#row-d07) |
-| Restore balance | how its restores stand against its losses: 1/3 a perfect hold, 2/3 a coin flip | [F07](#row-f07), [D08](#row-d08) |
-| Entropy at identity CpGs, and headroom | how disordered its identity sites are, against the law and against the full surface | [E01](#row-e01), [E03](#row-e03) |
-| Mitotic clock sites; copy timing | errors made heritable where the clock ticks; loss in late against early replicating DNA | [C16](#row-c16), [C17](#row-c17) |
-| Coupling, loss runs, overdispersion | whether losses fall singly or together, evenly or on a few molecules, and the run's copy noise | [C10](#row-c10), [C11](#row-c11), [C12](#row-c12), [K24](#row-k24) |
-| Angle to the law, power factor | how far its whole record stands from the law's predicted state, in one geometry | [F03](#row-f03), [F05](#row-f05) |
+| Loose share L | how much of its region runs near the coin flip (its partially methylated domains) | [C14](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c14) |
+| Maintenance error rate on the law | how well its maintained methylated sites keep their marks, against the law's expected losses (1 on the law, right of 1 more writing); its retention energy in k_BT | [C01](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01), [C04](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04), [B16](../handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16) |
+| Held slope (drive slope) | how strongly domain looseness costs it hold | [C07](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07), [C13](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c13) |
+| D and the stray writing rate | how rarely it writes by mistake at sites it keeps unmethylated, and how that changes with looseness | [D01](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01), [D02](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02), [D03](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03), [B17](../handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17) |
+| κ and the stray power t | how the unmethylated side answers its domain compared with the methylated side | [D04](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d04), [D06](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d06) |
+| Writer/eraser share e = 1 + t − κ | how much of its upkeep is active erasing | [D05](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05) |
+| Strays at never-marked islands | its writing noise on islands no cell type writes, after the run's meter is removed | [D07](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07) |
+| Restore balance | how its restores stand against its losses: 1/3 a perfect hold, 2/3 a coin flip | [F07](../handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f07), [D08](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d08) |
+| Entropy at identity CpGs, and headroom | how disordered its identity sites are, against the law and against the full surface | [E01](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01), [E03](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e03) |
+| Mitotic clock sites; copy timing | errors made heritable where the clock ticks; loss in late against early replicating DNA | [C16](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c16), [C17](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17) |
+| Coupling, loss runs, overdispersion | whether losses fall singly or together, evenly or on a few molecules, and the run's copy noise | [C10](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10), [C11](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c11), [C12](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c12), [K24](../handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24) |
+| Angle to the law, power factor | how far its whole record stands from the law's predicted state, in one geometry | [F03](../handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f03), [F05](../handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f05) |
 
 
 </details>
@@ -317,18 +317,18 @@ IAM's Law supplies the expected value. Every maintained CpG has a steady-state m
 <details><summary><b>What happens to one sample, in order</b></summary>
 
 1. **The sample is read in.** Sequencing (molecule files, aligned reads or raw reads) or methylation arrays (450K, EPIC v1, EPIC v2, or level files). Every input and specimen route is listed in sop/INPUTS_AND_REFERENCES.md.
-2. **The run's own errors are measured first** ([sample quality](#sec-meters)). Before any biology is read, the chain measures how this particular run distorts the numbers. It reads places where the right answer is already known: CpG islands that every cell type keeps unmethylated should read zero, so whatever they read is this run's own false-call rate. Conversion, sequencer miscalls, damage, duplicates and the run's own scatter are measured the same way. The readings are corrected for them, as a scale is zeroed before anything is weighed.
+2. **The run's own errors are measured first** ([sample quality](../handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#sec-meters)). Before any biology is read, the chain measures how this particular run distorts the numbers. It reads places where the right answer is already known: CpG islands that every cell type keeps unmethylated should read zero, so whatever they read is this run's own false-call rate. Conversion, sequencer miscalls, damage, duplicates and the run's own scatter are measured the same way. The readings are corrected for them, as a scale is zeroed before anything is weighed.
 3. **The sample is put on the law's scale.** Each laboratory's counter reads held marks with one constant factor of its own (its term), measured once on that laboratory's purified cells. It enters the law's expectation on held calls; for the atlas laboratory it is 1. Each molecule then carries its own expected value: its length, its CpGs each at its own neighborhood, and the cells present at their shares. There is no group average anywhere, which is why one thin plasma sample can be read.
-4. **The cells present are identified** ([identification](#sec-deconvolver)). The steps follow Planck's order:
+4. **The cells present are identified** ([identification](../handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#sec-deconvolver)). The steps follow Planck's order:
    1. set aside markers that cannot be trusted;
    2. calibrate this sample's background;
    3. weigh each marker by its information;
    4. call the cells present, with an unknown-cell column for any tissue the atlas does not hold;
    5. confirm each one;
    6. map what the named cells cannot explain.
-5. **Each cell is scored on IAM's Law** ([readings on the law](#sec-law_readings)). Each cell is scored at the places where only that cell is held, or only that cell is bare. The scores are its maintenance error rate (methylated side), its stray writing rate (unmethylated side) and its entropy, each against the law's reference for that cell.
-6. **Each cell is confirmed across independent evidence.** A cell counts as present when the call holds and evidence of another kind backs it: other CpGs (the two marker halves, its birthmarks), or other physics (the [Information Sphere](#sec-sphere), the restore balance on its own molecules, its nucleosome footprint). Only confirmed cells' scores are reported. Any other cell is listed with its score withheld and the reason.
-7. **Changes are located along the genome** ([Globe and Locator](#sec-globe)). Every place a reading flags is named with its genes and set beside the other readings in one table.
+5. **Each cell is scored on IAM's Law** ([readings on the law](../handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#sec-law_readings)). Each cell is scored at the places where only that cell is held, or only that cell is bare. The scores are its maintenance error rate (methylated side), its stray writing rate (unmethylated side) and its entropy, each against the law's reference for that cell.
+6. **Each cell is confirmed across independent evidence.** A cell counts as present when the call holds and evidence of another kind backs it: other CpGs (the two marker halves, its birthmarks), or other physics (the [Information Sphere](../handbook/HB_4_5_the_information_sphere_law_sphere.md#sec-sphere), the restore balance on its own molecules, its nucleosome footprint). Only confirmed cells' scores are reported. Any other cell is listed with its score withheld and the reason.
+7. **Changes are located along the genome** ([Globe and Locator](../handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#sec-globe)). Every place a reading flags is named with its genes and set beside the other readings in one table.
 8. **The report** gives each reading with its uncertainty, its operating range and its place on the scale.
 
 
