@@ -81,7 +81,7 @@ Half-width = 2 sqrt(SE^2 + W^2) in ln. For a well-read sample (SE 0.011) on the 
 <a id="results"></a>
 ## 6.4 Everything IAMCell reports
 
-Every result the chain writes for a sample: 398 results, each with its key in the run's bundle, the routes that produce it, and the instrument that computes it. Readings on IAM's Law are placed on the gauge (above); the others are reported with their own uncertainty and limits. Values each result records about how it was computed are listed under it. Every result is drawn from the chain's own output on sequencing and array runs and from its code for the BAM-only fragment readings; a check refuses the Handbook when a result the chain writes is missing here.
+Every result the chain writes for a sample: 404 results, each with its key in the run's bundle, the routes that produce it, and the instrument that computes it. Readings on IAM's Law are placed on the gauge (above); the others are reported with their own uncertainty and limits. Values each result records about how it was computed are listed under it. Every result is drawn from the chain's own output on sequencing and array runs and from its code for the BAM-only fragment readings; a check refuses the Handbook when a result the chain writes is missing here.
 
 
 <a id="res-kind-identification"></a>
