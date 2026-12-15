@@ -552,6 +552,20 @@ The cell's equations of state use only the first law at the cell's own surface, 
 
 ---
 
+## Run the equations yourself
+
+Every equation above, every derived number and every check against measurement is computed by one standalone script in this folder, `IAMCell_equations.py` (Python 3 and numpy only). It starts from two exact SI constants, the cell's temperature and the free energy of one ATP, and prints each equation's value with its tag (derived, derived given a named identification, measured, measured by role, calibration), the derivation step it comes from in the long form (`IAM_LAW_DERIVATION_LONG_FORM.md`, also in this folder) and a PASS or FAIL for every check. It exits 1 if any check fails.
+
+```
+pip install numpy
+python3 IAMCell_equations.py                          # every equation, every derived number, every check
+python3 IAMCell_equations.py --longform IAM_LAW_DERIVATION_LONG_FORM.md   # also confirm every number the long form prints
+python3 IAMCell_equations.py --chain PATH/TO/chain     # also compare with the chain's law module (stage_law_constants.py)
+python3 IAMCell_equations.py --dg 57100               # the whole law at another ATP free energy (J/mol)
+```
+
+The script, the long form and the equations above are generated from one source; a copy that differs from it cannot be committed.
+
 ## Details
 
 <details><summary><b>Reference files</b></summary>
