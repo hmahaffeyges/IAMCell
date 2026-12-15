@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the project's single record (fingerprint 40c6d85cce3d89fb; law module 99ea3092b63a52f8). One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the project's single record (fingerprint aee5fc2ad38a588f; law module 99ea3092b63a52f8). One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 <a id="contents"></a>
 ## Contents
@@ -841,16 +841,16 @@ Each row is one thing the chain calculates: the question it answers, its equatio
 <a id="numbers"></a>
 ### IAMCell by the numbers
 
-Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,471 functions (1,033 public, the rest internal helpers of their module), plus 165 small helpers defined inside other functions; 23,023 lines of code, 4,289 lines of documentation inside the code and 896 comment lines (blank lines not counted). **The checks:** 120 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 201 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts_every_input_specime.md#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 404 reportable results in all: 312 on the sequencing route and 152 on the array route (some on both); by kind 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
+Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,479 functions (1,038 public, the rest internal helpers of their module), plus 165 small helpers defined inside other functions; 23,200 lines of code, 4,307 lines of documentation inside the code and 904 comment lines (blank lines not counted). **The checks:** 121 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 201 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts_every_input_specime.md#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 404 reportable results in all: 312 on the sequencing route and 152 on the array route (some on both); by kind 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
 
 | Part of the chain | Modules | Functions | Public | Inner helpers | Lines of code | Lines of documentation | Comment lines |
 |---|---|---|---|---|---|---|---|
-| the instruments (stage modules) | 63 | 876 | 677 | 59 | 11,676 | 2,773 | 484 |
+| the instruments (stage modules) | 63 | 882 | 681 | 59 | 11,816 | 2,784 | 492 |
 | the one button and the report | 14 | 220 | 117 | 35 | 5,187 | 405 | 221 |
-| the planted checks | 14 | 222 | 138 | 57 | 3,972 | 680 | 116 |
+| the planted checks | 14 | 224 | 139 | 57 | 4,009 | 687 | 116 |
 | the chain's tools | 8 | 29 | 12 | 3 | 343 | 50 | 8 |
 | other chain modules | 17 | 124 | 89 | 11 | 1,845 | 381 | 67 |
-| **Total** | **116** | **1,471** | **1,033** | **165** | **23,023** | **4,289** | **896** |
+| **Total** | **116** | **1,479** | **1,038** | **165** | **23,200** | **4,307** | **904** |
 
 
 
