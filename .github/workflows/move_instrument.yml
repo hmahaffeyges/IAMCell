@@ -1,0 +1,49 @@
+name: Move the instrument into IAMCell and test it
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref: {description: "IAM-Validation ref to copy", default: "information-sphere"}
+      base: {description: "IAMCell branch to build on", default: "documents-layout"}
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ inputs.base }}", fetch-depth: 0}
+      - name: Copy the instrument from the source, renamed
+        run: |
+          git clone -q --filter=blob:none --no-checkout https://github.com/hmahaffeyges/IAM-Validation.git $RUNNER_TEMP/src
+          cd $RUNNER_TEMP/src && sed 's|^|/|' $GITHUB_WORKSPACE/.github/move/instrument_files.txt | git sparse-checkout set --no-cone --stdin && git checkout -q ${{ inputs.source_ref }}
+          echo "source commit $(git rev-parse --short HEAD)" | tee $RUNNER_TEMP/source.txt
+          cd $GITHUB_WORKSPACE && rm -rf IAMCell_Instrument && python3 .github/move/move_instrument.py $RUNNER_TEMP/src .github/move/instrument_files.txt .
+          echo "files: $(find IAMCell_Instrument -type f | wc -l), size: $(du -sh IAMCell_Instrument | cut -f1), old name left: $(grep -rl MethylPhys IAMCell_Instrument | wc -l)"
+      - name: Commit to the instrument branch
+        run: |
+          N=$(git log -1 --format=%an); E=$(git log -1 --format=%ae)
+          git checkout -q -B instrument
+          git add IAMCell_Instrument && git -c user.name="$N" -c user.email="$E" commit -q -m "The IAMCell Instrument: the program and the files it opens, moved from IAM-Validation $(cut -d' ' -f3 $RUNNER_TEMP/source.txt) (renamed; layout kept)" && git push -q -f origin instrument
+          git log --oneline -1
+  checks:
+    needs: move
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: {part: [0, 1, 2, 3]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: instrument}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Environment
+        run: pip install -q -r IAMCell_Instrument/chain/requirements.txt || pip install -q numpy scipy pandas pyarrow
+      - name: Planted checks from the new layout, part ${{ matrix.part }} of 4
+        working-directory: IAMCell_Instrument/chain
+        run: |
+          NAMES=$(python3 -c "import sys; sys.path.insert(0,'.'); import wire_checks as W; k=list(W.CHECKS); print(' '.join(k[i] for i in range(len(k)) if i % 4 == ${{ matrix.part }}))")
+          python3 wire_checks.py $NAMES 2>&1 | tee $RUNNER_TEMP/checks_${{ matrix.part }}.log | grep -E "^(PASS|FAIL|ERROR|wire_checks:)" | cut -c1-200
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "checks-${{ matrix.part }}", path: "${{ runner.temp }}/checks_${{ matrix.part }}.log"}
