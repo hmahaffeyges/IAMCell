@@ -422,9 +422,9 @@
     - [Held-side amount n_h](#res-bare-side-n-h)
     - [De novo reading (unmethylated side)](#res-bare-side-score)
     - [Stray power t](#res-bare-side-t)
+  - [Each cell confirmed](#res-candidate-witnesses-cells-confirmed)
   - [Each cell scored on IAM's Law](#res-each-cell)
     - [Each cell's stray writing rate](#res-each-cell-cells-bare)
-    - [Each cell confirmed](#res-each-cell-cells-confirmed)
     - [Each cell's maintenance error rate](#res-each-cell-cells-held)
     - [Each cell's law fingerprint](#res-each-cell-cells-law-fingerprint)
     - [Island excess per cell](#res-each-cell-island-excess)
@@ -828,16 +828,16 @@ Each row is one thing the chain calculates: the question it answers, its equatio
 <a id="numbers"></a>
 ### IAMCell by the numbers
 
-Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,469 functions (1,032 public, the rest internal helpers of their module), plus 164 small helpers defined inside other functions; 22,942 lines of code, 4,279 lines of documentation inside the code and 894 comment lines (blank lines not counted). **The checks:** 119 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 200 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 404 reportable results in all: 312 on the sequencing route and 152 on the array route (some on both); by kind 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
+Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,470 functions (1,032 public, the rest internal helpers of their module), plus 164 small helpers defined inside other functions; 22,969 lines of code, 4,281 lines of documentation inside the code and 894 comment lines (blank lines not counted). **The checks:** 119 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 200 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 404 reportable results in all: 312 on the sequencing route and 152 on the array route (some on both); by kind 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
 
 | Part of the chain | Modules | Functions | Public | Inner helpers | Lines of code | Lines of documentation | Comment lines |
 |---|---|---|---|---|---|---|---|
-| the instruments (stage modules) | 63 | 876 | 677 | 58 | 11,635 | 2,770 | 482 |
-| the one button and the report | 14 | 219 | 117 | 35 | 5,169 | 403 | 221 |
+| the instruments (stage modules) | 63 | 876 | 677 | 58 | 11,644 | 2,770 | 482 |
+| the one button and the report | 14 | 220 | 117 | 35 | 5,187 | 405 | 221 |
 | the planted checks | 14 | 221 | 137 | 57 | 3,950 | 675 | 116 |
 | the chain's tools | 8 | 29 | 12 | 3 | 343 | 50 | 8 |
 | other chain modules | 17 | 124 | 89 | 11 | 1,845 | 381 | 67 |
-| **Total** | **116** | **1,469** | **1,032** | **164** | **22,942** | **4,279** | **894** |
+| **Total** | **116** | **1,470** | **1,032** | **164** | **22,969** | **4,281** | **894** |
 
 
 
@@ -6575,7 +6575,7 @@ Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 
 
 **Derivation.** No new law.
 
-**What it produces.** [Confirmation across evidence families](#res-candidate-witnesses); [Each cell confirmed](#res-each-cell-cells-confirmed).
+**What it produces.** [Confirmation across evidence families](#res-candidate-witnesses); [Each cell confirmed](#res-candidate-witnesses-cells-confirmed).
 
 **Credit.** This work; methods are credited within the relevant sections of this entry.
 
@@ -12278,6 +12278,16 @@ How the stray traffic scales with the domain.
 **Equation (Stray-traffic power).** `t: exponent of strays on nearby held losses at fixed looseness`
 
 
+<a id="res-candidate-witnesses-cells-confirmed"></a>
+#### Each cell confirmed
+
+`candidate_witnesses.cells.confirmed` · sequencing
+
+Whether each called cell is confirmed across the evidence families (family 1 holds, an independent family backs it, and it is needed against the sample's own stand-in null).
+
+**Computed by.** [Evidence families: the confirmation rule for each candidate cell](#row-b38).
+
+
 <a id="res-each-cell"></a>
 #### Each cell scored on IAM's Law
 
@@ -12304,16 +12314,6 @@ Every called cell's own maintenance and de novo readings inside the mixture, aga
 **Equation (Per-cell de novo methylation rate in a mixture).** `same mixture likelihood at X's unique bare runs with X's rate q_X; B_X = q_X / mean_i 1/(1 + D_i), ln D_i = LND_LEVEL + n_b - n_b ln(x_i / l*)`
 
 **IAM's Law used.** [STRAY_DOMAIN](#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
-
-
-<a id="res-each-cell-cells-confirmed"></a>
-##### Each cell confirmed
-
-`each_cell.cells.confirmed` · sequencing
-
-
-
-**Computed by.** [Evidence families: the confirmation rule for each candidate cell](#row-b38).
 
 
 <a id="res-each-cell-cells-held"></a>
