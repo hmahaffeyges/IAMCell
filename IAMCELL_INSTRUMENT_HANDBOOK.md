@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the project's single record (fingerprint 1ee8192120e14493; law module 10bb95e62e9052a3). One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the project's single record (fingerprint cc35ddebabdec5e3; law module 10bb95e62e9052a3). One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 <a id="contents"></a>
 ## Contents
@@ -143,6 +143,7 @@
   - [Array dye bias, background and probe-type normalization](#row-k22)
   - [Array probe and sample quality](#row-k23)
   - [Copy overdispersion (read-half phi)](#row-k24)
+  - [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25)
 - [4.3 Identification: the Deconvolver and its tools](#sec-deconvolver)
   - [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](#row-b01)
   - [The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](#row-r04)
@@ -322,6 +323,7 @@
     - [Each cell's share](#res-cell-shares-cells)
     - [Cells called present](#res-cell-shares-cells-called)
     - [Confidence map](#res-cell-shares-confidence-map)
+    - [Confirmation of each called cell](#res-cell-shares-confirmation)
     - [Banana interval of each small share](#res-cell-shares-confirmation-banana)
     - [Marker halves](#res-cell-shares-confirmation-halves)
     - [Lineages in the confirmation](#res-cell-shares-confirmation-lineages)
@@ -424,6 +426,7 @@
     - [Stray power t](#res-bare-side-t)
   - [Each cell confirmed](#res-candidate-witnesses-cells-confirmed)
   - [Each cell scored on IAM's Law](#res-each-cell)
+    - [Per-cell scores](#res-each-cell-cells)
     - [Each cell's stray writing rate](#res-each-cell-cells-bare)
     - [Each cell's maintenance error rate](#res-each-cell-cells-held)
     - [Each cell's law fingerprint](#res-each-cell-cells-law-fingerprint)
@@ -461,6 +464,7 @@
     - [Efficiency phi (per unit)](#res-law-sphere-layers-phi)
     - [Power factor (per unit)](#res-law-sphere-layers-power-factor)
     - [Retention energy per pixel](#res-law-sphere-retention-energy)
+    - [Whole-sample Sphere readings](#res-law-sphere-whole)
     - [Alarm over the counting floor](#res-law-sphere-whole-alarm-law)
     - [Angle to the atlas (rms)](#res-law-sphere-whole-angle-atlas-rms)
     - [Angle between law and atlas (rms)](#res-law-sphere-whole-angle-law-atlas-rms)
@@ -483,6 +487,7 @@
     - [Efficiency phi](#res-law-sphere-whole-phi)
     - [Power factor](#res-law-sphere-whole-power-factor)
   - [Maintenance error rate (whole sample)](#res-maintenance)
+    - [Molecule counts behind the maintenance reading](#res-maintenance-count)
     - [Non-conversion rate (CpH)](#res-maintenance-count-conv-fail)
     - [Non-conversion on the lambda spike-in](#res-maintenance-count-conv-fail-lambda)
     - [Coupling of neighboring losses](#res-maintenance-count-coupling)
@@ -520,6 +525,7 @@
     - [Per cell](#res-maintenance-per-cell)
     - [Error on the log scale](#res-maintenance-se-ln)
     - [Single-layout reading](#res-maintenance-single-layout-reading)
+    - [Sites behind the maintenance reading](#res-maintenance-sites)
     - [Mitotic clock sites (epiTOC2): gains and losses](#res-maintenance-sites-epitoc2)
     - [Islands steady-state maintenance error and gain (islands meter)](#res-maintenance-sites-islands)
     - [Copy timing: early against late replicating](#res-maintenance-sites-timing)
@@ -544,6 +550,7 @@
     - [Entropy readings beside](#res-methylation-entropy-beside)
     - [Entropy by compartment](#res-methylation-entropy-by-compartment)
     - [Entropy per cell](#res-methylation-entropy-each-cell)
+    - [Entropy at identity CpGs](#res-methylation-entropy-identity)
     - [Headroom to the full surface](#res-methylation-entropy-identity-headroom)
     - [Level change at identity CpGs](#res-methylation-entropy-identity-level-change)
     - [Entropy ratio on the law (the old Met-A)](#res-methylation-entropy-identity-ratio)
@@ -713,6 +720,12 @@
 - [A.4 Prior art: what the field has, and what this adds](#sec-prior)
 - [A.5 The power-grid primer](#primer)
 
+**[I. Index](#part-i)**
+
+- [I.1 The instruments and tools](#index-instruments)
+- [I.2 The pieces of IAM's Law](#index-law)
+- [I.3 The results](#index-results)
+
 
 <a id="part-1"></a>
 # 1. Introduction
@@ -828,16 +841,16 @@ Each row is one thing the chain calculates: the question it answers, its equatio
 <a id="numbers"></a>
 ### IAMCell by the numbers
 
-Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,470 functions (1,032 public, the rest internal helpers of their module), plus 164 small helpers defined inside other functions; 22,969 lines of code, 4,281 lines of documentation inside the code and 894 comment lines (blank lines not counted). **The checks:** 119 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 200 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 404 reportable results in all: 312 on the sequencing route and 152 on the array route (some on both); by kind 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
+Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,471 functions (1,033 public, the rest internal helpers of their module), plus 165 small helpers defined inside other functions; 23,023 lines of code, 4,289 lines of documentation inside the code and 896 comment lines (blank lines not counted). **The checks:** 120 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 201 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 404 reportable results in all: 312 on the sequencing route and 152 on the array route (some on both); by kind 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
 
 | Part of the chain | Modules | Functions | Public | Inner helpers | Lines of code | Lines of documentation | Comment lines |
 |---|---|---|---|---|---|---|---|
-| the instruments (stage modules) | 63 | 876 | 677 | 58 | 11,644 | 2,770 | 482 |
+| the instruments (stage modules) | 63 | 876 | 677 | 59 | 11,676 | 2,773 | 484 |
 | the one button and the report | 14 | 220 | 117 | 35 | 5,187 | 405 | 221 |
-| the planted checks | 14 | 221 | 137 | 57 | 3,950 | 675 | 116 |
+| the planted checks | 14 | 222 | 138 | 57 | 3,972 | 680 | 116 |
 | the chain's tools | 8 | 29 | 12 | 3 | 343 | 50 | 8 |
 | other chain modules | 17 | 124 | 89 | 11 | 1,845 | 381 | 67 |
-| **Total** | **116** | **1,470** | **1,032** | **164** | **22,969** | **4,281** | **894** |
+| **Total** | **116** | **1,471** | **1,033** | **165** | **23,023** | **4,289** | **896** |
 
 
 
@@ -1081,7 +1094,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **What it means.** The coin. Every restore of a methyl mark is paid from the cell's fuel, and the unit of payment is one ATP. Its free energy in the cell, divided by the thermal energy at body temperature (k_B T at 310.15 K), gives how many thermal kicks one ATP is worth: M = 20.94. Every other number on the scale follows from M and the layout of the cell's genome; nothing is fitted to methylation data.
 
-**Instruments that use it.** [Conversion correction to the reference's scale (to_ref)](#row-k04); [Bisulfite non-conversion rate (CpH, lambda spike-in)](#row-a05); [Islands meter (library false-call floor)](#row-a07); [M-bias / read-end damage](#row-a08); [Split-half reproducibility (noise-corrected)](#row-a10); [Atlas column calibration flag](#row-k17); [Array dye bias, background and probe-type normalization](#row-k22); [Array probe and sample quality](#row-k23); [Copy overdispersion (read-half phi)](#row-k24); [Per-CpG methylation level, atlas layout (74 cell types)](#row-at01); [Methylation state per CpG (methylated / unmethylated / intermediate)](#row-at02); [Biological variability per CpG (donor-to-donor)](#row-at05); [Borrowed noise for thin cells](#row-at07); [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](#row-b01); [Deconvolution goodness of fit (residual, unexplained signal)](#row-b06); [Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style)](#row-b23); [Mixture check (second lineage above its limit)](#row-b26); [Unmethylated runs where every cell type is methylated (loss side of score first)](#row-b28); [Normalized methylation entropy at cell-identity CpGs](#row-e01); [Push lost per e-fold of domain looseness (drive slope)](#row-c07); [Steady-state maintenance error by molecule length and by CpG distance](#row-c09); [Loss over-dispersion across molecules](#row-c10); [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](#row-f01); [Regions changed on the information sphere](#row-f02); [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](#row-f06); [Epimutation load (stochastic epigenetic mutations, SEM load)](#row-g02); [Windows of changed co-methylation and run lengths (2 kb and 10 kb)](#row-g13); [Changed places vs reference chance-call allowance](#row-g14); [Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it](#row-r05)
+**Instruments that use it.** [Conversion correction to the reference's scale (to_ref)](#row-k04); [Bisulfite non-conversion rate (CpH, lambda spike-in)](#row-a05); [Islands meter (library false-call floor)](#row-a07); [M-bias / read-end damage](#row-a08); [Split-half reproducibility (noise-corrected)](#row-a10); [Atlas column calibration flag](#row-k17); [Array dye bias, background and probe-type normalization](#row-k22); [Array probe and sample quality](#row-k23); [Copy overdispersion (read-half phi)](#row-k24); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25); [Per-CpG methylation level, atlas layout (74 cell types)](#row-at01); [Methylation state per CpG (methylated / unmethylated / intermediate)](#row-at02); [Biological variability per CpG (donor-to-donor)](#row-at05); [Borrowed noise for thin cells](#row-at07); [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](#row-b01); [Deconvolution goodness of fit (residual, unexplained signal)](#row-b06); [Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style)](#row-b23); [Mixture check (second lineage above its limit)](#row-b26); [Unmethylated runs where every cell type is methylated (loss side of score first)](#row-b28); [Normalized methylation entropy at cell-identity CpGs](#row-e01); [Push lost per e-fold of domain looseness (drive slope)](#row-c07); [Steady-state maintenance error by molecule length and by CpG distance](#row-c09); [Loss over-dispersion across molecules](#row-c10); [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](#row-f01); [Regions changed on the information sphere](#row-f02); [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](#row-f06); [Epimutation load (stochastic epigenetic mutations, SEM load)](#row-g02); [Windows of changed co-methylation and run lengths (2 kb and 10 kb)](#row-g13); [Changed places vs reference chance-call allowance](#row-g14); [Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it](#row-r05)
 
 
 <a id="law-floor"></a>
@@ -1164,6 +1177,8 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 **Without it.** A within-person comparison had to use the full person width (too wide: an organ's departure could hide inside the person's own offset) or none (too narrow). There was no way to tell a whole-sample movement from one organ's.
 
 **What it also makes possible.** In plasma, the person's own cells are the control for each organ (no outside cohort); a sample-level offset beyond the person's sixth flags laboratory or handling; tighter monitoring of one person over time.
+
+**Instruments that use it.** [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25)
 
 
 <a id="law-phi-compact"></a>
@@ -1304,7 +1319,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **What it means.** Converts a push in kicks into ATP coins per restore (push / M).
 
-**Instruments that use it.** [ATP cost per restore (coins paid per mark restored)](#row-c06)
+**Instruments that use it.** [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25); [ATP cost per restore (coins paid per mark restored)](#row-c06)
 
 **Readings that use it.** [ATP cost per restore (energy per error correction)](#row-c06)
 
@@ -1350,7 +1365,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **What it means.** ln((1 - eps)/eps): reads an observed maintenance error as energy held, in kT.
 
-**Instruments that use it.** [Retention energy per methylated CpG](#row-c04); [Retention energy per CpG (map, kT)](#row-c20)
+**Instruments that use it.** [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25); [Retention energy per methylated CpG](#row-c04); [Retention energy per CpG (map, kT)](#row-c20)
 
 **Readings that use it.** [Retention energy per methylated CpG](#row-c04)
 
@@ -1448,7 +1463,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **What it means.** Restore-to-loss odds of a constant paid push x (first passage); at x = 2M it gives the reference odds.
 
-**Instruments that use it.** [ATP cost per restore (coins paid per mark restored)](#row-c06)
+**Instruments that use it.** [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25); [ATP cost per restore (coins paid per mark restored)](#row-c06)
 
 **Readings that use it.** [ATP cost per restore (energy per error correction)](#row-c06)
 
@@ -1460,7 +1475,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **What it means.** ln(odds) / M: the share of each coin a sample delivers as hold.
 
-**Instruments that use it.** [Thermodynamic efficiency of the methylation hold (phi)](#row-c05)
+**Instruments that use it.** [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25); [Thermodynamic efficiency of the methylation hold (phi)](#row-c05)
 
 **Readings that use it.** [Thermodynamic efficiency (share of ATP kept as hold)](#row-c05)
 
@@ -1502,7 +1517,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **What it means.** How the middle band is set. Around 1 the normal operating range has two parts, combined as metrology combines uncertainties (GUM, coverage k = 2): the sample's own metering uncertainty SE, derived from its own counts and its own scatter, and the person-to-person width W, measured once. Half-width = 2 sqrt(SE^2 + W^2) in ln. For a well-read sample (SE 0.011) on the maintenance side that is 0.083 in ln, about +/- 9 %. A reading beyond it is an exceedance: re-checked and monitored, never a diagnosis.
 
-**Instruments that use it.** [The restore balance on a candidate cell's own molecules](#row-b37)
+**Instruments that use it.** [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25); [The restore balance on a candidate cell's own molecules](#row-b37)
 
 
 <a id="law-within-person-halfwidth"></a>
@@ -1512,7 +1527,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **What it means.** The band when a person is compared with themself: one cell against the person's own K other cells, or a later sample against an earlier one (K = 1). The person's sixth cancels, so only the remaining five sixths of the person width enter: 2 sqrt(SE^2 + (5/6) W^2 (1 + 1/K)).
 
-**Instruments that use it.** [Within-person change between two samples](#row-i01)
+**Instruments that use it.** [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25); [Within-person change between two samples](#row-i01)
 
 
 <a id="law-shared-offset-halfwidth"></a>
@@ -1521,6 +1536,8 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 **Equation.** `SHARED_OFFSET_HALFWIDTH(SE, W, K) = 2 * exp(0.5 * log(SE ** 2 + PERSON_SHARE * W ** 2 + (1 - PERSON_SHARE) * W ** 2 / K))`
 
 **What it means.** The band for the mean of all K cells of one sample around 1: 2 sqrt(SE^2 + W^2/6 + (5/6) W^2 / K). When every cell moves together beyond it, the cause is the laboratory, the handling or the whole person rather than one organ.
+
+**Instruments that use it.** [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25)
 
 
 
@@ -3846,6 +3863,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 | [Array dye bias, background and probe-type normalization](#row-k22) | How are raw IDAT intensities from the array corrected for dye bias, optical background and the two probe-chemistry designs before any methylation fraction is computed? | ESTABLISHED |
 | [Array probe and sample quality](#row-k23) | Before any beta values from an array are energized into the pipeline, do its bisulfite conversion, hybridization and extension control probes, detection p-values, bead counts, file integrity and HM450 reference-CpG coverage all clear intake thresholds? | RULE |
 | [Copy overdispersion (read-half phi)](#row-k24) | How much more scattered are a sample's own methylation calls, across independent halves of its reads, than plain binomial counting would predict? | MEASURED BY ROLE |
+| [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25) | How far could this sample's reading move if the same cells were read again, from this run's own counts, so that every reading carries its own uncertainty into the operating range? | DERIVED (counting) and MEASURED BY ROLE (resampling) |
 
 <a id="row-a01"></a>
 ### Sample intake checks (file, genome build, conversion, coverage, duplicates)
@@ -4327,7 +4345,7 @@ No check yet gives genome_coverage a constructed values Series with known per-ch
 
 **In power-system terms.** *main meter against check meter* (same job). Revenue metering installs a check meter beside the main meter and compares their difference with what their accuracy classes allow. Splitting one file's reads into two halves gives two independent meters on the same CpGs; a difference larger than the counting floor is real variation, a smaller one is metering noise.
 
-**Other inputs.** mean square difference between the two read halves (computed from the file's own CpG read-outs, cal:[Copy overdispersion (read-half phi)](#row-k24), cal:K25); counting floor from expected shot noise at the file's read depth (in:NOISE_MAP_2); no law constants used
+**Other inputs.** mean square difference between the two read halves (computed from the file's own CpG read-outs, cal:[Copy overdispersion (read-half phi)](#row-k24), cal:[Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25)); counting floor from expected shot noise at the file's read depth (in:NOISE_MAP_2); no law constants used
 
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
 
@@ -4773,6 +4791,56 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 **Credit.** Plain-words: read-half overdispersion statistic for methylation call counts. Borrowed method: quasi-likelihood overdispersion (dispersion parameter), credit McCullagh & Nelder, Generalized Linear Models, 1989.
 
 **Beware.** On known-answer tests, the measurement met the bar at phi 1.0 and 2.5, but read 0.7% high at phi 1.5, which did not meet the bar. Units require at least 10 calls in each half, so low-depth cfDNA samples supply fewer units.
+
+[Back to contents](#contents)
+
+<a id="row-k25"></a>
+### Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)
+
+**Basis:** DERIVED (counting) and MEASURED BY ROLE (resampling)
+
+**Read against.** STATISTICS: Compares excess variance to binomial counting-noise convention, not IAM's Law pieces or a calibration term.
+
+**Question.** How far could this sample's reading move if the same cells were read again, from this run's own counts, so that every reading carries its own uncertainty into the operating range?
+
+**Purpose.** Gives every whole-sample reading its own uncertainty from this run, so each reading's operating range can be drawn, an exceedance told from counting, and no reading printed bare. Added after the line-by-line report audit found 53 measured readings with no uncertainty.
+
+**Equation.** `Counts: SE(h) = sqrt( h (1 - h) / n x phi ), h = losses / chances, n the chances, phi the run's copy overdispersion (the read halves' agreement squared); a reading f(h) built from h by the law's functions carries SE(f) = |df/dh| SE(h) (kicks held: SE / (h (1 - h)); phi: that / M; coins per restore: through ODDS_OF_PUSH and COINS_OF_PUSH). Genome-wide sums (angles to the law and to the atlas, alarm, fidelity, power factor, halves): SE = the spread of the reading over 200 resamples of genome blocks (500 contiguous units, about 2-3 Mb), each recomputed from the blocks' own subtotals. The SE is u in the operating range 1 x exp(+/- 2 sqrt(u^2 + W^2)).`  
+*Symbols:* {'h': "the steady-state maintenance error counted on the sample's molecules (isolated losses over chances)", 'n': 'the held-error chances counted', 'phi': "the run's copy overdispersion: the two random read halves' disagreement over counting alone, squared ([Copy overdispersion (read-half phi)](#row-k24)'s measurement in the Sphere's form)", 'f': "any reading built from h by the law's functions", 'u': "the reading's relative SE, the sample's own metering term", 'W': "the person-to-person width (measured once; the person's sixth cancels against the same person's earlier sample)"}
+
+**What it does.** Every reading the report prints must carry its own uncertainty, or its operating range cannot be drawn and an exceedance cannot be told from counting. A reading that is a count (a steady-state maintenance error is losses over chances) has an uncertainty the counts themselves give: the binomial error of the count, widened by how much more the run's calls scatter than counting alone, which the two random halves of its reads measure. Readings built from that count by the law's own functions (the energy held per mark, the share of each coin held, the coins per restore) carry the same uncertainty through those functions; nothing new is measured. Readings that are sums over the whole genome (the angle to the law, its alarm over the counting floor, the fidelity, the power factor) scatter with the genome's real departures as well as with counting, so their uncertainty is read by resampling the sample's own genome blocks: runs of neighboring units, kept together because neighbors share their domain. The uncertainty is only the sample's own term u; the operating range adds the person-to-person width W, and against the same person's earlier sample the person's sixth of W cancels. Neither the reference point nor the gauge's marks move.
+
+**IAM's Law used.** The counting SEs pass through the law's functions (E_OF_EPS for the energy held, PHI_OF_ODDS with M for the share of the coin, ODDS_OF_PUSH and COINS_OF_PUSH for the coins per restore); the SE enters the operating range through OPERATING_HALFWIDTH, WITHIN_PERSON_HALFWIDTH and SHARED_OFFSET_HALFWIDTH (with PERSON_SHARE, the person's sixth). It never changes a law value.
+
+**How it works.** After the Sphere sums the sample's units into its whole-sample readings, two steps add each reading's SE. (1) The hold readings: the steady-state maintenance error h = losses / chances over the units read; its SE is sqrt(h (1 - h) / n) times the square root of the run's copy overdispersion (the read halves' agreement squared, at least 1); the energy held per mark, the share of each coin held and the coins per restore take their SEs through the law's own functions (derivatives exact or by a centered difference of the law module's function). (2) The genome-wide sums: the units, which lie in genome order, are cut into blocks of 500; for each block the subtotals each reading needs are kept (squared angles and units read, squared counting floors, read-half disagreement and its floor, squared angles to the atlas); 200 resamples draw the blocks with replacement (a multinomial weight per block), each reading is recomputed from the weighted subtotals exactly as from the units, and its SE is the spread over the draws. Each SE is written beside its reading (<reading>_se), with the method (hold_se_basis, block_se).
+
+**Why it is built this way.** The counts carry their own error, so where a reading is a count its uncertainty is derived, not estimated: the same rule as the long form's operating width (the counting part derived per sample) and as the counter's exact ratio. Only where a reading is a sum over the genome, whose scatter includes real departures, is the scatter measured, and then from the sample's own genome, in blocks so that neighbors sharing a domain are not counted as independent.
+
+**How it was tested.** Planted check W_SPHERE_BLOCK_SE: a Sphere of 3,000 units read 40 times with fresh counting noise; for each reading the SE from one sample is compared with the scatter of the reading across the 40 replicates: steady-state maintenance error 1.10, energy held 1.11, share of the coin 1.12, halves 1.06, angle 0.78, alarm 0.80 (bar: within a factor 1.6).
+
+**How to change or replicate it.** BLOCK_UNITS and BLOCK_BOOT in stage_law_sphere.py set the block length and draws; the counting SE follows any change to the law's functions automatically, since it passes through them.
+
+**What is new against the field.** The field reports a methylation statistic with a confidence interval from its control group or a bootstrap over samples. Here each reading of one sample carries its own metering uncertainty, from its own counts and its own genome, and that uncertainty enters an operating range around a reference point derived from physics.
+
+**In cosmology.** *Planck's noise and error estimation: the noise of each map read from the data's own splits (half-ring and half-mission difference maps), and the errors of statistics summed over the sky estimated from the data and from simulations that keep the sky's correlations.*.
+
+**Why cosmologists invented it.** Cosmologists needed each map's noise measured from the instrument's own data, not assumed, so that a departure could be told from noise; splitting the data and differencing the halves cancels the sky and leaves the noise.
+
+**How IAMCell adapts it.** The sample's two random read halves play the half-mission's part (they give the run's copy overdispersion); the counts give the counting error directly; sums over the genome are resampled in genome blocks, as sky statistics keep the sky's correlations.
+
+**In power-system terms.** *meter accuracy class (metering uncertainty)* (same job). A revenue meter states its accuracy class, and the operator adds it to the load's normal variation before calling a reading out of range. Here each reading states its own metering error, from this run's counts, and the operating range adds the person-to-person width before a reading is called an exceedance.
+
+**Other inputs.** The sample's own counts at its units (held losses and chances; calls in each read half) and its Sphere layers per unit; nothing from control samples.
+
+**Derivation.** Counting: var(h) = h (1 - h) / n for n chances, times the run's overdispersion; first-order propagation through the law's functions. Resampling: the reading is a ratio of genome sums, so resampling blocks of those sums and recomputing gives its sampling spread with the genome's own correlation kept inside the blocks.
+
+**In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
+
+**What it produces.** [Alarm over the counting floor](#res-law-sphere-whole-alarm-law); [Angle to the atlas (rms)](#res-law-sphere-whole-angle-atlas-rms); [Angle between law and atlas (rms)](#res-law-sphere-whole-angle-law-atlas-rms); [Angle to the law (rms)](#res-law-sphere-whole-angle-law-rms); [Coins per restore](#res-law-sphere-whole-coins-per-restore); [State fidelity to the law](#res-law-sphere-whole-fidelity-law); [Read halves agreement](#res-law-sphere-whole-halves); [Steady-state maintenance error (Sphere)](#res-law-sphere-whole-held-err); [Retention energy (kicks held), kT](#res-law-sphere-whole-kicks-held); [Efficiency phi](#res-law-sphere-whole-phi); [Power factor](#res-law-sphere-whole-power-factor).
+
+**Credit.** Counting error and its propagation: Gauss; the guide to the expression of uncertainty in measurement (GUM, JCGM 100:2008) for the k = 2 coverage. Overdispersion: McCullagh and Nelder (1989). Block resampling of a dependent series: Kunsch (1989), the moving-block bootstrap; Efron (1979) for the bootstrap.
+
+**Beware.** The genome-block resample reads 0.78-0.80 of the true scatter for the angle readings on the planted Sphere (inside the bar, slightly narrow, as block resampling is with few blocks); the block length (500 units) is set, not derived. The counter's own readings (coupling, loss runs, tiles), the unmethylated side's (D, kappa, n_b, t, the drive slope), Met-A and the islands meter take their counting SEs from their own counts in their own stages, built next with planted checks.
 
 [Back to contents](#contents)
 
@@ -11014,6 +11082,20 @@ Markers whose level the called cells, the unknown cell and the noise cannot expl
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
 
+<a id="res-cell-shares-confirmation"></a>
+##### Confirmation of each called cell
+
+`cell_shares.confirmation` · sequencing and arrays
+
+Each called cell's own stacked evidence, the marker halves, the second method, injection reliability and the banana interval (B32, B35).
+
+**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](#row-b01); [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](#row-b19).
+
+**Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
+
+**Equation (Aggregated per-cell signal across many marker sites).** `z_X = sum_i w_i (y_i - p_others,i) / sqrt(sum_i w_i^2 var_i), w_i = brilliance`
+
+
 <a id="res-cell-shares-confirmation-banana"></a>
 ##### Banana interval of each small share
 
@@ -12302,6 +12384,26 @@ Every called cell's own maintenance and de novo readings inside the mixture, aga
 **Also records.** `law_fingerprint_reference`, `meter`, `reference`, `score_first`, `scored_only`, `unmatched_cells`.
 
 
+<a id="res-each-cell-cells"></a>
+##### Per-cell scores
+
+`each_cell.cells` · sequencing
+
+Each cell's readings, ranges and flags.
+
+**Computed by.** [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](#row-b16); [Per-cell de novo methylation rate in a mixture (bare score per cell)](#row-b17); [Cell-type consistency check (law fingerprint check)](#row-b20).
+
+**Equation (Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)).** `EM per cell X over molecules at X's unique held runs: P(y) = pi_X prod Bern(y; 1 - eps_X) + (1 - pi_X) sum_o w_o prod Bern(y; level_o,i law); A_X = eps_X / mean_i T_lab eps(x_i, L_X)  (the laboratory's term inside the expectation, on held calls)`
+
+**IAM's Law used.** [A_CONTROL_FREE](#law-a-control-free), [EPS_DOMAIN](#law-eps-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+
+**Equation (Per-cell de novo methylation rate in a mixture).** `same mixture likelihood at X's unique bare runs with X's rate q_X; B_X = q_X / mean_i 1/(1 + D_i), ln D_i = LND_LEVEL + n_b - n_b ln(x_i / l*)`
+
+**IAM's Law used.** [STRAY_DOMAIN](#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+
+**Equation (Cell-type consistency check (measured cell vs its type's expected profile)).** `d_X = distance of (A_X, B_X) from the type's point in units of its spread`
+
+
 <a id="res-each-cell-cells-bare"></a>
 ##### Each cell's stray writing rate
 
@@ -12750,6 +12852,24 @@ Retention energy per methylated CpG, pixel by pixel, in k_BT (E_hold on the law)
 **Equation (Retention energy per CpG (map, kT)).** `E_u = kT ln((1 - eps_u)/eps_u) at every unit u, with its counting band`
 
 
+<a id="res-law-sphere-whole"></a>
+##### Whole-sample Sphere readings
+
+`law_sphere.whole` · sequencing
+
+Every Sphere reading over all units together.
+
+**Computed by.** [Read depth (calls per CpG, per unit)](#row-a04); [Retention energy per methylated CpG](#row-c04); [Thermodynamic efficiency of the methylation hold (phi)](#row-c05); [ATP cost per restore (coins paid per mark restored)](#row-c06); [Hold alarm (steady-state maintenance error vs reference, in sigma)](#row-c08); [Stray writing rate at unmethylated CpGs (1/(1+D))](#row-d01); [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](#row-f01); [State fidelity to the law (cos^2)](#row-f04); [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](#row-f05); [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](#row-f06); [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](#row-f07).
+
+**Equation (Read depth (calls per CpG, per unit)).** `depth = calls / CpG (and calls / Law Sphere unit)`
+
+**Equation (Split-half reproducibility (noise-corrected)).** `halves = (mean square difference of the two read halves) / (its counting floor)`
+
+**Equation (Retention energy per methylated CpG).** `E_hold,read = kT ln((1 - eps)/eps)`
+
+**IAM's Law used.** [E_OF_EPS](#law-e-of-eps). Placed on [the gauge](#gauge) with its [operating range](#band).
+
+
 <a id="res-law-sphere-whole-alarm-law"></a>
 ##### Alarm over the counting floor
 
@@ -12757,7 +12877,7 @@ Retention energy per methylated CpG, pixel by pixel, in k_BT (E_hold on the law)
 
 The angle to the law over the counting floor's angle; the hold alarm.
 
-**Computed by.** [Hold alarm (steady-state maintenance error vs reference, in sigma)](#row-c08); [Angle to the law's predicted state, and its alarm over the counting floor](#row-f03).
+**Computed by.** [Hold alarm (steady-state maintenance error vs reference, in sigma)](#row-c08); [Angle to the law's predicted state, and its alarm over the counting floor](#row-f03); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25).
 
 **Equation (Hold alarm (steady-state maintenance error vs reference, in sigma)).** `z = (ln eps_read - ln eps_ref) / its jackknife se`
 
@@ -12769,7 +12889,7 @@ The angle to the law over the counting floor's angle; the hold alarm.
 
 
 
-**Computed by.** [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](#row-f01); [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](#row-f06).
+**Computed by.** [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](#row-f01); [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](#row-f06); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25).
 
 **Equation (Fisher-Rao distance from the expected reference state (vs depth-matched expectation)).** `theta = arccos sum_i sqrt(p_i q_i) (Fisher-Rao), rms over units, over its expected value at this depth`
 
@@ -12783,7 +12903,7 @@ The angle to the law over the counting floor's angle; the hold alarm.
 
 
 
-**Computed by.** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](#row-f06).
+**Computed by.** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](#row-f06); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25).
 
 **Equation (Angle to the reference atlas; angle between law and atlas).** `theta to the reference atlas; theta between the law's state and the atlas's`
 
@@ -12795,7 +12915,7 @@ The angle to the law over the counting floor's angle; the hold alarm.
 
 
 
-**Computed by.** [Angle to the law's predicted state, and its alarm over the counting floor](#row-f03).
+**Computed by.** [Angle to the law's predicted state, and its alarm over the counting floor](#row-f03); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25).
 
 
 <a id="res-law-sphere-whole-coins-per-restore"></a>
@@ -12805,7 +12925,7 @@ The angle to the law over the counting floor's angle; the hold alarm.
 
 
 
-**Computed by.** [ATP cost per restore (coins paid per mark restored)](#row-c06).
+**Computed by.** [ATP cost per restore (coins paid per mark restored)](#row-c06); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25).
 
 **Equation (ATP cost per restore (energy per error correction)).** `c such that eps(c M) = eps_read (inverse of the slow-write rule)`
 
@@ -12819,7 +12939,7 @@ The angle to the law over the counting floor's angle; the hold alarm.
 
 
 
-**Computed by.** [State fidelity to the law (cos^2)](#row-f04).
+**Computed by.** [State fidelity to the law (cos^2)](#row-f04); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25).
 
 **Equation (State fidelity to the law (cos^2)).** `F = cos^2 theta_law`
 
@@ -12845,7 +12965,7 @@ The angle to the law over the counting floor's angle; the hold alarm.
 
 Overdispersion from the two random read halves.
 
-**Computed by.** [Split-half reproducibility (noise-corrected)](#row-a10); [Copy overdispersion (read-half phi)](#row-k24).
+**Computed by.** [Split-half reproducibility (noise-corrected)](#row-a10); [Copy overdispersion (read-half phi)](#row-k24); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25).
 
 
 <a id="res-law-sphere-whole-held-err"></a>
@@ -12855,7 +12975,7 @@ Overdispersion from the two random read halves.
 
 
 
-**Computed by.** [Maintenance error rate (raw), interior lone losses on held reads](#row-c02).
+**Computed by.** [Maintenance error rate (raw), interior lone losses on held reads](#row-c02); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25).
 
 
 <a id="res-law-sphere-whole-held-losses-counted"></a>
@@ -12967,7 +13087,7 @@ The same on every molecule, beside the held-only reading.
 
 
 
-**Computed by.** [Retention energy per methylated CpG](#row-c04).
+**Computed by.** [Retention energy per methylated CpG](#row-c04); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25).
 
 **Equation (Retention energy per methylated CpG).** `E_hold,read = kT ln((1 - eps)/eps)`
 
@@ -12985,7 +13105,7 @@ The same on every molecule, beside the held-only reading.
 
 The share of each coin kept as hold.
 
-**Computed by.** [Thermodynamic efficiency of the methylation hold (phi)](#row-c05).
+**Computed by.** [Thermodynamic efficiency of the methylation hold (phi)](#row-c05); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25).
 
 **Equation (Thermodynamic efficiency (share of ATP kept as hold)).** `phi = E_hold / M`
 
@@ -12999,7 +13119,7 @@ The share of each coin kept as hold.
 
 
 
-**Computed by.** [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](#row-f05).
+**Computed by.** [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](#row-f05); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25).
 
 **Equation (Bhattacharyya coefficient (power-factor reading)).** `PF = cos theta_law (Bhattacharyya coefficient)`
 
@@ -13022,6 +13142,22 @@ Steady-state maintenance errors over the law's expectation for this mixture, eac
 **Equation (Library false-call floor at CpG islands no reference cell methylates (in-sample conversion control)).** `u_islands = methylated calls / calls at islands no reference type methylates; slope 1.01 on the meter, intercept 0.0001 (PHY-093)`
 
 **Also records.** `ceiling`, `cell`, `count.coupling_pairs`, `count.gain_opp`, `count.held_opp`, `count.loss_dispersion_molecules`, `count.mol_n`, `count.tiles`, `count_note`, `dropped`, `firm_units`, `floor`, `held_chances_counted`, `input`, `laboratory_term`, `law_calibration`, `loose_share`, `person_width_ln`, `reading`, `refusal_code`, `scope`, `state`.
+
+
+<a id="res-maintenance-count"></a>
+##### Molecule counts behind the maintenance reading
+
+`maintenance.count` · sequencing
+
+1 = IAM's Law for this mixture of cells, each at its own layout; right of 1 = more steady-state maintenance errors than the law gives; a reading beyond the operating range is an exceedance to monitor and re-check maintenance error rate
+
+**Computed by.** [Sequencing T>C error rate](#row-a06); [M-bias / read-end damage](#row-a08); [Maintenance error rate (raw), interior lone losses on held reads](#row-c02); [Loss over-dispersion across molecules](#row-c10); [Co-methylation loss between neighboring CpGs](#row-c11).
+
+**Equation (Bisulfite non-conversion rate (CpH, lambda spike-in)).** `conv_fail = methylated calls at CpH / CpH calls (or at the lambda spike-in)`
+
+**Equation (Sequencing T>C error rate).** `tc_err = T>C base-call error per read position`
+
+**Equation (M-bias / read-end damage).** `end_damage = lone-loss rate 1-2 calls from a molecule end minus that 4-6 calls in`
 
 
 <a id="res-maintenance-count-conv-fail"></a>
@@ -13410,6 +13546,22 @@ The same reading at one layout for the whole sample, beside the mixture form.
 **Computed by.** [Bisulfite non-conversion rate (CpH, lambda spike-in)](#row-a05); [Sequencing T>C error rate](#row-a06); [Islands meter (library false-call floor)](#row-a07).
 
 
+<a id="res-maintenance-sites"></a>
+##### Sites behind the maintenance reading
+
+`maintenance.sites` · sequencing
+
+1 = IAM's Law for this mixture of cells, each at its own layout; right of 1 = more steady-state maintenance errors than the law gives; a reading beyond the operating range is an exceedance to monitor and re-check maintenance error rate
+
+**Computed by.** [Islands meter (library false-call floor)](#row-a07); [Mitotic clock (epiTOC2) gain and loss](#row-c16).
+
+**Equation (Library false-call floor at CpG islands no reference cell methylates (in-sample conversion control)).** `u_islands = methylated calls / calls at islands no reference type methylates; slope 1.01 on the meter, intercept 0.0001 (PHY-093)`
+
+**Equation (Mitotic clock (epiTOC2) gain and loss).** `held and gain errors at the 163 epiTOC2 CpGs +/- 25`
+
+**Equation (Late- vs early-replication hypomethylation).** `eps_late / eps_early by Repli-seq timing (and by family)`
+
+
 <a id="res-maintenance-sites-epitoc2"></a>
 ##### Mitotic clock sites (epiTOC2): gains and losses
 
@@ -13690,6 +13842,24 @@ The entropy ratio for each called cell.
 **Computed by.** [Normalized methylation entropy at cell-identity CpGs](#row-e01).
 
 **Equation (Normalized methylation entropy at cell-identity CpGs).** `the entropy ratio = mean_i H(beta_i) / mean_i H(e_i), identity sites i; H(b) = -b log2 b - (1 - b) log2(1 - b); e_i = sum_g f_g mu_g,i (mu from the law x layout once the dictionary is built)`
+
+
+<a id="res-methylation-entropy-identity"></a>
+##### Entropy at identity CpGs
+
+`methylation_entropy.identity` · sequencing
+
+The sample's entropy over the law's reference entropy at the cells' identity CpGs (E01).
+
+**Computed by.** [Normalized methylation entropy at cell-identity CpGs](#row-e01); [Distance to maximum entropy (headroom)](#row-e03); [Sensitivity: entropy shift per 1 % methylation loss](#row-e04).
+
+**Equation (Normalized methylation entropy at cell-identity CpGs).** `the entropy ratio = mean_i H(beta_i) / mean_i H(e_i), identity sites i; H(b) = -b log2 b - (1 - b) log2(1 - b); e_i = sum_g f_g mu_g,i (mu from the law x layout once the dictionary is built)`
+
+**Equation (Distance to maximum entropy (headroom)).** `headroom = (H_max - H_read) / (H_max - H_ref), H_max = 1 bit per site`
+
+**IAM's Law used.** [EPS_DOMAIN](#law-eps-domain), [STRAY_DOMAIN](#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+
+**Equation (Sensitivity: entropy shift per 1 % methylation loss).** `d(entropy ratio) / d(1 % loss)`
 
 
 <a id="res-methylation-entropy-identity-headroom"></a>
@@ -15954,7 +16124,7 @@ A suite, in the field's word (as in wgbstools); a reference measurement procedur
 
 **The fragment channel, from the same press.** With an aligned paired-end BAM of the library (`--fragment-bam` beside `--pat`, or `--bam` alone), the one button also reads where and how the DNA was cut: the fragment size profile (short 100-150 bp against long 151-220 bp; Cristiano et al. 2019), the nucleosome footprint at open chromatin (Snyder et al. 2016; Doebley et al. 2022) and the sharpness of nucleosome positioning. Each is read with established nucleosome geometry (147 bp core, 167 bp fragment) and organized by IAM's Law: in firm and loose regions, split at l* = 1/e by each region's looseness on the atlas. Each cell's fragment pattern is checked against its methylation on the same molecules, a second channel from the same DNA. The readings also test whether nucleosome positioning follows the domain's looseness; every fragment reading is checked on planted data with a known answer. With a methylation-only file the channel says it needs the BAM and gives no number.
 
-**In this database (111 rows):** [A01](#row-a01), [A02](#row-a02), [A03](#row-a03), [A04](#row-a04), [K04](#row-k04), [A05](#row-a05), [A06](#row-a06), [A07](#row-a07), [K07](#row-k07), [A08](#row-a08), [K09](#row-k09), [A10](#row-a10), [A11](#row-a11), [K11](#row-k11), [K12](#row-k12), [A13](#row-a13), [K15](#row-k15), [K21](#row-k21), [K22](#row-k22), [K23](#row-k23), [K24](#row-k24), [C01](#row-c01), [D01](#row-d01), [E01](#row-e01), [C02](#row-c02), [D02](#row-d02), [E02](#row-e02), [D03](#row-d03), [E03](#row-e03), [C04](#row-c04), [D04](#row-d04), [E04](#row-e04), [C05](#row-c05), [D05](#row-d05), [E05](#row-e05), [C06](#row-c06), [D06](#row-d06), [C07](#row-c07), [D07](#row-d07), [C08](#row-c08), [D08](#row-d08), [C09](#row-c09), [C10](#row-c10), [C11](#row-c11), [C12](#row-c12), [C13](#row-c13), [C14](#row-c14), [C15](#row-c15), [C16](#row-c16), [C17](#row-c17), [C18](#row-c18), [C20](#row-c20), [F01](#row-f01), [F02](#row-f02), [F03](#row-f03), [F04](#row-f04), [F05](#row-f05), [F06](#row-f06), [F07](#row-f07), [F08](#row-f08), [T12](#row-t12), [T16](#row-t16), [V01](#row-v01), [V02](#row-v02), [V03](#row-v03), [V04](#row-v04), [V05](#row-v05), [G01](#row-g01), [G02](#row-g02), [G03](#row-g03), [G04](#row-g04), [G05](#row-g05), [G07](#row-g07), [G08](#row-g08), [G09](#row-g09), [G10](#row-g10), [G12](#row-g12), [G13](#row-g13), [G14](#row-g14), [G15](#row-g15), [G16](#row-g16), [T02](#row-t02), [T04](#row-t04), [T05](#row-t05), [T06](#row-t06), [T11](#row-t11), [T20](#row-t20), [T21](#row-t21), [T22](#row-t22), [T32](#row-t32), [T34](#row-t34), [T35](#row-t35), [R01](#row-r01), [R02](#row-r02), [R03](#row-r03), [R06](#row-r06), [R07](#row-r07), [R09](#row-r09), [R10](#row-r10), [R11](#row-r11), [R12](#row-r12), [R13](#row-r13), [I01](#row-i01), [I02](#row-i02), [T08](#row-t08), [T09](#row-t09), [T10](#row-t10), [T17](#row-t17), [T18](#row-t18), [S02](#row-s02), [S03](#row-s03).
+**In this database (112 rows):** [A01](#row-a01), [A02](#row-a02), [A03](#row-a03), [A04](#row-a04), [K04](#row-k04), [A05](#row-a05), [A06](#row-a06), [A07](#row-a07), [K07](#row-k07), [A08](#row-a08), [K09](#row-k09), [A10](#row-a10), [A11](#row-a11), [K11](#row-k11), [K12](#row-k12), [A13](#row-a13), [K15](#row-k15), [K21](#row-k21), [K22](#row-k22), [K23](#row-k23), [K24](#row-k24), [K25](#row-k25), [C01](#row-c01), [D01](#row-d01), [E01](#row-e01), [C02](#row-c02), [D02](#row-d02), [E02](#row-e02), [D03](#row-d03), [E03](#row-e03), [C04](#row-c04), [D04](#row-d04), [E04](#row-e04), [C05](#row-c05), [D05](#row-d05), [E05](#row-e05), [C06](#row-c06), [D06](#row-d06), [C07](#row-c07), [D07](#row-d07), [C08](#row-c08), [D08](#row-d08), [C09](#row-c09), [C10](#row-c10), [C11](#row-c11), [C12](#row-c12), [C13](#row-c13), [C14](#row-c14), [C15](#row-c15), [C16](#row-c16), [C17](#row-c17), [C18](#row-c18), [C20](#row-c20), [F01](#row-f01), [F02](#row-f02), [F03](#row-f03), [F04](#row-f04), [F05](#row-f05), [F06](#row-f06), [F07](#row-f07), [F08](#row-f08), [T12](#row-t12), [T16](#row-t16), [V01](#row-v01), [V02](#row-v02), [V03](#row-v03), [V04](#row-v04), [V05](#row-v05), [G01](#row-g01), [G02](#row-g02), [G03](#row-g03), [G04](#row-g04), [G05](#row-g05), [G07](#row-g07), [G08](#row-g08), [G09](#row-g09), [G10](#row-g10), [G12](#row-g12), [G13](#row-g13), [G14](#row-g14), [G15](#row-g15), [G16](#row-g16), [T02](#row-t02), [T04](#row-t04), [T05](#row-t05), [T06](#row-t06), [T11](#row-t11), [T20](#row-t20), [T21](#row-t21), [T22](#row-t22), [T32](#row-t32), [T34](#row-t34), [T35](#row-t35), [R01](#row-r01), [R02](#row-r02), [R03](#row-r03), [R06](#row-r06), [R07](#row-r07), [R09](#row-r09), [R10](#row-r10), [R11](#row-r11), [R12](#row-r12), [R13](#row-r13), [I01](#row-i01), [I02](#row-i02), [T08](#row-t08), [T09](#row-t09), [T10](#row-t10), [T17](#row-t17), [T18](#row-t18), [S02](#row-s02), [S03](#row-s03).
 
 **Methods and data credited.** Methods from cosmic-microwave-background analysis, named as their field names them: **HEALPix** equal-area pixelization (Górski K.M. et al. 2005, ApJ 622:759; healpy: Zonca A. et al. 2019, JOSS 4:1298; 'Some of the results in this paper have been derived using the HEALPix package'); **pseudo-C_ℓ / MASTER** power spectrum of a masked map (Hivon E. et al. 2002, ApJ 567:2); **Minkowski functionals** for the shapes of departing regions (Mecke, Buchert & Wagner 1994; Schmalzing & Górski 1998); **monopole and dipole** of the departure map; **half-mission (split-half) null tests** and difference maps (Planck Collaboration 2020, A&A 641:A3); block-shuffle nulls (Künsch 1989). Field methods credited as published: epiTOC2 mitotic clock sites, Repli-seq replication timing, stochastic epigenetic mutation load, DMR calling with Benjamini-Hochberg control, Bland-Altman agreement (1986), JCGM 100:2008 (GUM).
 
@@ -16116,6 +16286,689 @@ The same quantities in a grid operator's terms. *same equation*: the mathematics
 | System frequency | The frequency everything settles against (60 Hz). | The cosmic horizon's clock: H, the expansion rate; the cosmic ledger books once per e-fold. | analogy |
 | Local frequency reference | A substation's own clock. | The cell's thermal clock: k_BT/h at 37 °C, about 6.5 × 10¹² Hz. | analogy |
 | An island pulling out of step | A section losing synchronism until it trips off. | A collapsing star seen from outside: its clock rate falls toward zero (redshift). | analogy |
+
+[Back to contents](#contents)
+
+
+<a id="part-i"></a>
+# I. Index
+
+Everything IAMCell offers, one line each, in the order it appears in this Handbook. Each line links to its place.
+
+<a id="index-instruments"></a>
+## I.1 The instruments and tools (201)
+
+1. [Per-CpG methylation level, atlas layout (74 cell types)](#row-at01)
+2. [Methylation state per CpG (methylated / unmethylated / intermediate)](#row-at02)
+3. [Reference methylation level per CpG](#row-at03)
+4. [Laboratory-term calibration of the held-CpG methylation level](#row-at04)
+5. [Biological variability per CpG (donor-to-donor)](#row-at05)
+6. [Read-half noise per CpG (counting)](#row-at06)
+7. [Borrowed noise for thin cells](#row-at07)
+8. [Covariance of person differences along the genome](#row-at08)
+9. [Marker informativeness per CpG (brilliance)](#row-at09)
+10. [Cell-type-specific markers (identifiers)](#row-at10)
+11. [PMDs and HMDs (loose and highly methylated domains)](#row-at11)
+12. [Unmethylated regions and DNA methylation valleys (unmethylated runs)](#row-at12)
+13. [Genomic region (CpG island context)](#row-at13)
+14. [Array probe coverage](#row-at14)
+15. [Fragment-length windows](#row-at15)
+16. [Masks](#row-at16)
+17. [Problematic regions set aside (ENCODE Blacklist v2)](#row-at29)
+18. [Plasma background](#row-at17)
+19. [Per-cell reference](#row-at19)
+20. [Laboratory-split map](#row-at20)
+21. [Simulation set (synthetic plasma)](#row-at21)
+22. [Packaging and deposit](#row-at23)
+23. [Constitutively methylated background](#row-at24)
+24. [Atlas dictionary (one entry per cell type)](#row-at25)
+25. [Law fingerprint per library](#row-at26)
+26. [Signal stacking with brilliance weights](#row-at27)
+27. [Fragment channel: size, footprint, fuzziness](#row-at28)
+28. [Posterior reference for arrays (Markov chain Monte Carlo, No-U-Turn sampler)](#row-t01)
+29. [IAM-Atlas v2.1: per-site level of 79 cell types (the array reference)](#row-av01)
+30. [IAM-Atlas v2.1: the 95 % range of every reference value](#row-av02)
+31. [IAM-Atlas v2.1: donor spread per site (the next person, not only the average)](#row-av03)
+32. [IAM-Atlas v2.1: convergence certificate and observation count at every value](#row-av04)
+33. [IAM-Atlas v2.1: the site table and its genome keys](#row-av05)
+34. [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](#row-av06)
+35. [IAM-Atlas v2.1: sex-chromosome sites](#row-av07)
+36. [IAM-Atlas v2.1: the measured line from array levels to sequencing levels](#row-av08)
+37. [IAM-Atlas v2.1: the reference band of the CpG-island and domain readings on sequencing](#row-av09)
+38. [IAM-Atlas v2.1: uncertainty maps (where the atlas is unsure)](#row-av10)
+39. [Sample intake checks (file, genome build, conversion, coverage, duplicates)](#row-a01)
+40. [Genetic sex from the molecules](#row-a02)
+41. [Per-chromosome CpG coverage](#row-a03)
+42. [Read depth (calls per CpG, per unit)](#row-a04)
+43. [Conversion correction to the reference's scale (to_ref)](#row-k04)
+44. [Bisulfite non-conversion rate (CpH, lambda spike-in)](#row-a05)
+45. [Sequencing T>C error rate](#row-a06)
+46. [Islands meter (library false-call floor)](#row-a07)
+47. [Pile-up mask](#row-k07)
+48. [M-bias / read-end damage](#row-a08)
+49. [Variant guard (common-variant CpG mask)](#row-k09)
+50. [Split-half reproducibility (noise-corrected)](#row-a10)
+51. [Laboratory term (instrument calibration to the law)](#row-a11)
+52. [Genome build and sex chromosomes](#row-k11)
+53. [Counting band](#row-k12)
+54. [Reference integrity and provenance](#row-a13)
+55. [CpG-density standardization](#row-k15)
+56. [Atlas column calibration flag](#row-k17)
+57. [Calibrated uncertainty of each share](#row-k20)
+58. [Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)](#row-k21)
+59. [Array dye bias, background and probe-type normalization](#row-k22)
+60. [Array probe and sample quality](#row-k23)
+61. [Copy overdispersion (read-half phi)](#row-k24)
+62. [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](#row-k25)
+63. [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](#row-b01)
+64. [The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](#row-r04)
+65. [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](#row-b41)
+66. [Array composition (constrained internal linear combination)](#row-t33)
+67. [The array's own calibration line (offset and gain before the call)](#row-b45)
+68. [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](#row-b02)
+69. [Small-share credible interval](#row-b03)
+70. [Lineage-level fraction (cell types the reference cannot separate)](#row-b04)
+71. [Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](#row-b05)
+72. [Deconvolution goodness of fit (residual, unexplained signal)](#row-b06)
+73. [Platform calibration line (offset and gain of methylation levels)](#row-b07)
+74. [Sample identity / purity check (declared cell type vs measured)](#row-b09)
+75. [Joint unknown component (reference-free extra column in cfDNA deconvolution)](#row-b10)
+76. [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](#row-b12)
+77. [Methylation-level deconvolution with physics-based reference channels](#row-b13)
+78. [Sibling-pair markers](#row-b14)
+79. [Anomalous read detection, then tissue of origin (score first, identify after)](#row-b15)
+80. [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](#row-b16)
+81. [Per-cell de novo methylation rate in a mixture (bare score per cell)](#row-b17)
+82. [Sporadic de novo errors versus coordinated methylation blocks on one read](#row-b18)
+83. [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](#row-b19)
+84. [Cell-type consistency check (law fingerprint check)](#row-b20)
+85. [Unknown cell type (reference-free deconvolution catch-all column)](#row-b21)
+86. [cfDNA fragment size profile (fragmentomics, DELFI short/long ratio)](#row-b22)
+87. [Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style)](#row-b23)
+88. [Nucleosome positioning sharpness by domain (fuzziness)](#row-b24)
+89. [Fragmentomics versus methylation discordance per cell](#row-b25)
+90. [Mixture check (second lineage above its limit)](#row-b26)
+91. [Dominant cell type and its share](#row-b27)
+92. [Unmethylated runs where every cell type is methylated (loss side of score first)](#row-b28)
+93. [Each cell against the person's own other cells (organ-specific departure)](#row-b29)
+94. [Shared offset of all cells of one sample (sample-level check)](#row-b30)
+95. [Identification preparation (masks, calibration line and read-half noise before the call)](#row-b31)
+96. [Candidate confirmation by its own evidence (reliability by injection, second method)](#row-b32)
+97. [Marker confidence map (where the named cells cannot explain the sample)](#row-b33)
+98. [Candidate witnesses (independent evidence for each called cell before its scores are reported)](#row-b34)
+99. [Marker halves: the call on two disjoint halves of the identifying CpGs](#row-b35)
+100. [The Information Sphere's with-and-without test for each candidate cell](#row-b36)
+101. [The restore balance on a candidate cell's own molecules](#row-b37)
+102. [Evidence families: the confirmation rule for each candidate cell](#row-b38)
+103. [Is each called cell needed? Its share at its own unmethylated runs](#row-b44)
+104. [Identification side by side: every tool's finding for each candidate cell](#row-b39)
+105. [Every flagged place side by side, named with its genes](#row-b40)
+106. [The nucleosome footprint as a witness of a called cell's presence](#row-b42)
+107. [Fragment places: footprint blocks and size bins, named with their genes](#row-b43)
+108. [Maintenance error rate at methylated CpGs (observed over the law)](#row-c01)
+109. [Stray writing rate at unmethylated CpGs (1/(1+D))](#row-d01)
+110. [Normalized methylation entropy at cell-identity CpGs](#row-e01)
+111. [Maintenance error rate (raw), interior lone losses on held reads](#row-c02)
+112. [Writer selectivity (odds against writing a unmethylated site)](#row-d02)
+113. [Methylation entropy ratio by genomic compartment](#row-e02)
+114. [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](#row-d03)
+115. [Distance to maximum entropy (headroom)](#row-e03)
+116. [Retention energy per methylated CpG](#row-c04)
+117. [Response of the unmethylated side to domain looseness (kappa)](#row-d04)
+118. [Sensitivity: entropy shift per 1 % methylation loss](#row-e04)
+119. [Thermodynamic efficiency of the methylation hold (phi)](#row-c05)
+120. [Active demethylation share (TET share of losses, e)](#row-d05)
+121. [Island and PMD regions (entropy, level change)](#row-e05)
+122. [ATP cost per restore (coins paid per mark restored)](#row-c06)
+123. [Stray-traffic power (t)](#row-d06)
+124. [Push lost per e-fold of domain looseness (drive slope)](#row-c07)
+125. [Stray hypermethylation at never-marked CpG islands (array and off-array)](#row-d07)
+126. [Hold alarm (steady-state maintenance error vs reference, in sigma)](#row-c08)
+127. [Restore balance of the unmethylated record](#row-d08)
+128. [Steady-state maintenance error by molecule length and by CpG distance](#row-c09)
+129. [Loss over-dispersion across molecules](#row-c10)
+130. [Co-methylation loss between neighboring CpGs](#row-c11)
+131. [Run lengths of consecutive losses (processive vs distributive)](#row-c12)
+132. [Error in firm vs loose (intermediate) tiles](#row-c13)
+133. [PMD fraction (loose share L)](#row-c14)
+134. [U/X/M read fractions](#row-c15)
+135. [Mitotic clock (epiTOC2) gain and loss](#row-c16)
+136. [Late- vs early-replication hypomethylation](#row-c17)
+137. [Whole-sample maintenance error in a mixture](#row-c18)
+138. [Retention energy per CpG (map, kT)](#row-c20)
+139. [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](#row-f01)
+140. [Regions changed on the information sphere](#row-f02)
+141. [Angle to the law's predicted state, and its alarm over the counting floor](#row-f03)
+142. [State fidelity to the law (cos^2)](#row-f04)
+143. [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](#row-f05)
+144. [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](#row-f06)
+145. [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](#row-f07)
+146. [Law Sphere readings per tissue family (Jobs)](#row-f08)
+147. [Distance between methylation states (Fisher-Rao, Bhattacharyya)](#row-t12)
+148. [Methylation entropy (Shannon entropy)](#row-t16)
+149. [Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)](#row-v01)
+150. [Suddenness by region (where restores come in bursts rather than steadily)](#row-v02)
+151. [Copy-timing lag layer (the extra loss while the new strand waits for its marks)](#row-v03)
+152. [Coin size by cell type (ATP free energy per type)](#row-v04)
+153. [Methyl-donor pressure (SAM/SAH) by tissue](#row-v05)
+154. [Spatial clustering of departures (entropy side, whole genome, own cell)](#row-g01)
+155. [Epimutation load (stochastic epigenetic mutations, SEM load)](#row-g02)
+156. [Overdispersion of maintenance error between regions](#row-g03)
+157. [Scale spectrum of the methylation departure map (pseudo-C_l / MASTER, Hivon et al. 2002)](#row-g04)
+158. [Differentially methylated blocks (genome globe; on X/Y separately)](#row-g05)
+159. [Differentially methylated places (DMRs), FDR-controlled with loss/gain direction](#row-g07)
+160. [Nearest gene, promoter/body, CpG context (island/shore/shelf/open sea)](#row-g08)
+161. [Array-blind regions](#row-g09)
+162. [Per-CpG detection limit at sequencing depth](#row-g10)
+163. [Region families (copy timing, clock, islands, domains runs)](#row-g12)
+164. [Windows of changed co-methylation and run lengths (2 kb and 10 kb)](#row-g13)
+165. [Changed places vs reference chance-call allowance](#row-g14)
+166. [Morphology of methylation-departure regions (Minkowski functionals)](#row-g15)
+167. [Large-scale tilt of the departure map (monopole, dipole)](#row-g16)
+168. [Equal-area genome map (HEALPix pixelization)](#row-t02)
+169. [Null tests (shuffled and sign-flipped)](#row-t04)
+170. [Scale of departures along the genome (angular power spectrum, MASTER)](#row-t05)
+171. [Shape of departing regions (Minkowski functionals)](#row-t06)
+172. [Mean and large-scale tilt of the departure map (monopole, dipole)](#row-t11)
+173. [False discovery rate (Benjamini-Hochberg)](#row-t20)
+174. [Mitotic clock CpGs (epiTOC2)](#row-t21)
+175. [Replication timing (Repli-seq)](#row-t22)
+176. [Block-shuffle null](#row-t32)
+177. [Index of dispersion](#row-t34)
+178. [Within-person comparison of two samples (difference imaging)](#row-t35)
+179. [Array intake QC (control probes, detection p, bead counts, call rate, sex)](#row-r01)
+180. [noob background and dye-bias calibration; SNP-probe array noise read](#row-r02)
+181. [Array noise index and gate](#row-r03)
+182. [Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it](#row-r05)
+183. [Normalized methylation entropy at identity CpGs (arrays)](#row-r06)
+184. [Spatial clustering of departures (arrays)](#row-r07)
+185. [Array globe of per-CpG departure from atlas](#row-r09)
+186. [Fisher-Rao distance from the expected reference state (arrays)](#row-r10)
+187. [Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law)](#row-r11)
+188. [Derived physics in the array readings (law levels through the array transfer, pooled sites)](#row-r12)
+189. [Array self-tare: the array's own fixed sites put its levels on the reference arrays' scale](#row-r13)
+190. [Foreign DNA template fit, arrays](#row-j03)
+191. [Within-person change between two samples](#row-i01)
+192. [Group shift (two groups of one series)](#row-i02)
+193. [Blind analysis and pre-registration](#row-t08)
+194. [End-to-end simulation (inject and recover)](#row-t09)
+195. [Cross-calibration of two methods (Bland-Altman)](#row-t10)
+196. [Measurement uncertainty (GUM)](#row-t17)
+197. [Jackknife errors](#row-t18)
+198. [Per-unit readings (per-unit system)](#row-t23)
+199. [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](#row-h10)
+200. [Report safeguards: claim scan, scope, red flags](#row-s02)
+201. [The sample's results report: every result in its place, with its gauge and operating range](#row-s03)
+
+[Back to contents](#contents)
+
+<a id="index-law"></a>
+## I.2 The pieces of IAM's Law (50)
+
+Each constant and function of the law that the chain uses: its equation, its value from M, what it determines and which instruments use it.
+
+1. [Boltzmann constant (`K_B`)](#law-k-b)
+2. [Avogadro constant (`N_A`)](#law-n-a)
+3. [Cell temperature (37 C) (`T_CELL`)](#law-t-cell)
+4. [In-cell free energy of ATP hydrolysis (`DG_ATP`)](#law-dg-atp)
+5. [The atlas laboratory's calibration term (`ATLAS_TERM_LAW`)](#law-atlas-term-law)
+6. [Pooled response of the unmethylated side (`KAPPA_POOLED`)](#law-kappa-pooled)
+7. [Person-to-person width on the unmethylated side (`SD_PERSON_LND_BARE`)](#law-sd-person-lnd-bare)
+8. [Person-to-person width, maintenance side (`SD_PERSON_LN_HELD`)](#law-sd-person-ln-held)
+9. [The coin in thermal kicks (`M`)](#law-m)
+10. [Lower fixed point (the least error one ATP can buy) (`FLOOR`)](#law-floor)
+11. [Work per maintenance restore (`W`)](#law-w)
+12. [Restores per loss (maintenance odds) (`G_OVER_F`)](#law-g-over-f)
+13. [Reference maintenance error per methylated CpG (`EPS_LAW`)](#law-eps-law)
+14. [Retention energy of a methylated CpG (`E_HOLD`)](#law-e-hold)
+15. [Maintenance efficiency (`PHI`)](#law-phi)
+16. [The person's share of the person-to-person variance (1/6) (`PERSON_SHARE`)](#law-person-share)
+17. [Maintenance efficiency, compact form (`PHI_COMPACT`)](#law-phi-compact)
+18. [Restore balance (held plus lost) (`Q_CELL`)](#law-q-cell)
+19. [Domain-term amount at a typical cell (`N_TYPICAL`)](#law-n-typical)
+20. [Lower fixed point in balance units (`KOIDE_FLOOR`)](#law-balance-floor)
+21. [Balance of a sudden write (`KOIDE_SUDDEN`)](#law-balance-sudden)
+22. [Pump ceiling (`PUMP_CEILING`)](#law-pump-ceiling)
+23. [Upper fixed point (the full surface) (`CEILING_EPS`)](#law-ceiling-eps)
+24. [Hold gained per extra kick of push (`DEDW_2M`)](#law-dedw-2m)
+25. [Hold gained per extra coin (`DE_DC`)](#law-de-dc)
+26. [Coins lost per e-fold of domain looseness (`DRIVE_COEF`)](#law-drive-coef)
+27. [Reference domain looseness (1/e) (`L_STAR`)](#law-l-star)
+28. [Reference de novo selectivity (before the cell's own amount) (`LND_LEVEL`)](#law-lnd-level)
+29. [Maintenance error rate on the law (control-free) (`A_CONTROL_FREE`)](#law-a-control-free)
+30. [Coins per restore from the push (`COINS_OF_PUSH`)](#law-coins-of-push)
+31. [Push lost per e-fold of looseness at a sample's L (`DRIVE_SLOPE`)](#law-drive-slope)
+32. [Reference maintenance error at one CpG (`EPS_DOMAIN`)](#law-eps-domain)
+33. [Reference retention energy at one CpG (`E_DOMAIN`)](#law-e-domain)
+34. [Retention energy from an observed error (`E_OF_EPS`)](#law-e-of-eps)
+35. [Response of the unmethylated side (`KAPPA_OF`)](#law-kappa-of)
+36. [De novo selectivity at the reference looseness (`LND_AT_LSTAR`)](#law-lnd-at-lstar)
+37. [De novo selectivity at one CpG (`LND_DOMAIN`)](#law-lnd-domain)
+38. [The law's de novo selectivity for a sample (`LND_LAW`)](#law-lnd-law)
+39. [Shift of selectivity with PMD fraction (`LND_SHIFT`)](#law-lnd-shift)
+40. [Domain intercept from a sample's line (`LSTAR_OF_E0`)](#law-lstar-of-e0)
+41. [Unmethylated-side amount (`NB_BARE`)](#law-nb-bare)
+42. [Methylated-side amount (`N_HELD`)](#law-n-held)
+43. [Maintenance odds from a push (`ODDS_OF_PUSH`)](#law-odds-of-push)
+44. [Efficiency from observed odds (`PHI_OF_ODDS`)](#law-phi-of-odds)
+45. [Restore balance of the unmethylated side (`Q_BARE`)](#law-q-bare)
+46. [Reference de novo stray level at one CpG (`STRAY_DOMAIN`)](#law-stray-domain)
+47. [Steady-state maintenance error as a laboratory reads it (`EPS_LAB`)](#law-eps-lab)
+48. [Normal operating range (`OPERATING_HALFWIDTH`)](#law-operating-halfwidth)
+49. [Half-width of a reading against the same person (`WITHIN_PERSON_HALFWIDTH`)](#law-within-person-halfwidth)
+50. [Half-width of the mean of a sample's cells around 1 (`SHARED_OFFSET_HALFWIDTH`)](#law-shared-offset-halfwidth)
+
+[Back to contents](#contents)
+
+<a id="index-results"></a>
+## I.3 The results (404)
+
+Every result a sample's report can carry, by name, linked to its entry (what it determines, its equation, the instrument that produces it).
+
+1. [Birthmark stack on array probes](#res-array-identifier-stack)
+2. [Is each called cell needed? (arrays)](#res-array-needed)
+3. [Sphere with-and-without witness (arrays)](#res-array-sphere)
+4. [Sphere witness per cell (arrays)](#res-array-sphere-cells)
+5. [Confirmation across evidence families](#res-candidate-witnesses)
+6. [Each called cell's witnesses and verdict](#res-candidate-witnesses-cells)
+7. [Nucleosome footprint witness (each called cell)](#res-candidate-witnesses-footprint)
+8. [Laboratory split witness](#res-candidate-witnesses-laboratory-split)
+9. [Is each called cell needed? (sequencing)](#res-candidate-witnesses-needed)
+10. [Cells not confirmed](#res-candidate-witnesses-not-confirmed)
+11. [Reliability by injection](#res-candidate-witnesses-reliability-by-injection)
+12. [Restore-balance witness](#res-candidate-witnesses-restore-balance)
+13. [Sibling-marker witness](#res-candidate-witnesses-siblings)
+14. [Sphere with-and-without witness](#res-candidate-witnesses-sphere)
+15. [Valley witness](#res-candidate-witnesses-valleys)
+16. [Cell-type composition (the Deconvolver's shares)](#res-cell-shares)
+17. [Fit with every atlas cell](#res-cell-shares-all-cell-fit)
+18. [Array identification record](#res-cell-shares-array-identification)
+19. [Plasma background share](#res-cell-shares-background)
+20. [Each cell's share](#res-cell-shares-cells)
+21. [Cells called present](#res-cell-shares-cells-called)
+22. [Confidence map](#res-cell-shares-confidence-map)
+23. [Confirmation of each called cell](#res-cell-shares-confirmation)
+24. [Banana interval of each small share](#res-cell-shares-confirmation-banana)
+25. [Marker halves](#res-cell-shares-confirmation-halves)
+26. [Lineages in the confirmation](#res-cell-shares-confirmation-lineages)
+27. [Cells rejected by their own evidence](#res-cell-shares-confirmation-rejected)
+28. [Reliability by injection](#res-cell-shares-confirmation-reliability-by-injection)
+29. [Second method](#res-cell-shares-confirmation-second-method)
+30. [Each called cell's own stacked evidence (z)](#res-cell-shares-confirmation-z)
+31. [Signed-off array solver's shares](#res-cell-shares-main-solver-beside)
+32. [Reading name](#res-cell-shares-reading)
+33. [Refit without cells not needed](#res-cell-shares-refit)
+34. [Unknown-cell share](#res-cell-shares-unknown-cell)
+35. [Composition on arrays (the array Deconvolver)](#res-cell-shares-blood6)
+36. [Fit with every atlas cell (arrays)](#res-cell-shares-blood6-all-cell-fit)
+37. [Array identification record](#res-cell-shares-blood6-array-identification)
+38. [Six blood cells' shares (arrays)](#res-cell-shares-blood6-cells)
+39. [Cells called present (arrays)](#res-cell-shares-blood6-cells-called)
+40. [Confidence map (arrays)](#res-cell-shares-blood6-confidence-map)
+41. [Confirmation (arrays)](#res-cell-shares-blood6-confirmation)
+42. [Signed-off solver's shares (arrays)](#res-cell-shares-blood6-main-solver-beside)
+43. [Unknown-cell share (arrays)](#res-cell-shares-blood6-unknown-cell)
+44. [Cells withheld (arrays)](#res-cell-shares-blood6-withheld)
+45. [Cells found, each read on its own reference](#res-cells-found)
+46. [Cells found and their instruments](#res-cells-found-cells)
+47. [The Deconvolver's tools](#res-deconv-tools)
+48. [Per-cell tool readings](#res-deconv-tools-cells)
+49. [Goodness of fit](#res-deconv-tools-goodness-of-fit)
+50. [Calibration line inside the Deconvolver (offset a, gain b)](#res-deconv-tools-instrument)
+51. [Laboratory correction in the tools](#res-deconv-tools-laboratory-correction)
+52. [Shares on the law's channels](#res-deconv-tools-law-channel)
+53. [Lineage shares](#res-deconv-tools-lineages)
+54. [Copy overdispersion phi](#res-deconv-tools-overdispersion)
+55. [Cells present by the tools](#res-deconv-tools-present)
+56. [Read origin summary](#res-deconv-tools-read-origin)
+57. [Unknown cell (tools)](#res-deconv-tools-unknown-cell)
+58. [Direction of departure toward another cell type](#res-direction)
+59. [Stand-in null (in-sample)](#res-each-cell-standin-null)
+60. [Foreign DNA template fit (extras)](#res-foreign)
+61. [Foreign DNA called](#res-foreign-called)
+62. [Foreign DNA share](#res-foreign-f)
+63. [Its standard error](#res-foreign-se)
+64. [Identification side by side](#res-identification-compare)
+65. [Identification side by side](#res-identification-compare-cells)
+66. [Identification preparation (Planck's order, stages 1-3)](#res-identification-prep)
+67. [Label check](#res-label-check)
+68. [Label agrees with the cells found](#res-label-check-agrees)
+69. [Cell named in the label](#res-label-check-claimed-cell)
+70. [Cells found against the label](#res-label-check-found)
+71. [Mixture check](#res-mixture-check)
+72. [Lineage groups](#res-mixture-check-groups)
+73. [Mixture called](#res-mixture-check-mixed)
+74. [Mixture refusal](#res-mixture-check-refusal)
+75. [Array composition by matched combination (extras)](#res-nilc)
+76. [Trace blood-cell candidates](#res-trace)
+77. [Clustering of departures on the array map](#res-array-clustering)
+78. [Clustering ratio](#res-array-clustering-c)
+79. [Clustering ratio, wide runs](#res-array-clustering-c-wide)
+80. [Clustering limit](#res-array-clustering-limit)
+81. [Clustering limit, wide runs](#res-array-clustering-limit-wide)
+82. [Neighbor correlation](#res-array-clustering-neighbor-corr)
+83. [Pixels read](#res-array-clustering-pixels)
+84. [Run length](#res-array-clustering-run)
+85. [Wide run length](#res-array-clustering-run-wide)
+86. [Within the limit](#res-array-clustering-within)
+87. [Within the wide limit](#res-array-clustering-within-wide)
+88. [Derived physics in the array readings](#res-array-derived)
+89. [Distance from the expected state (arrays)](#res-array-distance)
+90. [Angle to the expected state](#res-array-distance-angle)
+91. [Angle, methylated side](#res-array-distance-held-side)
+92. [Reference angle](#res-array-distance-reference-angle)
+93. [Site groups past their limit](#res-array-distance-site-groups)
+94. [Angle, unmethylated side](#res-array-distance-unmethylated-side)
+95. [Angle over its reference, whole sample](#res-array-distance-whole)
+96. [Entropy on the array (Met-A route)](#res-array-entropy)
+97. [mean H expected bits](#res-array-entropy-mean-h-expected-bits)
+98. [mean H sample bits](#res-array-entropy-mean-h-sample-bits)
+99. [Entropy ratio on the array](#res-array-entropy-ratio)
+100. [Entropy ratio's error](#res-array-entropy-ratio-se)
+101. [Angle to the law's predicted state (arrays)](#res-array-law-projection)
+102. [Met-A against the atlas (extras)](#res-atlas-e)
+103. [IAM's Law on the unmethylated side](#res-bare-side)
+104. [De novo selectivity D](#res-bare-side-d)
+105. [Loose share used](#res-bare-side-l)
+106. [Unmethylated-side bins](#res-bare-side-bare-bins)
+107. [Unmethylated-side line](#res-bare-side-bare-line)
+108. [Depth dilution of the counted looseness](#res-bare-side-dilution)
+109. [The law's drive](#res-bare-side-drive-law)
+110. [Drive slope](#res-bare-side-drive-slope)
+111. [Eraser's share](#res-bare-side-eraser-share)
+112. [Held-side amount on the law](#res-bare-side-held-amount-on-law)
+113. [Held-side bins](#res-bare-side-held-bins)
+114. [Response of the unmethylated side](#res-bare-side-kappa)
+115. [ln D](#res-bare-side-lnd)
+116. [lnD counting se](#res-bare-side-lnd-counting-se)
+117. [lnD less nb](#res-bare-side-lnd-less-nb)
+118. [lnD less nb law](#res-bare-side-lnd-less-nb-law)
+119. [Unmethylated-side amount n_b](#res-bare-side-n-b)
+120. [Held-side amount n_h](#res-bare-side-n-h)
+121. [De novo reading (unmethylated side)](#res-bare-side-score)
+122. [Stray power t](#res-bare-side-t)
+123. [Each cell confirmed](#res-candidate-witnesses-cells-confirmed)
+124. [Each cell scored on IAM's Law](#res-each-cell)
+125. [Per-cell scores](#res-each-cell-cells)
+126. [Each cell's stray writing rate](#res-each-cell-cells-bare)
+127. [Each cell's maintenance error rate](#res-each-cell-cells-held)
+128. [Each cell's law fingerprint](#res-each-cell-cells-law-fingerprint)
+129. [Island excess per cell](#res-each-cell-island-excess)
+130. [Cells not detected for scoring](#res-each-cell-not-detected)
+131. [Cells separated on the law](#res-each-cell-separated)
+132. [Each cell against the person's other cells](#res-each-cell-within-person)
+133. [The readings gathered for the report](#res-iamrcell)
+134. [Readings by family](#res-iamrcell-families)
+135. [Readings gathered](#res-iamrcell-gathered)
+136. [The gauge's marks for this run](#res-iamrcell-gauge)
+137. [Readings not gathered](#res-iamrcell-not-gathered)
+138. [The Information Sphere (Law Sphere)](#res-law-sphere)
+139. [Sphere on the unmethylated side](#res-law-sphere-bare-side)
+140. [Chromosomes read](#res-law-sphere-chromosomes)
+141. [Maintenance error rate on the law (control-free)](#res-law-sphere-control-free)
+142. [Readings by tissue family](#res-law-sphere-jobs)
+143. [The law's values used](#res-law-sphere-law)
+144. [E_hold](#res-law-sphere-law-e-hold)
+145. [M, the coin in kT](#res-law-sphere-law-m)
+146. [The law's steady-state maintenance error](#res-law-sphere-law-eps-law)
+147. [The floor](#res-law-sphere-law-floor)
+148. [Per-unit layers](#res-law-sphere-layers)
+149. [Alarm over the counting floor (per unit)](#res-law-sphere-layers-alarm-law)
+150. [Angle to the atlas (per unit)](#res-law-sphere-layers-angle-atlas)
+151. [Angle to the law (per unit)](#res-law-sphere-layers-angle-law)
+152. [Angle between law and atlas (per unit)](#res-law-sphere-layers-angle-law-atlas)
+153. [Coins per restore (per unit)](#res-law-sphere-layers-coins-per-restore)
+154. [State fidelity to the law (per unit)](#res-law-sphere-layers-fidelity-law)
+155. [Held-versus-lost balance (per unit)](#res-law-sphere-layers-held-lost-balance)
+156. [The law's balance (per unit)](#res-law-sphere-layers-held-lost-balance-law)
+157. [Hold against the law (per unit)](#res-law-sphere-layers-hold-vs-law)
+158. [Hold against the law before the term (per unit)](#res-law-sphere-layers-hold-vs-law-raw)
+159. [Kicks held (per unit)](#res-law-sphere-layers-kicks-held)
+160. [Efficiency phi (per unit)](#res-law-sphere-layers-phi)
+161. [Power factor (per unit)](#res-law-sphere-layers-power-factor)
+162. [Retention energy per pixel](#res-law-sphere-retention-energy)
+163. [Whole-sample Sphere readings](#res-law-sphere-whole)
+164. [Alarm over the counting floor](#res-law-sphere-whole-alarm-law)
+165. [Angle to the atlas (rms)](#res-law-sphere-whole-angle-atlas-rms)
+166. [Angle between law and atlas (rms)](#res-law-sphere-whole-angle-law-atlas-rms)
+167. [Angle to the law (rms)](#res-law-sphere-whole-angle-law-rms)
+168. [Coins per restore](#res-law-sphere-whole-coins-per-restore)
+169. [State fidelity to the law](#res-law-sphere-whole-fidelity-law)
+170. [Counting floor angle (rms)](#res-law-sphere-whole-floor-rms)
+171. [Read halves agreement](#res-law-sphere-whole-halves)
+172. [Steady-state maintenance error (Sphere)](#res-law-sphere-whole-held-err)
+173. [Held losses counted](#res-law-sphere-whole-held-losses-counted)
+174. [Held losses expected by the law](#res-law-sphere-whole-held-losses-expected)
+175. [Restore balance (held against lost)](#res-law-sphere-whole-held-lost-balance)
+176. [The law's restore balance](#res-law-sphere-whole-held-lost-balance-law)
+177. [Its standard error](#res-law-sphere-whole-held-lost-balance-se)
+178. [Hold against the law, whole sample](#res-law-sphere-whole-hold-vs-law)
+179. [Hold against the law, all molecules](#res-law-sphere-whole-hold-vs-law-all-molecules)
+180. [Hold against the law before the term](#res-law-sphere-whole-hold-vs-law-raw)
+181. [Its standard error](#res-law-sphere-whole-hold-vs-law-se)
+182. [Retention energy (kicks held), kT](#res-law-sphere-whole-kicks-held)
+183. [Efficiency phi](#res-law-sphere-whole-phi)
+184. [Power factor](#res-law-sphere-whole-power-factor)
+185. [Maintenance error rate (whole sample)](#res-maintenance)
+186. [Molecule counts behind the maintenance reading](#res-maintenance-count)
+187. [Non-conversion rate (CpH)](#res-maintenance-count-conv-fail)
+188. [Non-conversion on the lambda spike-in](#res-maintenance-count-conv-fail-lambda)
+189. [Coupling of neighboring losses](#res-maintenance-count-coupling)
+190. [Coupled share of losses](#res-maintenance-count-coupling-err-share)
+191. [Coupled pair share](#res-maintenance-count-coupling-pair-share)
+192. [Molecule-end damage](#res-maintenance-count-end-damage)
+193. [Gains at unmethylated sites (measured)](#res-maintenance-count-gain-err)
+194. [Steady-state maintenance error by CpG distance](#res-maintenance-count-held-by-distance)
+195. [Steady-state maintenance error by molecule length](#res-maintenance-count-held-by-length)
+196. [Steady-state maintenance error per call](#res-maintenance-count-held-e-call)
+197. [Steady-state maintenance error per site (measured)](#res-maintenance-count-held-err)
+198. [Steady-state maintenance error by tile call](#res-maintenance-count-held-err-by-tile-call)
+199. [Steady-state maintenance error, firm tiles](#res-maintenance-count-held-err-firm-tiles)
+200. [Steady-state maintenance error, length bias removed](#res-maintenance-count-held-err-length)
+201. [Steady-state maintenance error, loose tiles](#res-maintenance-count-held-err-loose-tiles)
+202. [Loose share L (counted)](#res-maintenance-count-loose-share)
+203. [Loss overdispersion across molecules](#res-maintenance-count-loss-dispersion)
+204. [Excess of runs of 2](#res-maintenance-count-loss-run-excess-2)
+205. [Excess of runs of 3 or more](#res-maintenance-count-loss-run-excess-3)
+206. [Loss-run ratio](#res-maintenance-count-loss-run-ratio)
+207. [Loss runs counted](#res-maintenance-count-loss-runs)
+208. [The run's false-call meter](#res-maintenance-count-meter)
+209. [Sequencer T>C miscall rate](#res-maintenance-count-tc-err)
+210. [Held slope n_h (tiles)](#res-maintenance-count-tile-line-n)
+211. [Tile held-error 10th percentile](#res-maintenance-count-tile-p10)
+212. [Steady-state maintenance error](#res-maintenance-held-err)
+213. [Steady-state maintenance errors counted](#res-maintenance-held-errors-counted)
+214. [The law's expected steady-state maintenance error](#res-maintenance-law-expected-held-error)
+215. [Maintenance error rate on IAM's Law](#res-maintenance-maintenance-error-rate)
+216. [Its standard error](#res-maintenance-maintenance-error-rate-se)
+217. [Measured steady-state maintenance error](#res-maintenance-measured-held-error)
+218. [Mixture check for maintenance](#res-maintenance-mixture)
+219. [Operating range half-width](#res-maintenance-operating-halfwidth-ln)
+220. [Operating range](#res-maintenance-operating-range)
+221. [Per cell](#res-maintenance-per-cell)
+222. [Error on the log scale](#res-maintenance-se-ln)
+223. [Single-layout reading](#res-maintenance-single-layout-reading)
+224. [Sites behind the maintenance reading](#res-maintenance-sites)
+225. [Mitotic clock sites (epiTOC2): gains and losses](#res-maintenance-sites-epitoc2)
+226. [Islands steady-state maintenance error and gain (islands meter)](#res-maintenance-sites-islands)
+227. [Copy timing: early against late replicating](#res-maintenance-sites-timing)
+228. [Copy timing by tissue family](#res-maintenance-sites-timing-by-family)
+229. [Whole-sample maintenance in a mixture](#res-maintenance-in-mixture)
+230. [Whole-sample maintenance in a mixture](#res-maintenance-in-mixture-beside)
+231. [Each cell's part](#res-maintenance-in-mixture-each-cell)
+232. [Steady-state maintenance error (mixture)](#res-maintenance-in-mixture-held-error)
+233. [The law's steady-state maintenance error (mixture)](#res-maintenance-in-mixture-law-held-error)
+234. [Maintenance error rate (mixture)](#res-maintenance-in-mixture-maintenance-error-rate)
+235. [Its standard error](#res-maintenance-in-mixture-maintenance-error-rate-se)
+236. [Operating range half-width (mixture)](#res-maintenance-in-mixture-operating-halfwidth-ln)
+237. [Operating range (mixture)](#res-maintenance-in-mixture-operating-range)
+238. [Met-A against the atlas (arrays)](#res-metaa-atlas)
+239. [Met-A against the atlas](#res-metaa-atlas-a)
+240. [H ref atlas](#res-metaa-atlas-h-ref-atlas)
+241. [Levels at identity sites](#res-metaa-atlas-levels-at-identity)
+242. [Met-A self-tare](#res-metaa-atlas-selftare)
+243. [Sensitivity per 1 % loss](#res-metaa-atlas-shift-per-1pct-loss)
+244. [Met-A values](#res-metaa-atlas-values)
+245. [Methylation entropy on the law](#res-methylation-entropy)
+246. [Entropy readings beside](#res-methylation-entropy-beside)
+247. [Entropy by compartment](#res-methylation-entropy-by-compartment)
+248. [Entropy per cell](#res-methylation-entropy-each-cell)
+249. [Entropy at identity CpGs](#res-methylation-entropy-identity)
+250. [Headroom to the full surface](#res-methylation-entropy-identity-headroom)
+251. [Level change at identity CpGs](#res-methylation-entropy-identity-level-change)
+252. [Entropy ratio on the law (the old Met-A)](#res-methylation-entropy-identity-ratio)
+253. [Ratio at the floor](#res-methylation-entropy-identity-ratio-at-floor)
+254. [Ratio at the full surface (the ceiling)](#res-methylation-entropy-identity-ratio-at-full-surface)
+255. [Its standard error](#res-methylation-entropy-identity-ratio-se)
+256. [Shift per 1 % loss](#res-methylation-entropy-identity-sensitivity-per-1pct-loss)
+257. [Stray writing at never-marked islands](#res-never-marked-islands)
+258. [Stray writing at never-marked islands](#res-never-marked-islands-all)
+259. [Islands meter beside](#res-never-marked-islands-meter-beside)
+260. [Never-marked islands off the array](#res-never-marked-islands-off-array)
+261. [Second per-cell score (extras)](#res-percell-b)
+262. [Inputs to the Information Sphere](#res-sphere-inputs)
+263. [Coin size by cell type](#res-sphere-inputs-coin-by-type)
+264. [Copy-timing lag](#res-sphere-inputs-copy-lag)
+265. [Methyl-donor pressure](#res-sphere-inputs-donor-pressure)
+266. [Dyad triple](#res-sphere-inputs-dyad-triple)
+267. [Loose share L](#res-sphere-inputs-loose-share)
+268. [Array Globe: where on the genome the sample departs](#res-array-globe)
+269. [Array blocks called](#res-array-globe-blocks)
+270. [Array blocks changed](#res-array-globe-blocks-changed)
+271. [Array blocks changed, by direction](#res-array-globe-blocks-changed-by)
+272. [Clustering on the array map](#res-array-globe-clustering)
+273. [Maintained methylated sites read](#res-array-globe-held-sites)
+274. [Shape of departing regions on the array map](#res-array-globe-morphology)
+275. [Per-site departure](#res-array-globe-site-z)
+276. [Angular spectrum of the array map](#res-array-globe-spectrum)
+277. [Tilt of the array map](#res-array-globe-tilt)
+278. [Unmethylated sites read](#res-array-globe-unmethylated-sites)
+279. [Fragment-size places](#res-fragment-channel-f1-places)
+280. [Footprint places](#res-fragment-channel-f2-places)
+281. [The Globe: where on the genome the sample departs from the law](#res-globe)
+282. [Blocks read](#res-globe-blocks)
+283. [Blocks changed](#res-globe-blocks-changed)
+284. [Blocks changed, by direction](#res-globe-blocks-changed-by)
+285. [Blocks changed on X and Y](#res-globe-blocks-changed-on-xy)
+286. [Blocks changed per cell](#res-globe-cell-blocks-changed)
+287. [Clustering of departures](#res-globe-clustering)
+288. [Entropy of the Globe against the law](#res-globe-entropy)
+289. [Epimutation load](#res-globe-epimutation-load)
+290. [Shape of departing regions](#res-globe-morphology)
+291. [Overdispersion between pixels](#res-globe-overdispersion-between-pixels)
+292. [Places called, with genes](#res-globe-places)
+293. [Angular spectrum of the Globe](#res-globe-spectrum)
+294. [Maintenance by region](#res-globe-regions)
+295. [Each region's angle over its floor](#res-globe-regions-regions)
+296. [Regions changed](#res-globe-regions-regions-changed)
+297. [Tilt of the map (monopole and dipole)](#res-globe-tilt)
+298. [Sky in the mixture](#res-sky)
+299. [The Locator: places that depart, at full resolution](#res-where)
+300. [Places gaining marks](#res-where-gain)
+301. [Places losing marks](#res-where-loss)
+302. [Pixels tested](#res-where-pixels)
+303. [Variant check of each place](#res-where-variant-check)
+304. [Every flagged place, side by side](#res-where-compare)
+305. [Every flagged place, side by side](#res-where-compare-places)
+306. [Places flagged by two or more readings](#res-where-compare-places-flagged-by-two-or-more)
+307. [Readings without places](#res-where-compare-unplaced)
+308. [Places judged per reader](#res-where-judged)
+309. [Places judged per cell](#res-where-judged-cell)
+310. [Places judged changed](#res-where-judged-changed)
+311. [Departures by region family](#res-where-regions)
+312. [Region families](#res-where-regions-families)
+313. [Shape of losses on single molecules](#res-where-shape)
+314. [Expected under the law](#res-where-shape-expected)
+315. [Molecules read](#res-where-shape-molecules)
+316. [Sites read](#res-where-shape-sites)
+317. [Whole-sample shape reading](#res-where-shape-whole)
+318. [By window size](#res-where-shape-windows)
+319. [The fragment channel](#res-fragment-channel)
+320. [Fragment size profile (short/long)](#res-fragment-channel-f1)
+321. [Nucleosome footprint](#res-fragment-channel-f2)
+322. [Nucleosome positioning sharpness](#res-fragment-channel-f3)
+323. [Fragments versus methylation](#res-fragment-channel-f4)
+324. [Anomalous molecules, scored first](#res-fragment-channel-anomalous)
+325. [Read-level cell of origin](#res-fragment-channel-assignment)
+326. [All-bare-site background](#res-fragment-channel-background)
+327. [Sporadic versus coordinated writing](#res-fragment-channel-blocks)
+328. [Loss runs on molecules](#res-fragment-channel-loss-runs)
+329. [Sibling-pair molecule classes](#res-fragment-channel-siblings)
+330. [U/X/M molecule fractions on the law](#res-fragment-channel-uxm)
+331. [Fragment-length windows](#res-fragment-channel-windows)
+332. [Array's own fixed-probe line](#res-array-needed-line)
+333. [CpGs this array can report](#res-array-visibility-n-cpgs)
+334. [Probes placed on a CpG](#res-array-visibility-probes-keyed)
+335. [Probes with a value](#res-array-visibility-probes-with-value)
+336. [Atlas cell named for the sample](#res-atlas-cell)
+337. [Atlas layers applied to this sample](#res-atlas-layers)
+338. [Unmethylated runs of the present cells](#res-atlas-layers-bare-runs)
+339. [Loose and highly methylated domains](#res-atlas-layers-loose-firm-domains)
+340. [Library purity rule](#res-atlas-layers-purity-rule)
+341. [Brightness (level-scale interval)](#res-brightness)
+342. [Array's own calibration line](#res-cell-shares-array-identification-calibration-line)
+343. [EPIC v2 through SeSAMe](#res-epic-v2)
+344. [Hard failures at intake](#res-hard-failures)
+345. [Calibration line and certificate](#res-identification-prep-line)
+346. [Masks before the call](#res-identification-prep-mask)
+347. [Read-half noise and its null test](#res-identification-prep-noise)
+348. [Intake (arrays)](#res-intake)
+349. [Array platform](#res-intake-array-type)
+350. [Bead-count check](#res-intake-bead-qc)
+351. [Call rate](#res-intake-call-rate)
+352. [Call-rate status](#res-intake-call-rate-status)
+353. [Control-probe check](#res-intake-ctrl-qc)
+354. [Control-probe measurements](#res-intake-ctrl-qc-metrics)
+355. [Detection-p check](#res-intake-detection-qc)
+356. [EPIC identity-site coverage](#res-intake-epic-identity-site-coverage)
+357. [450K coverage gate](#res-intake-hm450-coverage-gate)
+358. [450K reference coverage](#res-intake-hm450-reference-coverage)
+359. [File integrity](#res-intake-integrity-status)
+360. [Probes with 3 or more beads](#res-intake-pct-probes-bead-count-ge-3)
+361. [Probes detected](#res-intake-pct-probes-detected-p-le-01)
+362. [Sex predicted from the array](#res-intake-predicted-sex)
+363. [Sex check](#res-intake-sex-check)
+364. [Borderline checks](#res-intake-stage0-borderline)
+365. [Stopping checks](#res-intake-stage0-hard-fail)
+366. [Intake verdict](#res-intake-stage0-verdict)
+367. [Stage 1 record](#res-intake-stage1-qc)
+368. [Laboratory false-call correction](#res-lab-correction)
+369. [Atlas laboratory's floor](#res-lab-correction-q-atlas)
+370. [This sample's floor](#res-lab-correction-q-sample)
+371. [Its standard error](#res-lab-correction-q-sample-se)
+372. [Shift applied](#res-lab-correction-shift)
+373. [Depth (per unit)](#res-law-sphere-layers-depth)
+374. [Read halves (per unit)](#res-law-sphere-layers-halves)
+375. [The reference used](#res-reference)
+376. [Sequencing atlas used](#res-reference-atlas-v3)
+377. [Calibration terms used](#res-reference-calibrated-terms)
+378. [Reference files checked](#res-reference-files-checked)
+379. [Atlas columns on the law](#res-reference-law-calibration)
+380. [References refused](#res-reference-refused)
+381. [Report safeguards](#res-report-safeguards)
+382. [Claim scan](#res-report-safeguards-claim-scan)
+383. [Red flags](#res-report-safeguards-red-flags)
+384. [Genetic sex from the molecules](#res-sample-sex)
+385. [Agreement with the record](#res-sample-sex-agreement)
+386. [Sex read](#res-sample-sex-read)
+387. [Self-tare II (alias)](#res-selftare-ii)
+388. [Intake (sequencing)](#res-sequencing-intake)
+389. [File checks failed](#res-sequencing-intake-file-checks-failed)
+390. [Depth and coverage of the run](#res-sequencing-values)
+391. [Atlas CpGs](#res-sequencing-values-atlas-sites)
+392. [Median calls per CpG](#res-sequencing-values-calls-per-site-median)
+393. [10th percentile of calls per CpG](#res-sequencing-values-calls-per-site-p10)
+394. [Genome coverage](#res-sequencing-values-genome-coverage)
+395. [CpGs with a call](#res-sequencing-values-sites-with-any-call)
+396. [CpGs with a value](#res-sequencing-values-sites-with-value)
+397. [CpGs set aside before any reading](#res-set-aside)
+398. [Set-aside mask](#res-set-aside--aside)
+399. [Set aside, by reason](#res-set-aside-by-bit)
+400. [Calls set aside](#res-set-aside-calls-total)
+401. [CpGs left out](#res-set-aside-cpgs-left-out)
+402. [Reasons applied](#res-set-aside-set-aside-from-readings)
+403. [Probes detected (Stage 1)](#res-stage1-detection)
+404. [Probes carried forward](#res-stage1-n-cpgs)
 
 [Back to contents](#contents)
 

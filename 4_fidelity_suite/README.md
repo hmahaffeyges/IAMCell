@@ -94,7 +94,7 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 
 ## Contents
 
-**Intake, meters and calibration** (24)
+**Intake, meters and calibration** (25)
 
 - Sample intake checks (file, genome build, conversion, coverage, duplicates) — in use
 - Genetic sex from the molecules — in use
@@ -120,6 +120,7 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 - Array dye bias, background and probe-type normalization — in use
 - Array probe and sample quality — in use
 - Copy overdispersion (read-half phi) — in use
+- Metering uncertainty of every whole-sample reading (counting, and genome-block resampling) — in use
 
 **Readings on IAM's Law** (31)
 
@@ -564,7 +565,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 <details><summary><b>Instruments in this release</b></summary>
 
-<details><summary>Intake, meters and calibration (24)</summary>
+<details><summary>Intake, meters and calibration (25)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
@@ -592,6 +593,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 | Array dye bias, background and probe-type normalization | Corrects raw array IDAT intensities for dye bias, optical background and the Type I/Type II probe-chemistry offset (noob plus probe-type normalization) before any beta value is computed, so array methylation levels sit on a common scale for later scoring. | CALIBRATION | in use |
 | Array probe and sample quality | Holds an array sample at intake unless its file integrity, bisulfite-conversion, hybridization and extension control probes, detection p-values, bead counts and at least 80% coverage of the reference CpGs all clear their thresholds, so array beta values are trusted only when the CpG signal can be to | STATISTICS | in use |
 | Copy overdispersion (read-half phi) | Measures the sample's own overdispersion of methylation calls from two independent halves of its reads, so every Deconvolver fit, jackknife error and sampler uses the scatter actually present in that run rather than an assumed inflation factor. | STATISTICS | in use |
+| Metering uncertainty of every whole-sample reading (counting, and genome-block resampling) | Gives every whole-sample reading its own uncertainty from this run, so each reading's operating range can be drawn, an exceedance told from counting, and no reading printed bare. Added after the line-by-line report audit found 53 measured readings with no uncertainty. | STATISTICS | in use |
 
 </details>
 

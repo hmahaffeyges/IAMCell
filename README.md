@@ -87,10 +87,10 @@ IAMCell uses the field's words wherever the field has one. Where the idea is new
 
 Counted from the chain's code at each release ([details in the Handbook](IAMCELL_INSTRUMENT_HANDBOOK.md#numbers)).
 
-- **The code:** 116 modules; 1,470 functions plus 164 inner helpers; 22,969 lines of code and 4,281 lines of in-code documentation; 119 planted checks, each a sample with a known answer the chain must recover.
+- **The code:** 116 modules; 1,471 functions plus 165 inner helpers; 23,023 lines of code and 4,289 lines of in-code documentation; 120 planted checks, each a sample with a known answer the chain must recover.
 - **What goes in:** 90 options of the one button, 5 routes into it, and 215 reference files, each linked to the instruments that read it.
 - **What comes out:** 404 reportable results, 312 on the sequencing route and 152 on the array route (some on both). By kind: 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options. Beside them, 263 settings and run details.
-- **What is described:** 200 instruments and tools; 50 pieces of IAM's Law.
+- **What is described:** 201 instruments and tools; 50 pieces of IAM's Law.
 
 ## The equations of state of the methylome
 
@@ -871,7 +871,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 <details><summary><b>Instruments</b></summary>
 
-<details><summary>Intake, meters and calibration (26)</summary>
+<details><summary>Intake, meters and calibration (27)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
@@ -901,6 +901,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 | Array dye bias, background and probe-type normalization | Corrects raw array IDAT intensities for dye bias, optical background and the Type I/Type II probe-chemistry offset (noob plus probe-type normalization) before any beta value is computed, so array methylation levels sit on a common scale for later scoring. | CALIBRATION | in use |
 | Array probe and sample quality | Holds an array sample at intake unless its file integrity, bisulfite-conversion, hybridization and extension control probes, detection p-values, bead counts and at least 80% coverage of the reference CpGs all clear their thresholds, so array beta values are trusted only when the CpG signal can be to | STATISTICS | in use |
 | Copy overdispersion (read-half phi) | Measures the sample's own overdispersion of methylation calls from two independent halves of its reads, so every Deconvolver fit, jackknife error and sampler uses the scatter actually present in that run rather than an assumed inflation factor. | STATISTICS | in use |
+| Metering uncertainty of every whole-sample reading (counting, and genome-block resampling) | Gives every whole-sample reading its own uncertainty from this run, so each reading's operating range can be drawn, an exceedance told from counting, and no reading printed bare. Added after the line-by-line report audit found 53 measured readings with no uncertainty. | STATISTICS | in use |
 
 </details>
 
