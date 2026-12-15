@@ -870,6 +870,8 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 errors to the left of it, and no planted check yet covers this range. A planted gain became readable only at a 10% share.
 
+Cells with no runs of their own. The score reads a cell only on runs that no other cell type in the atlas holds, so that every molecule's origin is read and nothing is shared out by the cells' shares (an earlier reading that shared the steady-state maintenance error out by the shares was 10 to 30 times noisier than counting allows in plasma). Blood cells are held wherever almost every tissue is held, so granulocytes and monocytes have no such held runs and read as not assessable, although many of the sample's molecules sit on their own unmethylated runs. This is a limit of the site rule, not of IAM's Law, which gives the expected level at every CpG for every cell.
+
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="row-b17"></a>
