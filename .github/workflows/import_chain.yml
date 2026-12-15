@@ -1,0 +1,64 @@
+name: import-chain
+# Brings the chain and the files it reads (MethylPhys/chain, atlas, doors, sop, manual) into this repository from one named commit of the
+# development repository, byte for byte, and records every file's SHA-256 against the source (MethylPhys/IMPORT_RECORD.json). The layout
+# below MethylPhys/ is unchanged, so every path the chain uses keeps working. Runs on GitHub's machine; nothing is copied by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "the development repository's commit to import (full or short SHA)"
+        required: true
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Fetch the named commit (five folders only)
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none --no-checkout https://github.com/hmahaffeyges/IAM-Validation.git src
+          cd src
+          git fetch -q origin information-sphere
+          git sparse-checkout init --cone
+          git sparse-checkout set Biological_Physics/MethylPhys/chain Biological_Physics/MethylPhys/atlas Biological_Physics/MethylPhys/doors Biological_Physics/MethylPhys/sop Biological_Physics/MethylPhys/manual
+          git checkout -q "${{ inputs.commit }}"
+          echo "FULL=$(git rev-parse HEAD)" >> $GITHUB_ENV
+      - name: Copy and record every file's SHA-256
+        run: |
+          set -euo pipefail
+          rm -rf MethylPhys && mkdir -p MethylPhys
+          for d in chain atlas doors sop manual; do cp -a "src/Biological_Physics/MethylPhys/$d" MethylPhys/; done
+          python3 - <<'PY'
+          import hashlib, json, os
+          def walk(root):
+              out = {}
+              for dp, _, fs in os.walk(root):
+                  for f in fs:
+                      p = os.path.join(dp, f); out[os.path.relpath(p, root)] = hashlib.sha256(open(p, "rb").read()).hexdigest()
+              return out
+          a = walk("src/Biological_Physics/MethylPhys"); a = {k: v for k, v in a.items() if k.split("/")[0] in ("chain", "atlas", "doors", "sop", "manual")}
+          b = walk("MethylPhys"); b.pop("IMPORT_RECORD.json", None)
+          diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+          json.dump(dict(source="hmahaffeyges/IAM-Validation", commit=os.environ["FULL"], files=len(b), identical=not diff, differs=diff[:50], sha256=b),
+                    open("MethylPhys/IMPORT_RECORD.json", "w"), indent=0, sort_keys=True)
+          print("files", len(b), "identical to the source:", not diff)
+          assert not diff, diff[:10]
+          PY
+          rm -rf src
+      - name: Commit in two parts (the atlas, then the rest)
+        run: |
+          set -euo pipefail
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor }}@users.noreply.github.com"
+          git add MethylPhys/atlas
+          git commit -q -m "Import the array atlas (MethylPhys/atlas) from IAM-Validation ${FULL::7}" || true
+          git push -q origin HEAD:main
+          git add MethylPhys
+          git commit -q -m "Import the chain, doors, SOP and manual from IAM-Validation ${FULL::7}, byte for byte (MethylPhys/IMPORT_RECORD.json)" || true
+          git push -q origin HEAD:main
+          git log --oneline -3
