@@ -1164,7 +1164,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **In power-system terms.** *independent second state estimate from a separate measurement system* (same job). A synchrophasor-only estimator runs beside the SCADA estimator, on different meters, and the two estimates are compared. The nucleosome footprint fits cell shares from plasma coverage alone, independent of any methylation call.
 
-**Other inputs.** cfDNA sequencing coverage tracks (platform: sequencing, route: plasma/mixtures); open-chromatin / bare-run coordinates from the atlas (at:[Unmethylated regions and DNA methylation valleys (unmethylated runs)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at12)); least-squares fit of observed plasma dip against per-cell footprint references
+**Other inputs.** cfDNA sequencing coverage tracks (platform: sequencing, route: plasma/mixtures); open-chromatin / bare-run coordinates from the atlas (at:[Unmethylated regions and DNA methylation valleys (unmethylated runs)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at12)); least-squares fit of observed plasma dip against per-cell footprint references
 
 **Why it is measured, not derived.** Coverage depth, fragment protection, and dip shape at open-chromatin loci are properties of the sequencing instrument, library preparation, and fragment-length distribution of the plasma sample itself — IAM's Law gives reference levels and hold/stray behavior for methylation state, not fragmentomic coverage geometry, so this footprint and its least-squares mixture fit must be measured from the assay, not generated from M or EPS_LAW.
 
@@ -1249,7 +1249,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **In power-system terms.** *cross-check of two independent state estimates* (same job). When the synchrophasor and SCADA estimates disagree on a state beyond their combined uncertainty, the state is not trusted until the cause is found. A cell share read from footprints and from methylation on the same plasma is compared, and a sample whose two shares disagree is flagged before per-cell scoring.
 
-**Other inputs.** footprint_share (fragmentomics/nucleosome-footprint pipeline, stage_fragments.py, fragment channel); deconvolver_share (methylation deconvolution against the atlas, node at:[Unmethylated regions and DNA methylation valleys (unmethylated runs)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at12)); both computed on the same plasma mixture sample
+**Other inputs.** footprint_share (fragmentomics/nucleosome-footprint pipeline, stage_fragments.py, fragment channel); deconvolver_share (methylation deconvolution against the atlas, node at:[Unmethylated regions and DNA methylation valleys (unmethylated runs)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at12)); both computed on the same plasma mixture sample
 
 **Why it is measured, not derived.** Delta_X is the disagreement between two separate measurement pipelines (a fragmentomics assay and a methylation-deconvolution pipeline) applied to one sample; it reflects the sample's fragment/methylation data and the behavior of two distinct instruments, not a quantity IAM's Law generates — the law gives per-CpG hold and stray reference physics, not cross-platform agreement between independent technologies.
 
