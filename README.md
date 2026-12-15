@@ -614,6 +614,15 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 </details>
 
+<details><summary>Mappability_Blacklist (2 files)</summary>
+
+| File | Bytes | sha256 (first 16) | What is inside | Named in |
+|---|---|---|---|---|
+| README.md | 967 | `daccdcbaac518a39` | - | stage_atlas_layers.py, stage_iamcell_atlas.py, wire_checks.py |
+| hg19-blacklist.v2.bed.gz | 7,731 | `1a4ba636f791936a` | - | stage_atlas_layers.py |
+
+</details>
+
 <details><summary>Met_A_Floors: entropy floors and identity sites (sequencing and arrays) (9 files)</summary>
 
 | File | Bytes | sha256 (first 16) | What is inside | Named in |
@@ -716,13 +725,13 @@ No specimen is refused for its type. Each word below was sent through the intake
 | input_floors_v1.json | 328 | `11234269d2895f6d` | JSON, keys: inputs, output, command, label | stage_seq_atlas.py |
 | input_floors_v1.parquet | 7,853 | `6a78fee8eddd61ac` | table: 156 rows x 5 columns (gsm, cell, half, floor, calls) | stage_seq_atlas.py |
 | README.md | 1,026 | `58fe108b0ac46e38` | - | stage_iamcell_atlas.py, wire_checks.py |
-| positions.npz | 3,004,213 | `03f7cd47c8169ceb` | arrays: unit (237850,), X (237850, 3) | run_sample.py, stage_law_sphere.py, stage_seq_atlas.py, stage_where_shape.py |
+| positions.npz | 3,004,213 | `03f7cd47c8169ceb` | arrays: unit (237850,), X (237850, 3) | report_globes.py, run_sample.py, stage_law_sphere.py, stage_seq_atlas.py, stage_where_shape.py |
 | seq_sphere_ref_part1.parquet | 9,625,010 | `36e92831b3e7c65b` | table: 59,463 rows x 121 columns (unit, kind, top_type, region, direction, adipocytes/level, adipocytes/held, aorta endothelium/level ...) | stage_law_sphere.py |
 | seq_sphere_ref_part2.parquet | 9,593,853 | `3f7951f9b1e41249` | table: 59,463 rows x 121 columns (unit, kind, top_type, region, direction, adipocytes/level, adipocytes/held, aorta endothelium/level ...) | stage_law_sphere.py |
 | seq_sphere_ref_part3.parquet | 9,652,321 | `80db37c151093eea` | table: 59,462 rows x 121 columns (unit, kind, top_type, region, direction, adipocytes/level, adipocytes/held, aorta endothelium/level ...) | stage_law_sphere.py |
 | seq_sphere_ref_part4.parquet | 9,670,339 | `a95aefd21a15d600` | table: 59,462 rows x 121 columns (unit, kind, top_type, region, direction, adipocytes/level, adipocytes/held, aorta endothelium/level ...) | stage_law_sphere.py |
-| type_positions_v1.json | 5,552 | `0c2c149538293fdb` | JSON, keys: about, basis, types, version | no chain code |
-| units.npz | 144,396 | `e202f6d8875bad50` | arrays: isl_first (27718,), isl_last (27718,), block (1,), n_cpg (1,), n_islands (1,) | build_where_tables.py, run_sample.py, stage_law_sphere.py, stage_metaa_atlas.py, stage_where_shape.py |
+| type_positions_v1.json | 5,552 | `0c2c149538293fdb` | JSON, keys: about, basis, types, version | report_globes.py |
+| units.npz | 144,396 | `e202f6d8875bad50` | arrays: isl_first (27718,), isl_last (27718,), block (1,), n_cpg (1,), n_islands (1,) | build_where_tables.py, report_globes.py, run_sample.py, stage_law_sphere.py, stage_metaa_atlas.py, stage_seq_atlas.py, stage_where_shape.py |
 | unused_islands_v1.json | 54,806 | `43ea322c9a9f2123` | JSON, keys: about, version, basis, units, off_array, atlas_stray_by_type, atlas_calls_by_type | run_sample.py |
 | README.md | 255 | `b70311b0aeed6f66` | - | stage_iamcell_atlas.py, wire_checks.py |
 | metaa_donor_counts_v1.parquet | 12,776,758 | `bf326f8664ac127f` | table: 905,266 rows x 7 columns (cell, probe, cpg, gsm, half, m, n) | stage_seq_atlas.py |
@@ -834,10 +843,10 @@ No specimen is refused for its type. Each word below was sent through the intake
 | mu_part1.parquet | 35,358,049 | `df4a73657da71e4c` | table: 813,951 rows x 27 columns (CMP (bone marrow), GMP (bone marrow), HSC (bone marrow), L-MPP (bone marrow), MEP (bone marrow), MPP (bone marrow), adipocytes, aorta endothelium ...) | no chain code |
 | mu_part2.parquet | 37,200,090 | `f1542d1e40647245` | table: 813,951 rows x 26 columns (effector memory cd8 t cells, embryonic stem cells, endometrium epithelium, eosinophils, erythrocyte progenitors, fallopien tubes epithelium, gastric antrum epithelium, gastric body epithelium ...) | no chain code |
 | mu_part3.parquet | 37,242,684 | `91d89da680bd23bd` | table: 813,951 rows x 26 columns (naive cd8 t cells, neutrophils, nk cells, oligodendrocyte precursors, oligodendrocytes, pancreas endothelium, pancreatic acinar, pancreatic alpha ...) | no chain code |
-| sites.parquet | 2,836,049 | `fb5673f981cb508e` | table: 813,951 rows x 1 columns (cpg) | build_atlas_ruler.py, build_chain_sequence.py, build_where_tables.py, conductor_v3.py, info_sphere_viewer.py, reference_globes.py, release_check_v4.py, report_figs_v4.py, report_globe_v4.py, report_v3.py, report_v4.py, run_sample.py, stage_0_intake.py, stage_array_law.py, stage_atlas_commission.py, stage_atlas_u1.py, stage_atlas_u2.py, stage_atlas_u3.py, stage_deconv_v21.py, stage_groupa.py, stage_info_sphere.py, stage_m_met_a.py, stage_metaa_atlas.py, stage_provisional.py, stage_q2_globe.py, stage_seq_atlas.py, stage_seq_values.py, stage_t_selftare.py, stage_toolkit.py, stage_v4.py, wire_checks.py, wire_checks_array_atlas.py, wire_checks_owed.py, wire_checks_rows2.py |
+| sites.parquet | 2,836,049 | `fb5673f981cb508e` | table: 813,951 rows x 1 columns (cpg) | build_atlas_ruler.py, build_chain_sequence.py, build_where_tables.py, conductor_v3.py, info_sphere_viewer.py, reference_globes.py, release_check_v4.py, report_figs_v4.py, report_globe_v4.py, report_v3.py, report_v4.py, run_sample.py, stage_0_intake.py, stage_array_identify.py, stage_array_law.py, stage_atlas_commission.py, stage_atlas_u1.py, stage_atlas_u2.py, stage_atlas_u3.py, stage_deconv_v21.py, stage_groupa.py, stage_info_sphere.py, stage_m_met_a.py, stage_metaa_atlas.py, stage_provisional.py, stage_q2_globe.py, stage_seq_atlas.py, stage_seq_values.py, stage_t_selftare.py, stage_toolkit.py, stage_v4.py, wire_checks.py, wire_checks_array_atlas.py, wire_checks_owed.py, wire_checks_rows2.py |
 | sites_key_hg38.json | 566 | `2059631da81b3eba` | JSON, keys: rule, source_url, source_sha256, sites, written | stage_seq_values.py |
 | sites_key_hg38.parquet | 9,838,388 | `69520d2f1e860fd1` | table: 786,902 rows x 3 columns (probe, chrom_hg38, beg0_hg38) | stage_seq_values.py |
-| sites_sequencing_key.parquet | 10,031,051 | `9b2a6635227b87fe` | table: 813,951 rows x 4 columns (probe, chrom_hg19, pos_hg19, loyfer_cpg_index) | build_where_tables.py, run_sample.py, stage_array_law.py, stage_metaa_atlas.py, stage_provisional.py, stage_q2_globe.py, stage_seq_atlas.py, stage_seq_values.py, wire_checks_owed.py, wire_checks_rows2.py |
+| sites_sequencing_key.parquet | 10,031,051 | `9b2a6635227b87fe` | table: 813,951 rows x 4 columns (probe, chrom_hg19, pos_hg19, loyfer_cpg_index) | build_where_tables.py, run_sample.py, stage_array_identify.py, stage_array_law.py, stage_metaa_atlas.py, stage_provisional.py, stage_q2_globe.py, stage_seq_atlas.py, stage_seq_values.py, wire_checks_owed.py, wire_checks_rows2.py |
 | atlas_v21_plate.jpg | 2,498,564 | `61637dee0fd679b1` | - | no chain code |
 | atlas_v21_uncertainty_plate.jpg | 1,457,449 | `46b0cbd44bc86c8b` | - | no chain code |
 | cell_page_check_2026-10-18.csv | 5,332 | `3194d807c51f017f` | text table, 80 lines; header: cell,samples,studies,platforms,hw_median_atlas,hw_p90_atlas,hw_median_page,hw_p90_page,hw_median_map | no chain code |
@@ -885,7 +894,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 </details>
 
-<details><summary>Atlas layers (37)</summary>
+<details><summary>Atlas layers (38)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
@@ -905,6 +914,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 | Array probe coverage | Records which CpGs the HM450K and EPIC arrays actually probe, so that a law reading absent on an array is known to be outside the manifest rather than missing from the reference level. | NONE | in use |
 | Fragment-length windows | Groups CpGs that one cfDNA fragment of nucleosome length can carry together, so that fragment-level readings (per-read patterns, cell of origin) know what a single molecule can show. | NONE | in use |
 | Masks | Sets aside CpGs that would mislead a reading: sex chromosomes, mitochondrial DNA, and sites near one half because of the two alleles (imprinting or allele-specific methylation), which the law would otherwise read as a coin flip. | STATISTICS | in use |
+| Problematic regions set aside (ENCODE Blacklist v2) | Short reads pile up, or cannot be placed uniquely, in a few hundred regions of the genome: around centromeres and telomeres, in satellite repeats and in recently duplicated blocks. There a sample shows departures that belong to the reads, whatever the assay. On the first real plasma read, 17 of the  | STATISTICS | in use |
 | Plasma background | Models the fully methylated fragments plasma carries at CpGs every reference cell keeps unmethylated, so that this background is removed before any cell's unmethylated-side score is read in plasma. | DERIVED | in use |
 | Per-cell reference | Supplies, at the CpGs where only one cell type is unmethylated or methylated, the law's levels for every other cell, so that this cell's own maintenance error and de novo rate can be read inside a mixture. | DERIVED | in use |
 | Laboratory-split map | Maps where a second laboratory's reading of the same cell type departs from the atlas beyond counting and person noise; a uniform shift is that laboratory's term, and a regional pattern would call for a per-region calibration. | CALIBRATION | in use |
@@ -929,7 +939,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 </details>
 
-<details><summary>Deconvolution toolkit (44)</summary>
+<details><summary>Deconvolution toolkit (45)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
@@ -937,6 +947,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 | The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1) | Deconvolves a bulk array sample into the shares of each blood or atlas cell type at the atlas marker CpGs (non-negative least squares against reference profiles), answering which cells are present before each one is scored on IAM's Law. | CALIBRATION | in use |
 | Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2) | Brings the array route to the same identification order and evidence-family confirmation as sequencing, so per-cell readings on arrays rest on confirmed cells. | IAM-Atlas v2.1 (measured on purified cells) | in use |
 | Array composition (constrained internal linear combination) | Separates an array sample into its component cell types by weighting probes to isolate each type (needlet internal linear combination), answering which cells are present before each is scored. | STATISTICS | in use |
+| The array's own calibration line (offset and gain before the call) | Puts every array on the reference's own level scale before any cell is named, so the platform's offset and gain are removed as the instrument's and never taken up by a cell. | CALIBRATION | in use |
 | Cell-type detection call with false-discovery control (Benjamini-Hochberg q) | Decides which of the atlas's 74 searched cell types can be called present in a deconvolved sample, using a two-error bar per type and Benjamini-Hochberg false-discovery control so that types are not reported present by chance across a many-type search. | DERIVED | in use |
 | Small-share credible interval | Gives a 5-95 % credible interval, bounded at zero, for a cell type whose share sits near the edge of the simplex, so that rare contributors to cfDNA are called or excluded on an honest one-sided range rather than a mean plus or minus a standard deviation. | DERIVED | in use |
 | Lineage-level fraction (cell types the reference cannot separate) | Pools cell types whose reference signatures are too correlated to separate into one lineage and reports the lineage's combined share of cfDNA, so that downstream scoring rests on a share the data can actually resolve. | DERIVED | in use |
@@ -1064,7 +1075,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 | Shape of departing regions (Minkowski functionals) | Measures area, boundary length and number of patches of departing regions against those of noise, to say whether departures form patches. | DERIVED | in use |
 | Mean and large-scale tilt of the departure map (monopole, dipole) | Gives the mean and largest-scale pattern of the departure map, removed before finer structure is read; sex shows as an X patch. | DERIVED | in use |
 | False discovery rate (Benjamini-Hochberg) | Controls the share of false calls among the differentially methylated places reported (Benjamini-Hochberg). | STATISTICS | in use |
-| Mitotic clock CpGs (epiTOC2) | The published mitotic-clock CpGs, read as the share of de novo strays surviving each division, giving how many divisions the tissue's DNA has recorded. | DERIVED | in use |
+| Mitotic clock CpGs (epiTOC2) | The published mitotic-clock CpGs (epiTOC2, 163 promoter CpGs that every cell keeps unmethylated), read for the de novo strays that survive each division: the gain at the clock sites and the steady-state maintenance error there, and the clock as a region family in the Locator. The tissue's cumulative division history sh | DERIVED | in use |
 | Replication timing (Repli-seq) | Uses replication-timing domains to split methylation loss into early- and late-replicating DNA. | NONE | in use |
 | Block-shuffle null | Resamples blocks of neighboring sites so the null keeps the genome's local correlation, testing whether clustering is real once that correlation is kept. | STATISTICS | in use |
 | Index of dispersion | Gives variance over the variance counting alone allows, equal to 1 for independent counts, to test whether counts are more variable than counting permits. | STATISTICS | in use |

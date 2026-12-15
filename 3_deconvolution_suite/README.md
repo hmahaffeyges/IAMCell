@@ -61,12 +61,13 @@ Current methods compare: a sample is read against control samples chosen for the
 
 - Calibrated uncertainty of each share — in use
 
-**Deconvolution toolkit** (44)
+**Deconvolution toolkit** (45)
 
 - The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3) — in use
 - The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1) — in use
 - Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2) — in use
 - Array composition (constrained internal linear combination) — in use
+- The array's own calibration line (offset and gain before the call) — in use
 - Cell-type detection call with false-discovery control (Benjamini-Hochberg q) — in use
 - Small-share credible interval — in use
 - Lineage-level fraction (cell types the reference cannot separate) — in use
@@ -283,7 +284,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 
 </details>
 
-<details><summary>Deconvolution toolkit (44)</summary>
+<details><summary>Deconvolution toolkit (45)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
@@ -291,6 +292,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 | The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1) | Deconvolves a bulk array sample into the shares of each blood or atlas cell type at the atlas marker CpGs (non-negative least squares against reference profiles), answering which cells are present before each one is scored on IAM's Law. | CALIBRATION | in use |
 | Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2) | Brings the array route to the same identification order and evidence-family confirmation as sequencing, so per-cell readings on arrays rest on confirmed cells. | IAM-Atlas v2.1 (measured on purified cells) | in use |
 | Array composition (constrained internal linear combination) | Separates an array sample into its component cell types by weighting probes to isolate each type (needlet internal linear combination), answering which cells are present before each is scored. | STATISTICS | in use |
+| The array's own calibration line (offset and gain before the call) | Puts every array on the reference's own level scale before any cell is named, so the platform's offset and gain are removed as the instrument's and never taken up by a cell. | CALIBRATION | in use |
 | Cell-type detection call with false-discovery control (Benjamini-Hochberg q) | Decides which of the atlas's 74 searched cell types can be called present in a deconvolved sample, using a two-error bar per type and Benjamini-Hochberg false-discovery control so that types are not reported present by chance across a many-type search. | DERIVED | in use |
 | Small-share credible interval | Gives a 5-95 % credible interval, bounded at zero, for a cell type whose share sits near the edge of the simplex, so that rare contributors to cfDNA are called or excluded on an honest one-sided range rather than a mean plus or minus a standard deviation. | DERIVED | in use |
 | Lineage-level fraction (cell types the reference cannot separate) | Pools cell types whose reference signatures are too correlated to separate into one lineage and reports the lineage's combined share of cfDNA, so that downstream scoring rests on a share the data can actually resolve. | DERIVED | in use |

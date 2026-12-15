@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the project's single record (fingerprint 3c303175833b115b; law module 10bb95e62e9052a3). One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the project's single record (fingerprint fbda69ec9bd011a5; law module 10bb95e62e9052a3). One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 <a id="contents"></a>
 ## Contents
@@ -90,6 +90,7 @@
   - [Array probe coverage](#row-at14)
   - [Fragment-length windows](#row-at15)
   - [Masks](#row-at16)
+  - [Problematic regions set aside (ENCODE Blacklist v2)](#row-at29)
   - [Plasma background](#row-at17)
   - [Per-cell reference](#row-at19)
   - [Laboratory-split map](#row-at20)
@@ -147,6 +148,7 @@
   - [The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](#row-r04)
   - [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](#row-b41)
   - [Array composition (constrained internal linear combination)](#row-t33)
+  - [The array's own calibration line (offset and gain before the call)](#row-b45)
   - [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](#row-b02)
   - [Small-share credible interval](#row-b03)
   - [Lineage-level fraction (cell types the reference cannot separate)](#row-b04)
@@ -304,6 +306,7 @@
     - [Sphere witness per cell (arrays)](#res-array-sphere-cells)
   - [Confirmation across evidence families](#res-candidate-witnesses)
     - [Each called cell's witnesses and verdict](#res-candidate-witnesses-cells)
+    - [Nucleosome footprint witness (each called cell)](#res-candidate-witnesses-footprint)
     - [Laboratory split witness](#res-candidate-witnesses-laboratory-split)
     - [Is each called cell needed? (sequencing)](#res-candidate-witnesses-needed)
     - [Cells not confirmed](#res-candidate-witnesses-not-confirmed)
@@ -570,6 +573,8 @@
     - [Angular spectrum of the array map](#res-array-globe-spectrum)
     - [Tilt of the array map](#res-array-globe-tilt)
     - [Unmethylated sites read](#res-array-globe-unmethylated-sites)
+  - [Fragment-size places](#res-fragment-channel-f1-places)
+  - [Footprint places](#res-fragment-channel-f2-places)
   - [The Globe: where on the genome the sample departs from the law](#res-globe)
     - [Blocks read](#res-globe-blocks)
     - [Blocks changed](#res-globe-blocks-changed)
@@ -633,8 +638,12 @@
     - [Loose and highly methylated domains](#res-atlas-layers-loose-firm-domains)
     - [Library purity rule](#res-atlas-layers-purity-rule)
   - [Brightness (level-scale interval)](#res-brightness)
+  - [Array's own calibration line](#res-cell-shares-array-identification-calibration-line)
   - [EPIC v2 through SeSAMe](#res-epic-v2)
   - [Hard failures at intake](#res-hard-failures)
+  - [Calibration line and certificate](#res-identification-prep-line)
+  - [Masks before the call](#res-identification-prep-mask)
+  - [Read-half noise and its null test](#res-identification-prep-noise)
   - [Intake (arrays)](#res-intake)
     - [Array platform](#res-intake-array-type)
     - [Bead-count check](#res-intake-bead-qc)
@@ -818,16 +827,16 @@ Each row is one thing the chain calculates: the question it answers, its equatio
 <a id="numbers"></a>
 ### IAMCell by the numbers
 
-Counted from the chain's code and records each time this Handbook is built. **The code:** 115 modules; 1,440 functions (1,009 public, the rest internal helpers of their module), plus 158 small helpers defined inside other functions; 22,444 lines of code, 4,223 lines of documentation inside the code and 884 comment lines (blank lines not counted). **The checks:** 113 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 198 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](#sec-accepts)); 213 reference files, each with the instruments that read it. **What comes out:** 396 reportable results in all: 305 on the sequencing route and 151 on the array route (some on both); by kind 74 identification, 191 readings on IAM's Law, 49 locations, 13 fragment readings and 69 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](#results) and has its place in every sample's report; the run also records 266 settings and run details beside them.
+Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,468 functions (1,031 public, the rest internal helpers of their module), plus 162 small helpers defined inside other functions; 22,896 lines of code, 4,273 lines of documentation inside the code and 893 comment lines (blank lines not counted). **The checks:** 118 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 200 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 403 reportable results in all: 311 on the sequencing route and 152 on the array route (some on both); by kind 75 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
 
 | Part of the chain | Modules | Functions | Public | Inner helpers | Lines of code | Lines of documentation | Comment lines |
 |---|---|---|---|---|---|---|---|
-| the instruments (stage modules) | 63 | 874 | 675 | 58 | 11,559 | 2,757 | 479 |
-| the one button and the report | 13 | 199 | 102 | 32 | 4,869 | 389 | 214 |
-| the planted checks | 14 | 214 | 131 | 54 | 3,828 | 646 | 116 |
+| the instruments (stage modules) | 63 | 876 | 677 | 58 | 11,612 | 2,770 | 481 |
+| the one button and the report | 14 | 219 | 117 | 35 | 5,169 | 403 | 221 |
+| the planted checks | 14 | 220 | 136 | 55 | 3,927 | 669 | 116 |
 | the chain's tools | 8 | 29 | 12 | 3 | 343 | 50 | 8 |
 | other chain modules | 17 | 124 | 89 | 11 | 1,845 | 381 | 67 |
-| **Total** | **115** | **1,440** | **1,009** | **158** | **22,444** | **4,223** | **884** |
+| **Total** | **116** | **1,468** | **1,031** | **162** | **22,896** | **4,273** | **893** |
 
 
 
@@ -1543,6 +1552,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 | [Array probe coverage](#row-at14) | Which CpG sites can a given array platform (HM450K or EPIC) actually report, and which law readings fall outside what that platform can see? | MEASURED |
 | [Fragment-length windows](#row-at15) | Which CpGs can one plasma fragment carry together? | ESTABLISHED |
 | [Masks](#row-at16) | Which CpGs must be set aside before reading? | RULE |
+| [Problematic regions set aside (ENCODE Blacklist v2)](#row-at29) | Which parts of the genome give readings that come from the sequencing itself rather than from the cell's methylation, and must be left out before any reading? | RULE |
 | [Plasma background](#row-at17) | How much de novo-like signal does plasma carry where every cell type is unmethylated? | DERIVED |
 | [Per-cell reference](#row-at19) | What does every other cell look like at one cell's unique runs? | DERIVED |
 | [Laboratory-split map](#row-at20) | Does one laboratory read the same cell differently from another at particular CpGs? | MEASURED BY ROLE |
@@ -2229,6 +2239,50 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 **Credit.** blacklists, imprinting lists (field)
 
 **Beware.** An allele-specific site the mask misses will read as a coin flip; the mask must be applied before any reading.
+
+[Back to contents](#contents)
+
+<a id="row-at29"></a>
+### Problematic regions set aside (ENCODE Blacklist v2)
+
+**Basis:** RULE
+
+**Read against.** STATISTICS: Rule-based exclusion criteria (chromosome/allelic-frequency thresholds), a counting/filtering convention, not derived from IAM Law module.
+
+**Question.** Which parts of the genome give readings that come from the sequencing itself rather than from the cell's methylation, and must be left out before any reading?
+
+**Purpose.** Short reads pile up, or cannot be placed uniquely, in a few hundred regions of the genome: around centromeres and telomeres, in satellite repeats and in recently duplicated blocks. There a sample shows departures that belong to the reads, whatever the assay. On the first real plasma read, 17 of the 20 strongest flagged places sat in these regions; left in, they would crowd every real finding out of the regions table and add their departures to every whole-sample reading.
+
+**Equation.** `bit 64 set at CpG i when start_r <= pos_i < end_r for a region r on its chromosome; set-aside CpGs = those with any of the bits chrX, chrY, chrM, allelic candidate, blacklist`  
+*Symbols:* {'pos_i': "the CpG's hg19 position (atlas v3 sites layer)", 'start_r, end_r': 'a region of the ENCODE Blacklist v2 (BED, half-open), merged per chromosome'}
+
+**What it does.** The ENCODE Blacklist v2 (Amemiya, Kundaje and Boyle 2019) lists 834 hg19 regions, 275 Mb in all, found from hundreds of sequencing experiments of every kind as the places where signal appears whatever the sample: 270 Mb of high-signal regions and 5 Mb of low mappability. Every CpG inside takes its own set-aside bit and leaves every per-CpG reading on IAM's Law (the Information Sphere, the Locator and the regions table, the Globe, entropy, the unmethylated side, each cell's score), like the sex chromosomes, chrM and the allelic candidates. Its calls are counted first and reported. Identification by address reads before the set-aside.
+
+**IAM's Law used.** protects the law's reading: an allelic 1/2 is a fact of the genome, not the upper fixed point
+
+**How it works.** The list ships with the chain (Runtime Matrices/Mappability_Blacklist, 7.7 KB). stage_atlas_layers.mask_index reads each chromosome's atlas sites with their positions and sets bit 64 where a position falls inside a merged region; mask_bits names the bit and adds it to the set-aside; apply_set_aside zeroes those CpGs in every count array after recording their calls.
+
+**Why it is built this way.** The field's standard list of problematic regions, built from many assays and laboratories and used before any reading in sequencing work; a list made from our own samples would remove real departures along with artifacts. Set aside rather than down-weighted, as the sex chromosomes are: a reading there is not a reading of the cell.
+
+**How it was tested.** Planted check W_SET_ASIDE_BLACKLIST: a planted list of two regions marks exactly the 1,100 CpGs inside them on the synthetic atlas, names the bit, and with the file absent changes nothing. On the real plasma pd01, 325 of the 600 places flagged without it fall inside the list.
+
+**How to change or replicate it.** Replace the file (with its source and checksum in the folder's README and the reference record); for hg38 data, the hg38 list from the same release.
+
+**What is new against the field.** Nothing new in the list itself; new here is that the regions leave the law readings before the reference point 1 is computed, so the whole-sample readings are not pulled by them.
+
+**In cosmology.** *The Galactic and point-source masks: regions of the sky where the foreground, not the cosmic microwave background, sets the signal, removed before any power spectrum is computed.*.
+
+**Why cosmologists invented it.** A few bright regions dominate any statistic taken over the whole sky; masking them first keeps the statistic about the signal.
+
+**How IAMCell adapts it.** The regions where reads, not methylation, set the signal are removed before every reading on IAM's Law, as Planck removed the Galactic plane before every spectrum.
+
+**In power-system terms.** *Excluding known faulty feeders from a system-wide reading* (same job). A few feeders with known metering faults are left out of the network's totals, so their errors do not appear as load.
+
+**Other inputs.** Runtime Matrices/Mappability_Blacklist/hg19-blacklist.v2.bed.gz; the atlas v3 sites layer (cpg, pos, mask)
+
+**Credit.** Amemiya HM, Kundaje A, Boyle AP. The ENCODE Blacklist: Identification of Problematic Regions of the Genome. Sci Rep 9, 9354 (2019).
+
+**Beware.** The list is built from sequencing assays generally, not from bisulfite sequencing alone; a few regions it keeps may still misbehave under bisulfite reads, and a few it removes may hold readable CpGs. Arrays use their own list of probes that cannot be placed uniquely.
 
 [Back to contents](#contents)
 
@@ -3483,7 +3537,7 @@ The atlas is fetched from Zenodo (tools/fetch_atlas_v3.py; each archive checked 
 <a id="sec-lib"></a>
 ## 3.3 Reference libraries (every reference file the chain carries)
 
-One tracking row per file: 172 rows, 1.08 GB in the chain, plus the external references. Status: IN USE 66; REPLACED 66; RETIRED 40. 'In use' is confirmed by tracing which files a full run opens; a retired file leaves the chain when the instrument release is packaged (its history stays in git). The build refuses a file with no row and a row with no file. Which function reads each file, and for which instruments, comes from the chain's own traced runs (every specimen route on arrays and the .pat sequencing route).
+One tracking row per file: 174 rows, 1.08 GB in the chain, plus the external references. Status: IN USE 66; REPLACED 66; RETIRED 40; IN THE CHAIN 2. 'In use' is confirmed by tracing which files a full run opens; a retired file leaves the chain when the instrument release is packaged (its history stays in git). The build refuses a file with no row and a row with no file. Which function reads each file, and for which instruments, comes from the chain's own traced runs (every specimen route on arrays and the .pat sequencing route).
 
 | Id | File | What it holds | Read by (traced) | Instruments | Status | sha256 |
 |---|---|---|---|---|---|---|
@@ -3524,6 +3578,8 @@ One tracking row per file: 172 rows, 1.08 GB in the chain, plus the external ref
 | `L073` | `Runtime Matrices/Report/report_text.json` (0.1 MB) | report settings; holds JSON, keys: intro, sections, sequencing | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `5b23a921f67a` |
 | `L141` | `Runtime Matrices/Stage_T/selftare_typeII_EPIC_v1.json` (10.0 MB) | self-tare references; holds JSON, keys: version, label, date, rule, n, n_typeII_new, ref_arrays, ref_anchors, sets, ref_value, design, source_arrays ... | stage_t_selftare.py::_json |  | IN USE: Stage T step 1, the array self-tare, on every array reading (row R13) | `652906dff10a` |
 | `L142` | `Runtime Matrices/Variant_Mask/README.md` (0.0 MB) | the folder's description (variant mask) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `4871c91bc95b` |
+| `L173` | `Runtime Matrices/Mappability_Blacklist/hg19-blacklist.v2.bed.gz` (0.0 MB) | 834 hg19 regions (275 Mb), BED: chromosome, start, end, kind (High Signal Region, Low Mappability) | not opened by a traced run |  | IN THE CHAIN: The regions where reads pile up or cannot be placed uniquely, whatever the assay; every atlas CpG inside leaves the law readings (set-aside bit 64). | `1a4ba636f791` |
+| `L174` | `Runtime Matrices/Mappability_Blacklist/README.md` (0.0 MB) | text | not opened by a traced run |  | IN THE CHAIN: What the blacklist file is, its source and checksum, and what reads it. | `daccdcbaac51` |
 | `L143` | `Runtime Matrices/Variant_Mask/variant_cpg_mask_v1.npz` (3.1 MB) | variant mask; holds arrays: cpg_index (2139228,) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `d433cada07d6` |
 | `L144` | `Runtime Matrices/Where/README.md` (0.0 MB) | the folder's description (the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py)) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `17ee8fa6081d` |
 | `L145` | `Runtime Matrices/Where/where_groups_null_v5.json` (0.0 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds JSON, keys: kind, libraries, bins_edges, sets, note | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `0c0027949d93` |
@@ -4733,6 +4789,7 @@ Which cells are present and in what share. Two Deconvolvers share one order (mas
 | [The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](#row-r04) | What share of each blood or atlas cell type contributes to a given array sample's methylation signal at the IAM-Atlas v2.1 marker CpGs? | MEASURED BY ROLE |
 | [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](#row-b41) | On an array sample, which cells are present, confirmed by the evidence an array can give? | STATISTICS (on the atlas's measured levels) |
 | [Array composition (constrained internal linear combination)](#row-t33) | Which cell types make up an array sample? | STATISTICS |
+| [The array's own calibration line (offset and gain before the call)](#row-b45) | Before any cell is named on an array, what offset and gain does this array's level scale carry, so that a platform shift is not read as a cell? | MEASURED BY ROLE |
 | [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](#row-b02) | After deconvolving a mixed methylation sample into its candidate cell-type fractions, which of the atlas's 74 searched cell types can be called genuinely present once the risk of false calls from testing so many types at once is controlled for? | DERIVED |
 | [Small-share credible interval](#row-b03) | When a deconvolved cell type's fractional contribution to cfDNA is small and sits near the zero edge of the simplex, what is the 5-95% credible interval for that fraction? | DERIVED |
 | [Lineage-level fraction (cell types the reference cannot separate)](#row-b04) | When the reference panel's methylation signatures for several cell types are too correlated to resolve, what is the combined share of plasma cfDNA that belongs to that whole group (lineage), reported as one number instead of several unreliable ones? | DERIVED |
@@ -4866,20 +4923,20 @@ Reference build: stage_deconv_tools.law_reference and law_reference_v3; LAW_REFE
 
 **Basis:** STATISTICS (on the atlas's measured levels)
 
-**Read against.** IAM-Atlas v2.1 (measured on purified cells): the array transfer curve that would place the law's levels on arrays is not solved
+**Read against.** IAM-Atlas v2.1 (measured on purified cells): arrays are read against the levels IAM-Atlas v2.1 measured on purified cells, on each array's own calibration line ([The array's own calibration line (offset and gain before the call)](#row-b45)); the law's levels reach an array only through a platform transfer, a separate calibration
 
 **Question.** On an array sample, which cells are present, confirmed by the evidence an array can give?
 
 **Purpose.** Brings the array route to the same identification order and evidence-family confirmation as sequencing, so per-cell readings on arrays rest on confirmed cells.
 
-**Equation.** `the call (B31-B34) on IAM-Atlas v2.1 with probes on chrX, chrY and unplaced set aside and the unknown-cell column; witnesses: marker halves (B35) and birthmarks at probes (family 2), the Sphere's with-and-without angle on probes outside the call (B36, family 3); the family rule (B38); each probe 100 effective calls where a count is needed`  
+**Equation.** `the call (B31-B34) on IAM-Atlas v2.1, on the array's own calibration line (B45), with probes on chrX, chrY and unplaced set aside and the unknown-cell column; witnesses: marker halves (B35) and birthmarks at probes (family 2), the Sphere's with-and-without angle on probes outside the call (B36, family 3); the family rule (B38); each probe 100 effective calls where a count is needed`  
 *Symbols:* probe: one array site with one level; effective calls: 100 per probe (SD 0.05 at one half)
 
-**What it does.** An array measures one level per probe, with no reads and no molecules. Identification follows the same order as on sequencing with what an array supports: masks, noise weights, the call with every confirmation tool, then the independent witnesses from other CpGs and from the Sphere. Molecule witnesses, the law fingerprint and the calibration line are not available on arrays, and the record says so.
+**What it does.** An array measures one level per probe, with no reads and no molecules. Identification follows the same order as on sequencing with what an array supports: masks, noise weights, the call with every confirmation tool, then the independent witnesses from other CpGs and from the Sphere. The array's own calibration line ([The array's own calibration line (offset and gain before the call)](#row-b45)) runs before the call, as on sequencing. Molecule witnesses and the law fingerprint are not available on arrays, and the record says so.
 
 **IAM's Law used.** The Sphere's expected state from the atlas's levels in the sample's shares.
 
-**How it works.** Probes are set aside by chromosome through the atlas's key; the signed-off weighted fit runs on the rest with the unknown column; confirmation, posterior, lineages, second method, reliability, confidence map and halves follow; the stack reads identifiers at keyed probes; the Sphere test reads probes outside the call's markers.
+**How it works.** Probes are set aside by chromosome through the atlas's key; the array's own calibration line ([The array's own calibration line (offset and gain before the call)](#row-b45)) puts its levels on the atlas's scale; the signed-off weighted fit runs on the rest with the unknown column; confirmation, posterior, lineages, second method, reliability, confidence map and halves follow; the stack reads identifiers at keyed probes; the Sphere test reads probes outside the call's markers.
 
 **Why it is built this way.** The same order and rule on both platforms make array and sequencing results comparable cell by cell.
 
@@ -4901,13 +4958,13 @@ Reference build: stage_deconv_tools.law_reference and law_reference_v3; LAW_REFE
 
 **Derivation.** No new law.
 
-**What it produces.** [Birthmark stack on array probes](#res-array-identifier-stack); [Array's own fixed-probe line](#res-array-needed-line); [Sphere with-and-without witness (arrays)](#res-array-sphere); [Sphere witness per cell (arrays)](#res-array-sphere-cells); [Confirmation across evidence families](#res-candidate-witnesses); [Cell-type composition (the Deconvolver's shares)](#res-cell-shares); [Composition on arrays (the array Deconvolver)](#res-cell-shares-blood6); [Identification side by side](#res-identification-compare); [Identification side by side](#res-identification-compare-cells); [Every flagged place, side by side](#res-where-compare); [Places flagged by two or more readings](#res-where-compare-places-flagged-by-two-or-more); [Readings without places](#res-where-compare-unplaced).
+**What it produces.** [Birthmark stack on array probes](#res-array-identifier-stack); [Array's own fixed-probe line](#res-array-needed-line); [Sphere with-and-without witness (arrays)](#res-array-sphere); [Sphere witness per cell (arrays)](#res-array-sphere-cells); [Confirmation across evidence families](#res-candidate-witnesses); [Cell-type composition (the Deconvolver's shares)](#res-cell-shares); [Array's own calibration line](#res-cell-shares-array-identification-calibration-line); [Composition on arrays (the array Deconvolver)](#res-cell-shares-blood6); [Identification side by side](#res-identification-compare); [Identification side by side](#res-identification-compare-cells); [Every flagged place, side by side](#res-where-compare); [Places flagged by two or more readings](#res-where-compare-places-flagged-by-two-or-more); [Readings without places](#res-where-compare-unplaced).
 
 **Credit.** This work; methods are credited within the relevant sections of this entry.
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](#prior-deconvolution)
 
-**Beware.** No calibration line until the array transfer curve is solved; no molecule witnesses; 100 effective calls per probe is an operational choice for the witnesses' counting errors (the jackknife errors carry the real spread).
+**Beware.** The calibration line is a straight offset and gain on IAM-Atlas v2.1's levels ([The array's own calibration line (offset and gain before the call)](#row-b45)); no molecule witnesses; 100 effective calls per probe is an operational choice for the witnesses' counting errors (the jackknife errors carry the real spread).
 
 [Back to contents](#contents)
 
@@ -4947,6 +5004,58 @@ An internal linear combination gives each cell unit a response of one to itself 
 **Credit.** Delabrouille J., Cardoso J.-F., Le Jeune M., Betoule M., Fay G. & Guilloux F. (2009) A full sky, low foreground, high resolution CMB map from WMAP. A&A 493:835-857, doi 10.1051/0004-6361:200810514
 
 **Beware.** Used on arrays only, not on sequencing; a cell type absent from the array atlas cannot be isolated.
+
+[Back to contents](#contents)
+
+<a id="row-b45"></a>
+### The array's own calibration line (offset and gain before the call)
+
+**Basis:** MEASURED BY ROLE
+
+**Read against.** CALIBRATION: a and g are read on each array's own fixed probes against IAM-Atlas v2.1's measured levels; a calibration, not a law reading
+
+**Question.** Before any cell is named on an array, what offset and gain does this array's level scale carry, so that a platform shift is not read as a cell?
+
+**Purpose.** Puts every array on the reference's own level scale before any cell is named, so the platform's offset and gain are removed as the instrument's and never taken up by a cell.
+
+**Equation.** `beta_called = a + g x beta, clipped to 0-1; a and g fitted so the array's fixed probes read the atlas's levels: probes every atlas cell holds (all >= 0.85) and probes every atlas cell keeps unmethylated (all <= 0.10); applied when each set has at least 50 probes`  
+*Symbols:* {'beta': "the array's level at a probe (signal ratio)", 'a': "the platform's offset on this array", 'g': "the platform's gain on this array", 'fixed probes': "probes whose atlas level is the same in every one of the atlas's cell types: all held (all at least 0.85) or all unmethylated (all at most 0.10)"}
+
+**What it does.** An array reports one level per probe, and each array carries a small offset and gain of its own (scanner, staining, batch) before that level matches the atlas's scale. At a fixed probe every atlas cell reads the same, so whatever mixture of cells the sample holds, the level there is fixed; an offset or gain seen there belongs to the platform, not to any cell. The chain reads that line on each array's own fixed probes and calls the cells on the corrected levels. Left in, a platform offset is absorbed by cells whose levels sit mid-range: on the first real arrays read without it, the bone-marrow progenitor columns took 3-17 % of almost every sample. This line places the array on IAM-Atlas v2.1's measured levels; it does not place the law's levels on an array (that is the forward transfer, a separate calibration of the array route).
+
+**IAM's Law used.** none: an instrument calibration (offset and gain) on the reference's measured levels; arrays are read against IAM-Atlas v2.1, measured on purified cells.
+
+**How it works.** For each probe with a level, the atlas levels of every cell are gathered; probes where all cells are at least 0.85 form the held set and probes where all cells are at most 0.10 form the unmethylated set. The array's level is regressed on the atlas's mean level at those probes (own_probe_line), giving a and g; when both sets hold at least 50 probes the call reads a + g x beta, clipped to 0-1, and the record cell_shares.array_identification.calibration_line keeps a, g and both probe counts. The needed-share test ([Is each called cell needed? Its share at its own unmethylated runs](#row-b44)) reads each called cell on the same corrected levels. With fewer than 50 probes in either set the line is not applied and the record says why.
+
+**Why it is built this way.** Probes that every cell treats alike are the only ones whose level does not depend on which cells are present, so they calibrate the platform without assuming the answer. Two numbers (offset and gain) are all the fixed probes can pin; more would start to fit the sample.
+
+**How it was tested.** Planted check W_ARRAY_LINE: an array atlas with a planted offset 0.06 and gain 0.85; the line read g = 1.168 against 1.176 for the inverse gain, and exactly the planted cells were called. On 34 real purified and mixed arrays (450K and EPIC v1) the line applied on every one, with at least 37,491 unmethylated and 12,977 held fixed probes: a median -0.0027 (range -0.017 to 0.008), g median 1.010 (0.985 to 1.044).
+
+**How to change or replicate it.** the 0.85 and 0.10 cut-offs and the 50-probe minimum in stage_array_identify.identify; the fit in stage_array_identify.own_probe_line
+
+**What is new against the field.** Within-array normalization against probes of known state is established (Noob background correction; BMIQ for the two probe designs). This row reads the offset and gain against the reference atlas's own fixed probes on each sample, records them with the call, and applies them before identification, in the order Planck calibrates before separating components.
+
+**In cosmology.** *calibration on the orbital dipole, before component separation*.
+
+**Why cosmologists invented it.** The orbital dipole's size is set by the spacecraft's known velocity, the same whatever the sky holds, so each detector's gain could be set on it without assuming anything about the sky being measured. Cosmologists calibrated first because every later component would otherwise absorb a gain error.
+
+**How IAMCell adapts it.** The known signal is the array's fixed probes: every atlas cell reads the same there, so their level is the same whatever cells the sample holds. The array's offset and gain are set on them before any cell is named, as Planck set each detector's gain on the dipole before separating components.
+
+**In power-system terms.** *transducer zero-and-span calibration* (same equation). A meter's reading is mapped to the true value by an offset and a gain set against reference points that do not depend on the load. The array's offset and gain are set on probes whose level does not depend on which cells are present.
+
+**Other inputs.** the array's levels; IAM-Atlas v2.1 levels (mu) for every atlas cell at each probe
+
+**Derivation.** No new law.
+
+**Why it is measured, not derived.** The offset and gain belong to the platform and the run (scanner, staining, batch), not to the cell, so the law has nothing to say about them; they are read on each array's own fixed probes, as a meter's zero and span are set on reference points.
+
+**What it produces.** [Array's own calibration line](#res-cell-shares-array-identification-calibration-line).
+
+**Credit.** Planck 2018 results (calibration before component separation); Triche et al. 2013 (Noob); Teschendorff et al. 2013 (BMIQ)
+
+**Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](#prior-deconvolution)
+
+**Beware.** Two numbers per array: a platform response that bends (different across the level range, or between Infinium I and II designs) is not removed by a straight line. The fixed probes sit at the two ends of the scale, so the line is pinned at the ends and assumed straight between them.
 
 [Back to contents](#contents)
 
@@ -5191,7 +5300,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Equation.** `level_read = a + b level_true, a and b fitted on identity-blind units (identity-blind channel; none exists in the v3 marker set, so the line is read across all markers as a meter, never applied)`
 
-**What it does.** Bisulfite sequencing counts must be turned into a methylation level at every CpG, and each sequencing run carries its own small offset and gain before that counted level matches the true methylated fraction. This calibration line is pinned on a channel blind to CpG and cell identity, so the pinning cannot be confounded by maintenance methylation by DNMT1, de novo methylation by DNMT3A/B, or TET demethylation moving the signal around. Getting a and b right matters directly for deconvolution of cfDNA or tissue mixtures and for reading methylation entropy or epipolymorphism correctly, since downstream reference-level and operating-range comparisons all assume the counted level is already on true units.
+**What it does.** Bisulfite sequencing counts must be turned into a methylation level at every CpG, and each sequencing run carries its own small offset and gain before that counted level matches the true methylated fraction. This calibration line is pinned on a channel blind to CpG and cell identity, so the pinning cannot be confounded by maintenance methylation by DNMT1, de novo methylation by DNMT3A/B, or TET demethylation moving the signal around. Getting a and b right matters directly for deconvolution of cfDNA or tissue mixtures and for reading methylation entropy or epipolymorphism correctly, since downstream reference-level and operating-range comparisons all assume the counted level is already on true units. The line that is applied is read before the call, on the CpGs every cell holds alike and every cell keeps unmethylated ([Identification preparation (masks, calibration line and read-half noise before the call)](#row-b31) on sequencing, [The array's own calibration line (offset and gain before the call)](#row-b45) on arrays); this row meters the line left after the fit, beside that correction, and is never applied a second time.
 
 **IAM's Law used.** none: this is a per-platform/run calibration (offset a, gain b) of raw sequencing counts into methylation level. IAM's Law supplies reference levels and operating-range quantities (for example EPS_LAW, LND_LEVEL, the domain functions) for scoring methylation once levels are already on true units; it does not supply the instrument's own offset and gain.
 
@@ -5217,7 +5326,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Why it is measured, not derived.** a and b are a calibration of the particular sequencing platform/run - its own read bias and scale - not a quantity IAM's Law generates; every laboratory's instrument needs its own offset and gain fit from its own identity-blind channel.
 
-**What it produces.** [Calibration line inside the Deconvolver (offset a, gain b)](#res-deconv-tools-instrument).
+**What it produces.** [Calibration line inside the Deconvolver (offset a, gain b)](#res-deconv-tools-instrument); [Calibration line and certificate](#res-identification-prep-line); [Masks before the call](#res-identification-prep-mask); [Read-half noise and its null test](#res-identification-prep-noise).
 
 **Credit.** balanced-ratio null channel; Fortescue (symmetrical/zero-sequence components, electrical engineering); LISA mission T channel (gravitational-wave interferometry null channel)
 
@@ -5791,7 +5900,7 @@ Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 
 
 **Derivation.** Derived in the long form: 1e.8 (The domain law: why each cell type sits where it does). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**What it produces.** [Fragment size profile (short/long)](#res-fragment-channel-f1).
+**What it produces.** [Fragment size profile (short/long)](#res-fragment-channel-f1); [Fragment-size places](#res-fragment-channel-f1-places).
 
 **Credit.** Cristiano et al. 2019 (credited)
 
@@ -5834,7 +5943,7 @@ Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 
 
 **Why it is measured, not derived.** Coverage depth, fragment protection, and dip shape at open-chromatin loci are properties of the sequencing instrument, library preparation, and fragment-length distribution of the plasma sample itself — IAM's Law gives reference levels and hold/stray behavior for methylation state, not fragmentomic coverage geometry, so this footprint and its least-squares mixture fit must be measured from the assay, not generated from M or EPS_LAW.
 
-**What it produces.** [Nucleosome footprint](#res-fragment-channel-f2).
+**What it produces.** [Nucleosome footprint](#res-fragment-channel-f2); [Footprint places](#res-fragment-channel-f2-places).
 
 **Credit.** Snyder et al. 2016; Doebley et al. 2022 (Griffin)
 
@@ -6653,7 +6762,7 @@ Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 
 
 **Derivation.** No new law.
 
-**What it produces.** [Confirmation across evidence families](#res-candidate-witnesses); [Nucleosome footprint](#res-fragment-channel-f2).
+**What it produces.** [Confirmation across evidence families](#res-candidate-witnesses); [Nucleosome footprint witness (each called cell)](#res-candidate-witnesses-footprint); [Nucleosome footprint](#res-fragment-channel-f2).
 
 **Credit.** Snyder et al. 2016 (window protection score); Doebley et al. 2022 (Griffin); Cristiano et al. 2019 (DELFI); Benjamini and Hochberg 1995; this work for the law-free calibration and the family rule.
 
@@ -6703,7 +6812,7 @@ Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 
 
 **Derivation.** No new law.
 
-**What it produces.** [Fragment size profile (short/long)](#res-fragment-channel-f1); [Nucleosome footprint](#res-fragment-channel-f2).
+**What it produces.** [Fragment size profile (short/long)](#res-fragment-channel-f1); [Fragment-size places](#res-fragment-channel-f1-places); [Nucleosome footprint](#res-fragment-channel-f2); [Footprint places](#res-fragment-channel-f2-places).
 
 **Credit.** Snyder et al. 2016 (window protection score); Doebley et al. 2022 (Griffin); Cristiano et al. 2019 (DELFI); Benjamini and Hochberg 1995; this work for the law-free calibration and the family rule.
 
@@ -9443,7 +9552,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Question.** How many divisions has the tissue's DNA recorded?
 
-**Purpose.** The published mitotic-clock CpGs, read as the share of de novo strays surviving each division, giving how many divisions the tissue's DNA has recorded.
+**Purpose.** The published mitotic-clock CpGs (epiTOC2, 163 promoter CpGs that every cell keeps unmethylated), read for the de novo strays that survive each division: the gain at the clock sites and the steady-state maintenance error there, and the clock as a region family in the Locator. The tissue's cumulative division history shows as gain at these sites.
 
 **What it does.** The published clock CpGs read as the share of de novo strays surviving each division.
 
@@ -10627,7 +10736,7 @@ Half-width = 2 sqrt(SE^2 + W^2) in ln. For a well-read sample (SE 0.011) on the 
 <a id="results"></a>
 ## 6.4 Everything IAMCell reports
 
-Every result the chain writes for a sample: 390 results, each with its key in the run's bundle, the routes that produce it, and the instrument that computes it. Readings on IAM's Law are placed on the gauge (above); the others are reported with their own uncertainty and limits. Values each result records about how it was computed are listed under it. Every result is drawn from the chain's own output on sequencing and array runs and from its code for the BAM-only fragment readings; a check refuses the Handbook when a result the chain writes is missing here.
+Every result the chain writes for a sample: 397 results, each with its key in the run's bundle, the routes that produce it, and the instrument that computes it. Readings on IAM's Law are placed on the gauge (above); the others are reported with their own uncertainty and limits. Values each result records about how it was computed are listed under it. Every result is drawn from the chain's own output on sequencing and array runs and from its code for the BAM-only fragment readings; a check refuses the Handbook when a result the chain writes is missing here.
 
 
 <a id="res-kind-identification"></a>
@@ -10718,6 +10827,18 @@ Every witness by evidence family and the family rule's verdict, with the reason 
 **Computed by.** [Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](#row-b05).
 
 **Equation (Cell-type-specific matched filter (signal of one cell, nulling its close relatives)).** `w = C^-1 a / (a^T C^-1 a): a matched filter for one type, blind to its siblings and the instrument offset (constrained ILC)`
+
+
+<a id="res-candidate-witnesses-footprint"></a>
+##### Nucleosome footprint witness (each called cell)
+
+`candidate_witnesses.footprint` · sequencing, BAM inputs · every BAM run
+
+Each called cell's coverage dip at its own unmethylated runs against the dip its share predicts (the full dip calibrated on the brightest confirmed cell); a family-3 witness.
+
+**Computed by.** [The nucleosome footprint as a witness of a called cell's presence](#row-b42).
+
+**Equation (Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style)).** `footprint_X = mean coverage dip over X's bare runs; shares by least squares`
 
 
 <a id="res-candidate-witnesses-laboratory-split"></a>
@@ -10859,7 +10980,7 @@ The share of DNA from the all-unmethylated background of plasma, when the calibr
 
 `cell_shares.cells` · sequencing and arrays
 
-Every cell type with its share and standard error.
+Every cell type with its share and standard error. The interval is the wider of the whole-procedure block bootstrap and the bounded posterior.
 
 **Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](#row-b01); [Dominant cell type and its share](#row-b27).
 
@@ -11395,7 +11516,7 @@ The masks applied to the markers, the calibration line (offset a, gain b) read o
 
 **Computed by.** [Identification preparation (masks, calibration line and read-half noise before the call)](#row-b31).
 
-**Also records.** `line`, `marker_ids`, `markers_used`, `mask`, `noise`.
+**Also records.** `marker_ids`, `markers_used`.
 
 
 <a id="res-label-check"></a>
@@ -13886,6 +14007,30 @@ Array sites the expected state keeps unmethylated, read on the map.
 **Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](#row-av06).
 
 
+<a id="res-fragment-channel-f1-places"></a>
+#### Fragment-size places
+
+`fragment_channel.F1.places` · sequencing, BAM inputs · every BAM run
+
+5 Mb bins whose short-to-long fragment ratio departs from the genome's other bins, named with their genes, in the table of flagged places.
+
+**Computed by.** [Fragment places: footprint blocks and size bins, named with their genes](#row-b43); [cfDNA fragment size profile (fragmentomics, DELFI short/long ratio)](#row-b22).
+
+**Equation (cfDNA fragment size profile (fragmentomics, DELFI short/long ratio)).** `R = short / long per bin; split by the law's domains (x > 1/e vs < 1/e)`
+
+
+<a id="res-fragment-channel-f2-places"></a>
+#### Footprint places
+
+`fragment_channel.F2.places` · sequencing, BAM inputs · every BAM run
+
+1 Mb blocks of any cell's own unmethylated runs with a coverage dip, named with their genes; a dip at the runs of a cell the call did not name points to an unnamed tissue.
+
+**Computed by.** [Fragment places: footprint blocks and size bins, named with their genes](#row-b43); [Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style)](#row-b23).
+
+**Equation (Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style)).** `footprint_X = mean coverage dip over X's bare runs; shares by least squares`
+
+
 <a id="res-globe"></a>
 #### The Globe: where on the genome the sample departs from the law
 
@@ -14662,6 +14807,16 @@ The interval of the level scale the sample uses (extras runner option --dev-brig
 **Equation (Brightness (level scale interval)).** `the sample's level scale with interval`
 
 
+<a id="res-cell-shares-array-identification-calibration-line"></a>
+#### Array's own calibration line
+
+`cell_shares.array_identification.calibration_line` · arrays
+
+The array's offset a and gain g read on its own fixed probes, with both probe counts; the call reads a + g x beta.
+
+**Computed by.** [The array's own calibration line (offset and gain before the call)](#row-b45); [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](#row-b41).
+
+
 <a id="res-epic-v2"></a>
 #### EPIC v2 through SeSAMe
 
@@ -14680,6 +14835,40 @@ EPIC v2 betas calibrated by SeSAMe and read against the EPIC v1 floor at shared 
 Intake checks that stop the run, with their reasons.
 
 **Computed by.** [Sample intake checks (file, genome build, conversion, coverage, duplicates)](#row-a01); [Array intake QC (control probes, detection p, bead counts, call rate, sex)](#row-r01).
+
+
+<a id="res-identification-prep-line"></a>
+#### Calibration line and certificate
+
+`identification_prep.line` · sequencing
+
+The calibration line level_read = a + b level_law on CpGs every cell holds alike or keeps unmethylated alike: a (false marks), b (gain, or 1 minus the unmethylated admixture), the held-axis loss ratio; the laboratory's certificate for this sample.
+
+**Computed by.** [Platform calibration line (offset and gain of methylation levels)](#row-b07).
+
+**Equation (Platform calibration line (offset and gain of methylation levels)).** `level_read = a + b level_true, a and b fitted on identity-blind units (the balance null channel)`
+
+
+<a id="res-identification-prep-mask"></a>
+#### Masks before the call
+
+`identification_prep.mask` · sequencing
+
+Markers set aside before the call (chrX, chrY, chrM, allelic).
+
+**Computed by.** [Platform calibration line (offset and gain of methylation levels)](#row-b07).
+
+
+<a id="res-identification-prep-noise"></a>
+#### Read-half noise and its null test
+
+`identification_prep.noise` · sequencing
+
+The copy overdispersion phi from the sample's two read halves at the markers, with its null test: the half-difference reads counting alone when phi is within 1 + 2 sqrt(2/units).
+
+**Computed by.** [Platform calibration line (offset and gain of methylation levels)](#row-b07).
+
+**Equation (Platform calibration line (offset and gain of methylation levels)).** `level_read = a + b level_true, a and b fitted on identity-blind units (the balance null channel)`
 
 
 <a id="res-intake"></a>
@@ -15573,7 +15762,7 @@ For comparison, the array references the field uses give a single average level 
 
 **What is new.** Other atlases measure levels and call markers by cut-offs, and their reference is a cohort mean. These carry a reference level from physics at every CpG, separate the person from the counting at every CpG, and grade each marker by uniqueness, so any single sample is read against the law rather than against controls.
 
-**In this database (39 rows):** [K17](#row-k17), [AT01](#row-at01), [AT02](#row-at02), [AT03](#row-at03), [AT04](#row-at04), [AT05](#row-at05), [AT06](#row-at06), [AT07](#row-at07), [AT08](#row-at08), [AT09](#row-at09), [AT10](#row-at10), [AT11](#row-at11), [AT12](#row-at12), [AT13](#row-at13), [AT14](#row-at14), [AT15](#row-at15), [AT16](#row-at16), [AT17](#row-at17), [AT19](#row-at19), [AT20](#row-at20), [AT21](#row-at21), [AT23](#row-at23), [AT24](#row-at24), [AT25](#row-at25), [AT26](#row-at26), [AT27](#row-at27), [AT28](#row-at28), [T01](#row-t01), [AV01](#row-av01), [AV02](#row-av02), [AV03](#row-av03), [AV04](#row-av04), [AV05](#row-av05), [AV06](#row-av06), [AV07](#row-av07), [AV08](#row-av08), [AV09](#row-av09), [AV10](#row-av10), [R05](#row-r05).
+**In this database (40 rows):** [K17](#row-k17), [AT01](#row-at01), [AT02](#row-at02), [AT03](#row-at03), [AT04](#row-at04), [AT05](#row-at05), [AT06](#row-at06), [AT07](#row-at07), [AT08](#row-at08), [AT09](#row-at09), [AT10](#row-at10), [AT11](#row-at11), [AT12](#row-at12), [AT13](#row-at13), [AT14](#row-at14), [AT15](#row-at15), [AT16](#row-at16), [AT29](#row-at29), [AT17](#row-at17), [AT19](#row-at19), [AT20](#row-at20), [AT21](#row-at21), [AT23](#row-at23), [AT24](#row-at24), [AT25](#row-at25), [AT26](#row-at26), [AT27](#row-at27), [AT28](#row-at28), [T01](#row-t01), [AV01](#row-av01), [AV02](#row-av02), [AV03](#row-av03), [AV04](#row-av04), [AV05](#row-av05), [AV06](#row-av06), [AV07](#row-av07), [AV08](#row-av08), [AV09](#row-av09), [AV10](#row-av10), [R05](#row-r05).
 
 **Methods and data credited.** Data: Loyfer N. et al. (2023) Nature 613:355 (GSE186458); the array atlas's 21 source studies are listed in its record. Methods borrowed from cosmic-microwave-background analysis, named as their field names them: **half-mission difference maps** (Planck Collaboration 2020, A&A 641:A3): each cell type's donors are split into two halves; the half-difference contains no biology and measures noise, and the sum against the difference gives donor-to-donor variability per CpG; **noise covariance** of person differences along the genome; **foreground masks** (sex chromosomes, allelic sites); a **foreground template** (plasma background); a **residual / unknown component** column; **signal stacking** with informativeness weights; **jackknife by detector** (the laboratory-split map); **end-to-end simulations** (synthetic plasma). Bayesian hierarchical fitting of the array atlas: Hoffman & Gelman (2014) NUTS; Lewis & Bridle (2002) CosmoMC practice. Array references compared: Salas L.A. et al. (2018) Genome Biol. 19:64 (FlowSorted.Blood.EPIC); Salas L.A. et al. (2022) Nat. Commun. 13:761 (FlowSorted.BloodExtended.EPIC); Moss J. et al. (2018) Nat. Commun. 9:5068; Zhu T. et al. (2022) Nat. Methods 19:296 (EpiSCORE pan-tissue atlas).
 
@@ -15683,7 +15872,7 @@ Reference-based cell-type deconvolution, in the field's terms; component separat
 
 **What is new.** Existing deconvolvers (meth_atlas, UXM, CelFiE, CelFEER, cfNOMe, MetDecode, EpiDISH, methylCC, MethylResolver) separate a mixture against measured references and stop at the shares. This one uses a physically derived reference, and after identifying the cells it reads each one's maintenance and de novo writing on the law, which is what plasma-based detection of a single organ needs.
 
-**In this database (46 rows):** [K20](#row-k20), [B01](#row-b01), [R04](#row-r04), [B41](#row-b41), [T33](#row-t33), [B02](#row-b02), [B03](#row-b03), [B04](#row-b04), [B05](#row-b05), [B06](#row-b06), [B07](#row-b07), [B09](#row-b09), [B10](#row-b10), [B12](#row-b12), [B13](#row-b13), [B14](#row-b14), [B15](#row-b15), [B16](#row-b16), [B17](#row-b17), [B18](#row-b18), [B19](#row-b19), [B20](#row-b20), [B21](#row-b21), [B22](#row-b22), [B23](#row-b23), [B24](#row-b24), [B25](#row-b25), [B26](#row-b26), [B27](#row-b27), [B28](#row-b28), [B29](#row-b29), [B30](#row-b30), [B31](#row-b31), [B32](#row-b32), [B33](#row-b33), [B34](#row-b34), [B35](#row-b35), [B36](#row-b36), [B37](#row-b37), [B38](#row-b38), [B44](#row-b44), [B39](#row-b39), [B40](#row-b40), [B42](#row-b42), [B43](#row-b43), [J03](#row-j03).
+**In this database (47 rows):** [K20](#row-k20), [B01](#row-b01), [R04](#row-r04), [B41](#row-b41), [T33](#row-t33), [B45](#row-b45), [B02](#row-b02), [B03](#row-b03), [B04](#row-b04), [B05](#row-b05), [B06](#row-b06), [B07](#row-b07), [B09](#row-b09), [B10](#row-b10), [B12](#row-b12), [B13](#row-b13), [B14](#row-b14), [B15](#row-b15), [B16](#row-b16), [B17](#row-b17), [B18](#row-b18), [B19](#row-b19), [B20](#row-b20), [B21](#row-b21), [B22](#row-b22), [B23](#row-b23), [B24](#row-b24), [B25](#row-b25), [B26](#row-b26), [B27](#row-b27), [B28](#row-b28), [B29](#row-b29), [B30](#row-b30), [B31](#row-b31), [B32](#row-b32), [B33](#row-b33), [B34](#row-b34), [B35](#row-b35), [B36](#row-b36), [B37](#row-b37), [B38](#row-b38), [B44](#row-b44), [B39](#row-b39), [B40](#row-b40), [B42](#row-b42), [B43](#row-b43), [J03](#row-j03).
 
 **Methods and data credited.** Reference-based deconvolution: Moss J. et al. (2018) Nat. Commun. 9:5068 (meth_atlas); Loyfer N. et al. (2023) Nature 613:355 (UXM, fragment-level); Caggiano C. et al. (2021) Nat. Commun. 12:2717 (CelFiE, unknown components). Bounded least squares: Lawson & Hanson (1974). False discovery rate: Benjamini & Hochberg (1995). Methods from cosmic-microwave-background analysis: **constrained internal linear combination** (Remazeilles, Delabrouille & Cardoso 2011, MNRAS 410:2481), the matched filter that keeps one component and nulls named others; **needlet internal linear combination** (Delabrouille et al. 2009, A&A 493:835) for array composition; **stacking**; **blind component separation** for the reference-free column; **Markov chain Monte Carlo** for bounded small shares (Lewis & Bridle 2002); **null tests**. Fragmentomics, named as published: DELFI (Cristiano S. et al. 2019, Nature 570:385), windowed protection score (Snyder M.W. et al. 2016, Cell 164:57), Griffin (Doebley A.-L. et al. 2022, Nat. Commun. 13:7475), NucleoATAC (Schep A.N. et al. 2015, Genome Res. 25:1757).
 
