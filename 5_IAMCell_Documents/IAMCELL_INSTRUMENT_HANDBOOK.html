@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-e1e757f7d35d1533; law module 70f1a458b057ccfe). One of the four
+703958e123f7e316; law module 70f1a458b057ccfe). One of the four
 instrument documents, with the book, the SOP and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -89,8 +89,6 @@ CpG (<code>EPS_LAW</code>)</a></li>
 (<code>PHI</code>)</a></li>
 <li><a href="#law-person-share">The person&#39;s share of the
 person-to-person variance (1/6) (<code>PERSON_SHARE</code>)</a></li>
-<li><a href="#law-phi-compact">Maintenance efficiency, compact form
-(<code>PHI_COMPACT</code>)</a></li>
 <li><a href="#law-q-cell">Restore balance (held plus lost)
 (<code>Q_CELL</code>)</a></li>
 <li><a href="#law-n-typical">Domain-term amount at a typical cell
@@ -1598,7 +1596,7 @@ steady-state maintenance error set on the law, a planted departure),
 runs the chain&#39;s own functions on it and passes only if the chain
 recovers the answer within its stated error; the chain is not released
 while any fails. <strong>What is described:</strong> 201 instruments and
-tools; 50 pieces of IAM&#39;s Law. <strong>What goes in:</strong> 90 options
+tools; 49 pieces of IAM&#39;s Law. <strong>What goes in:</strong> 90 options
 of the one button and 5 routes into it (listed in <a href="#sec-accepts">What IAMCell accepts</a>); 215 reference files, each
 with the instruments that read it. <strong>What comes out:</strong> 404
 reportable results in all: 312 on the sequencing route and 152 on the
@@ -1701,7 +1699,7 @@ time the documents are built.</p>
 </tr>
 <tr>
 <td>Pieces of IAM&#39;s Law</td>
-<td style="text-align: right;">50</td>
+<td style="text-align: right;">49</td>
 </tr>
 <tr>
 <td>Reportable results</td>
@@ -2717,8 +2715,7 @@ co-methylation and run lengths (2 kb and 10 kb)</a></p>
 <p><strong>Equation.</strong> <code>PHI = E_HOLD / M</code> =
 0.146408</p>
 <p><strong>What it means.</strong> The share of each coin kept as hold,
-E_hold / M = 0.1464; its compact form ln M / M = 0.1453. Measured cells
-keep about 0.147.</p>
+E_hold / M = 0.1464. Measured cells keep about 0.147.</p>
 <p><strong>Instruments that use it.</strong> <a href="#row-b06">Deconvolution goodness of fit (residual, unexplained
 signal)</a></p>
 <p><a id="law-person-share"></a></p>
@@ -2758,14 +2755,6 @@ handling; tighter monitoring of one person over time.</p>
 <p><strong>Instruments that use it.</strong> <a href="#row-k25">Metering
 uncertainty of every whole-sample reading (counting, and genome-block
 resampling)</a></p>
-<p><a id="law-phi-compact"></a></p>
-<h4 id="maintenance-efficiency-compact-form-phi_compact">Maintenance
-efficiency, compact form (<code>PHI_COMPACT</code>)</h4>
-<p><strong>Equation.</strong> <code>PHI_COMPACT = log(M) / M</code> =
-0.145254</p>
-<p><strong>What it means.</strong> ln M / M: the strong-push
-approximation of the efficiency, within 1 %; printed beside it, never
-instead.</p>
 <p><a id="law-q-cell"></a></p>
 <h4 id="restore-balance-held-plus-lost-q_cell">Restore balance (held
 plus lost) (<code>Q_CELL</code>)</h4>
@@ -28877,7 +28866,7 @@ with controls, so the answer moves with the choice of controls and there
 is no zero and no scale. This package supplies the scale: one sample,
 one reading, its distance from the reference point and from the bounds,
 with its uncertainty.</p>
-<p><strong>In this database (2 rows, plus the 50 pieces of IAM&#39;s Law in
+<p><strong>In this database (2 rows, plus the 49 pieces of IAM&#39;s Law in
 <a href="#law">section 1</a>):</strong> <a href="#row-t23">T23</a>, <a href="#row-h10">H10</a>.</p>
 <p><strong>Methods and data credited.</strong> Landauer R. (1961) IBM J.
 Res. Dev. 5:183; the free energy of ATP hydrolysis in cells (measured
@@ -30422,8 +30411,8 @@ place, with its gauge and operating range</a></li>
 </ol>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="index-law"></a></p>
-<h2 id="i2-the-pieces-of-iams-law-50">I.2 The pieces of IAM&#39;s Law
-(50)</h2>
+<h2 id="i2-the-pieces-of-iams-law-49">I.2 The pieces of IAM&#39;s Law
+(49)</h2>
 <p>Each constant and function of the law that the chain uses: its
 equation, its value from M, what it determines and which instruments use
 it.</p>
@@ -30457,8 +30446,6 @@ CpG (<code>EPS_LAW</code>)</a></li>
 (<code>PHI</code>)</a></li>
 <li><a href="#law-person-share">The person&#39;s share of the
 person-to-person variance (1/6) (<code>PERSON_SHARE</code>)</a></li>
-<li><a href="#law-phi-compact">Maintenance efficiency, compact form
-(<code>PHI_COMPACT</code>)</a></li>
 <li><a href="#law-q-cell">Restore balance (held plus lost)
 (<code>Q_CELL</code>)</a></li>
 <li><a href="#law-n-typical">Domain-term amount at a typical cell
