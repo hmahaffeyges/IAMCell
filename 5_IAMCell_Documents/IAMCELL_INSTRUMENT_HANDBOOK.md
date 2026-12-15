@@ -116,9 +116,9 @@
 - [3.3 The references the instrument reads](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#sec-lib)
 - [3.4 References outside the repository](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#sec-external)
 
-**[4. Processing a sample, in run order](handbook/HB_4_1_what_iamcell_accepts_every_input_specime.md#part-4)**
+**[4. Processing a sample, in run order](handbook/HB_4_1_what_iamcell_accepts.md#part-4)**
 
-- [4.1 What IAMCell accepts: every input, specimen and route](handbook/HB_4_1_what_iamcell_accepts_every_input_specime.md#sec-accepts)
+- [4.1 What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)
 - [4.2 Sample quality: measuring the run's own errors first](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#sec-meters)
   - [Sample intake checks (file, genome build, conversion, coverage, duplicates)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a01)
   - [Genetic sex from the molecules](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a02)
@@ -714,11 +714,12 @@
 
 **[A. Annexes](handbook/HB_A_annexes.md#part-a)**
 
-- [A.1 Stages of identification and measurement, beside Planck and the CMB](handbook/HB_A_annexes.md#stages)
-- [A.2 New to the field](handbook/HB_A_annexes.md#new)
-- [A.3 The four releases](handbook/HB_A_annexes.md#releases)
-- [A.4 Prior art: what the field has, and what this adds](handbook/HB_A_annexes.md#sec-prior)
-- [A.5 The power-grid primer](handbook/HB_A_annexes.md#primer)
+- [A.1 Every input, option and route in detail](handbook/HB_A_annexes.md#sec-inputs-detail)
+- [A.2 Stages of identification and measurement, beside Planck and the CMB](handbook/HB_A_annexes.md#stages)
+- [A.3 New to the field](handbook/HB_A_annexes.md#new)
+- [A.4 The four releases](handbook/HB_A_annexes.md#releases)
+- [A.5 Prior art: what the field has, and what this adds](handbook/HB_A_annexes.md#sec-prior)
+- [A.6 The power-grid primer](handbook/HB_A_annexes.md#primer)
 
 **[I. Index](handbook/HB_I_index.md#part-i)**
 
@@ -751,7 +752,7 @@ It offers the field a physically derived reference scale for DNA methylation: an
 1. **Introduction** (this part): what IAMCell is, what its equations let you do, how one sample is read, what each quantity says about the cell, and a translation between IAMCell's words and the field's.
 2. **[IAM's Law](#law)**: every piece of the law the chain uses, its equation, its derivation in brief and its tag (derived, measured by role, measured in the sample).
 3. **[The reference](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#sec-atlas)**: the two atlases, layer by layer and file by file, and every reference file the chain reads, with what it holds and which instrument reads it.
-4. **[Processing a sample, in run order](handbook/HB_4_1_what_iamcell_accepts_every_input_specime.md#sec-accepts)**: what IAMCell accepts, then each instrument in the order it runs: the run's own meters, identification (the Deconvolver and its tools), the readings on IAM's Law, the Information Sphere, the Globe and the Locator, and the array route.
+4. **[Processing a sample, in run order](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)**: what IAMCell accepts, then each instrument in the order it runs: the run's own meters, identification (the Deconvolver and its tools), the readings on IAM's Law, the Information Sphere, the Globe and the Locator, and the array route.
 5. **[Validation](handbook/HB_5_validation.md#sec-statistics)**: the statistics, the measurement standard and the tests every instrument passed.
 6. **[Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#gauge)**: the gauge and the operating range, then every result the chain writes for a sample, each linked to the instrument that computes it.
 7. **[Annexes](handbook/HB_A_annexes.md#stages)**: the stages beside Planck's, what is new to the field, the releases, prior art and the power-grid primer.
@@ -841,7 +842,7 @@ Each row is one thing the chain calculates: the question it answers, its equatio
 <a id="numbers"></a>
 ### IAMCell by the numbers
 
-Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,481 functions (1,040 public, the rest internal helpers of their module), plus 165 small helpers defined inside other functions; 23,227 lines of code, 4,312 lines of documentation inside the code and 904 comment lines (blank lines not counted). **The checks:** 122 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 201 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts_every_input_specime.md#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 404 reportable results in all: 312 on the sequencing route and 152 on the array route (some on both); by kind 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
+Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,481 functions (1,040 public, the rest internal helpers of their module), plus 165 small helpers defined inside other functions; 23,227 lines of code, 4,312 lines of documentation inside the code and 904 comment lines (blank lines not counted). **The checks:** 122 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 201 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 404 reportable results in all: 312 on the sequencing route and 152 on the array route (some on both); by kind 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
 
 | Part of the chain | Modules | Functions | Public | Inner helpers | Lines of code | Lines of documentation | Comment lines |
 |---|---|---|---|---|---|---|---|
