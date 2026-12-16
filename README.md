@@ -310,6 +310,12 @@ This is not stochastic information theory. There, a methylation pattern is a sta
 
 </details>
 
+## IAM's Law, in full
+
+- [The law module, printed in full](2_reference_scale/IAMCELL_LAW_MODULE.md): every input, the nine equations of state, every derived constant and every law function the instruments call, each computed from the instrument's own law module.
+- [The full long-form derivation of IAM's Law](2_reference_scale/IAM_LAW_DERIVATION_LONG_FORM.md): every step from the cosmic horizon to the cell.
+- [Run the equations yourself](2_reference_scale/README.md): one script, or one button on GitHub.
+
 ## How each kind of sample is read
 
 The path is chosen by what the sample's own data show (the Deconvolver's found cells, its mixture check, the input form), never by the specimen label; the label is recorded and compared with what was found.

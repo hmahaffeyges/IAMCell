@@ -112,13 +112,19 @@ Methods that do not come from cosmology: the methods of this work first, then ev
 </details>
 
 ## The equations of state of the methylome
+
+**Read it whole:** [the law module, printed in full](IAMCELL_LAW_MODULE.md): every input, the nine equations of state, every derived constant and every law function the instruments call, each computed from the instrument's own law module. **The derivation behind it, step by step:** [the full long-form derivation of IAM's Law](IAM_LAW_DERIVATION_LONG_FORM.md), from the cosmic horizon to the cell. **Run it:** `python3 IAMCell_equations.py` in this folder, or the *run-the-equations* button (below).
+
+Each part opens with a click.
+
 **IAMCell: Physics of Informational Fidelity & Metrology in the Methylome — a study sheet**
 
 *Every number below is computed from the chain's law module (generated from IAM-Web) on 2026-12-11; none is typed. The full derivations, with every step and argument, are in the long form (the long-form derivation; it is in final review and will be published complete, with a reproduction script anyone can run).*
 
 ---
 
-## 0. What these equations are
+<details>
+<summary><b>0. What these equations are</b> &#9654;</summary>
 
 DNA methylation is not a static record. It is a **continuously paid operation**: every mark the cell keeps is lost now and then to thermal and chemical disturbance and is put back by the maintenance machinery, and each restore is paid for in ATP at the cell's own temperature. The laws of thermodynamics set the price of keeping an irreversible record (Landauer: at least k_BT ln 2 per bit); IAM's Law, a candidate law of physics, says where that price is paid (on chromatin, the cell's nearest writing surface, at 310 K) and with what coin (one ATP).
 
@@ -128,10 +134,12 @@ One word on the term: in textbook physics, "equation of state" usually describes
 
 ---
 
-## What knowing the equations of state lets you do
+[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-1)
 
-<details><summary><b>Show: What knowing the equations of state lets you do</b></summary>
+</details>
 
+<details>
+<summary><b>What knowing the equations of state lets you do</b> &#9654;</summary>
 
 *The methylome is a continuously paid record: a live, driven system, like a power grid, in which every mark is restored against loss at a price set by the cell's energy. Knowing its equations of state lets you:*
 
@@ -146,10 +154,12 @@ One word on the term: in textbook physics, "equation of state" usually describes
 9. **Put an uncertainty on every number.** Each reading carries its counting band and the person-to-person width (GUM practice), so a real change can be told from noise.
 10. **Rebuild it yourself.** Every equation ships with its full derivation and a script that recomputes it; every instrument with known-answer tests you can run.
 
+[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-2)
 
 </details>
 
-## The informational power grid, in volts
+<details>
+<summary><b>The informational power grid, in volts</b> &#9654;</summary>
 
 The record runs as a driven, continuously supplied grid, at millivolts rather than kilovolts. Each energy below is per mole, divided by Faraday's constant (the conversion used for batteries and cell membranes):
 
@@ -162,7 +172,12 @@ The record runs as a driven, continuously supplied grid, at millivolts rather th
 
 Each mark is held about 82 mV above a 27 mV noise floor, paid from a 0.56 V supply, and 85.4 % of every coin leaves as heat. The operating logic is a grid operator's: continuous supply, losses restored as they occur, ratings and operating ranges, and a reference point fixed by physics rather than by the neighbors.
 
-## 1. What goes in from outside (and nothing else does)
+[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-3)
+
+</details>
+
+<details>
+<summary><b>1. What goes in from outside (and nothing else does)</b> &#9654;</summary>
 
 | Input | Value | Kind | Source |
 |---|---|---|---|
@@ -186,10 +201,12 @@ Everything in Sections 2–4 is **derived** from the four inputs in the first ta
 
 ---
 
-## 1b. The identifications these equations rest on
+[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-4)
 
-<details><summary><b>Show: 1b. The identifications these equations rest on</b></summary>
+</details>
 
+<details>
+<summary><b>1b. The identifications these equations rest on</b> &#9654;</summary>
 
 Every equation below is algebra once the identifications it names are granted. They are listed here so that a reader can see exactly where established physics ends and IAM's reading begins. Each is tested against measurement, not assumed to be true; the tests are in section 6.
 
@@ -203,14 +220,14 @@ Every equation below is algebra once the identifications it names are granted. T
 | I6 | **Two removals on the unmethylated side.** A stray mark is removed by the paid restore and by active demethylation (TET), and stray writing follows the local losses. | TET-mediated active demethylation. | That the removal answers the domain at κ times the methylated side. |
 | I7 | **The nearest surface pays.** Every irreversible record is written on its nearest encoding surface at that surface's temperature, at least k_BT ln 2 per bit. | Landauer's bound (1961); the horizon thermodynamics of section 8. | That the chromatin is the cell's encoding surface, as the horizon is the universe's (section 8). |
 
+[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-5)
+
 </details>
 
-## 2. The nine equations of state
+<details>
+<summary><b>2. The nine equations of state</b> &#9654;</summary>
 
-
-
-<details><summary><b>The nine at a glance</b></summary>
-
+### The nine at a glance
 
 | | Equation of state | Value | What it gives you | Used by |
 |---|---|---|---|---|
@@ -226,12 +243,7 @@ Every equation below is algebra once the identifications it names are granted. T
 
 *Terms used here are defined in the glossary on the main README.*
 
-
-</details>
-
-
-<details><summary><b>1. The coin — M</b></summary>
-
+### 1. The coin — M
 $$M = \frac{\Delta G_{ATP}}{N_A\,k_B\,T} = 20.9405$$
 **What it is.** One ATP's free energy counted in thermal kicks (units of k_BT) at body temperature.
 **What it does.** It is the single number that sets every value below. All of the cell's law is written in units of this coin.
@@ -243,12 +255,7 @@ $$M = \frac{\Delta G_{ATP}}{N_A\,k_B\,T} = 20.9405$$
 
 **Where it sits in IAMCell** (19 instruments, found from the code through the law pieces M, COINS_OF_PUSH, ODDS_OF_PUSH, DG_ATP_BAND, DE_DC): *Fidelity Suite:* Read depth, Split-half reproducibility, Retention energy per methylated CpG, Thermodynamic efficiency of the methylation hold, ATP cost per restore, Push lost per e-fold of domain looseness, PMD fraction, Stray writing rate at unmethylated CpGs, Active demethylation share, Stray-traffic power, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Angle to the reference atlas; angle between law and atlas, Held-versus-lost methylation balance, Information Sphere readings per tissue family, Region families, Metering uncertainty of every whole-sample reading; *Reference Scale:* Gauge uncertainty from the ATP band.
 
-
-</details>
-
-
-<details><summary><b>2. The floor — the best fidelity one coin can buy</b></summary>
-
+### 2. The floor — the best fidelity one coin can buy
 $$\varepsilon_{floor} = \frac{1}{1 + e^{M}} = 8.0471e-10$$
 **What it is.** The smallest error a record held by one coin's energy barrier can have against thermal kicks (Boltzmann odds e^(−M)).
 **What it does.** It is the left end of the scale. Below it a cell can no longer hold its identity, so nothing reads there. On the restore balance (equation 9) the floor sits at (1 + ε_floor/(1 − ε_floor))/3 = (1 + e^{−M})/3 = 0.3333333336, a hair above ⅓ (exact; the shorter (1 + ε_floor)/3 differs only at the 19th decimal).
@@ -260,12 +267,7 @@ $$\varepsilon_{floor} = \frac{1}{1 + e^{M}} = 8.0471e-10$$
 
 **Where it sits in IAMCell** (15 instruments, found from the code through the law pieces FLOOR): *Fidelity Suite:* Read depth, Split-half reproducibility, Retention energy per methylated CpG, Thermodynamic efficiency of the methylation hold, ATP cost per restore, Distance to maximum entropy, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Angle to the reference atlas; angle between law and atlas, Held-versus-lost methylation balance, Information Sphere readings per tissue family, Region families, Report safeguards: claim scan, scope, red flags; *Reference Scale:* Gauge uncertainty from the ATP band.
 
-
-</details>
-
-
-<details><summary><b>3. The hold — restores per loss, and the steady-state maintenance error</b></summary>
-
+### 3. The hold — restores per loss, and the steady-state maintenance error
 The work of one restore is one methyl transfer, one SAM, which costs two ATP equivalents:
 $$W = 2M = 41.8811$$
 The restore drives a lost mark to completion with work W; a loss is the same thermal passage with no work done. With each rate the inverse of its mean first-passage time (identification I2), the restores per loss are the undriven passage time over the driven one (the slow-write rule):
@@ -282,12 +284,7 @@ $$\varepsilon_{law} = \frac{1}{1 + g/f} = 0.0445379\quad\Rightarrow\quad \text{l
 
 **Where it sits in IAMCell** (58 instruments, found from the code through the law pieces G_OVER_F, EPS_LAW, W, EPS_LAB, A_CONTROL_FREE, ATLAS_TERM_LAW, N_HELD, OPERATING_HALFWIDTH, SD_PERSON_LN_HELD, KAPPA_POOLED): *Fidelity Suite:* Read depth, Split-half reproducibility, Laboratory term, Reference integrity and provenance, Maintenance error rate at methylated CpGs, Maintenance error rate, Retention energy per methylated CpG, Thermodynamic efficiency of the methylation hold, ATP cost per restore, Hold alarm, Run lengths of consecutive losses, PMD fraction, Stray writing rate at unmethylated CpGs, Writer selectivity, Response of the unmethylated side to domain looseness, Active demethylation share, Stray-traffic power, Restore balance of the unmethylated record, Distance to maximum entropy, Island and PMD regions, Regions changed on the information sphere, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Angle to the reference atlas; angle between law and atlas, Held-versus-lost methylation balance, Information Sphere readings per tissue family, Differentially methylated blocks, Differentially methylated places, Per-CpG detection limit at sequencing depth, Region families, Windows of changed co-methylation and run lengths, Within-person change between two samples, Counter transfer, Metering uncertainty of every whole-sample reading, Normalized methylation entropy at identity CpGs, Array-transfer projection of the law, Derived physics in the array readings, Report safeguards: claim scan, scope, red flags; *Atlas:* Methylation state per CpG, Constitutively methylated background; *Deconvolution Suite:* Cell-type detection call with false-discovery control, Lineage-level fraction, Cell-type-specific matched filter, Deconvolution goodness of fit, Platform calibration line, Per-cell maintenance methylation fidelity in a mixture, Per-cell de novo methylation rate in a mixture, Sporadic de novo errors versus coordinated methylation blocks on one read, Stacked per-cell signal across marker CpGs, cfDNA fragment size profile, Nucleosome footprint at open chromatin, Nucleosome positioning sharpness by domain, Fragmentomics versus methylation discordance per cell, Unmethylated runs where every cell type is methylated, Each cell against the person's own other cells, Shared offset of all cells of one sample; *Reference Scale:* Gauge uncertainty from the ATP band.
 
-
-</details>
-
-
-<details><summary><b>4. The price of fidelity — the energy that holds a mark, and the share of each coin</b></summary>
-
+### 4. The price of fidelity — the energy that holds a mark, and the share of each coin
 $$\frac{E_{hold}}{k_BT} = \ln(g/f) = 3.06585,\qquad E_{hold} = 3.06585\,k_BT \;=\; 7.91\ \text{kJ/mol}$$
 $$\varphi = \frac{E_{hold}}{M} = 0.1464$$
 **What it is.** The energy that keeps each methylated mark in place, and the share of each ATP coin that ends up as that hold. The rest of the coin, 85.4 %, is dissipated as heat: that is the running cost of keeping the record.
@@ -301,12 +298,7 @@ $$\varphi = \frac{E_{hold}}{M} = 0.1464$$
 
 **Where it sits in IAMCell** (24 instruments, found from the code through the law pieces E_HOLD, PHI, PHI_OF_ODDS, E_OF_EPS, PUMP_CEILING): *Fidelity Suite:* Read depth, Split-half reproducibility, Laboratory term, Maintenance error rate, Retention energy per methylated CpG, Thermodynamic efficiency of the methylation hold, ATP cost per restore, PMD fraction, Retention energy per CpG, Stray writing rate at unmethylated CpGs, Writer selectivity, Response of the unmethylated side to domain looseness, Active demethylation share, Stray-traffic power, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Angle to the reference atlas; angle between law and atlas, Held-versus-lost methylation balance, Information Sphere readings per tissue family, Region families, Metering uncertainty of every whole-sample reading; *Atlas:* Reference methylation level per CpG; *Reference Scale:* Gauge uncertainty from the ATP band.
 
-
-</details>
-
-
-<details><summary><b>5. The neighborhood — where the hold turns over</b></summary>
-
+### 5. The neighborhood — where the hold turns over
 A site's hold depends on how loose its surrounding domain is (x, the domain's looseness) and on how loose the cell is overall (L, its loose share):
 $$E(x, L) = E_{hold} - Q_{cell}\,(1-L)\,\ln\frac{x}{l^*},\qquad \varepsilon(x, L) = \frac{1}{1+e^{E(x,L)}},\qquad l^* = \frac{1}{e} = 0.36788$$
 **What it is.** l* = 1/e is the stationary point of the looseness term x ln x (its slope vanishes there): the looseness at which a site holds exactly E_hold. Looser domains hold less; a looser cell feels it less.
@@ -331,12 +323,7 @@ How the steady-state maintenance error moves with looseness (a cell with L = 0):
 | 0.8000 | 2.795 | 0.0576 | 94.2 % |
 | 1.0000 | 2.717 | 0.0620 | 93.8 % |
 
-
-</details>
-
-
-<details><summary><b>6. The unmethylated side — keeping sites clear</b></summary>
-
+### 6. The unmethylated side — keeping sites clear
 At CpGs the cell keeps unmethylated, the writer makes one selection step whose strength comes from the same coin. At the turning point l* it is
 $$\ln D_0 = E_{hold} + 1 = 4.06585\qquad(D_0 = 58.31)$$
 (the + 1 is the gradient of the looseness term, d(x ln x)/dx = 1, at a fully loose domain). D_0 is the selection strength before the cell's own unmethylated amount n_b = κ Q_cell (1 − L). At a site's own neighborhood:
@@ -352,12 +339,7 @@ At the turning point x = l* the log vanishes and ln D(l*, L) = ln D_0 + n_b. For
 
 **Where it sits in IAMCell** (52 instruments, found from the code through the law pieces LND_LEVEL, LND_LAW, LND_SHIFT, LND_DOMAIN, LND_AT_LSTAR, STRAY_DOMAIN, NB_BARE, Q_BARE, SD_PERSON_LND_BARE): *Fidelity Suite:* Laboratory term, Reference integrity and provenance, Thermodynamic efficiency of the methylation hold, Run lengths of consecutive losses, PMD fraction, Stray writing rate at unmethylated CpGs, Writer selectivity, De novo methylation rate on IAM's Law, Response of the unmethylated side to domain looseness, Active demethylation share, Stray-traffic power, Stray hypermethylation at never-marked CpG islands, Restore balance of the unmethylated record, Distance to maximum entropy, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Differentially methylated places, Per-CpG detection limit at sequencing depth, Windows of changed co-methylation and run lengths, Within-person change between two samples, Plasma all-bare-site background, Array-transfer projection of the law, Derived physics in the array readings, Report safeguards: claim scan, scope, red flags, Distance between methylation states; *Atlas:* Methylation state per CpG, Reference methylation level per CpG, Laboratory-term calibration of the held-CpG methylation level, PMDs and HMDs, Per-cell reference, Atlas dictionary, Law fingerprint per library; *Deconvolution Suite:* Cell-type detection call with false-discovery control, Lineage-level fraction, Cell-type-specific matched filter, Deconvolution goodness of fit, Platform calibration line, Methylation-level deconvolution with physics-based reference channels, Anomalous read detection, then tissue of origin, Per-cell maintenance methylation fidelity in a mixture, Per-cell de novo methylation rate in a mixture, Sporadic de novo errors versus coordinated methylation blocks on one read, Stacked per-cell signal across marker CpGs, Unknown cell type, cfDNA fragment size profile, Nucleosome footprint at open chromatin, Nucleosome positioning sharpness by domain, Fragmentomics versus methylation discordance per cell, Each cell against the person's own other cells, Shared offset of all cells of one sample, Per-cell maintenance and de novo readings by component separation.
 
-
-</details>
-
-
-<details><summary><b>7. The ceiling — the full surface</b></summary>
-
+### 7. The ceiling — the full surface
 $$\varepsilon_{ceiling} = \tfrac12$$
 **What it is.** Every identity site at a coin flip: the cell's record written as fully as it can be. On the restore balance it is ⅔.
 **What it does.** It is the right end of the scale. Right of the reference point means **more** writing, filling toward the full surface; cancer sits there and has not lost its identity. Beyond the ceiling is system collapse.
@@ -369,12 +351,7 @@ $$\varepsilon_{ceiling} = \tfrac12$$
 
 **Where it sits in IAMCell** (23 instruments, found from the code through the law pieces CEILING_EPS, BALANCE_AT_COIN_FLIP): *Fidelity Suite:* Reference integrity and provenance, Run lengths of consecutive losses, PMD fraction, Response of the unmethylated side to domain looseness, Normalized methylation entropy at cell-identity CpGs, Distance to maximum entropy, Differentially methylated blocks, Differentially methylated places, Per-CpG detection limit at sequencing depth, Windows of changed co-methylation and run lengths, Report safeguards: claim scan, scope, red flags; *Deconvolution Suite:* Cell-type detection call with false-discovery control, Lineage-level fraction, Cell-type-specific matched filter, Deconvolution goodness of fit, Platform calibration line, Sporadic de novo errors versus coordinated methylation blocks on one read, Stacked per-cell signal across marker CpGs, cfDNA fragment size profile, Nucleosome footprint at open chromatin, Nucleosome positioning sharpness by domain, Fragmentomics versus methylation discordance per cell, Unmethylated runs where every cell type is methylated.
 
-
-</details>
-
-
-<details><summary><b>8. The person — one sixth, from the double helix</b></summary>
-
+### 8. The person — one sixth, from the double helix
 A CpG is a pair of sites, one on each strand, so the record at one CpG has three states: no tag (0), one tag (½), two tags (1). Their variance is
 $$\tfrac13\big(0 + \tfrac14 + 1\big) - \big(\tfrac12\big)^2 = \tfrac16,\qquad\text{and}\qquad \tfrac12\times\tfrac13 = \tfrac16$$
 (half a settled record times the third a paid pump keeps).
@@ -390,12 +367,7 @@ A single reading against 1 keeps the full person width.
 
 **Where it sits in IAMCell** (4 instruments, found from the code through the law pieces PERSON_SHARE, WITHIN_PERSON_HALFWIDTH, SHARED_OFFSET_HALFWIDTH): *Deconvolution Suite:* Each cell against the person's own other cells, Shared offset of all cells of one sample; *Fidelity Suite:* Within-person change between two samples, Metering uncertainty of every whole-sample reading.
 
-
-</details>
-
-
-<details><summary><b>9. The restore balance (the dyad); its form is Koide's</b></summary>
-
+### 9. The restore balance (the dyad); its form is Koide's
 $$Q_{cell} = \frac{1 + \text{lost}/\text{held}}{3} = \frac{1 + 1/(g/f)}{3} = 0.348871$$
 **What it is.** Each restore read as a balance between what is held and what is lost. It sits at ⅓ when nothing is lost (the floor's end) and at ⅔ at a coin flip (the ceiling's end); the maintained cell sits at 0.3489.
 **What it does.** It is the bridge between the hold and the neighborhood: it sets how strongly domain looseness weakens the hold (equation 5), how strongly it shifts the unmethylated side (equation 6), and how many coins per restore a looser domain loses (the drive coefficient, 0.7152).
@@ -409,9 +381,12 @@ $$Q_{cell} = \frac{1 + \text{lost}/\text{held}}{3} = \frac{1 + 1/(g/f)}{3} = 0.3
 
 ---
 
+[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-6)
+
 </details>
 
-## 3. The nine values at a glance
+<details>
+<summary><b>3. The nine values at a glance</b> &#9654;</summary>
 
 | # | Quantity | Formula | Value | Belongs to |
 |---|---|---|---|---|
@@ -429,10 +404,12 @@ $$Q_{cell} = \frac{1 + \text{lost}/\text{held}}{3} = \frac{1 + 1/(g/f)}{3} = 0.3
 
 ---
 
-## 4. Every derived constant in the law module
+[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-7)
 
-<details><summary><b>Show: 4. Every derived constant in the law module</b></summary>
+</details>
 
+<details>
+<summary><b>4. Every derived constant in the law module</b> &#9654;</summary>
 
 | Name | Formula | Value | What it determines |
 |---|---|---|---|
@@ -457,53 +434,54 @@ $$Q_{cell} = \frac{1 + \text{lost}/\text{held}}{3} = \frac{1 + 1/(g/f)}{3} = 0.3
 | L_STAR | `exp(-1)` | 0.367879 | the domain law's intercept, the stationary point of the looseness term n kT l ln l (E_hold = E_law - n ln(e l_dom)) |
 | LND_LEVEL | `log(G_OVER_F) + 1` | 4.06585 | the bare level at l* = 1/e less the sample's own bare amount, ln D(l*) - n_b; E_law from M plus the looseness term's gradient d(l ln l)/dl = 1 at a fully loose domain |
 
+[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-8)
 
 </details>
 
-## 5. The law functions the instruments call
-
-<details><summary><b>Show: 5. The law functions the instruments call</b></summary>
-
+<details>
+<summary><b>5. The law functions the instruments call</b> &#9654;</summary>
 
 Each instrument reads one piece of the law at the sample's own quantities (its own looseness, its own loose share, its own cells). These are the pieces.
 
 | Function | Formula | What it gives |
 |---|---|---|
-| A_CONTROL_FREE(RATE, EPS) | `RATE / (ATLAS_TERM_LAW * EPS)` |  |
-| BALANCE_OF_EPS(EPS) | `(1 + EPS / (1 - EPS)) / 3` |  |
-| COINS_OF_PUSH(X) | `X / M` |  |
-| DRIVE_SLOPE(L) | `-DRIVE_COEF * (1 - L)` |  |
-| EPS_DOMAIN(X, LS) | `1 / (1 + exp(E_HOLD - Q_CELL * (1 - LS) * log(X / L_STAR)))` |  |
-| EPS_LAB(EPS) | `ATLAS_TERM_LAW * EPS` |  |
-| E_DOMAIN(X, LS) | `E_HOLD - Q_CELL * (1 - LS) * log(X / L_STAR)` |  |
-| E_OF_EPS(EPS) | `log((1 - EPS) / EPS)` |  |
-| GAUGE_HIGH_HELD(T, EPS) | `CEILING_EPS / (T * EPS)` |  |
-| GAUGE_HIGH_ODDS(D) | `D * CEILING_EPS / (1 - CEILING_EPS)` |  |
-| GAUGE_HIGH_RATE(Q) | `CEILING_EPS / Q` |  |
-| GAUGE_LOW_HELD(T, EPS) | `FLOOR / (T * EPS)` |  |
-| GAUGE_LOW_ODDS(D) | `D * FLOOR / (1 - FLOOR)` |  |
-| GAUGE_LOW_RATE(Q) | `FLOOR / Q` |  |
-| KAPPA_OF(E, T) | `(1 - E) + T` |  |
-| LND_AT_LSTAR(A, NB) | `A - NB * log(L_STAR)` |  |
-| LND_DOMAIN(X, L, KAPPA) | `LND_LEVEL + KAPPA * Q_CELL * (1 - L) * (1 - log(X / L_STAR))` |  |
-| LND_LAW(NB, L, LREF) | `LND_LEVEL + NB + log((1 - LREF) / (1 - L))` |  |
-| LND_SHIFT(L, LREF) | `log((1 - LREF) / (1 - L))` |  |
-| LSTAR_OF_E0(E0, LS) | `exp((E0 - E_HOLD) / (Q_CELL * (1 - LS)))` |  |
-| NB_BARE(KAPPA, L) | `KAPPA * Q_CELL * (1 - L)` |  |
-| N_HELD(L) | `Q_CELL * (1 - L)` |  |
-| ODDS_OF_PUSH(X) | `(X / 2) / (1 - (1 - exp(-X)) / X)` |  |
-| OPERATING_HALFWIDTH(SE, W) | `2 * exp(0.5 * log(SE ** 2 + W ** 2))` |  |
-| PER_CALL_LOSS(EPS) | `EPS` |  |
-| PHI_OF_ODDS(ODDS) | `log(ODDS) / M` |  |
-| Q_BARE(NB) | `(1 + exp(-LND_LEVEL - NB)) / 3` |  |
-| SHARED_OFFSET_HALFWIDTH(SE, W, K) | `2 * exp(0.5 * log(SE ** 2 + PERSON_SHARE * W ** 2 + (1 - PERSON_SHARE) * W ** 2 / K))` |  |
-| STRAY_DOMAIN(X, L, KAPPA) | `1 / (1 + exp(LND_LEVEL + KAPPA * Q_CELL * (1 - L) * (1 - log(X / L_STAR))))` |  |
-| WITHIN_PERSON_HALFWIDTH(SE, W, K) | `2 * exp(0.5 * log(SE ** 2 + (1 - PERSON_SHARE) * W ** 2 * (1 + 1 / K)))` |  |
+| A_CONTROL_FREE(RATE, EPS) | `RATE / (ATLAS_TERM_LAW * EPS)` | The sample's maintenance error divided by the law's own error at its layout, after the laboratory's term. 1 = the reference point; no control samples |
+| BALANCE_OF_EPS(EPS) | `(1 + EPS / (1 - EPS)) / 3` | The held-versus-lost balance of a steady-state maintenance error EPS (lost/held = EPS/(1 - EPS)); equals Q_CELL at EPS_LAW |
+| COINS_OF_PUSH(X) | `X / M` | Converts a push in kicks into ATP coins per restore (push / M) |
+| DRIVE_SLOPE(L) | `-DRIVE_COEF * (1 - L)` | -DRIVE_COEF (1 - L): how a sample's maintenance push falls with domain looseness |
+| EPS_DOMAIN(X, LS) | `1 / (1 + exp(E_HOLD - Q_CELL * (1 - LS) * log(X / L_STAR)))` | The law's error at a methylated CpG whose domain has looseness x, in a cell of PMD fraction L. Looser domains hold less; cells with larger PMD fractions feel it less. This makes every cell type's reference methylome from M and its layout |
+| EPS_LAB(EPS) | `ATLAS_TERM_LAW * EPS` | T x eps: the law's steady-state maintenance error multiplied by the laboratory's term, the rate a sample from that laboratory shows at the reference point. The term is measured once, on held molecules, so it enters only there; the expected methylation level at a held CpG uses it |
+| E_DOMAIN(X, LS) | `E_HOLD - Q_CELL * (1 - LS) * log(X / L_STAR)` | E_hold - Q_cell (1 - L) ln(x / l*): the hold at a site of domain looseness x in a cell of PMD fraction L |
+| E_OF_EPS(EPS) | `log((1 - EPS) / EPS)` | Ln((1 - eps)/eps): reads an observed maintenance error as energy held, in kT |
+| GAUGE_HIGH_HELD(T, EPS) | `CEILING_EPS / (T * EPS)` | A maintenance reading's ceiling mark: a coin flip read through the reading's own formula |
+| GAUGE_HIGH_ODDS(D) | `D * CEILING_EPS / (1 - CEILING_EPS)` | An odds reading's ceiling mark (reading = D_law / D) |
+| GAUGE_HIGH_RATE(Q) | `CEILING_EPS / Q` | A rate reading's ceiling mark (reading = rate / the law's rate Q) |
+| GAUGE_LOW_HELD(T, EPS) | `FLOOR / (T * EPS)` | A maintenance reading's floor mark: the law's floor read through the reading's own formula (rate over laboratory term x the law's steady-state maintenance error) |
+| GAUGE_LOW_ODDS(D) | `D * FLOOR / (1 - FLOOR)` | An odds reading's floor mark (reading = D_law / D, D = (1 - q)/q) |
+| GAUGE_LOW_RATE(Q) | `FLOOR / Q` | A rate reading's floor mark (reading = rate / the law's rate Q) |
+| KAPPA_OF(E, T) | `(1 - E) + T` | (1 - e) + t, from the TET share of losses e and the strays' traffic t |
+| LND_AT_LSTAR(A, NB) | `A - NB * log(L_STAR)` | Ln D at l* = 1/e for a sample with unmethylated-side amount n_b |
+| LND_DOMAIN(X, L, KAPPA) | `LND_LEVEL + KAPPA * Q_CELL * (1 - L) * (1 - log(X / L_STAR))` | Ln D at a site of domain looseness x: the writer's selection against strays there |
+| LND_LAW(NB, L, LREF) | `LND_LEVEL + NB + log((1 - LREF) / (1 - L))` | The reference ln D for this sample from its own unmethylated-side amount and its PMD fraction against its cell type's layout. The de novo score is the distance from it |
+| LND_SHIFT(L, LREF) | `log((1 - LREF) / (1 - L))` | Ln((1 - L_ref)/(1 - L)): more PMD region concentrates the same budget on fewer firm sites; coefficient 1, derived |
+| LSTAR_OF_E0(E0, LS) | `exp((E0 - E_HOLD) / (Q_CELL * (1 - LS)))` | Reads the reference looseness back from a sample's own intercept (a check that l* = 1/e) |
+| NB_BARE(KAPPA, L) | `KAPPA * Q_CELL * (1 - L)` | Kappa Q_cell (1 - L): how strongly a cell's unmethylated side answers domain looseness |
+| N_HELD(L) | `Q_CELL * (1 - L)` | Q_cell (1 - L): the strength of the domain term on the methylated side at PMD fraction L |
+| ODDS_OF_PUSH(X) | `(X / 2) / (1 - (1 - exp(-X)) / X)` | Restore-to-loss odds of a constant paid push x (first passage); at x = 2M it gives the reference odds |
+| OPERATING_HALFWIDTH(SE, W) | `2 * exp(0.5 * log(SE ** 2 + W ** 2))` | 2 x sqrt(SE^2 + W^2): the half-width, in ln, of the operating range around the reference point, from the sample's own metering uncertainty SE and the person-to-person width W at k = 2 (GUM). A reading beyond it is an exceedance to re-check, never a diagnosis |
+| PER_CALL_LOSS(EPS) | `EPS` | The per-call loss at a maintained CpG is the law's steady-state maintenance error itself, per site. The counter sees an isolated loss only with both neighbors held, so its expected rate is EPS (1 - EPS_left)(1 - EPS_right); the factor (1 - EPS)^2 is counting geometry, not a laboratory property |
+| PHI_OF_ODDS(ODDS) | `log(ODDS) / M` | Ln(odds) / M: the share of each coin a sample delivers as hold |
+| Q_BARE(NB) | `(1 + exp(-LND_LEVEL - NB)) / 3` | (1 + 1/D)/3 for the unmethylated record |
+| SHARED_OFFSET_HALFWIDTH(SE, W, K) | `2 * exp(0.5 * log(SE ** 2 + PERSON_SHARE * W ** 2 + (1 - PERSON_SHARE) * W ** 2 / K))` | 2 sqrt(SE^2 + (1/6) W^2 + (5/6) W^2 / K), k = 2 |
+| STRAY_DOMAIN(X, L, KAPPA) | `1 / (1 + exp(LND_LEVEL + KAPPA * Q_CELL * (1 - L) * (1 - log(X / L_STAR))))` | 1/(1 + D) at an unmethylated CpG of domain looseness x in a cell of PMD fraction L: the expected rate of de novo marks where the cell keeps CpGs unmethylated. More strays than this is more writing (right of 1) |
+| WITHIN_PERSON_HALFWIDTH(SE, W, K) | `2 * exp(0.5 * log(SE ** 2 + (1 - PERSON_SHARE) * W ** 2 * (1 + 1 / K)))` | 2 sqrt(SE^2 + (5/6) W^2 (1 + 1/K)), k = 2 |
 
+[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-9)
 
 </details>
 
-## 6. Where the equations meet measurement
+<details>
+<summary><b>6. Where the equations meet measurement</b> &#9654;</summary>
 
 | Prediction | Predicted | Measured | Status |
 |---|---|---|---|
@@ -514,13 +492,24 @@ Each instrument reads one piece of the law at the sample's own quantities (its o
 
 Still to come: commissioning on data the work has never seen (the FDA-led EpiQC cell lines across six laboratories; NIST's 0–100 % methylated reference series), which tests the instrument and the laboratory term on materials the field itself built.
 
-## 7. What is measured, and why it cannot be derived
+[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-10)
+
+</details>
+
+<details>
+<summary><b>7. What is measured, and why it cannot be derived</b> &#9654;</summary>
 
 - **ΔG_ATP and T** are properties of the living cell, measured in tissue; the law takes them as the coin's size and the bath's temperature.
 - **The laboratory term** belongs to a laboratory's protocol, not to the cell; every laboratory measures its own, once.
 - **The person-to-person widths** are how much people differ; the law gives the reference point, not how far apart individuals sit around it.
 - **The cell's layout** (which CpGs each cell type keeps, and how loose each domain is) is measured on purified cells in the atlas: the law gives what each kept site should read, the atlas gives where the sites are.
-## 8. How these equations of state meet Einstein's
+
+[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-11)
+
+</details>
+
+<details>
+<summary><b>8. How these equations of state meet Einstein's</b> &#9654;</summary>
 
 Jacobson showed in 1995 that Einstein's field equations follow from one thermodynamic statement, the first law δQ = T dS, applied at every local horizon, with the horizon's entropy proportional to its area: η = 1/(4ℓ_P²) nats per unit area, the Bekenstein-Hawking value. In his words, the Einstein equation is "an equation of state" (*Phys. Rev. Lett.* 75, 1260). **ESTABLISHED.** Cai and Kim applied the same first law to the apparent horizon of an expanding universe and obtained the Friedmann equations (*JHEP* 0502:050, 2005). **ESTABLISHED.** Eling, Guedens and Jacobson extended it to the non-equilibrium balance dS = δQ/T + d_iS, where d_iS is entropy produced inside (*Phys. Rev. Lett.* 96, 121301, 2006). **ESTABLISHED.**
 
@@ -538,16 +527,11 @@ IAM's Law makes the same first-law statement for every surface that holds a reco
 | The produced share | d_iS (Eling, Guedens and Jacobson) | d_iS = −dS_info, the records written | 85.4 % of each coin leaves as heat; 14.6 % holds the mark |
 | Full | — | the Hubble sphere is a saturated Bekenstein region (GM/Rc² = 1/2) | the ceiling: every identity site at a coin flip |
 
-
-<details><summary><b>Where they overlap exactly</b></summary>
-
+### Where they overlap exactly
 
 1. **One bit at a horizon is one Planck tile.** Put heat k_BT ln 2 into any horizon at its own temperature, and its area grows by exactly 4 ln2 ℓ_P², whatever its surface gravity. Landauer's floor, which is a bound on a warm surface, becomes an equality at a horizon. This is Jacobson's η read in bits. **DERIVED** (from Bekenstein 1973 and Hawking 1975, ESTABLISHED).
 2. **The cosmic coupling comes from Einstein's equations.** Einstein's equations give the Tolman-Komar mass, and Smarr's relation (Euler's theorem for a horizon's mass) books half of the enclosed rest energy at the horizon's temperature. Priced at T_GH, that half is the record's entry per e-fold if and only if β_m = Ω_m/2 = 0.15765, which gives matter's expansion rate 67.16 √(1 + β_m) = 72.26 against light's 67.16. **DERIVED** top-down from general relativity; one identification remains: that rest mass is the writing capacity.
 3. **The record keeps two of three.** When a record is written, a three-part state is kept as two (scale and balance), and the phase, which is time, is dropped. A volume's worth of state is held as a surface. This is the same 3D-to-2D form the area law expresses for horizons. **DERIVED** (the identity); **IAM IDENTIFICATION** (that each surface writes this way).
-
-
-</details>
 
 ### What IAM's Law adds
 
@@ -561,7 +545,11 @@ IAM's Law makes the same first-law statement for every surface that holds a reco
 The cell's equations of state use only the first law at the cell's own surface, with the free energy of ATP and the cell's temperature. The record constraint behind the cosmic history E(a) = e^(1−1/a) is an **IAM IDENTIFICATION** (a premise), stated as such in the long-form derivation; the cell's equations do not use it.
 
 
-*Generated from the law module (fingerprint 70f1a458b057ccfe) by eos_doc.py; the prose from IAM-Web table eos_text.*
+*Generated from the instrument's law module (fingerprint 70f1a458b057ccfe); every number is computed, none typed.*
+
+[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-12)
+
+</details>
 
 ---
 
@@ -570,7 +558,7 @@ The cell's equations of state use only the first law at the cell's own surface, 
 <details><summary><b>Show: Run the equations yourself</b></summary>
 
 
-Every equation above, every derived number and every check against measurement is computed by one standalone script in this folder, `IAMCell_equations.py` (Python 3 and numpy only). It starts from two exact SI constants, the cell's temperature and the free energy of one ATP, and prints each equation's value with its tag (derived, derived given a named identification, measured, measured by role, calibration), the derivation step it comes from in the long form (`IAM_LAW_DERIVATION_LONG_FORM.md`, also in this folder) and a PASS or FAIL for every check. It exits 1 if any check fails.
+Every equation in the law module, every derived number and every check against measurement is computed by one standalone script in this folder, `IAMCell_equations.py` (Python 3 and numpy only). It starts from two exact SI constants, the cell's temperature and the free energy of one ATP, and prints each equation's value with its tag (derived, derived given a named identification, measured, measured by role, calibration), the derivation step it comes from in the long form (`IAM_LAW_DERIVATION_LONG_FORM.md`, also in this folder) and a PASS or FAIL for every check. It exits 1 if any check fails.
 
 ```
 pip install numpy
