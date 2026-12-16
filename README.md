@@ -113,7 +113,7 @@ Counted from the chain's code at each release ([details in the Handbook](5_Expla
 - **The code:** 116 modules; 1,493 functions plus 167 inner helpers; 23,469 lines of code and 4,353 lines of in-code documentation; 126 planted checks, each a sample with a known answer the chain must recover.
 - **What goes in:** 90 options of the one button, 5 routes into it, and 215 reference files, each linked to the instruments that read it.
 - **What comes out:** 404 reportable results, 312 on the sequencing route and 152 on the array route (some on both). By kind: 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options. Beside them, 263 settings and run details.
-- **What is described:** 201 instruments and tools; 49 pieces of IAM's Law.
+- **What is described:** 202 instruments and tools; 50 pieces of IAM's Law.
 
 ## The equations of state of the methylome
 
@@ -204,8 +204,8 @@ Counted from the instrument's code and outputs at commit d6eb597 each time the d
 
 | | Count |
 |---|---:|
-| Instruments and tools | 201 |
-| Pieces of IAM's Law | 49 |
+| Instruments and tools | 202 |
+| Pieces of IAM's Law | 50 |
 | Reportable results | 404 |
 | &nbsp;&nbsp;&nbsp;On the sequencing route | 312 |
 | &nbsp;&nbsp;&nbsp;On the array route | 152 |
@@ -448,7 +448,7 @@ Every option of the one button, every reference file the chain reads and every i
 Every piece of IAM's Law the chain uses, every instrument and tool, and every result a sample's report can carry, in the order they appear in the [Instrument Handbook](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md). Open a list and follow any line to its full entry: a law piece to its equation, value and the instruments that use it; an instrument to its equation, inputs, tests and credits; a result to what it determines and the instrument that produces it.
 
 <details>
-<summary><b>The pieces of IAM's Law (49)</b></summary>
+<summary><b>The pieces of IAM's Law (50)</b></summary>
 
 1. [Boltzmann constant (`K_B`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-k-b) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece K_B`
 2. [Avogadro constant (`N_A`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-a) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece N_A`
@@ -466,44 +466,45 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 14. [Retention energy of a methylated CpG (`E_HOLD`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-hold) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece E_HOLD`
 15. [Maintenance efficiency (`PHI`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-phi) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PHI`
 16. [The person's share of the person-to-person variance (1/6) (`PERSON_SHARE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-person-share) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PERSON_SHARE`
-17. [Restore balance (held plus lost) (`Q_CELL`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-cell) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece Q_CELL`
-18. [Domain-term amount at a typical cell (`N_TYPICAL`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-typical) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece N_TYPICAL`
-19. [Lower fixed point in balance units (`BALANCE_AT_FLOOR`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-balance-at-floor) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece BALANCE_AT_FLOOR`
-20. [Balance of a sudden write (`BALANCE_AT_COIN_FLIP`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-balance-at-coin-flip) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece BALANCE_AT_COIN_FLIP`
-21. [Pump ceiling (`PUMP_CEILING`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-pump-ceiling) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PUMP_CEILING`
-22. [Upper fixed point (the full surface) (`CEILING_EPS`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-ceiling-eps) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece CEILING_EPS`
-23. [Hold gained per extra kick of push (`DEDW_2M`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-dedw-2m) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DEDW_2M`
-24. [Hold gained per extra coin (`DE_DC`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-de-dc) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DE_DC`
-25. [Coins lost per e-fold of domain looseness (`DRIVE_COEF`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-drive-coef) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DRIVE_COEF`
-26. [Reference domain looseness (1/e) (`L_STAR`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-l-star) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece L_STAR`
-27. [Reference de novo selectivity (before the cell's own amount) (`LND_LEVEL`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-level) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_LEVEL`
-28. [Maintenance error rate on the law (control-free) (`A_CONTROL_FREE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-a-control-free) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece A_CONTROL_FREE`
-29. [Coins per restore from the push (`COINS_OF_PUSH`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-coins-of-push) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece COINS_OF_PUSH`
-30. [Push lost per e-fold of looseness at a sample's L (`DRIVE_SLOPE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-drive-slope) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DRIVE_SLOPE`
-31. [Reference maintenance error at one CpG (`EPS_DOMAIN`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece EPS_DOMAIN`
-32. [Reference retention energy at one CpG (`E_DOMAIN`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece E_DOMAIN`
-33. [Retention energy from an observed error (`E_OF_EPS`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-of-eps) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece E_OF_EPS`
-34. [Response of the unmethylated side (`KAPPA_OF`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-kappa-of) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece KAPPA_OF`
-35. [De novo selectivity at the reference looseness (`LND_AT_LSTAR`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-at-lstar) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_AT_LSTAR`
-36. [De novo selectivity at one CpG (`LND_DOMAIN`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_DOMAIN`
-37. [The law's de novo selectivity for a sample (`LND_LAW`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-law) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_LAW`
-38. [Shift of selectivity with PMD fraction (`LND_SHIFT`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-shift) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_SHIFT`
-39. [Domain intercept from a sample's line (`LSTAR_OF_E0`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lstar-of-e0) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LSTAR_OF_E0`
-40. [Unmethylated-side amount (`NB_BARE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-nb-bare) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece NB_BARE`
-41. [Methylated-side amount (`N_HELD`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-held) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece N_HELD`
-42. [Maintenance odds from a push (`ODDS_OF_PUSH`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-odds-of-push) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece ODDS_OF_PUSH`
-43. [Efficiency from observed odds (`PHI_OF_ODDS`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-phi-of-odds) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PHI_OF_ODDS`
-44. [Restore balance of the unmethylated side (`Q_BARE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-bare) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece Q_BARE`
-45. [Reference de novo stray level at one CpG (`STRAY_DOMAIN`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece STRAY_DOMAIN`
-46. [Steady-state maintenance error as a laboratory reads it (`EPS_LAB`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-lab) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece EPS_LAB`
-47. [Normal operating range (`OPERATING_HALFWIDTH`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-operating-halfwidth) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece OPERATING_HALFWIDTH`
-48. [Half-width of a reading against the same person (`WITHIN_PERSON_HALFWIDTH`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-within-person-halfwidth) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece WITHIN_PERSON_HALFWIDTH`
-49. [Half-width of the mean of a sample's cells around 1 (`SHARED_OFFSET_HALFWIDTH`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-shared-offset-halfwidth) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece SHARED_OFFSET_HALFWIDTH`
+17. [Maintenance efficiency, compact form (`PHI_COMPACT`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-phi-compact) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PHI_COMPACT`
+18. [Restore balance (held plus lost) (`Q_CELL`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-cell) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece Q_CELL`
+19. [Domain-term amount at a typical cell (`N_TYPICAL`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-typical) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece N_TYPICAL`
+20. [Lower fixed point in balance units (`BALANCE_AT_FLOOR`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-balance-at-floor) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece BALANCE_AT_FLOOR`
+21. [Balance of a sudden write (`BALANCE_AT_COIN_FLIP`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-balance-at-coin-flip) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece BALANCE_AT_COIN_FLIP`
+22. [Pump ceiling (`PUMP_CEILING`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-pump-ceiling) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PUMP_CEILING`
+23. [Upper fixed point (the full surface) (`CEILING_EPS`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-ceiling-eps) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece CEILING_EPS`
+24. [Hold gained per extra kick of push (`DEDW_2M`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-dedw-2m) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DEDW_2M`
+25. [Hold gained per extra coin (`DE_DC`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-de-dc) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DE_DC`
+26. [Coins lost per e-fold of domain looseness (`DRIVE_COEF`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-drive-coef) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DRIVE_COEF`
+27. [Reference domain looseness (1/e) (`L_STAR`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-l-star) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece L_STAR`
+28. [Reference de novo selectivity (before the cell's own amount) (`LND_LEVEL`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-level) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_LEVEL`
+29. [Maintenance error rate on the law (control-free) (`A_CONTROL_FREE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-a-control-free) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece A_CONTROL_FREE`
+30. [Coins per restore from the push (`COINS_OF_PUSH`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-coins-of-push) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece COINS_OF_PUSH`
+31. [Push lost per e-fold of looseness at a sample's L (`DRIVE_SLOPE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-drive-slope) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DRIVE_SLOPE`
+32. [Reference maintenance error at one CpG (`EPS_DOMAIN`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece EPS_DOMAIN`
+33. [Reference retention energy at one CpG (`E_DOMAIN`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece E_DOMAIN`
+34. [Retention energy from an observed error (`E_OF_EPS`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-of-eps) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece E_OF_EPS`
+35. [Response of the unmethylated side (`KAPPA_OF`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-kappa-of) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece KAPPA_OF`
+36. [De novo selectivity at the reference looseness (`LND_AT_LSTAR`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-at-lstar) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_AT_LSTAR`
+37. [De novo selectivity at one CpG (`LND_DOMAIN`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_DOMAIN`
+38. [The law's de novo selectivity for a sample (`LND_LAW`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-law) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_LAW`
+39. [Shift of selectivity with PMD fraction (`LND_SHIFT`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-shift) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_SHIFT`
+40. [Domain intercept from a sample's line (`LSTAR_OF_E0`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lstar-of-e0) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LSTAR_OF_E0`
+41. [Unmethylated-side amount (`NB_BARE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-nb-bare) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece NB_BARE`
+42. [Methylated-side amount (`N_HELD`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-held) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece N_HELD`
+43. [Maintenance odds from a push (`ODDS_OF_PUSH`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-odds-of-push) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece ODDS_OF_PUSH`
+44. [Efficiency from observed odds (`PHI_OF_ODDS`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-phi-of-odds) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PHI_OF_ODDS`
+45. [Restore balance of the unmethylated side (`Q_BARE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-bare) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece Q_BARE`
+46. [Reference de novo stray level at one CpG (`STRAY_DOMAIN`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece STRAY_DOMAIN`
+47. [Steady-state maintenance error as a laboratory reads it (`EPS_LAB`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-lab) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece EPS_LAB`
+48. [Normal operating range (`OPERATING_HALFWIDTH`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-operating-halfwidth) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece OPERATING_HALFWIDTH`
+49. [Half-width of a reading against the same person (`WITHIN_PERSON_HALFWIDTH`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-within-person-halfwidth) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece WITHIN_PERSON_HALFWIDTH`
+50. [Half-width of the mean of a sample's cells around 1 (`SHARED_OFFSET_HALFWIDTH`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-shared-offset-halfwidth) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece SHARED_OFFSET_HALFWIDTH`
 
 </details>
 
 <details>
-<summary><b>The instruments and tools (201)</b></summary>
+<summary><b>The instruments and tools (202)</b></summary>
 
 1. [Per-CpG methylation level, atlas layout (74 cell types)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at01)
 2. [Methylation state per CpG (methylated / unmethylated / intermediate)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at02)
@@ -585,127 +586,128 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 78. [Sibling-pair markers](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14)
 79. [Anomalous read detection, then tissue of origin (score first, identify after)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b15)
 80. [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16)
-81. [Per-cell de novo methylation rate in a mixture (bare score per cell)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17)
-82. [Sporadic de novo errors versus coordinated methylation blocks on one read](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b18)
-83. [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19)
-84. [Cell-type consistency check (law fingerprint check)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20)
-85. [Unknown cell type (reference-free deconvolution catch-all column)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21)
-86. [cfDNA fragment size profile (fragmentomics, DELFI short/long ratio)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b22)
-87. [Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b23)
-88. [Nucleosome positioning sharpness by domain (fuzziness)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b24)
-89. [Fragmentomics versus methylation discordance per cell](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b25)
-90. [Mixture check (second lineage above its limit)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b26)
-91. [Dominant cell type and its share](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b27)
-92. [Unmethylated runs where every cell type is methylated (loss side of score first)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b28)
-93. [Each cell against the person's own other cells (organ-specific departure)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b29)
-94. [Shared offset of all cells of one sample (sample-level check)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b30)
-95. [Identification preparation (masks, calibration line and read-half noise before the call)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31)
-96. [Candidate confirmation by its own evidence (reliability by injection, second method)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32)
-97. [Marker confidence map (where the named cells cannot explain the sample)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b33)
-98. [Candidate witnesses (independent evidence for each called cell before its scores are reported)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b34)
-99. [Marker halves: the call on two disjoint halves of the identifying CpGs](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35)
-100. [The Information Sphere's with-and-without test for each candidate cell](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36)
-101. [The restore balance on a candidate cell's own molecules](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b37)
-102. [Evidence families: the confirmation rule for each candidate cell](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b38)
-103. [Is each called cell needed? Its share at its own unmethylated runs](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b44)
-104. [Identification side by side: every tool's finding for each candidate cell](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b39)
-105. [Every flagged place side by side, named with its genes](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b40)
-106. [The nucleosome footprint as a witness of a called cell's presence](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b42)
-107. [Fragment places: footprint blocks and size bins, named with their genes](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b43)
-108. [Maintenance error rate at methylated CpGs (observed over the law)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01)
-109. [Stray writing rate at unmethylated CpGs (1/(1+D))](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01)
-110. [Normalized methylation entropy at cell-identity CpGs](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01)
-111. [Maintenance error rate (raw), interior lone losses on held reads](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c02)
-112. [Writer selectivity (odds against writing a unmethylated site)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02)
-113. [Methylation entropy ratio by genomic compartment](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e02)
-114. [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03)
-115. [Distance to maximum entropy (headroom)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e03)
-116. [Retention energy per methylated CpG](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04)
-117. [Response of the unmethylated side to domain looseness (kappa)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d04)
-118. [Sensitivity: entropy shift per 1 % methylation loss](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e04)
-119. [Thermodynamic efficiency of the methylation hold (phi)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05)
-120. [Active demethylation share (TET share of losses, e)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05)
-121. [Island and PMD regions (entropy, level change)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e05)
-122. [ATP cost per restore (coins paid per mark restored)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06)
-123. [Stray-traffic power (t)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d06)
-124. [Push lost per e-fold of domain looseness (drive slope)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07)
-125. [Stray hypermethylation at never-marked CpG islands (array and off-array)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07)
-126. [Hold alarm (steady-state maintenance error vs reference, in sigma)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c08)
-127. [Restore balance of the unmethylated record](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d08)
-128. [Steady-state maintenance error by molecule length and by CpG distance](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c09)
-129. [Loss over-dispersion across molecules](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10)
-130. [Co-methylation loss between neighboring CpGs](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c11)
-131. [Run lengths of consecutive losses (processive vs distributive)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c12)
-132. [Error in firm vs loose (intermediate) tiles](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c13)
-133. [PMD fraction (loose share L)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c14)
-134. [U/X/M read fractions](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c15)
-135. [Mitotic clock (epiTOC2) gain and loss](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c16)
-136. [Late- vs early-replication hypomethylation](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17)
-137. [Whole-sample maintenance error in a mixture](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c18)
-138. [Retention energy per CpG (map, kT)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c20)
-139. [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f01)
-140. [Regions changed on the information sphere](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f02)
-141. [Angle to the law's predicted state, and its alarm over the counting floor](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f03)
-142. [State fidelity to the law (cos^2)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f04)
-143. [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f05)
-144. [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f06)
-145. [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f07)
-146. [Information Sphere readings per tissue family (Jobs)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f08)
-147. [Distance between methylation states (Fisher-Rao, Bhattacharyya)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-t12)
-148. [Methylation entropy (Shannon entropy)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-t16)
-149. [Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-v01)
-150. [Suddenness by region (where restores come in bursts rather than steadily)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-v02)
-151. [Copy-timing lag layer (the extra loss while the new strand waits for its marks)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-v03)
-152. [Coin size by cell type (ATP free energy per type)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-v04)
-153. [Methyl-donor pressure (SAM/SAH) by tissue](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-v05)
-154. [Spatial clustering of departures (entropy side, whole genome, own cell)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g01)
-155. [Epimutation load (stochastic epigenetic mutations, SEM load)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g02)
-156. [Overdispersion of maintenance error between regions](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g03)
-157. [Scale spectrum of the methylation departure map (pseudo-C_l / MASTER, Hivon et al. 2002)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g04)
-158. [Differentially methylated blocks (genome globe; on X/Y separately)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g05)
-159. [Differentially methylated places (DMRs), FDR-controlled with loss/gain direction](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g07)
-160. [Nearest gene, promoter/body, CpG context (island/shore/shelf/open sea)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g08)
-161. [Array-blind regions](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g09)
-162. [Per-CpG detection limit at sequencing depth](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g10)
-163. [Region families (copy timing, clock, islands, domains runs)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g12)
-164. [Windows of changed co-methylation and run lengths (2 kb and 10 kb)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g13)
-165. [Changed places vs reference chance-call allowance](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g14)
-166. [Morphology of methylation-departure regions (Minkowski functionals)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g15)
-167. [Large-scale tilt of the departure map (monopole, dipole)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g16)
-168. [Equal-area genome map (HEALPix pixelization)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t02)
-169. [Null tests (shuffled and sign-flipped)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t04)
-170. [Scale of departures along the genome (angular power spectrum, MASTER)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t05)
-171. [Shape of departing regions (Minkowski functionals)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t06)
-172. [Mean and large-scale tilt of the departure map (monopole, dipole)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t11)
-173. [False discovery rate (Benjamini-Hochberg)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t20)
-174. [Mitotic clock CpGs (epiTOC2)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t21)
-175. [Replication timing (Repli-seq)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t22)
-176. [Block-shuffle null](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t32)
-177. [Index of dispersion](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t34)
-178. [Within-person comparison of two samples (difference imaging)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t35)
-179. [Array intake QC (control probes, detection p, bead counts, call rate, sex)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r01)
-180. [noob background and dye-bias calibration; SNP-probe array noise read](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r02)
-181. [Array noise index and gate](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r03)
-182. [Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r05)
-183. [Normalized methylation entropy at identity CpGs (arrays)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r06)
-184. [Spatial clustering of departures (arrays)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r07)
-185. [Array globe of per-CpG departure from atlas](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r09)
-186. [Fisher-Rao distance from the expected reference state (arrays)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r10)
-187. [Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r11)
-188. [Derived physics in the array readings (law levels through the array transfer, pooled sites)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r12)
-189. [Array self-tare: the array's own fixed sites put its levels on the reference arrays' scale](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r13)
-190. [Foreign DNA template fit, arrays](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-j03)
-191. [Within-person change between two samples](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-i01)
-192. [Group shift (two groups of one series)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-i02)
-193. [Blind analysis and pre-registration](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t08)
-194. [End-to-end simulation (inject and recover)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t09)
-195. [Cross-calibration of two methods (Bland-Altman)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t10)
-196. [Measurement uncertainty (GUM)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t17)
-197. [Jackknife errors](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t18)
-198. [Per-unit readings (per-unit system)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t23)
-199. [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-h10)
-200. [Report safeguards: claim scan, scope, red flags](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-s02)
-201. [The sample's results report: every result in its place, with its gauge and operating range](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-s03)
+81. [Per-cell maintenance and de novo readings by component separation](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b46)
+82. [Per-cell de novo methylation rate in a mixture (bare score per cell)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17)
+83. [Sporadic de novo errors versus coordinated methylation blocks on one read](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b18)
+84. [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19)
+85. [Cell-type consistency check (law fingerprint check)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20)
+86. [Unknown cell type (reference-free deconvolution catch-all column)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21)
+87. [cfDNA fragment size profile (fragmentomics, DELFI short/long ratio)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b22)
+88. [Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b23)
+89. [Nucleosome positioning sharpness by domain (fuzziness)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b24)
+90. [Fragmentomics versus methylation discordance per cell](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b25)
+91. [Mixture check (second lineage above its limit)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b26)
+92. [Dominant cell type and its share](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b27)
+93. [Unmethylated runs where every cell type is methylated (loss side of score first)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b28)
+94. [Each cell against the person's own other cells (organ-specific departure)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b29)
+95. [Shared offset of all cells of one sample (sample-level check)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b30)
+96. [Identification preparation (masks, calibration line and read-half noise before the call)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31)
+97. [Candidate confirmation by its own evidence (reliability by injection, second method)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32)
+98. [Marker confidence map (where the named cells cannot explain the sample)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b33)
+99. [Candidate witnesses (independent evidence for each called cell before its scores are reported)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b34)
+100. [Marker halves: the call on two disjoint halves of the identifying CpGs](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35)
+101. [The Information Sphere's with-and-without test for each candidate cell](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36)
+102. [The restore balance on a candidate cell's own molecules](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b37)
+103. [Evidence families: the confirmation rule for each candidate cell](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b38)
+104. [Is each called cell needed? Its share at its own unmethylated runs](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b44)
+105. [Identification side by side: every tool's finding for each candidate cell](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b39)
+106. [Every flagged place side by side, named with its genes](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b40)
+107. [The nucleosome footprint as a witness of a called cell's presence](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b42)
+108. [Fragment places: footprint blocks and size bins, named with their genes](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b43)
+109. [Maintenance error rate at methylated CpGs (observed over the law)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01)
+110. [Stray writing rate at unmethylated CpGs (1/(1+D))](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01)
+111. [Normalized methylation entropy at cell-identity CpGs](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01)
+112. [Maintenance error rate (raw), interior lone losses on held reads](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c02)
+113. [Writer selectivity (odds against writing a unmethylated site)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02)
+114. [Methylation entropy ratio by genomic compartment](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e02)
+115. [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03)
+116. [Distance to maximum entropy (headroom)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e03)
+117. [Retention energy per methylated CpG](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04)
+118. [Response of the unmethylated side to domain looseness (kappa)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d04)
+119. [Sensitivity: entropy shift per 1 % methylation loss](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e04)
+120. [Thermodynamic efficiency of the methylation hold (phi)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05)
+121. [Active demethylation share (TET share of losses, e)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05)
+122. [Island and PMD regions (entropy, level change)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e05)
+123. [ATP cost per restore (coins paid per mark restored)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06)
+124. [Stray-traffic power (t)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d06)
+125. [Push lost per e-fold of domain looseness (drive slope)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07)
+126. [Stray hypermethylation at never-marked CpG islands (array and off-array)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07)
+127. [Hold alarm (steady-state maintenance error vs reference, in sigma)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c08)
+128. [Restore balance of the unmethylated record](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d08)
+129. [Steady-state maintenance error by molecule length and by CpG distance](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c09)
+130. [Loss over-dispersion across molecules](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10)
+131. [Co-methylation loss between neighboring CpGs](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c11)
+132. [Run lengths of consecutive losses (processive vs distributive)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c12)
+133. [Error in firm vs loose (intermediate) tiles](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c13)
+134. [PMD fraction (loose share L)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c14)
+135. [U/X/M read fractions](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c15)
+136. [Mitotic clock (epiTOC2) gain and loss](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c16)
+137. [Late- vs early-replication hypomethylation](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17)
+138. [Whole-sample maintenance error in a mixture](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c18)
+139. [Retention energy per CpG (map, kT)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c20)
+140. [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f01)
+141. [Regions changed on the information sphere](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f02)
+142. [Angle to the law's predicted state, and its alarm over the counting floor](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f03)
+143. [State fidelity to the law (cos^2)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f04)
+144. [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f05)
+145. [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f06)
+146. [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f07)
+147. [Information Sphere readings per tissue family (Jobs)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f08)
+148. [Distance between methylation states (Fisher-Rao, Bhattacharyya)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-t12)
+149. [Methylation entropy (Shannon entropy)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-t16)
+150. [Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-v01)
+151. [Suddenness by region (where restores come in bursts rather than steadily)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-v02)
+152. [Copy-timing lag layer (the extra loss while the new strand waits for its marks)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-v03)
+153. [Coin size by cell type (ATP free energy per type)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-v04)
+154. [Methyl-donor pressure (SAM/SAH) by tissue](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-v05)
+155. [Spatial clustering of departures (entropy side, whole genome, own cell)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g01)
+156. [Epimutation load (stochastic epigenetic mutations, SEM load)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g02)
+157. [Overdispersion of maintenance error between regions](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g03)
+158. [Scale spectrum of the methylation departure map (pseudo-C_l / MASTER, Hivon et al. 2002)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g04)
+159. [Differentially methylated blocks (genome globe; on X/Y separately)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g05)
+160. [Differentially methylated places (DMRs), FDR-controlled with loss/gain direction](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g07)
+161. [Nearest gene, promoter/body, CpG context (island/shore/shelf/open sea)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g08)
+162. [Array-blind regions](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g09)
+163. [Per-CpG detection limit at sequencing depth](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g10)
+164. [Region families (copy timing, clock, islands, domains runs)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g12)
+165. [Windows of changed co-methylation and run lengths (2 kb and 10 kb)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g13)
+166. [Changed places vs reference chance-call allowance](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g14)
+167. [Morphology of methylation-departure regions (Minkowski functionals)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g15)
+168. [Large-scale tilt of the departure map (monopole, dipole)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g16)
+169. [Equal-area genome map (HEALPix pixelization)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t02)
+170. [Null tests (shuffled and sign-flipped)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t04)
+171. [Scale of departures along the genome (angular power spectrum, MASTER)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t05)
+172. [Shape of departing regions (Minkowski functionals)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t06)
+173. [Mean and large-scale tilt of the departure map (monopole, dipole)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t11)
+174. [False discovery rate (Benjamini-Hochberg)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t20)
+175. [Mitotic clock CpGs (epiTOC2)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t21)
+176. [Replication timing (Repli-seq)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t22)
+177. [Block-shuffle null](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t32)
+178. [Index of dispersion](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t34)
+179. [Within-person comparison of two samples (difference imaging)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t35)
+180. [Array intake QC (control probes, detection p, bead counts, call rate, sex)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r01)
+181. [noob background and dye-bias calibration; SNP-probe array noise read](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r02)
+182. [Array noise index and gate](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r03)
+183. [Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r05)
+184. [Normalized methylation entropy at identity CpGs (arrays)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r06)
+185. [Spatial clustering of departures (arrays)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r07)
+186. [Array globe of per-CpG departure from atlas](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r09)
+187. [Fisher-Rao distance from the expected reference state (arrays)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r10)
+188. [Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r11)
+189. [Derived physics in the array readings (law levels through the array transfer, pooled sites)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r12)
+190. [Array self-tare: the array's own fixed sites put its levels on the reference arrays' scale](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r13)
+191. [Foreign DNA template fit, arrays](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-j03)
+192. [Within-person change between two samples](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-i01)
+193. [Group shift (two groups of one series)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-i02)
+194. [Blind analysis and pre-registration](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t08)
+195. [End-to-end simulation (inject and recover)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t09)
+196. [Cross-calibration of two methods (Bland-Altman)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t10)
+197. [Measurement uncertainty (GUM)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t17)
+198. [Jackknife errors](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t18)
+199. [Per-unit readings (per-unit system)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t23)
+200. [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-h10)
+201. [Report safeguards: claim scan, scope, red flags](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-s02)
+202. [The sample's results report: every result in its place, with its gauge and operating range](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-s03)
 
 </details>
 

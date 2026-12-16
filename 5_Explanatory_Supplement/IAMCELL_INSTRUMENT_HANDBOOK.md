@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the project's single record (fingerprint d6d216d3ef5d7942; law module 70f1a458b057ccfe). One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the project's single record (fingerprint 9620daab534ffce8; law module 70f1a458b057ccfe). One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 <a id="contents"></a>
 ## Contents
@@ -22,7 +22,7 @@
 - [2.1 IAM's Law and its equations of state](#law)
 
 <details>
-<summary>&#9654; Show the 49 entries in 2.1</summary>
+<summary>&#9654; Show the 50 entries in 2.1</summary>
 
 - [Boltzmann constant (`K_B`)](#law-k-b)
 - [Avogadro constant (`N_A`)](#law-n-a)
@@ -40,6 +40,7 @@
 - [Retention energy of a methylated CpG (`E_HOLD`)](#law-e-hold)
 - [Maintenance efficiency (`PHI`)](#law-phi)
 - [The person's share of the person-to-person variance (1/6) (`PERSON_SHARE`)](#law-person-share)
+- [Maintenance efficiency, compact form (`PHI_COMPACT`)](#law-phi-compact)
 - [Restore balance (held plus lost) (`Q_CELL`)](#law-q-cell)
 - [Domain-term amount at a typical cell (`N_TYPICAL`)](#law-n-typical)
 - [Lower fixed point in balance units (`BALANCE_AT_FLOOR`)](#law-balance-at-floor)
@@ -167,7 +168,7 @@
 - [4.3 Identification: the Deconvolver and its tools](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#sec-deconvolver)
 
 <details>
-<summary>&#9654; Show the 45 entries in 4.3</summary>
+<summary>&#9654; Show the 46 entries in 4.3</summary>
 
 - [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01)
 - [The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-r04)
@@ -187,6 +188,7 @@
 - [Sibling-pair markers](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14)
 - [Anomalous read detection, then tissue of origin (score first, identify after)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b15)
 - [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16)
+- [Per-cell maintenance and de novo readings by component separation](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b46)
 - [Per-cell de novo methylation rate in a mixture (bare score per cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17)
 - [Sporadic de novo errors versus coordinated methylation blocks on one read](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b18)
 - [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19)
@@ -911,7 +913,7 @@ Each row is one thing the chain calculates: the question it answers, its equatio
 <a id="numbers"></a>
 ### IAMCell by the numbers
 
-Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,493 functions (1,049 public, the rest internal helpers of their module), plus 167 small helpers defined inside other functions; 23,469 lines of code, 4,353 lines of documentation inside the code and 906 comment lines (blank lines not counted). **The checks:** 126 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 201 instruments and tools; 49 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 404 reportable results in all: 312 on the sequencing route and 152 on the array route (some on both); by kind 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
+Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,493 functions (1,049 public, the rest internal helpers of their module), plus 167 small helpers defined inside other functions; 23,469 lines of code, 4,353 lines of documentation inside the code and 906 comment lines (blank lines not counted). **The checks:** 126 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 202 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 404 reportable results in all: 312 on the sequencing route and 152 on the array route (some on both); by kind 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
 
 | Part of the chain | Modules | Functions | Public | Inner helpers | Lines of code | Lines of documentation | Comment lines |
 |---|---|---|---|---|---|---|---|
@@ -928,8 +930,8 @@ Counted from the instrument's code and outputs at commit d6eb597 each time the d
 
 | | Count |
 |---|---:|
-| Instruments and tools | 201 |
-| Pieces of IAM's Law | 49 |
+| Instruments and tools | 202 |
+| Pieces of IAM's Law | 50 |
 | Reportable results | 404 |
 | &nbsp;&nbsp;&nbsp;On the sequencing route | 312 |
 | &nbsp;&nbsp;&nbsp;On the array route | 152 |
@@ -1307,6 +1309,14 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 **What it also makes possible.** In plasma, the person's own cells are the control for each organ (no outside cohort); a sample-level offset beyond the person's sixth flags laboratory or handling; tighter monitoring of one person over time.
 
 **Instruments that use it.** [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25)
+
+
+<a id="law-phi-compact"></a>
+#### Maintenance efficiency, compact form (`PHI_COMPACT`)
+
+**Equation.** `PHI_COMPACT = log(M) / M` = 0.145254
+
+**What it means.** ln M / M: the efficiency in its strong-push form, from M alone (0.1453), within 1 % of E_hold/M (0.1464) and of the measured 0.147.
 
 
 <a id="law-q-cell"></a>

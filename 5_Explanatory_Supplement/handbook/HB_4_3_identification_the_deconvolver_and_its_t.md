@@ -26,6 +26,7 @@ Which cells are present and in what share. Two Deconvolvers share one order (mas
 | [Sibling-pair markers](#row-b14) | Between two closely related cell types, which CpG sites carry the methylation difference large enough to tell them apart, and how does each individual sequenced DNA fragment read at those sites? | STATISTICS |
 | [Anomalous read detection, then tissue of origin (score first, identify after)](#row-b15) | Which cfDNA fragments carry a block of methylation states that departs from the operating range on held or bare CpGs, and once such a fragment is flagged, which cell type's layout does its remaining pattern match? | DERIVED |
 | [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](#row-b16) | Inside a mixture, how far does each identified cell type's own maintenance error sit from the law's reference error at that cell's layout? | DERIVED |
+| [Per-cell maintenance and de novo readings by component separation](#row-b46) | Once the Deconvolver has found the cells in a sample, how far does EACH found cell's maintenance (the losses at the sites it holds) and its de novo writing (marks written at the sites it keeps unmethylated) sit from IAM's Law at that cell type's own layout, including cells too faint to be read on the few sites that belong to them alone? | DERIVED |
 | [Per-cell de novo methylation rate in a mixture (bare score per cell)](#row-b17) | Once a plasma mixture has been deconvolved into its component cell types, how does each called cell type's de novo methylation rate at its own distinguishing CpG sites compare with the rate IAM's Law predicts for that cell type's layout? | DERIVED |
 | [Sporadic de novo errors versus coordinated methylation blocks on one read](#row-b18) | On a single sequenced molecule, does the pattern of methylated CpGs look like independent stray writing error, or does it look like a coordinated block of methylation (maintenance or de novo activity acting together)? | DERIVED |
 | [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](#row-b19) | After the reads for a plasma sample have been sorted to candidate cell types, how strong is the combined evidence, pooled across all of that cell type's marker CpG sites, that this cell's signature is actually present in the mixture? | DERIVED |
@@ -835,6 +836,54 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 errors to the left of it, and no planted check yet covers this range. A planted gain became readable only at a 10% share.
 
 Cells with no runs of their own. The score reads a cell only on runs that no other cell type in the atlas holds, so that every molecule's origin is read and nothing is shared out by the cells' shares (an earlier reading that shared the steady-state maintenance error out by the shares was 10 to 30 times noisier than counting allows in plasma). Blood cells are held wherever almost every tissue is held, so granulocytes and monocytes have no such held runs and read as not assessable, although many of the sample's molecules sit on their own unmethylated runs. This is a limit of the site rule, not of IAM's Law, which gives the expected level at every CpG for every cell.
+
+[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+
+<a id="row-b46"></a>
+### Per-cell maintenance and de novo readings by component separation
+
+**Basis:** DERIVED
+
+**Read against.** DERIVED: A_c and B_c are ratios against the law's levels at the cell type's layout (EPS_DOMAIN for maintained methylated sites, STRAY_DOMAIN for unmethylated sites).
+
+**Question.** Once the Deconvolver has found the cells in a sample, how far does EACH found cell's maintenance (the losses at the sites it holds) and its de novo writing (marks written at the sites it keeps unmethylated) sit from IAM's Law at that cell type's own layout, including cells too faint to be read on the few sites that belong to them alone?
+
+**Purpose.** Scores every cell the Deconvolver confirms, faint cells included, with two readings on IAM's Law each: its maintenance reading and its de novo reading, never pooled into one number for the sample.
+
+**Equation.** `At each CpG i the sample's methylated share is y_i = a + b · Σ_c f_c · m_ci, where m_ci = 1 − A_c (1 − L_ci) where cell c holds the site, B_c · L_ci where it keeps the site unmethylated, and L_ci where the site is loose; L_ci is the law's level at cell c's layout, f_c the cell's share and (a, b) the instrument line read by the call. The model is linear in f_c, f_c·A_c and f_c·B_c, so all found cells are fitted together by weighted least squares, with the call's posterior on the shares as the prior; each cell's A_c and B_c are read from the joint posterior as ratios.`  
+*Symbols:* A_c: the cell's maintenance reading (1 = losses exactly as the law expects at its layout). B_c: the cell's de novo reading (1 = stray writing exactly at the law's level; right of 1 = more writing). f_c: the cell's share. L_ci: the law's level for cell type c at CpG i. a, b: the instrument line (offset and gain).
+
+**What it does.** A faint cell cannot be scored by looking only at the sites that belong to it alone: in plasma there are too few of its molecules there. It cannot be scored from the whole sample either: the other cells' signal swamps it. Component separation solves both problems at once. At every site the sample's reading is the sum of each found cell's contribution, weighted by its share and set by IAM's Law at that cell's layout. So every site where a found cell holds its mark or keeps it unmethylated, shared sites included, carries information about that cell, and all the found cells are fitted together. Together is not pooled: each found cell comes out with its OWN maintenance reading and its OWN de novo reading, each with its own uncertainty, never a blended number. This is how Planck separates the sky: the microwave background and the Galactic dust are fitted jointly at every pixel, and the result is a separate map of each, never a mix. As in Planck's Commander, the shares (the amplitudes) and the readings are fitted jointly, with the Deconvolver's own uncertainty on each share as the prior, so every site also sharpens the shares; this keeps a faint cell's reading from being swamped by the uncertainty in how much of it is there. The order follows Planck: mask, calibrate on the instrument line, measure the noise, find and confirm the cells, then score every confirmed cell through the same masks, line and noise. Each found cell then sits on its own gauge row: 1 at the law's point, left of 1 less writing, right of 1 more writing. An organ's cells far right of 1 is the signal to look further.
+
+**IAM's Law used.** Reads the law's level per CpG at each cell type's layout, stored in the atlas: the domain law ε(x, L) for maintained methylated sites and the stray level 1/(1 + D) for unmethylated sites. No new law piece enters.
+
+**Why it is built this way.** Unique runs leave faint cells too few molecules (the unmixing limit measured in plasma); reading every held and unmethylated site with all found cells fitted together uses every molecule, and fitting the shares jointly stops a faint share's uncertainty from swamping its reading.
+
+**How it was tested.** W_COMPSEP: three cells, planted maintenance readings 1.0, 1.5, 0.8 and de novo readings 1.0, 2.0, 1.0, 40 draws: recovered within 2 SE, SE matching the scatter. W_COMPSEP_LINE: the same through an instrument line (a = 0.028, b = 0.967). W_COMPSEP_BANANA: a 2 % cell with its share uncertain (a posterior bounded at zero), fitted jointly: maintenance 1.54 +- 0.34 (planted 1.5), de novo 2.24 +- 0.66 (planted 2.0), SE matching the scatter; with the shares held fixed the same cell's SE was 6.5. W_COMPSEP_TEMPLATE: real cells scattering around the law's level site by site (mean zero, siblings correlated): the planted readings recovered on the law's template within 2 SE.
+
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B46](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b46).
+
+**What is new against the field.** Cell-type-specific methylation in bulk samples is estimated by learning levels across many samples (TCA, CellDMC) and by assigning reads to cells (CelFiE, UXM). New here: each found cell is read against a scale fixed by IAM's Law, from one sample, with its share and its readings fitted jointly as in Planck's Commander.
+
+**In cosmology.** *Commander (joint component separation)*.
+
+**Why cosmologists invented it.** separate the microwave background and each foreground into its own map from the same pixels
+
+**How IAMCell adapts it.** the found cells are the components, their shares the amplitudes and their two readings the spectral parameters; IAM's Law fixes each component's template
+
+**In power-system terms.** *component separation of feeders on a shared bus* (same job). On a shared bus every feeder's losses are separated by fitting all feeders together against what each should lose at its own loading; each feeder gets its own figure.
+
+**Other inputs.** the sample's molecules (calls per CpG); the cells the Deconvolver confirms and its posterior draws of their shares; the instrument line (a, b) and the noise factor from the sample's read halves; the masks; the atlas v3 class and law-level layers
+
+**Derivation.** The levels it reads against are derived in the long form (the domain law; the unmethylated side's stray level). The fit itself is the instrument's measurement model.
+
+**In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_percell_law.py)
+
+**Credit.** Component separation: Planck's Commander (Eriksen et al. 2008, ApJ 676, 10), the joint fit of amplitudes and spectral parameters; the bounded share posterior as in the Deconvolver's banana. This work: the readings on IAM's Law per found cell.
+
+**Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
+
+**Beware.** Cells whose templates on the law are close, such as lineage relatives (tissue macrophages and liver endothelium, or the lymphoid cells), can trade share against reading inside the fit, so their readings are read together with their shares' joint uncertainty. The plasma background and the unknown column enter through the found cells' shares; they are not components of this fit.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
