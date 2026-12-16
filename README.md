@@ -443,6 +443,27 @@ Each path below links to its full page in [How each kind of sample is read](5_Ex
 Every option of the one button, every reference file the chain reads and every instrument are described in the [Instrument Handbook](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md).
 
 
+## Candidate readings and methods
+
+IAMCell keeps adding readings on IAM's Law. Each candidate below is a per-found-cell reading or a method for one. A candidate joins the Instrument Handbook when it passes its planted checks and its test on real samples.
+
+### Readings, each for every found cell
+
+1. **Per-cell loose share.** Each found cell's level at its loose sites, fitted as a third parameter beside its maintenance and de novo readings: how much of the cell's region runs near the coin flip, IAM's direction toward the full surface, read cell by cell. *Rests on:* the upper fixed point (every identity site at a coin flip) and the cell's own layout L in EPS_DOMAIN and STRAY_DOMAIN.
+2. **Per-cell copy noise.** The spread of losses between whole molecules, attributed to each found cell: molecules copied and still awaiting their restore, read on the law's restore cycle (21.45 restores per loss) as a candidate reading of how often that cell divides. *Rests on:* the restore-to-loss odds G_OVER_F from M, and the counter's molecule rule.
+3. **Per-cell restore balance.** The restore balance (1 + lost/held)/3 measured on each found cell's own molecules and read against the law's Q_cell = 0.3489. *Rests on:* Q_CELL and BALANCE_OF_EPS from M.
+4. **Per-cell fragment readings.** Fragment length and nucleosome footprint used as further channels of the same fit, as Planck uses several frequency maps, so each cell is separated on two physical properties at once. *Rests on:* the joint fit of shares and readings on the law's levels. *Credit:* fragmentomics: Cristiano et al. 2019 (DELFI); Snyder et al. 2016 (nucleosome footprints).
+5. **Per-cell location.** Where along the genome each found cell's extra writing sits and which genes it covers: the Globe read for each found cell. *Rests on:* the law's level at every CpG (EPS_DOMAIN, STRAY_DOMAIN) on the Globe's 28.2 million CpGs.
+6. **Per-cell division count.** The mitotic clock read for each found cell on the law's scale. *Rests on:* the de novo side's stray level from M. *Credit:* epiTOC2: Teschendorff 2020.
+
+### Methods
+
+1. **Cross-spectra of the two read halves.** Each reading taken from the product of the sample's two independent read halves, so the noise bias cancels exactly; most useful for faint cells. *Rests on:* every per-cell reading. *Credit:* Planck Collaboration 2020, power spectra from half-mission cross-spectra.
+2. **Needlet ILC.** Weights that change across the genome instead of one global set. *Rests on:* the Deconvolver's call on the law's levels. *Credit:* Delabrouille et al. 2009, needlet internal linear combination.
+3. **Stacking on the catalog.** Each found cell's readings stacked on its catalog sites as an independent cross-check of the joint fit. *Rests on:* the joint fit of shares and readings. *Credit:* stacking on source catalogs, as in Planck's cluster and point-source work.
+4. **The field's read-level methods, as comparisons.** Comparisons where they overlap, credited and never used as the scale. *Rests on:* none: comparisons only. *Credit:* CelFiE: Caggiano et al. 2021; UXM: Loyfer et al. 2023; ichorCNA: Adalsteinsson et al. 2017.
+
+
 ## Everything IAMCell offers, one line each
 
 Every piece of IAM's Law the chain uses, every instrument and tool, and every result a sample's report can carry, in the order they appear in the [Instrument Handbook](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md). Open a list and follow any line to its full entry: a law piece to its equation, value and the instruments that use it; an instrument to its equation, inputs, tests and credits; a result to what it determines and the instrument that produces it.
