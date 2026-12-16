@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use IAMCell, its atlases or its readings, please cite IAMCell and the records below."
+title: "IAMCell: Physics of Informational Fidelity and Metrology in the Methylome"
+type: software
+authors:
+  - family-names: Mahaffey
+    given-names: Heath W.
+    affiliation: "IAMPerformance (independent research)"
+repository-code: "https://github.com/hmahaffeyges/IAMCell"
+license: MIT
+keywords:
+  - DNA methylation
+  - methylome
+  - metrology
+  - Landauer principle
+  - cell-free DNA
+  - deconvolution
+references:
+  - type: dataset
+    title: "Atlas_IAMCell v3: the human methylation atlas at one CpG per pixel on IAM's Law"
+    authors:
+      - family-names: Mahaffey
+        given-names: Heath W.
+    doi: 10.5281/zenodo.25001829
+  - type: dataset
+    title: "IAM-Atlas v2.1: posterior reference of purified human cell types on Illumina methylation arrays"
+    authors:
+      - family-names: Mahaffey
+        given-names: Heath W.
+    doi: 10.5281/zenodo.23441999
+  - type: dataset
+    title: "IAM-Atlas v2.1 posterior draws"
+    authors:
+      - family-names: Mahaffey
+        given-names: Heath W.
+    doi: 10.5281/zenodo.23422688
+  - type: book
+    title: "IAM's Law and Order: The Actualization of Reality. The Cost of Recording It, and the Price of Maintaining It"
+    authors:
+      - family-names: Mahaffey
+        given-names: Heath W.
+    doi: 10.5281/zenodo.23151068
+  - type: article
+    title: "A DNA methylation atlas of normal human cell types"
+    authors:
+      - family-names: Loyfer
+        given-names: Netanel
+    journal: "Nature"
+    volume: 613
+    start: 355
+    year: 2023
+    doi: 10.1038/s41586-022-05580-6

@@ -5,8 +5,34 @@
 <a id="part-3"></a>
 # 3. The reference: the atlas and everything the instrument reads
 
+<a id="atlases"></a>
+
+## 3.1 The two atlases, and what each is for
+
+IAMCell carries two atlases. They answer different questions and are used on different inputs.
+
+### Atlas_IAMCell v3: the sequencing ruler
+
+- **What it is.** Every one of 28,217,448 CpGs of the human genome (hg19 numbering), for 74 cell types (58 in the base atlas and 16 added for identification), from the deep whole-genome bisulfite sequencing of purified cells by Loyfer et al. 2023 (Nature 613:355; GSE186458). Public, with every file's checksum: [10.5281/zenodo.25001829](https://doi.org/10.5281/zenodo.25001829).
+- **What it holds.** For every CpG and cell type: the counts read ($m$ and $n$); the state on the law (kept methylated, kept unmethylated, or loose), chosen by likelihood where the field cuts at 0.2 and 0.8; the domain looseness $x$ over 250 neighboring CpGs, with partially methylated domains bounded at the law's $l^* = 1/e$ rather than by a fitted segmentation; the law's level at that site and cell (the law layer); the noise maps that separate the person from the counting; masks for sex chromosomes and allele-linked CpGs, so an allelic ½ is never read as the coin flip; and the markers that separate each cell from its nearest relatives. The full inventory of layers is in the [atlases README](#sec-atlasfiles).
+- **What is measured and what is derived.** The layout (class, looseness, which cells hold which sites) and the noise maps are measured, once, on purified cells. The level at every held and unmethylated site, the law layer, is derived from $M$ and that layout. A sequenced sample's gauge readings are read against the law layer, never against the donors' measured levels.
+- **How a researcher gets it.** One command downloads it from Zenodo, checks every file and resumes if interrupted (about 26 GB unpacked); the one button refuses a partial copy.
+
+### IAM-Atlas v2.1: the array reference
+
+- **What it is.** 79 purified human cell types at 813,951 Illumina array CpG sites (450K, EPIC v1 and EPIC v2), from one Bayesian hierarchical fit of 702 samples drawn from 21 public sources. For every cell type at every site: the posterior mean level, its 95 % interval and the person-to-person spread, each with its convergence diagnostics (R-hat and effective sample size). Each source study carries its own offset, so laboratory and batch differences are modeled rather than averaged in, and nothing is imputed. The fit ran as 700 blocks by Markov chain Monte Carlo, and 100 posterior draws of every block are published as their own record ([10.5281/zenodo.23422688](https://doi.org/10.5281/zenodo.23422688)). Public: [10.5281/zenodo.23441999](https://doi.org/10.5281/zenodo.23441999).
+- **What it is for.** Identification on arrays (which cells are in a blood array, with posterior intervals on each share), and the measured reference against which each found cell's methylation entropy reading is read on arrays.
+- **Why arrays keep their own atlas.** An array's signal is a fluorescence ratio whose response to a given methylation level depends on the platform; reading arrays on the sequencing atlas would need a transfer that adds its own uncertainty. The array atlas is fitted on arrays, so the comparison is like for like, with its uncertainty carried into every reading.
+
+### What neither atlas does
+
+Neither atlas is ever used as a control group for a sample. Neither is refitted when a sample is added. Neither decides the route a sample takes: the sample's own evidence does (the cells the Deconvolver finds, its mixture check and the form of the input), and the specimen label is only recorded and compared with what was found.
+
+
+[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+
 <a id="sec-atlas"></a>
-## 3.1 The atlases and their tools: Atlas_IAMCell v3 (sequencing) and IAM-Atlas v2.1 (arrays)
+## 3.2 The atlases and their tools: Atlas_IAMCell v3 (sequencing) and IAM-Atlas v2.1 (arrays)
 
 The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 cell types at 28.2 million CpGs, the law's level at every CpG, noise maps, markers, domains and masks. Arrays: IAM-Atlas v2.1, 79 cell types at 813,951 array sites, every value a posterior with its range, its donor spread and its convergence certificate (rows AV01-AV10).
 
@@ -1582,7 +1608,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="sec-atlasfiles"></a>
-## 3.2 The atlas, Atlas_IAMCell v3, layer by layer and file by file
+## 3.3 The atlas, Atlas_IAMCell v3, layer by layer and file by file
 
 The atlas is fetched from Zenodo (tools/fetch_atlas_v3.py; each archive checked against SHA256SUMS.txt) and named to the chain by IAMCELL_ATLAS. It holds 371 files, 26.3 GB: every one of the 28,217,448 CpGs of the hg19 sequencing numbering for 74 cell types. Tier 1 has one Parquet file per layer and chromosome (row groups of 250,000 CpGs, one column per cell, plus cpg and pos); tier 0 holds the small tables.
 
@@ -1609,7 +1635,7 @@ The atlas is fetched from Zenodo (tools/fetch_atlas_v3.py; each archive checked 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="sec-lib"></a>
-## 3.3 The references the instrument reads
+## 3.4 The references the instrument reads
 
 Each reference below is something the instrument reads to measure a sample: what it is, what it is used for, and which instruments read it (found by tracing which files a full run opens). Each one's files are checked against the instrument's reference manifest before every run.
 
@@ -1643,7 +1669,7 @@ Each reference's files, sizes and checksums are in the instrument's reference ma
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="sec-external"></a>
-## 3.4 References outside the repository
+## 3.5 References outside the repository
 
 Files and software the chain reads that are not carried in the repository: where each comes from and how the chain finds it.
 

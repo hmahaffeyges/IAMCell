@@ -31,10 +31,10 @@ Current methods compare: a sample is read against control samples chosen for the
 | Task | Current practice | IAMCell | What it makes possible | Shown so far |
 |---|---|---|---|---|
 | **The reference a sample is read against** | the mean of control samples chosen for each study; it moves with that choice and has no zero and no units | computed from the free energy of one ATP and body temperature: the floor 1/(1+e^M), the reference point 1, the ceiling (every identity site at a coin flip); the same for every study | a reading that means the same thing in every laboratory and every study, with no shared controls | maintained level 95.55 % predicted from M alone; share of each ATP kept as hold 0.1464 predicted, 0.1473 ± 0.0057 measured |
-| **Reading one sample** | group statistics: cases against controls; a single sample has no reading without a reference group | one sample, cell type by cell type: a distance from the reference point and from the ceiling, each with its uncertainty | a measurement for one person at one time, repeatable and comparable over time | planted known-answer checks on every reading; whole-chain known-answer test in progress |
-| **Putting a laboratory's data on a common scale** | batch correction: an additive and a multiplicative effect for every CpG and every batch, fitted to each study's own samples (detail below) | one measured number per laboratory, the same for every cell type and site, measured once (the reference laboratory's: 0.927) | adding a sample or a study changes nothing already read; a laboratory problem shows up instead of being absorbed | reference laboratory residual 0.998 (95 % 0.983–1.008, 54 cell types, 132 libraries) |
+| **Reading one sample** | group statistics: cases against controls; a single sample has no reading without a reference group | one sample, cell type by cell type: a distance from the reference point and from the ceiling, each with its uncertainty | a measurement for one person at one time, repeatable and comparable over time | planted known-answer checks on every reading |
+| **Putting a laboratory's data on a common scale** | batch correction: an additive and a multiplicative effect for every CpG and every batch, fitted to each study's own samples (detail below) | one measured number per laboratory, the same for every cell type and site, measured once (the reference laboratory's: 1 (95 % 0.975–1.013), read through the counter's exact expectation) | adding a sample or a study changes nothing already read; a laboratory problem shows up instead of being absorbed | reference laboratory residual 0.998 (95 % 0.983–1.008, 54 cell types, 132 libraries) |
 | **Which cells a sample came from** | a fit of the sample to the measured mean levels of reference cell types (non-negative least squares or fragment-level methods); intervals, where given, assume the set of cells present is known | each cell type's reference levels from IAM's Law at its own layout; the cells clearly present refitted alone; every interval includes the uncertainty of which cells are present | small present cell types are not diluted by slivers given to absent ones; an absent cell reads 0 with an honest bound | on 114 planted samples: all 74 pure types recovered (lowest 0.993); absent types' intervals contain 0 in 100 %; planted shares inside their intervals in 94.7 % |
-| **Whether a tissue's DNA in plasma is changed** | the shares say which tissues contribute; whether a tissue's DNA is altered is judged against control plasma | each cell type found is scored on the law at its own domain looseness, with no control plasma | a reading for each organ in one blood draw, on the same scale as tissue | planted per-cell checks met their bars; real plasma runs in progress |
+| **Whether a tissue's DNA in plasma is changed** | the shares say which tissues contribute; whether a tissue's DNA is altered is judged against control plasma | each cell type found is scored on the law at its own domain looseness, with no control plasma | a reading for each organ in one blood draw, on the same scale as tissue | planted per-cell checks met their bars |
 | **Calling a CpG methylated or unmethylated** | fixed cutoffs chosen by convention (for example below 0.2 unmethylated, above 0.8 methylated) | three states with levels from the law (maintained 1 − ε, unmethylated 1/(1 + D), coin flip ½), chosen by likelihood at each CpG | a state call with a physical meaning and a probability, at single-CpG resolution | built into Atlas_IAMCell v3 at all 28.2 million CpGs |
 | **Partially methylated domains** | regions found by segmentation (hidden Markov models or tuned thresholds), a yes-or-no call | a continuous looseness for every domain, with the turning point at the constant 1/e from the law | the boundary is the same in every sample and every laboratory; a domain's state is a number, not a call | domain amount 0.2928 predicted, 0.291 measured blind |
 | **Disorder in the methylation record** | methylation entropy and related scores, read against control samples; no expected value for a maintained cell | the expected disorder of a maintained cell is fixed by the law (steady-state maintenance error 0.04454), so the same counts become a distance on the scale | disorder read as departure from a known value, not as rank among samples | planted known-answer check met on molecules drawn on the law |
@@ -192,10 +192,10 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 
 | Folder | Release | Record |
 |---|---|---|
-| [`1_atlases/`](1_atlases/README.md) | **IAMCell Atlases**: physically referenced DNA methylation atlases of human cell types for whole-genome bisulfite sequencing and methylation arrays | published |
-| [`2_reference_scale/`](2_reference_scale/README.md) | **IAMCell Reference Scale**: a physically derived reference scale for DNA methylation maintenance and de novo writing, computed from ATP free energy and temperature | in preparation |
-| [`3_deconvolution_suite/`](3_deconvolution_suite/README.md) | **IAMCell Deconvolution Suite**: the IAMCell Deconvolver, a physically referenced, cross-platform reference-based deconvolution method for DNA methylation sequencing and array data, with its toolkit | in preparation |
-| [`4_fidelity_suite/`](4_fidelity_suite/README.md) | **IAMCell Fidelity Suite**: physical-metrology software for single-sample measurement of DNA methylation maintenance and de novo fidelity, cell by cell, from sequencing and array data including plasma cfDNA | in preparation |
+| [`1_atlases/`](1_atlases/README.md) | **IAMCell Atlases**: physically referenced DNA methylation atlases of human cell types for whole-genome bisulfite sequencing and methylation arrays | published on Zenodo |
+| [`2_reference_scale/`](2_reference_scale/README.md) | **IAMCell Reference Scale**: a physically derived reference scale for DNA methylation maintenance and de novo writing, computed from ATP free energy and temperature | in this repository |
+| [`3_deconvolution_suite/`](3_deconvolution_suite/README.md) | **IAMCell Deconvolution Suite**: the IAMCell Deconvolver, a physically referenced, cross-platform reference-based deconvolution method for DNA methylation sequencing and array data, with its toolkit | in this repository |
+| [`4_fidelity_suite/`](4_fidelity_suite/README.md) | **IAMCell Fidelity Suite**: physical-metrology software for single-sample measurement of DNA methylation maintenance and de novo fidelity, cell by cell, from sequencing and array data including plasma cfDNA | in this repository |
 | [`5_Explanatory_Supplement/`](5_Explanatory_Supplement/README.md) | **IAMCell Documents**: the Instrument Handbook, the inputs and reference files, and what IAMCell has taught us | |
 
 ## IAMCell in numbers
@@ -310,6 +310,160 @@ This is not stochastic information theory. There, a methylation pattern is a sta
 
 </details>
 
+## Why one sample needs no control group
+A reader who knows the field will ask where the controls went. Four things replace them, and none is a group of people to compare against:
+- **IAM's Law gives the expected value.** At a CpG a cell keeps methylated, the law's maintenance error at that site's domain looseness and the cell's own loose share; at a CpG it keeps unmethylated, the law's stray-writing level. Both are computed from one ATP and body temperature, and they are the same for everyone.
+- **The atlas gives the layout.** Measured once on purified cells (Loyfer et al. 2023, 74 cell types at all 28.2 million CpGs), it says which CpGs each cell type keeps methylated, unmethylated or loose, and how loose each domain is. The reference level at every kept site then comes from the law, not from the atlas donors' average; only loose sites carry a measured level. A sequenced sample is never scored against the people in the atlas. On arrays the methylation entropy reading is still read against the array atlas's measured level for each cell type (IAM-Atlas v2.1, posterior mean with its 95 % interval); the law's levels reach arrays through each platform's own response.
+- **The sample calibrates itself.** Its own always-methylated and always-unmethylated sites give its offset and gain before any cell is named, and its two halves of reads give its own noise.
+- **Two things are measured once, by their role.** Each laboratory's term is one number for that laboratory's chemistry, library preparation and counting; the atlas laboratory's is 1 (95 % 0.975 to 1.013). The person-to-person width (0.040 in ln on the maintenance side, 0.080 on the unmethylated side) sets how far a person normally sits from 1. It is a spread around the law's point, never the point itself; the part one person carries across all their cells is one sixth of it, derived from the two strands of a CpG.
+
+So one sample from one person, read once, gets a distance from 1 and from the ceiling with its uncertainty.
+
+## Where the 1 comes from: the law sets the level, the atlas gives the layout
+
+Every reading on IAMCell's gauge is a ratio: what the sample shows, divided by what IAM's Law says that same cell must show. A reading of 1 is the law's point. Left of 1 is less writing on the cell's surface, down to the floor; right of 1 is more writing, up to the ceiling where every identity site is at a coin flip. This section explains exactly where the denominator, the 1, comes from, because it is the single most important difference between IAMCell and the way the field reads methylation today.
+
+### On sequencing, the 1 always comes from IAM's Law
+
+For every sequenced sample (whole-genome bisulfite or enzymatic conversion, plasma cell-free DNA, buffy coat, tissue, purified cells, single molecules), every reading that places a sample on the gauge takes its reference value from the law, computed from one ATP at body temperature ($M$ = 20.94) and the cell's own layout. None of them takes its reference value from the average of any group of people.
+
+| Reading | What it divides by |
+|---|---|
+| Maintenance reading (the whole sample, and each cell the Deconvolver finds) | the law's maintenance error at each CpG's domain looseness and the cell's own loose share, $\varepsilon(x, L)$, times the laboratory's term |
+| De novo reading (the unmethylated side) | the law's stray-writing level $D(L)$ at the sample's own layout |
+| Methylation entropy reading | the atlas's law layer: the law's level at every CpG for every cell type, mixed in the sample's own cell shares |
+| The Information Sphere, the Globe, the Locator | the law's expected state at every unit of the genome |
+| Per-cell maintenance and de novo readings by component separation | the law's levels at each found cell's own layout, fitted jointly with the shares |
+
+### What the atlas is used for on sequencing
+
+The atlas (Atlas_IAMCell v3, built from the purified-cell sequencing of Loyfer et al. 2023: 74 cell types at every one of the genome's 28,217,448 CpGs) still enters every sequenced reading, but never as the 1. It enters in five places:
+
+1. **Identity: the layout.** Which CpGs each cell type keeps methylated, which it keeps unmethylated, which it leaves loose, and how loose each domain is ($x$, read over 250 neighboring CpGs). The law needs this layout to compute its level: the same law gives a different expected error at a CpG in a tight domain than in a loose one, so the law cannot be applied until the layout is known. This is the atlas's main job.
+2. **Identification.** The Deconvolver names the cells in a sample, and their shares, by comparing the sample's molecules with each cell type's layout. Identification is by address (which sites), never by performance (how well they are kept), so a cancer cell that writes more is still recognized as the cell it came from.
+3. **The band around 1.** The atlas's noise maps and the person-to-person widths say how far a sample normally sits from 1 by chance and by who the person is. They set the width of the band, never the center.
+4. **Loose sites.** At CpGs a cell type leaves loose (neither kept methylated nor kept clear), the law gives no single level, so the expected value there is the atlas's measured level. This is the one place a measured level enters an expected value, and it is confined to loose sites; the readings on the gauge are read at held and unmethylated sites.
+5. **Two comparison readings.** The methylation-pattern distance from the depth-matched reference, and the angle to the reference atlas, are comparisons by design: they say how far a sample's pattern is from the atlas's purified cells. They are reported beside the gauge, never on it.
+
+### Arrays are the exception
+
+On Illumina arrays (450K, EPIC v1, EPIC v2) a probe reports a fluorescence ratio for one CpG, not molecules. The law's levels are stated per molecule and per call, and an array's response to a given level depends on its chemistry, probe design and dye. So on arrays:
+
+- the methylation entropy reading of each found cell is read against the measured level of that cell type in IAM-Atlas v2.1 (a Bayesian fit of 702 purified-cell arrays, with each probe's posterior mean and 95 % interval), not against the law;
+- the law reaches arrays through the array-transfer readings, which carry the law's levels through each platform's own response;
+- every array's own calibration line (offset and gain, fitted on its fixed probes) is removed before any cell is named;
+- what an array cannot see (the CpGs it has no probe for, and so most of each cell's domains) is stated in the report.
+
+The array path is therefore a measured comparison anchored to the purified-cell reference with its full uncertainty, while the sequencing path is a measurement against the law. The report says which one it is.
+
+### Two numbers measured once, by role
+
+- **Each laboratory's term.** One number per laboratory that carries its chemistry, library preparation and counting; it scales the law's expectation and never touches the cell. The atlas laboratory's term on held calls is 1 (measured 0.992, 95 % 0.975 to 1.013, from one library of each of 73 cell types). See [Laboratories: one number, not a batch correction](#labterm_vs_batch).
+- **The person-to-person widths.** 0.040 in ln on the maintenance side and 0.080 on the unmethylated side, measured across the atlas's donors. The part a person carries in every one of their cells is one sixth of it, derived from the two strands of a CpG (a pair has three states, no tag, one, two, and a quantity spread evenly over three states has variance 1/6).
+
+## The two atlases, and what each is for
+
+IAMCell carries two atlases. They answer different questions and are used on different inputs.
+
+### Atlas_IAMCell v3: the sequencing ruler
+
+- **What it is.** Every one of 28,217,448 CpGs of the human genome (hg19 numbering), for 74 cell types (58 in the base atlas and 16 added for identification), from the deep whole-genome bisulfite sequencing of purified cells by Loyfer et al. 2023 (Nature 613:355; GSE186458). Public, with every file's checksum: [10.5281/zenodo.25001829](https://doi.org/10.5281/zenodo.25001829).
+- **What it holds.** For every CpG and cell type: the counts read ($m$ and $n$); the state on the law (kept methylated, kept unmethylated, or loose), chosen by likelihood where the field cuts at 0.2 and 0.8; the domain looseness $x$ over 250 neighboring CpGs, with partially methylated domains bounded at the law's $l^* = 1/e$ rather than by a fitted segmentation; the law's level at that site and cell (the law layer); the noise maps that separate the person from the counting; masks for sex chromosomes and allele-linked CpGs, so an allelic ½ is never read as the coin flip; and the markers that separate each cell from its nearest relatives. The full inventory of layers is in the [atlases README](1_atlases/README.md).
+- **What is measured and what is derived.** The layout (class, looseness, which cells hold which sites) and the noise maps are measured, once, on purified cells. The level at every held and unmethylated site, the law layer, is derived from $M$ and that layout. A sequenced sample's gauge readings are read against the law layer, never against the donors' measured levels.
+- **How a researcher gets it.** One command downloads it from Zenodo, checks every file and resumes if interrupted (about 26 GB unpacked); the one button refuses a partial copy.
+
+### IAM-Atlas v2.1: the array reference
+
+- **What it is.** 79 purified human cell types at 813,951 Illumina array CpG sites (450K, EPIC v1 and EPIC v2), from one Bayesian hierarchical fit of 702 samples drawn from 21 public sources. For every cell type at every site: the posterior mean level, its 95 % interval and the person-to-person spread, each with its convergence diagnostics (R-hat and effective sample size). Each source study carries its own offset, so laboratory and batch differences are modeled rather than averaged in, and nothing is imputed. The fit ran as 700 blocks by Markov chain Monte Carlo, and 100 posterior draws of every block are published as their own record ([10.5281/zenodo.23422688](https://doi.org/10.5281/zenodo.23422688)). Public: [10.5281/zenodo.23441999](https://doi.org/10.5281/zenodo.23441999).
+- **What it is for.** Identification on arrays (which cells are in a blood array, with posterior intervals on each share), and the measured reference against which each found cell's methylation entropy reading is read on arrays.
+- **Why arrays keep their own atlas.** An array's signal is a fluorescence ratio whose response to a given methylation level depends on the platform; reading arrays on the sequencing atlas would need a transfer that adds its own uncertainty. The array atlas is fitted on arrays, so the comparison is like for like, with its uncertainty carried into every reading.
+
+### What neither atlas does
+
+Neither atlas is ever used as a control group for a sample. Neither is refitted when a sample is added. Neither decides the route a sample takes: the sample's own evidence does (the cells the Deconvolver finds, its mixture check and the form of the input), and the specimen label is only recorded and compared with what was found.
+
+<a id="labterm_vs_batch"></a>
+
+## Laboratories: one number, not a batch correction
+
+Two laboratories that read the same purified cell types do not get the same numbers. The field and IAMCell handle this in fundamentally different ways.
+
+### What the field does
+
+The standard approach is batch correction. In ComBat's model each CpG has its own effect, and each batch has an additive and a multiplicative effect at every CpG; on an EPIC array that is two parameters per site per batch, hundreds of thousands of numbers, re-estimated for every study from that study's own mix of samples. The samples are pulled toward one another, toward the cross-batch average, not toward a fixed reference. That has costs the field itself has documented:
+
+- **Batch effects are large.** In one EPIC study, laboratory factors and sample characteristics explained 30.4 % of the variability of raw β values; that fell to 17.9 % with the residuals method, 17.1 % with ComBat and 6.5 % with SVA (Perrier et al. 2018, Clinical Epigenetics 10:38).
+- **The correction can create findings.** Simulations showed that ComBat applied to methylation data can introduce false positives under certain sample distributions; in one reported study, about 25,000 differentially methylated CpGs before correction became about 100,000 after it (Zindler et al. 2020, BMC Bioinformatics 21:271, citing Buhule et al.).
+- **Every new batch reopens the correction**, because the parameters were estimated from the samples that were present.
+
+### What IAMCell does
+
+The law's reference point is set by $M$, body temperature and the price of a coin, which are the same in every person. So when two laboratories disagree on the same cell type, the disagreement belongs to the instruments, not to the cells, and it is carried by one number per laboratory: its term.
+
+| | Field (batch correction) | IAMCell |
+|---|---|---|
+| Parameters per laboratory | two per CpG per batch | one number |
+| Estimated from | the study's own samples, every time | the laboratory's own reference libraries, once |
+| Corrects toward | the average of the samples present | the law's fixed scale |
+| Can absorb biology | yes, if the design is unbalanced | hardly: one number shared by every cell type and every site cannot fit a cell-specific change |
+| Adding a sample or study | refit | nothing changes |
+| The atlas laboratory | corrected like any batch | 1, nothing to correct |
+
+The evidence that the term is the instrument's and not the cells': the donors' condition does not move it, age does not move it, four cell types from one donor sit off by one common amount, and at matched cell types the maintenance error itself agrees between laboratories. The atlas laboratory's term on held calls is 1 (measured, 95 % 0.975 to 1.013).
+
+A single number per laboratory is almost too stiff to hide anything. If a laboratory's readings needed different corrections for different cell types or sites, one term could not make them agree, and that disagreement would itself be the warning. Per-site parameters can always fit, which is exactly why they can manufacture or erase signal.
+
+### Measuring a new laboratory's term
+
+A laboratory's term is read once, on its own reference libraries (purified cells, or plasmas from donors without cancer), as the median maintenance reading on held calls against the law's exact expectation. It is then stored and applied to every sample from that laboratory. The same procedure is used for every public dataset IAMCell reads.
+
+## Numbers worth knowing
+
+Every number in this section is computed from the law module or from the cited source; none is typed by hand.
+
+### What one coin buys
+
+- **The coin.** One ATP at body temperature is worth $M$ = 20.94 thermal kicks ($\Delta G_{\rm ATP}$ / $N_A k_B T$ at 310 K). Over the physiological range of ATP's free energy, 53.5 to 61.7 kJ/mol, $M$ runs from 20.75 to 23.93.
+- **The floor.** The best fidelity any single coin could buy is $1/(1+e^M)$ = 8.0e-10: about one error in 1.2 billion. No cell runs there; it is the physical limit below which a cell cannot hold its identity.
+- **The price of a restore.** Putting back one lost methyl mark costs one S-adenosylmethionine, which costs two ATP: 41.9 $k_BT$.
+- **The hold.** A push of that size restores a lost mark 21.45 times for every time it fails, so a maintained methylated CpG is methylated 95.55 % of the time, with a maintenance error of 0.04454. This is a prediction of the level from physics; nothing was fitted to methylation data.
+- **The energy holding each mark.** $\ln$ 21.45 = 3.066 $k_BT$ = 7.91 kJ/mol, or 4.42 Landauer units ($k_BT \ln 2$ each).
+- **Where the coin goes.** The hold keeps 14.6 % of each coin (measured: 14.7 %). The other 85.4 % leaves as heat: the running cost of keeping the record. A paid pump can keep at most one third of what it pays.
+
+### The unmethylated side
+
+- **Stray writing.** At CpGs a cell keeps clear, the writer's one selection step makes a stray mark about once in 59 calls at the turning point ($D$ = 58.3). That is why CpG islands stay clear, and how often they do not.
+- **The turning point of a domain** is exactly $1/e$ = 0.3679 in domain looseness: the field draws partially methylated domains by segmentation; here their boundary is a constant of the law.
+
+### The two strands
+
+- **Half-marked pairs.** If each strand of a CpG is restored on its own, the share of maintained pairs carrying a mark on only one strand is $2\varepsilon(1-\varepsilon)$ = 0.0851. On single cells read on both strands, the strands of maintained pairs behave independently, as predicted.
+- **The person's sixth.** A CpG pair has three states (no tag, one, two); a quantity spread evenly over three states has variance 1/6, and that is the share of person-to-person variation each person carries in every one of their cells.
+
+### The scale of the work
+
+- **Every methylation in the body.** Whole-body transmethylation in young adults runs at about 16.7 to 23.4 mmol of S-adenosylmethionine per day for a 70 kg person (stable-isotope infusion studies, reviewed by Mudd et al. 2007, American Journal of Clinical Nutrition 85:19). That is about 1.2 to 1.6 × 10¹⁷ methyl transfers per second, or about 3,100 to 4,400 per second for each of the body's roughly 3.7 × 10¹³ cells. Most of it goes to making creatine and phosphatidylcholine; DNA methylation is a small part of the total, so these numbers are the ceiling of the methyl economy the genome's record draws on, not the DNA's share of it.
+- **The surface.** Each human cell keeps about 28 million CpGs, most of them methylated, every one paid for continuously at 41.9 $k_BT$ per restore.
+
+### The same law at other scales
+
+IAM's Law prices every irreversible record at $k_BT \ln 2$ per bit, written on the nearest surface at that surface's own temperature. A cell at 310 K is about 10³² times warmer than the cosmic horizon (about 2.7 × 10⁻³⁰ K at the measured expansion rate), which is why a cell can afford to write and the horizon books it at almost no cost per bit. The same rule spans black holes, processors, qubits and the cell; the methylome is the case where the record can be read molecule by molecule.
+
+## How to cite, and the license
+
+If you use IAMCell, its atlases or its readings, please cite IAMCell (this repository; the citation file [CITATION.cff](CITATION.cff) is read by GitHub's "Cite this repository" button) and the records you used:
+
+| Record | DOI |
+|---|---|
+| Atlas_IAMCell v3 (the sequencing atlas) | [10.5281/zenodo.25001829](https://doi.org/10.5281/zenodo.25001829) |
+| IAM-Atlas v2.1 (the array atlas) | [10.5281/zenodo.23441999](https://doi.org/10.5281/zenodo.23441999) |
+| IAM-Atlas v2.1 posterior draws | [10.5281/zenodo.23422688](https://doi.org/10.5281/zenodo.23422688) |
+| IAM's Law and Order (the book: IAM's Law from the horizon to the cell) | [10.5281/zenodo.23151068](https://doi.org/10.5281/zenodo.23151068) |
+
+The sequencing atlas is built on the purified-cell methylomes of Loyfer et al. 2023 (Nature 613:355, [10.1038/s41586-022-05580-6](https://doi.org/10.1038/s41586-022-05580-6)); please cite that work as well when you use it.
+
+IAMCell is released under the [MIT License](LICENSE): free to use, copy, change and share, with the copyright notice kept.
+
 ## IAM's Law, in full
 
 - [The law module, printed in full](2_reference_scale/IAMCELL_LAW_MODULE.md): every input, the nine equations of state, every derived constant and every law function the instruments call, each computed from the instrument's own law module.
@@ -397,7 +551,7 @@ Each path below links to its full page in [How each kind of sample is read](5_Ex
 10. **Whole-sample and location.** The whole sample's readings follow as a summary line. The Globe maps all 28 million CpGs, and the Locator names where along the genome the writing departs: domains, islands, clusters and genes, including the regions no array probe covers.
 11. **Report.** Every result goes to the sample's record and its report, and the specimen label is compared with what the data found.
 
-[Every instrument on this path, in order](5_Explanatory_Supplement/HOW_EACH_SAMPLE_IS_READ.md#path-one-cell) · not yet checked on a real run of this path
+[Every instrument on this path, in order](5_Explanatory_Supplement/HOW_EACH_SAMPLE_IS_READ.md#path-one-cell)
 
 
 </details>
@@ -424,7 +578,7 @@ Each path below links to its full page in [How each kind of sample is read](5_Ex
 10. **Whole-sample and location.** The whole sample's readings follow as a summary line. The Globe maps all 28 million CpGs, and the Locator names where along the genome the writing departs: domains, islands, clusters and genes, including the regions no array probe covers.
 11. **Report.** Every result goes to the sample's record and its report, and the specimen label is compared with what the data found.
 
-[Every instrument on this path, in order](5_Explanatory_Supplement/HOW_EACH_SAMPLE_IS_READ.md#path-molecules) · not yet checked on a real run of this path
+[Every instrument on this path, in order](5_Explanatory_Supplement/HOW_EACH_SAMPLE_IS_READ.md#path-molecules)
 
 
 </details>

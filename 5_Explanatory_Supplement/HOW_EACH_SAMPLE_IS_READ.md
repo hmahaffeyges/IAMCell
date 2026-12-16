@@ -529,32 +529,30 @@ Every result goes to the sample's record and its report, and the specimen label 
 
 **What it gives:** that cell's maintenance and de novo readings on IAM's Law, its distance from 1 and to the ceiling with uncertainties, from the one sample with no control samples; the methylation entropy reading; the Globe and the Locator.
 
-**Evidence run:** none yet; this path has not been confirmed on a real run.
-
 ### Intake
 
 The file is read into each CpG's calls and each molecule's pattern, and the run's own meters are taken: conversion, depth, duplicates and the agreement of its two halves of reads. The specimen label is recorded but never used to choose anything.
 
-- **A01** [Sample intake checks (file, genome build, conversion, coverage, duplicates)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a01): no real run of this path read yet
-- **A10** [Split-half reproducibility (noise-corrected)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a10): no real run of this path read yet
-- **A02** [Genetic sex from the molecules](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a02): no real run of this path read yet
-- **A03** [Per-chromosome CpG coverage](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a03): no real run of this path read yet
-- **A04** [Read depth (calls per CpG, per unit)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a04): no real run of this path read yet
-- **A05** [Bisulfite non-conversion rate (CpH, lambda spike-in)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a05): no real run of this path read yet
-- **A06** [Sequencing T>C error rate](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a06): no real run of this path read yet
-- **A08** [M-bias / read-end damage](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a08): no real run of this path read yet
-- **A13** [Reference integrity and provenance](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a13): no real run of this path read yet
-- **K04** [Conversion correction to the reference's scale (to_ref)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k04): no real run of this path read yet
-- **K07** [Pile-up mask](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k07): no real run of this path read yet
-- **K09** [Variant guard (common-variant CpG mask)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k09): no real run of this path read yet
-- **K11** [Genome build and sex chromosomes](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k11): no real run of this path read yet
-- **K12** [Counting band](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k12): no real run of this path read yet
-- **K15** [CpG-density standardization](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k15): no real run of this path read yet
-- **K17** [Atlas column calibration flag](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k17): no real run of this path read yet
-- **K20** [Calibrated uncertainty of each share](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k20): no real run of this path read yet
-- **K21** [Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k21): no real run of this path read yet
-- **K24** [Copy overdispersion (read-half phi)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24): no real run of this path read yet
-- **K25** [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25): no real run of this path read yet
+- **A01** [Sample intake checks (file, genome build, conversion, coverage, duplicates)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a01)
+- **A10** [Split-half reproducibility (noise-corrected)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a10)
+- **A02** [Genetic sex from the molecules](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a02)
+- **A03** [Per-chromosome CpG coverage](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a03)
+- **A04** [Read depth (calls per CpG, per unit)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a04)
+- **A05** [Bisulfite non-conversion rate (CpH, lambda spike-in)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a05)
+- **A06** [Sequencing T>C error rate](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a06)
+- **A08** [M-bias / read-end damage](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a08)
+- **A13** [Reference integrity and provenance](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a13)
+- **K04** [Conversion correction to the reference's scale (to_ref)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k04)
+- **K07** [Pile-up mask](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k07)
+- **K09** [Variant guard (common-variant CpG mask)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k09)
+- **K11** [Genome build and sex chromosomes](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k11)
+- **K12** [Counting band](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k12)
+- **K15** [CpG-density standardization](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k15)
+- **K17** [Atlas column calibration flag](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k17)
+- **K20** [Calibrated uncertainty of each share](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k20)
+- **K21** [Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k21)
+- **K24** [Copy overdispersion (read-half phi)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24)
+- **K25** [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25)
 
 ### Mask
 
@@ -562,9 +560,9 @@ Sites that would mislead every later step are set aside first: the sex chromosom
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **AT16** [Masks](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at16) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT29** [Problematic regions set aside (ENCODE Blacklist v2)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at29) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **B31** [Identification preparation (masks, calibration line and read-half noise before the call)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31): no real run of this path read yet
+- **AT16** [Masks](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at16) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT29** [Problematic regions set aside (ENCODE Blacklist v2)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at29) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **B31** [Identification preparation (masks, calibration line and read-half noise before the call)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31)
 
 ### Calibrate
 
@@ -572,10 +570,10 @@ The sample calibrates itself. Sites that every cell keeps methylated and sites t
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **B07** [Platform calibration line (offset and gain of methylation levels)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07): no real run of this path read yet
-- **A11** [Laboratory term (instrument calibration to the law)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a11): no real run of this path read yet
-- **AT24** [Constitutively methylated background](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at24) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT04** [Laboratory-term calibration of the held-CpG methylation level](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at04) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
+- **B07** [Platform calibration line (offset and gain of methylation levels)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07)
+- **A11** [Laboratory term (instrument calibration to the law)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a11)
+- **AT24** [Constitutively methylated background](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at24) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT04** [Laboratory-term calibration of the held-CpG methylation level](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at04) (sequencing atlas, 74 cell types, 28.2 million CpGs)
 
 ### Noise
 
@@ -583,12 +581,12 @@ The sample's own noise is measured by comparing its two halves of reads and comb
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **A10** [Split-half reproducibility (noise-corrected)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a10): no real run of this path read yet
-- **AT05** [Biological variability per CpG (donor-to-donor)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at05) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT06** [Read-half noise per CpG (counting)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at06) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT07** [Borrowed noise for thin cells](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at07) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT08** [Covariance of person differences along the genome](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at08) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **B31** [Identification preparation (masks, calibration line and read-half noise before the call)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31): no real run of this path read yet
+- **A10** [Split-half reproducibility (noise-corrected)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a10)
+- **AT05** [Biological variability per CpG (donor-to-donor)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at05) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT06** [Read-half noise per CpG (counting)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at06) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT07** [Borrowed noise for thin cells](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at07) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT08** [Covariance of person differences along the genome](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at08) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **B31** [Identification preparation (masks, calibration line and read-half noise before the call)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31)
 
 ### Detect
 
@@ -596,12 +594,12 @@ Each cell type is looked for at its own marker sites: a filter matched to that c
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **B05** [Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05): no real run of this path read yet
-- **B19** [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19): no real run of this path read yet
-- **AT27** [Signal stacking with brilliance weights](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at27) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT09** [Marker informativeness per CpG (brilliance)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at09) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT10** [Cell-type-specific markers (identifiers)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at10) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **B32** [Candidate confirmation by its own evidence (reliability by injection, second method)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32): no real run of this path read yet
+- **B05** [Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05)
+- **B19** [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19)
+- **AT27** [Signal stacking with brilliance weights](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at27) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT09** [Marker informativeness per CpG (brilliance)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at09) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT10** [Cell-type-specific markers (identifiers)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at10) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **B32** [Candidate confirmation by its own evidence (reliability by injection, second method)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32)
 
 ### Separate
 
@@ -609,22 +607,22 @@ The Deconvolver fits all the atlas cell types at once against the law's levels, 
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **B01** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01): no real run of this path read yet
-- **B02** [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02): no real run of this path read yet
-- **B06** [Deconvolution goodness of fit (residual, unexplained signal)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b06): no real run of this path read yet
-- **B10** [Joint unknown component (reference-free extra column in cfDNA deconvolution)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b10): no real run of this path read yet
-- **B21** [Unknown cell type (reference-free deconvolution catch-all column)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21): no real run of this path read yet
-- **B13** [Methylation-level deconvolution with physics-based reference channels](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b13): no real run of this path read yet
-- **B33** [Marker confidence map (where the named cells cannot explain the sample)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b33): no real run of this path read yet
-- **AT17** [Plasma background](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at17) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
+- **B01** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01)
+- **B02** [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02)
+- **B06** [Deconvolution goodness of fit (residual, unexplained signal)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b06)
+- **B10** [Joint unknown component (reference-free extra column in cfDNA deconvolution)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b10)
+- **B21** [Unknown cell type (reference-free deconvolution catch-all column)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21)
+- **B13** [Methylation-level deconvolution with physics-based reference channels](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b13)
+- **B33** [Marker confidence map (where the named cells cannot explain the sample)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b33)
+- **AT17** [Plasma background](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at17) (sequencing atlas, 74 cell types, 28.2 million CpGs)
 
 ### One cell
 
 When the mixture check finds one cell type dominant, the sample is read as that cell, the Deconvolver confirming it. Its own held molecules are read against the law at its own loose share: the sample is its own reference, with no control samples.
 
-- **B26** [Mixture check (second lineage above its limit)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b26): no real run of this path read yet
-- **B27** [Dominant cell type and its share](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b27): no real run of this path read yet
-- **B09** [Sample identity / purity check (declared cell type vs measured)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09): no real run of this path read yet
+- **B26** [Mixture check (second lineage above its limit)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b26)
+- **B27** [Dominant cell type and its share](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b27)
+- **B09** [Sample identity / purity check (declared cell type vs measured)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09)
 
 ### Validate
 
@@ -632,90 +630,90 @@ A found cell is confirmed only when it is detected, carries a share, and indepen
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **B03** [Small-share credible interval](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03): no real run of this path read yet
-- **B04** [Lineage-level fraction (cell types the reference cannot separate)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04): no real run of this path read yet
-- **B14** [Sibling-pair markers](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14): no real run of this path read yet
-- **B32** [Candidate confirmation by its own evidence (reliability by injection, second method)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32): no real run of this path read yet
-- **B34** [Candidate witnesses (independent evidence for each called cell before its scores are reported)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b34): no real run of this path read yet
-- **B35** [Marker halves: the call on two disjoint halves of the identifying CpGs](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35): no real run of this path read yet
-- **B36** [The Information Sphere's with-and-without test for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36): no real run of this path read yet
-- **B37** [The restore balance on a candidate cell's own molecules](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b37): no real run of this path read yet
-- **B38** [Evidence families: the confirmation rule for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b38): no real run of this path read yet
-- **B44** [Is each called cell needed? Its share at its own unmethylated runs](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b44): no real run of this path read yet
-- **AT12** [Unmethylated regions and DNA methylation valleys (unmethylated runs)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at12) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT19** [Per-cell reference](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at19) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT26** [Law fingerprint per library](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at26) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT20** [Laboratory-split map](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at20) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **B12** [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12): no real run of this path read yet
-- **B15** [Anomalous read detection, then tissue of origin (score first, identify after)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b15): no real run of this path read yet
-- **B18** [Sporadic de novo errors versus coordinated methylation blocks on one read](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b18): no real run of this path read yet
-- **B20** [Cell-type consistency check (law fingerprint check)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20): no real run of this path read yet
-- **B22** [cfDNA fragment size profile (fragmentomics, DELFI short/long ratio)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b22): no real run of this path read yet
-- **B23** [Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b23): no real run of this path read yet
-- **B25** [Fragmentomics versus methylation discordance per cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b25): no real run of this path read yet
-- **B28** [Unmethylated runs where every cell type is methylated (loss side of score first)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b28): no real run of this path read yet
-- **I01** [Within-person change between two samples](handbook/HB_5_validation.md#row-i01): no real run of this path read yet
-- **I02** [Group shift (two groups of one series)](handbook/HB_5_validation.md#row-i02): no real run of this path read yet
-- **T18** [Jackknife errors](handbook/HB_5_validation.md#row-t18): no real run of this path read yet
-- **T09** [End-to-end simulation (inject and recover)](handbook/HB_5_validation.md#row-t09): no real run of this path read yet
-- **T10** [Cross-calibration of two methods (Bland-Altman)](handbook/HB_5_validation.md#row-t10): no real run of this path read yet
-- **T23** [Per-unit readings (per-unit system)](handbook/HB_5_validation.md#row-t23): no real run of this path read yet
-- **T17** [Measurement uncertainty (GUM)](handbook/HB_5_validation.md#row-t17): no real run of this path read yet
-- **H10** [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](handbook/HB_5_validation.md#row-h10): no real run of this path read yet
-- **B39** [Identification side by side: every tool's finding for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b39): no real run of this path read yet
-- **B41** [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41): no real run of this path read yet
-- **B42** [The nucleosome footprint as a witness of a called cell's presence](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b42): no real run of this path read yet
-- **S03** [The sample's results report: every result in its place, with its gauge and operating range](handbook/HB_5_validation.md#row-s03): no real run of this path read yet
+- **B03** [Small-share credible interval](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03)
+- **B04** [Lineage-level fraction (cell types the reference cannot separate)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04)
+- **B14** [Sibling-pair markers](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14)
+- **B32** [Candidate confirmation by its own evidence (reliability by injection, second method)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32)
+- **B34** [Candidate witnesses (independent evidence for each called cell before its scores are reported)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b34)
+- **B35** [Marker halves: the call on two disjoint halves of the identifying CpGs](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35)
+- **B36** [The Information Sphere's with-and-without test for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36)
+- **B37** [The restore balance on a candidate cell's own molecules](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b37)
+- **B38** [Evidence families: the confirmation rule for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b38)
+- **B44** [Is each called cell needed? Its share at its own unmethylated runs](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b44)
+- **AT12** [Unmethylated regions and DNA methylation valleys (unmethylated runs)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at12) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT19** [Per-cell reference](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at19) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT26** [Law fingerprint per library](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at26) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT20** [Laboratory-split map](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at20) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **B12** [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12)
+- **B15** [Anomalous read detection, then tissue of origin (score first, identify after)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b15)
+- **B18** [Sporadic de novo errors versus coordinated methylation blocks on one read](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b18)
+- **B20** [Cell-type consistency check (law fingerprint check)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20)
+- **B22** [cfDNA fragment size profile (fragmentomics, DELFI short/long ratio)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b22)
+- **B23** [Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b23)
+- **B25** [Fragmentomics versus methylation discordance per cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b25)
+- **B28** [Unmethylated runs where every cell type is methylated (loss side of score first)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b28)
+- **I01** [Within-person change between two samples](handbook/HB_5_validation.md#row-i01)
+- **I02** [Group shift (two groups of one series)](handbook/HB_5_validation.md#row-i02)
+- **T18** [Jackknife errors](handbook/HB_5_validation.md#row-t18)
+- **T09** [End-to-end simulation (inject and recover)](handbook/HB_5_validation.md#row-t09)
+- **T10** [Cross-calibration of two methods (Bland-Altman)](handbook/HB_5_validation.md#row-t10)
+- **T23** [Per-unit readings (per-unit system)](handbook/HB_5_validation.md#row-t23)
+- **T17** [Measurement uncertainty (GUM)](handbook/HB_5_validation.md#row-t17)
+- **H10** [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](handbook/HB_5_validation.md#row-h10)
+- **B39** [Identification side by side: every tool's finding for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b39)
+- **B41** [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41)
+- **B42** [The nucleosome footprint as a witness of a called cell's presence](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b42)
+- **S03** [The sample's results report: every result in its place, with its gauge and operating range](handbook/HB_5_validation.md#row-s03)
 
 ### Measure
 
 Each confirmed cell is scored on IAM's Law at its own layout, through the same masks, calibration and noise as the call. For a purified sample the whole set of readings is that cell's own: the maintenance and de novo readings and every reading derived from them, the Information Sphere's readings, each with its uncertainty and its place on the gauge between the floor, 1 and the ceiling.
 
-- **B16** [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16): no real run of this path read yet
-- **B17** [Per-cell de novo methylation rate in a mixture (bare score per cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17): no real run of this path read yet
-- **B46** [Per-cell maintenance and de novo readings by component separation](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b46): no real run of this path read yet
-- **B29** [Each cell against the person's own other cells (organ-specific departure)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b29): no real run of this path read yet
-- **B30** [Shared offset of all cells of one sample (sample-level check)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b30): no real run of this path read yet
-- **C01** [Maintenance error rate at methylated CpGs (observed over the law)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01): no real run of this path read yet
-- **C02** [Maintenance error rate (raw), interior lone losses on held reads](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c02): no real run of this path read yet
-- **C04** [Retention energy per methylated CpG](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04): no real run of this path read yet
-- **C05** [Thermodynamic efficiency of the methylation hold (phi)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05): no real run of this path read yet
-- **C06** [ATP cost per restore (coins paid per mark restored)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06): no real run of this path read yet
-- **C08** [Hold alarm (steady-state maintenance error vs reference, in sigma)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c08): no real run of this path read yet
-- **C09** [Steady-state maintenance error by molecule length and by CpG distance](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c09): no real run of this path read yet
-- **C10** [Loss over-dispersion across molecules](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10): no real run of this path read yet
-- **C11** [Co-methylation loss between neighboring CpGs](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c11): no real run of this path read yet
-- **C12** [Run lengths of consecutive losses (processive vs distributive)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c12): no real run of this path read yet
-- **C13** [Error in firm vs loose (intermediate) tiles](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c13): no real run of this path read yet
-- **C14** [PMD fraction (loose share L)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c14): no real run of this path read yet
-- **C15** [U/X/M read fractions](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c15): no real run of this path read yet
-- **C16** [Mitotic clock (epiTOC2) gain and loss](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c16): no real run of this path read yet
-- **C17** [Late- vs early-replication hypomethylation](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17): no real run of this path read yet
-- **C18** [Whole-sample maintenance error in a mixture](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c18): no real run of this path read yet
-- **C20** [Retention energy per CpG (map, kT)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c20): no real run of this path read yet
-- **D01** [Stray writing rate at unmethylated CpGs (1/(1+D))](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01): no real run of this path read yet
-- **D02** [Writer selectivity (odds against writing a unmethylated site)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02): no real run of this path read yet
-- **D03** [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03): no real run of this path read yet
-- **D05** [Active demethylation share (TET share of losses, e)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05): no real run of this path read yet
-- **D06** [Stray-traffic power (t)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d06): no real run of this path read yet
-- **D08** [Restore balance of the unmethylated record](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d08): no real run of this path read yet
-- **E01** [Normalized methylation entropy at cell-identity CpGs](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01): no real run of this path read yet
-- **E02** [Methylation entropy ratio by genomic compartment](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e02): no real run of this path read yet
-- **E03** [Distance to maximum entropy (headroom)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e03): no real run of this path read yet
-- **E04** [Sensitivity: entropy shift per 1 % methylation loss](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e04): no real run of this path read yet
-- **F01** [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](handbook/HB_4_5_the_information_sphere.md#row-f01): no real run of this path read yet
-- **F03** [Angle to the law's predicted state, and its alarm over the counting floor](handbook/HB_4_5_the_information_sphere.md#row-f03): no real run of this path read yet
-- **F04** [State fidelity to the law (cos^2)](handbook/HB_4_5_the_information_sphere.md#row-f04): no real run of this path read yet
-- **F05** [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](handbook/HB_4_5_the_information_sphere.md#row-f05): no real run of this path read yet
-- **F06** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](handbook/HB_4_5_the_information_sphere.md#row-f06): no real run of this path read yet
-- **F07** [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](handbook/HB_4_5_the_information_sphere.md#row-f07): no real run of this path read yet
-- **T16** [Methylation entropy (Shannon entropy)](handbook/HB_4_5_the_information_sphere.md#row-t16): no real run of this path read yet
-- **T12** [Distance between methylation states (Fisher-Rao, Bhattacharyya)](handbook/HB_4_5_the_information_sphere.md#row-t12): no real run of this path read yet
-- **V01** [Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)](handbook/HB_4_5_the_information_sphere.md#row-v01): no real run of this path read yet
-- **V02** [Suddenness by region (where restores come in bursts rather than steadily)](handbook/HB_4_5_the_information_sphere.md#row-v02): no real run of this path read yet
-- **V03** [Copy-timing lag layer (the extra loss while the new strand waits for its marks)](handbook/HB_4_5_the_information_sphere.md#row-v03): no real run of this path read yet
-- **V04** [Coin size by cell type (ATP free energy per type)](handbook/HB_4_5_the_information_sphere.md#row-v04): no real run of this path read yet
-- **V05** [Methyl-donor pressure (SAM/SAH) by tissue](handbook/HB_4_5_the_information_sphere.md#row-v05): no real run of this path read yet
+- **B16** [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16)
+- **B17** [Per-cell de novo methylation rate in a mixture (bare score per cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17)
+- **B46** [Per-cell maintenance and de novo readings by component separation](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b46)
+- **B29** [Each cell against the person's own other cells (organ-specific departure)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b29)
+- **B30** [Shared offset of all cells of one sample (sample-level check)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b30)
+- **C01** [Maintenance error rate at methylated CpGs (observed over the law)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01)
+- **C02** [Maintenance error rate (raw), interior lone losses on held reads](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c02)
+- **C04** [Retention energy per methylated CpG](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04)
+- **C05** [Thermodynamic efficiency of the methylation hold (phi)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05)
+- **C06** [ATP cost per restore (coins paid per mark restored)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06)
+- **C08** [Hold alarm (steady-state maintenance error vs reference, in sigma)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c08)
+- **C09** [Steady-state maintenance error by molecule length and by CpG distance](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c09)
+- **C10** [Loss over-dispersion across molecules](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10)
+- **C11** [Co-methylation loss between neighboring CpGs](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c11)
+- **C12** [Run lengths of consecutive losses (processive vs distributive)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c12)
+- **C13** [Error in firm vs loose (intermediate) tiles](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c13)
+- **C14** [PMD fraction (loose share L)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c14)
+- **C15** [U/X/M read fractions](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c15)
+- **C16** [Mitotic clock (epiTOC2) gain and loss](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c16)
+- **C17** [Late- vs early-replication hypomethylation](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17)
+- **C18** [Whole-sample maintenance error in a mixture](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c18)
+- **C20** [Retention energy per CpG (map, kT)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c20)
+- **D01** [Stray writing rate at unmethylated CpGs (1/(1+D))](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01)
+- **D02** [Writer selectivity (odds against writing a unmethylated site)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02)
+- **D03** [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03)
+- **D05** [Active demethylation share (TET share of losses, e)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05)
+- **D06** [Stray-traffic power (t)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d06)
+- **D08** [Restore balance of the unmethylated record](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d08)
+- **E01** [Normalized methylation entropy at cell-identity CpGs](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01)
+- **E02** [Methylation entropy ratio by genomic compartment](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e02)
+- **E03** [Distance to maximum entropy (headroom)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e03)
+- **E04** [Sensitivity: entropy shift per 1 % methylation loss](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e04)
+- **F01** [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](handbook/HB_4_5_the_information_sphere.md#row-f01)
+- **F03** [Angle to the law's predicted state, and its alarm over the counting floor](handbook/HB_4_5_the_information_sphere.md#row-f03)
+- **F04** [State fidelity to the law (cos^2)](handbook/HB_4_5_the_information_sphere.md#row-f04)
+- **F05** [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](handbook/HB_4_5_the_information_sphere.md#row-f05)
+- **F06** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](handbook/HB_4_5_the_information_sphere.md#row-f06)
+- **F07** [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](handbook/HB_4_5_the_information_sphere.md#row-f07)
+- **T16** [Methylation entropy (Shannon entropy)](handbook/HB_4_5_the_information_sphere.md#row-t16)
+- **T12** [Distance between methylation states (Fisher-Rao, Bhattacharyya)](handbook/HB_4_5_the_information_sphere.md#row-t12)
+- **V01** [Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)](handbook/HB_4_5_the_information_sphere.md#row-v01)
+- **V02** [Suddenness by region (where restores come in bursts rather than steadily)](handbook/HB_4_5_the_information_sphere.md#row-v02)
+- **V03** [Copy-timing lag layer (the extra loss while the new strand waits for its marks)](handbook/HB_4_5_the_information_sphere.md#row-v03)
+- **V04** [Coin size by cell type (ATP free energy per type)](handbook/HB_4_5_the_information_sphere.md#row-v04)
+- **V05** [Methyl-donor pressure (SAM/SAH) by tissue](handbook/HB_4_5_the_information_sphere.md#row-v05)
 
 ### Whole-sample and location
 
@@ -723,53 +721,51 @@ The whole sample's readings follow as a summary line. The Globe maps all 28 mill
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **A07** [Islands meter (library false-call floor)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07): no real run of this path read yet
-- **AT11** [PMDs and HMDs (loose and highly methylated domains)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at11) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT13** [Genomic region (CpG island context)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at13) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **B24** [Nucleosome positioning sharpness by domain (fuzziness)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b24): no real run of this path read yet
-- **B36** [The Information Sphere's with-and-without test for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36): no real run of this path read yet
-- **B40** [Every flagged place side by side, named with its genes](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b40): no real run of this path read yet
-- **B43** [Fragment places: footprint blocks and size bins, named with their genes](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b43): no real run of this path read yet
-- **C07** [Push lost per e-fold of domain looseness (drive slope)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07): no real run of this path read yet
-- **D04** [Response of the unmethylated side to domain looseness (kappa)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d04): no real run of this path read yet
-- **D07** [Stray hypermethylation at never-marked CpG islands (array and off-array)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07): no real run of this path read yet
-- **E05** [Island and PMD regions (entropy, level change)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e05): no real run of this path read yet
-- **F02** [Regions changed on the information sphere](handbook/HB_4_5_the_information_sphere.md#row-f02): no real run of this path read yet
-- **F08** [Information Sphere readings per tissue family (Jobs)](handbook/HB_4_5_the_information_sphere.md#row-f08): no real run of this path read yet
-- **G01** [Spatial clustering of departures (entropy side, whole genome, own cell)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g01): no real run of this path read yet
-- **G05** [Differentially methylated blocks (genome globe; on X/Y separately)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g05): no real run of this path read yet
-- **G08** [Nearest gene, promoter/body, CpG context (island/shore/shelf/open sea)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g08): no real run of this path read yet
-- **G09** [Array-blind regions](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g09): no real run of this path read yet
-- **G12** [Region families (copy timing, clock, islands, domains runs)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g12): no real run of this path read yet
-- **G02** [Epimutation load (stochastic epigenetic mutations, SEM load)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g02): no real run of this path read yet
-- **G03** [Overdispersion of maintenance error between regions](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g03): no real run of this path read yet
-- **G04** [Scale spectrum of the methylation departure map (pseudo-C_l / MASTER, Hivon et al. 2002)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g04): no real run of this path read yet
-- **G07** [Differentially methylated places (DMRs), FDR-controlled with loss/gain direction](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g07): no real run of this path read yet
-- **G10** [Per-CpG detection limit at sequencing depth](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g10): no real run of this path read yet
-- **G13** [Windows of changed co-methylation and run lengths (2 kb and 10 kb)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g13): no real run of this path read yet
-- **G14** [Changed places vs reference chance-call allowance](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g14): no real run of this path read yet
-- **G15** [Morphology of methylation-departure regions (Minkowski functionals)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g15): no real run of this path read yet
-- **G16** [Large-scale tilt of the departure map (monopole, dipole)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g16): no real run of this path read yet
-- **T02** [Equal-area genome map (HEALPix pixelization)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t02): no real run of this path read yet
-- **T04** [Null tests (shuffled and sign-flipped)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t04): no real run of this path read yet
-- **T05** [Scale of departures along the genome (angular power spectrum, MASTER)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t05): no real run of this path read yet
-- **T20** [False discovery rate (Benjamini-Hochberg)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t20): no real run of this path read yet
-- **T21** [Mitotic clock CpGs (epiTOC2)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t21): no real run of this path read yet
-- **T22** [Replication timing (Repli-seq)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t22): no real run of this path read yet
-- **T11** [Mean and large-scale tilt of the departure map (monopole, dipole)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t11): no real run of this path read yet
-- **T06** [Shape of departing regions (Minkowski functionals)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t06): no real run of this path read yet
-- **T32** [Block-shuffle null](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t32): no real run of this path read yet
-- **T34** [Index of dispersion](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t34): no real run of this path read yet
-- **T35** [Within-person comparison of two samples (difference imaging)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t35): no real run of this path read yet
+- **A07** [Islands meter (library false-call floor)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07)
+- **AT11** [PMDs and HMDs (loose and highly methylated domains)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at11) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT13** [Genomic region (CpG island context)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at13) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **B24** [Nucleosome positioning sharpness by domain (fuzziness)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b24)
+- **B36** [The Information Sphere's with-and-without test for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36)
+- **B40** [Every flagged place side by side, named with its genes](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b40)
+- **B43** [Fragment places: footprint blocks and size bins, named with their genes](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b43)
+- **C07** [Push lost per e-fold of domain looseness (drive slope)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07)
+- **D04** [Response of the unmethylated side to domain looseness (kappa)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d04)
+- **D07** [Stray hypermethylation at never-marked CpG islands (array and off-array)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07)
+- **E05** [Island and PMD regions (entropy, level change)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e05)
+- **F02** [Regions changed on the information sphere](handbook/HB_4_5_the_information_sphere.md#row-f02)
+- **F08** [Information Sphere readings per tissue family (Jobs)](handbook/HB_4_5_the_information_sphere.md#row-f08)
+- **G01** [Spatial clustering of departures (entropy side, whole genome, own cell)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g01)
+- **G05** [Differentially methylated blocks (genome globe; on X/Y separately)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g05)
+- **G08** [Nearest gene, promoter/body, CpG context (island/shore/shelf/open sea)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g08)
+- **G09** [Array-blind regions](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g09)
+- **G12** [Region families (copy timing, clock, islands, domains runs)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g12)
+- **G02** [Epimutation load (stochastic epigenetic mutations, SEM load)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g02)
+- **G03** [Overdispersion of maintenance error between regions](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g03)
+- **G04** [Scale spectrum of the methylation departure map (pseudo-C_l / MASTER, Hivon et al. 2002)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g04)
+- **G07** [Differentially methylated places (DMRs), FDR-controlled with loss/gain direction](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g07)
+- **G10** [Per-CpG detection limit at sequencing depth](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g10)
+- **G13** [Windows of changed co-methylation and run lengths (2 kb and 10 kb)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g13)
+- **G14** [Changed places vs reference chance-call allowance](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g14)
+- **G15** [Morphology of methylation-departure regions (Minkowski functionals)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g15)
+- **G16** [Large-scale tilt of the departure map (monopole, dipole)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g16)
+- **T02** [Equal-area genome map (HEALPix pixelization)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t02)
+- **T04** [Null tests (shuffled and sign-flipped)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t04)
+- **T05** [Scale of departures along the genome (angular power spectrum, MASTER)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t05)
+- **T20** [False discovery rate (Benjamini-Hochberg)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t20)
+- **T21** [Mitotic clock CpGs (epiTOC2)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t21)
+- **T22** [Replication timing (Repli-seq)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t22)
+- **T11** [Mean and large-scale tilt of the departure map (monopole, dipole)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t11)
+- **T06** [Shape of departing regions (Minkowski functionals)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t06)
+- **T32** [Block-shuffle null](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t32)
+- **T34** [Index of dispersion](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t34)
+- **T35** [Within-person comparison of two samples (difference imaging)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t35)
 
 ### Report
 
 Every result goes to the sample's record and its report, and the specimen label is compared with what the data found.
 
-- **S02** [Report safeguards: claim scan, scope, red flags](handbook/HB_5_validation.md#row-s02): no real run of this path read yet
-- **B09** [Sample identity / purity check (declared cell type vs measured)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09): no real run of this path read yet
-
-**This path, by evidence:** 169 no real run of this path read yet.
+- **S02** [Report safeguards: claim scan, scope, red flags](handbook/HB_5_validation.md#row-s02)
+- **B09** [Sample identity / purity check (declared cell type vs measured)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09)
 
 [Back to the top](#top)
 
@@ -781,14 +777,12 @@ Every result goes to the sample's record and its report, and the specimen label 
 
 **What it gives:** the readings that need whole molecules: the restore balance on each molecule, the held-error count by the counter's molecule rule, the two strands of a CpG pair, the runs that mark one cell.
 
-**Evidence run:** none yet; this path has not been confirmed on a real run.
-
 ### Intake
 
 The file is read into each CpG's calls and each molecule's pattern, and the run's own meters are taken: conversion, depth, duplicates and the agreement of its two halves of reads. The specimen label is recorded but never used to choose anything.
 
-- **A01** [Sample intake checks (file, genome build, conversion, coverage, duplicates)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a01): no real run of this path read yet
-- **A10** [Split-half reproducibility (noise-corrected)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a10): no real run of this path read yet
+- **A01** [Sample intake checks (file, genome build, conversion, coverage, duplicates)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a01)
+- **A10** [Split-half reproducibility (noise-corrected)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a10)
 
 ### Mask
 
@@ -796,9 +790,9 @@ Sites that would mislead every later step are set aside first: the sex chromosom
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **AT16** [Masks](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at16) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT29** [Problematic regions set aside (ENCODE Blacklist v2)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at29) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **B31** [Identification preparation (masks, calibration line and read-half noise before the call)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31): no real run of this path read yet
+- **AT16** [Masks](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at16) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT29** [Problematic regions set aside (ENCODE Blacklist v2)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at29) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **B31** [Identification preparation (masks, calibration line and read-half noise before the call)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31)
 
 ### Calibrate
 
@@ -806,10 +800,10 @@ The sample calibrates itself. Sites that every cell keeps methylated and sites t
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **B07** [Platform calibration line (offset and gain of methylation levels)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07): no real run of this path read yet
-- **A11** [Laboratory term (instrument calibration to the law)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a11): no real run of this path read yet
-- **AT24** [Constitutively methylated background](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at24) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT04** [Laboratory-term calibration of the held-CpG methylation level](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at04) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
+- **B07** [Platform calibration line (offset and gain of methylation levels)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07)
+- **A11** [Laboratory term (instrument calibration to the law)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a11)
+- **AT24** [Constitutively methylated background](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at24) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT04** [Laboratory-term calibration of the held-CpG methylation level](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at04) (sequencing atlas, 74 cell types, 28.2 million CpGs)
 
 ### Noise
 
@@ -817,12 +811,12 @@ The sample's own noise is measured by comparing its two halves of reads and comb
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **A10** [Split-half reproducibility (noise-corrected)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a10): no real run of this path read yet
-- **AT05** [Biological variability per CpG (donor-to-donor)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at05) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT06** [Read-half noise per CpG (counting)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at06) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT07** [Borrowed noise for thin cells](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at07) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT08** [Covariance of person differences along the genome](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at08) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **B31** [Identification preparation (masks, calibration line and read-half noise before the call)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31): no real run of this path read yet
+- **A10** [Split-half reproducibility (noise-corrected)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a10)
+- **AT05** [Biological variability per CpG (donor-to-donor)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at05) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT06** [Read-half noise per CpG (counting)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at06) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT07** [Borrowed noise for thin cells](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at07) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT08** [Covariance of person differences along the genome](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at08) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **B31** [Identification preparation (masks, calibration line and read-half noise before the call)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31)
 
 ### Detect
 
@@ -830,12 +824,12 @@ Each cell type is looked for at its own marker sites: a filter matched to that c
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **B05** [Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05): no real run of this path read yet
-- **B19** [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19): no real run of this path read yet
-- **AT27** [Signal stacking with brilliance weights](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at27) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT09** [Marker informativeness per CpG (brilliance)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at09) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT10** [Cell-type-specific markers (identifiers)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at10) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **B32** [Candidate confirmation by its own evidence (reliability by injection, second method)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32): no real run of this path read yet
+- **B05** [Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05)
+- **B19** [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19)
+- **AT27** [Signal stacking with brilliance weights](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at27) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT09** [Marker informativeness per CpG (brilliance)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at09) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT10** [Cell-type-specific markers (identifiers)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at10) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **B32** [Candidate confirmation by its own evidence (reliability by injection, second method)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32)
 
 ### Separate
 
@@ -843,14 +837,14 @@ The Deconvolver fits all the atlas cell types at once against the law's levels, 
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **B01** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01): no real run of this path read yet
-- **B02** [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02): no real run of this path read yet
-- **B06** [Deconvolution goodness of fit (residual, unexplained signal)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b06): no real run of this path read yet
-- **B10** [Joint unknown component (reference-free extra column in cfDNA deconvolution)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b10): no real run of this path read yet
-- **B21** [Unknown cell type (reference-free deconvolution catch-all column)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21): no real run of this path read yet
-- **B13** [Methylation-level deconvolution with physics-based reference channels](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b13): no real run of this path read yet
-- **B33** [Marker confidence map (where the named cells cannot explain the sample)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b33): no real run of this path read yet
-- **AT17** [Plasma background](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at17) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
+- **B01** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01)
+- **B02** [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02)
+- **B06** [Deconvolution goodness of fit (residual, unexplained signal)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b06)
+- **B10** [Joint unknown component (reference-free extra column in cfDNA deconvolution)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b10)
+- **B21** [Unknown cell type (reference-free deconvolution catch-all column)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21)
+- **B13** [Methylation-level deconvolution with physics-based reference channels](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b13)
+- **B33** [Marker confidence map (where the named cells cannot explain the sample)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b33)
+- **AT17** [Plasma background](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at17) (sequencing atlas, 74 cell types, 28.2 million CpGs)
 
 ### Validate
 
@@ -858,48 +852,48 @@ A found cell is confirmed only when it is detected, carries a share, and indepen
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **B03** [Small-share credible interval](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03): no real run of this path read yet
-- **B04** [Lineage-level fraction (cell types the reference cannot separate)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04): no real run of this path read yet
-- **B14** [Sibling-pair markers](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14): no real run of this path read yet
-- **B32** [Candidate confirmation by its own evidence (reliability by injection, second method)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32): no real run of this path read yet
-- **B34** [Candidate witnesses (independent evidence for each called cell before its scores are reported)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b34): no real run of this path read yet
-- **B35** [Marker halves: the call on two disjoint halves of the identifying CpGs](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35): no real run of this path read yet
-- **B36** [The Information Sphere's with-and-without test for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36): no real run of this path read yet
-- **B37** [The restore balance on a candidate cell's own molecules](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b37): no real run of this path read yet
-- **B38** [Evidence families: the confirmation rule for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b38): no real run of this path read yet
-- **B44** [Is each called cell needed? Its share at its own unmethylated runs](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b44): no real run of this path read yet
-- **AT12** [Unmethylated regions and DNA methylation valleys (unmethylated runs)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at12) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT19** [Per-cell reference](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at19) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT26** [Law fingerprint per library](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at26) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT20** [Laboratory-split map](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at20) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **B12** [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12): no real run of this path read yet
+- **B03** [Small-share credible interval](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03)
+- **B04** [Lineage-level fraction (cell types the reference cannot separate)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04)
+- **B14** [Sibling-pair markers](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14)
+- **B32** [Candidate confirmation by its own evidence (reliability by injection, second method)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32)
+- **B34** [Candidate witnesses (independent evidence for each called cell before its scores are reported)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b34)
+- **B35** [Marker halves: the call on two disjoint halves of the identifying CpGs](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35)
+- **B36** [The Information Sphere's with-and-without test for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36)
+- **B37** [The restore balance on a candidate cell's own molecules](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b37)
+- **B38** [Evidence families: the confirmation rule for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b38)
+- **B44** [Is each called cell needed? Its share at its own unmethylated runs](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b44)
+- **AT12** [Unmethylated regions and DNA methylation valleys (unmethylated runs)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at12) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT19** [Per-cell reference](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at19) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT26** [Law fingerprint per library](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at26) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT20** [Laboratory-split map](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at20) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **B12** [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12)
 
 ### Measure
 
 Each confirmed cell is scored on IAM's Law at its own layout, through the same masks, calibration and noise as the call: its maintenance reading and its de novo reading, each with its uncertainty, and its place on the gauge between the floor, 1 and the ceiling.
 
-- **B16** [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16): no real run of this path read yet
-- **B17** [Per-cell de novo methylation rate in a mixture (bare score per cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17): no real run of this path read yet
-- **B46** [Per-cell maintenance and de novo readings by component separation](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b46): no real run of this path read yet
-- **B29** [Each cell against the person's own other cells (organ-specific departure)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b29): no real run of this path read yet
-- **B30** [Shared offset of all cells of one sample (sample-level check)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b30): no real run of this path read yet
+- **B16** [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16)
+- **B17** [Per-cell de novo methylation rate in a mixture (bare score per cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17)
+- **B46** [Per-cell maintenance and de novo readings by component separation](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b46)
+- **B29** [Each cell against the person's own other cells (organ-specific departure)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b29)
+- **B30** [Shared offset of all cells of one sample (sample-level check)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b30)
 
 ### Single molecules
 
 The readings that need whole molecules: where each molecule came from, whether losses on a molecule come singly or in blocks, CpG pairs marked on one strand only, and molecules that lose their marks together.
 
-- **B12** [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12): no real run of this path read yet
-- **B18** [Sporadic de novo errors versus coordinated methylation blocks on one read](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b18): no real run of this path read yet
-- **B15** [Anomalous read detection, then tissue of origin (score first, identify after)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b15): no real run of this path read yet
-- **C09** [Steady-state maintenance error by molecule length and by CpG distance](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c09): no real run of this path read yet
-- **C10** [Loss over-dispersion across molecules](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10): no real run of this path read yet
-- **C11** [Co-methylation loss between neighboring CpGs](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c11): no real run of this path read yet
-- **C12** [Run lengths of consecutive losses (processive vs distributive)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c12): no real run of this path read yet
-- **D08** [Restore balance of the unmethylated record](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d08): no real run of this path read yet
-- **F07** [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](handbook/HB_4_5_the_information_sphere.md#row-f07): no real run of this path read yet
-- **V01** [Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)](handbook/HB_4_5_the_information_sphere.md#row-v01): no real run of this path read yet
-- **V02** [Suddenness by region (where restores come in bursts rather than steadily)](handbook/HB_4_5_the_information_sphere.md#row-v02): no real run of this path read yet
-- **V03** [Copy-timing lag layer (the extra loss while the new strand waits for its marks)](handbook/HB_4_5_the_information_sphere.md#row-v03): no real run of this path read yet
+- **B12** [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12)
+- **B18** [Sporadic de novo errors versus coordinated methylation blocks on one read](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b18)
+- **B15** [Anomalous read detection, then tissue of origin (score first, identify after)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b15)
+- **C09** [Steady-state maintenance error by molecule length and by CpG distance](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c09)
+- **C10** [Loss over-dispersion across molecules](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10)
+- **C11** [Co-methylation loss between neighboring CpGs](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c11)
+- **C12** [Run lengths of consecutive losses (processive vs distributive)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c12)
+- **D08** [Restore balance of the unmethylated record](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d08)
+- **F07** [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](handbook/HB_4_5_the_information_sphere.md#row-f07)
+- **V01** [Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)](handbook/HB_4_5_the_information_sphere.md#row-v01)
+- **V02** [Suddenness by region (where restores come in bursts rather than steadily)](handbook/HB_4_5_the_information_sphere.md#row-v02)
+- **V03** [Copy-timing lag layer (the extra loss while the new strand waits for its marks)](handbook/HB_4_5_the_information_sphere.md#row-v03)
 
 ### Whole-sample and location
 
@@ -907,33 +901,31 @@ The whole sample's readings follow as a summary line. The Globe maps all 28 mill
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **A07** [Islands meter (library false-call floor)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07): no real run of this path read yet
-- **AT11** [PMDs and HMDs (loose and highly methylated domains)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at11) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **AT13** [Genomic region (CpG island context)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at13) (sequencing atlas, 74 cell types, 28.2 million CpGs): no real run of this path read yet
-- **B24** [Nucleosome positioning sharpness by domain (fuzziness)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b24): no real run of this path read yet
-- **B36** [The Information Sphere's with-and-without test for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36): no real run of this path read yet
-- **B40** [Every flagged place side by side, named with its genes](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b40): no real run of this path read yet
-- **B43** [Fragment places: footprint blocks and size bins, named with their genes](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b43): no real run of this path read yet
-- **C07** [Push lost per e-fold of domain looseness (drive slope)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07): no real run of this path read yet
-- **D04** [Response of the unmethylated side to domain looseness (kappa)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d04): no real run of this path read yet
-- **D07** [Stray hypermethylation at never-marked CpG islands (array and off-array)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07): no real run of this path read yet
-- **E05** [Island and PMD regions (entropy, level change)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e05): no real run of this path read yet
-- **F02** [Regions changed on the information sphere](handbook/HB_4_5_the_information_sphere.md#row-f02): no real run of this path read yet
-- **F08** [Information Sphere readings per tissue family (Jobs)](handbook/HB_4_5_the_information_sphere.md#row-f08): no real run of this path read yet
-- **G01** [Spatial clustering of departures (entropy side, whole genome, own cell)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g01): no real run of this path read yet
-- **G05** [Differentially methylated blocks (genome globe; on X/Y separately)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g05): no real run of this path read yet
-- **G08** [Nearest gene, promoter/body, CpG context (island/shore/shelf/open sea)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g08): no real run of this path read yet
-- **G09** [Array-blind regions](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g09): no real run of this path read yet
-- **G12** [Region families (copy timing, clock, islands, domains runs)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g12): no real run of this path read yet
+- **A07** [Islands meter (library false-call floor)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07)
+- **AT11** [PMDs and HMDs (loose and highly methylated domains)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at11) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **AT13** [Genomic region (CpG island context)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at13) (sequencing atlas, 74 cell types, 28.2 million CpGs)
+- **B24** [Nucleosome positioning sharpness by domain (fuzziness)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b24)
+- **B36** [The Information Sphere's with-and-without test for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36)
+- **B40** [Every flagged place side by side, named with its genes](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b40)
+- **B43** [Fragment places: footprint blocks and size bins, named with their genes](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b43)
+- **C07** [Push lost per e-fold of domain looseness (drive slope)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07)
+- **D04** [Response of the unmethylated side to domain looseness (kappa)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d04)
+- **D07** [Stray hypermethylation at never-marked CpG islands (array and off-array)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07)
+- **E05** [Island and PMD regions (entropy, level change)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e05)
+- **F02** [Regions changed on the information sphere](handbook/HB_4_5_the_information_sphere.md#row-f02)
+- **F08** [Information Sphere readings per tissue family (Jobs)](handbook/HB_4_5_the_information_sphere.md#row-f08)
+- **G01** [Spatial clustering of departures (entropy side, whole genome, own cell)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g01)
+- **G05** [Differentially methylated blocks (genome globe; on X/Y separately)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g05)
+- **G08** [Nearest gene, promoter/body, CpG context (island/shore/shelf/open sea)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g08)
+- **G09** [Array-blind regions](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g09)
+- **G12** [Region families (copy timing, clock, islands, domains runs)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g12)
 
 ### Report
 
 Every result goes to the sample's record and its report, and the specimen label is compared with what the data found.
 
-- **S02** [Report safeguards: claim scan, scope, red flags](handbook/HB_5_validation.md#row-s02): no real run of this path read yet
-- **B09** [Sample identity / purity check (declared cell type vs measured)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09): no real run of this path read yet
-
-**This path, by evidence:** 81 no real run of this path read yet.
+- **S02** [Report safeguards: claim scan, scope, red flags](handbook/HB_5_validation.md#row-s02)
+- **B09** [Sample identity / purity check (declared cell type vs measured)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09)
 
 [Back to the top](#top)
 
