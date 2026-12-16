@@ -77,8 +77,8 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 
 **Statistics and uncertainty** (2)
 
-- [Per-unit readings (per-unit system)](../5_IAMCell_Documents/handbook/HB_5_validation.md#row-t23) — in use
-- [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](../5_IAMCell_Documents/handbook/HB_5_validation.md#row-h10) — in use
+- [Per-unit readings (per-unit system)](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t23) — in use
+- [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-h10) — in use
 
 ## Methods from information geometry, engineering and this work
 

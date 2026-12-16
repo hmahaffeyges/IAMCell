@@ -57,52 +57,52 @@ Current methods compare: a sample is read against control samples chosen for the
 
 **Intake, meters and calibration** (1)
 
-- [Atlas column calibration flag](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k17) — in use
+- [Atlas column calibration flag](../5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k17) — in use
 
 **Atlas layers** (38)
 
-- [Per-CpG methylation level, atlas layout (74 cell types)](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at01) — in use
-- [Methylation state per CpG (methylated / unmethylated / intermediate)](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at02) — in use
-- [Reference methylation level per CpG](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at03) — in use
-- [Laboratory-term calibration of the held-CpG methylation level](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at04) — in use
-- [Biological variability per CpG (donor-to-donor)](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at05) — in use
-- [Read-half noise per CpG (counting)](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at06) — in use
-- [Borrowed noise for thin cells](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at07) — in use
-- [Covariance of person differences along the genome](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at08) — in use
-- [Marker informativeness per CpG (brilliance)](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at09) — in use
-- [Cell-type-specific markers (identifiers)](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at10) — in use
-- [PMDs and HMDs (loose and highly methylated domains)](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at11) — in use
-- [Unmethylated regions and DNA methylation valleys (unmethylated runs)](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at12) — in use
-- [Genomic region (CpG island context)](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at13) — in use
-- [Array probe coverage](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at14) — in use
-- [Fragment-length windows](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at15) — in use
-- [Masks](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at16) — in use
-- [Problematic regions set aside (ENCODE Blacklist v2)](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at29) — in use
-- [Plasma background](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at17) — in use
-- [Per-cell reference](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at19) — in use
-- [Laboratory-split map](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at20) — in use
-- [Simulation set (synthetic plasma)](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at21) — in use
-- [Packaging and deposit](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at23) — in use
-- [Constitutively methylated background](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at24) — in use
-- [Atlas dictionary (one entry per cell type)](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at25) — in use
-- [Law fingerprint per library](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at26) — in use
-- [Signal stacking with brilliance weights](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at27) — in use
-- [Fragment channel: size, footprint, fuzziness](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at28) — in use
-- [Posterior reference for arrays (Markov chain Monte Carlo, No-U-Turn sampler)](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-t01) — in use
-- [IAM-Atlas v2.1: per-site level of 79 cell types (the array reference)](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av01) — in use
-- [IAM-Atlas v2.1: the 95 % range of every reference value](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av02) — in use
-- [IAM-Atlas v2.1: donor spread per site (the next person, not only the average)](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av03) — in use
-- [IAM-Atlas v2.1: convergence certificate and observation count at every value](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av04) — in use
-- [IAM-Atlas v2.1: the site table and its genome keys](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av05) — in use
-- [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av06) — in use
-- [IAM-Atlas v2.1: sex-chromosome sites](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av07) — in use
-- [IAM-Atlas v2.1: the measured line from array levels to sequencing levels](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av08) — in use
-- [IAM-Atlas v2.1: the reference band of the CpG-island and domain readings on sequencing](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av09) — in use
-- [IAM-Atlas v2.1: uncertainty maps (where the atlas is unsure)](../5_IAMCell_Documents/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av10) — in use
+- [Per-CpG methylation level, atlas layout (74 cell types)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at01) — in use
+- [Methylation state per CpG (methylated / unmethylated / intermediate)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at02) — in use
+- [Reference methylation level per CpG](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at03) — in use
+- [Laboratory-term calibration of the held-CpG methylation level](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at04) — in use
+- [Biological variability per CpG (donor-to-donor)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at05) — in use
+- [Read-half noise per CpG (counting)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at06) — in use
+- [Borrowed noise for thin cells](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at07) — in use
+- [Covariance of person differences along the genome](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at08) — in use
+- [Marker informativeness per CpG (brilliance)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at09) — in use
+- [Cell-type-specific markers (identifiers)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at10) — in use
+- [PMDs and HMDs (loose and highly methylated domains)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at11) — in use
+- [Unmethylated regions and DNA methylation valleys (unmethylated runs)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at12) — in use
+- [Genomic region (CpG island context)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at13) — in use
+- [Array probe coverage](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at14) — in use
+- [Fragment-length windows](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at15) — in use
+- [Masks](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at16) — in use
+- [Problematic regions set aside (ENCODE Blacklist v2)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at29) — in use
+- [Plasma background](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at17) — in use
+- [Per-cell reference](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at19) — in use
+- [Laboratory-split map](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at20) — in use
+- [Simulation set (synthetic plasma)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at21) — in use
+- [Packaging and deposit](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at23) — in use
+- [Constitutively methylated background](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at24) — in use
+- [Atlas dictionary (one entry per cell type)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at25) — in use
+- [Law fingerprint per library](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at26) — in use
+- [Signal stacking with brilliance weights](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at27) — in use
+- [Fragment channel: size, footprint, fuzziness](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at28) — in use
+- [Posterior reference for arrays (Markov chain Monte Carlo, No-U-Turn sampler)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-t01) — in use
+- [IAM-Atlas v2.1: per-site level of 79 cell types (the array reference)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av01) — in use
+- [IAM-Atlas v2.1: the 95 % range of every reference value](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av02) — in use
+- [IAM-Atlas v2.1: donor spread per site (the next person, not only the average)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av03) — in use
+- [IAM-Atlas v2.1: convergence certificate and observation count at every value](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av04) — in use
+- [IAM-Atlas v2.1: the site table and its genome keys](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av05) — in use
+- [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av06) — in use
+- [IAM-Atlas v2.1: sex-chromosome sites](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av07) — in use
+- [IAM-Atlas v2.1: the measured line from array levels to sequencing levels](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av08) — in use
+- [IAM-Atlas v2.1: the reference band of the CpG-island and domain readings on sequencing](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av09) — in use
+- [IAM-Atlas v2.1: uncertainty maps (where the atlas is unsure)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av10) — in use
 
 **Methylation arrays** (1)
 
-- [Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it](../5_IAMCell_Documents/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r05) — in use
+- [Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it](../5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r05) — in use
 
 ## Published data (Zenodo)
 

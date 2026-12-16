@@ -59,59 +59,59 @@ Current methods compare: a sample is read against control samples chosen for the
 
 **Intake, meters and calibration** (1)
 
-- [Calibrated uncertainty of each share](../5_IAMCell_Documents/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k20) — in use
+- [Calibrated uncertainty of each share](../5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k20) — in use
 
 **Deconvolution toolkit** (45)
 
-- [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01) — in use
-- [The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-r04) — in use
-- [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41) — in use
-- [Array composition (constrained internal linear combination)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-t33) — in use
-- [The array's own calibration line (offset and gain before the call)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b45) — in use
-- [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02) — in use
-- [Small-share credible interval](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03) — in use
-- [Lineage-level fraction (cell types the reference cannot separate)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04) — in use
-- [Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05) — in use
-- [Deconvolution goodness of fit (residual, unexplained signal)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b06) — in use
-- [Platform calibration line (offset and gain of methylation levels)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07) — in use
-- [Sample identity / purity check (declared cell type vs measured)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09) — in use
-- [Joint unknown component (reference-free extra column in cfDNA deconvolution)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b10) — in use
-- [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12) — in use
-- [Methylation-level deconvolution with physics-based reference channels](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b13) — in use
-- [Sibling-pair markers](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14) — in use
-- [Anomalous read detection, then tissue of origin (score first, identify after)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b15) — in use
-- [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16) — in use
-- [Per-cell de novo methylation rate in a mixture (bare score per cell)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17) — in use
-- [Sporadic de novo errors versus coordinated methylation blocks on one read](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b18) — in use
-- [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19) — in use
-- [Cell-type consistency check (law fingerprint check)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20) — in use
-- [Unknown cell type (reference-free deconvolution catch-all column)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21) — in use
-- [cfDNA fragment size profile (fragmentomics, DELFI short/long ratio)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b22) — in use
-- [Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b23) — in use
-- [Nucleosome positioning sharpness by domain (fuzziness)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b24) — in use
-- [Fragmentomics versus methylation discordance per cell](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b25) — in use
-- [Mixture check (second lineage above its limit)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b26) — in use
-- [Dominant cell type and its share](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b27) — in use
-- [Unmethylated runs where every cell type is methylated (loss side of score first)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b28) — in use
-- [Each cell against the person's own other cells (organ-specific departure)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b29) — in use
-- [Shared offset of all cells of one sample (sample-level check)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b30) — in use
-- [Identification preparation (masks, calibration line and read-half noise before the call)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31) — in use
-- [Candidate confirmation by its own evidence (reliability by injection, second method)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32) — in use
-- [Marker confidence map (where the named cells cannot explain the sample)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b33) — in use
-- [Candidate witnesses (independent evidence for each called cell before its scores are reported)](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b34) — in use
-- [Marker halves: the call on two disjoint halves of the identifying CpGs](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35) — in use
-- [The Information Sphere's with-and-without test for each candidate cell](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36) — in use
-- [The restore balance on a candidate cell's own molecules](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b37) — in use
-- [Evidence families: the confirmation rule for each candidate cell](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b38) — in use
-- [Is each called cell needed? Its share at its own unmethylated runs](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b44) — in use
-- [Identification side by side: every tool's finding for each candidate cell](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b39) — in use
-- [Every flagged place side by side, named with its genes](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b40) — in use
-- [The nucleosome footprint as a witness of a called cell's presence](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b42) — in use
-- [Fragment places: footprint blocks and size bins, named with their genes](../5_IAMCell_Documents/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b43) — in use
+- [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01) — in use
+- [The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-r04) — in use
+- [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41) — in use
+- [Array composition (constrained internal linear combination)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-t33) — in use
+- [The array's own calibration line (offset and gain before the call)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b45) — in use
+- [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02) — in use
+- [Small-share credible interval](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03) — in use
+- [Lineage-level fraction (cell types the reference cannot separate)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04) — in use
+- [Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05) — in use
+- [Deconvolution goodness of fit (residual, unexplained signal)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b06) — in use
+- [Platform calibration line (offset and gain of methylation levels)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07) — in use
+- [Sample identity / purity check (declared cell type vs measured)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09) — in use
+- [Joint unknown component (reference-free extra column in cfDNA deconvolution)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b10) — in use
+- [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12) — in use
+- [Methylation-level deconvolution with physics-based reference channels](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b13) — in use
+- [Sibling-pair markers](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14) — in use
+- [Anomalous read detection, then tissue of origin (score first, identify after)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b15) — in use
+- [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16) — in use
+- [Per-cell de novo methylation rate in a mixture (bare score per cell)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17) — in use
+- [Sporadic de novo errors versus coordinated methylation blocks on one read](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b18) — in use
+- [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19) — in use
+- [Cell-type consistency check (law fingerprint check)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20) — in use
+- [Unknown cell type (reference-free deconvolution catch-all column)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21) — in use
+- [cfDNA fragment size profile (fragmentomics, DELFI short/long ratio)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b22) — in use
+- [Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b23) — in use
+- [Nucleosome positioning sharpness by domain (fuzziness)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b24) — in use
+- [Fragmentomics versus methylation discordance per cell](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b25) — in use
+- [Mixture check (second lineage above its limit)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b26) — in use
+- [Dominant cell type and its share](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b27) — in use
+- [Unmethylated runs where every cell type is methylated (loss side of score first)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b28) — in use
+- [Each cell against the person's own other cells (organ-specific departure)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b29) — in use
+- [Shared offset of all cells of one sample (sample-level check)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b30) — in use
+- [Identification preparation (masks, calibration line and read-half noise before the call)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31) — in use
+- [Candidate confirmation by its own evidence (reliability by injection, second method)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32) — in use
+- [Marker confidence map (where the named cells cannot explain the sample)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b33) — in use
+- [Candidate witnesses (independent evidence for each called cell before its scores are reported)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b34) — in use
+- [Marker halves: the call on two disjoint halves of the identifying CpGs](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35) — in use
+- [The Information Sphere's with-and-without test for each candidate cell](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36) — in use
+- [The restore balance on a candidate cell's own molecules](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b37) — in use
+- [Evidence families: the confirmation rule for each candidate cell](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b38) — in use
+- [Is each called cell needed? Its share at its own unmethylated runs](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b44) — in use
+- [Identification side by side: every tool's finding for each candidate cell](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b39) — in use
+- [Every flagged place side by side, named with its genes](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b40) — in use
+- [The nucleosome footprint as a witness of a called cell's presence](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b42) — in use
+- [Fragment places: footprint blocks and size bins, named with their genes](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b43) — in use
 
 **Methylation arrays** (1)
 
-- [Foreign DNA template fit, arrays](../5_IAMCell_Documents/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-j03) — in use
+- [Foreign DNA template fit, arrays](../5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-j03) — in use
 
 ## Methods brought from cosmic-microwave-background analysis
 
