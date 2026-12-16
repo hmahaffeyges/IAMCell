@@ -1,3 +1,6 @@
+Biological_Physics/MethylPhys/atlas/tools/fetch_atlas.py
+Biological_Physics/MethylPhys/atlas/tools/fetch_atlas_v3.py
+Biological_Physics/MethylPhys/atlas/v2.1/README.md
 Biological_Physics/MethylPhys/atlas/v2.1/compact_manifest.json
 Biological_Physics/MethylPhys/atlas/v2.1/donor_sd_part1.parquet
 Biological_Physics/MethylPhys/atlas/v2.1/donor_sd_part2.parquet
@@ -12,6 +15,8 @@ Biological_Physics/MethylPhys/atlas/v2.1/mu_part1.parquet
 Biological_Physics/MethylPhys/atlas/v2.1/mu_part2.parquet
 Biological_Physics/MethylPhys/atlas/v2.1/mu_part3.parquet
 Biological_Physics/MethylPhys/atlas/v2.1/sites.parquet
+Biological_Physics/MethylPhys/atlas/v2.1/sites_key_hg38.json
+Biological_Physics/MethylPhys/atlas/v2.1/sites_key_hg38.parquet
 Biological_Physics/MethylPhys/atlas/v2.1/sites_sequencing_key.parquet
 Biological_Physics/MethylPhys/chain/CHAIN_MANIFEST.md
 Biological_Physics/MethylPhys/chain/CPG_Lessons_Learned_2026-06-29.md
