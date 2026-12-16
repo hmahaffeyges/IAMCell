@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the project's single record (fingerprint 703958e123f7e316; law module 70f1a458b057ccfe). One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the project's single record (fingerprint 4331e43adf9121bd; law module 70f1a458b057ccfe). One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 <a id="contents"></a>
 ## Contents
@@ -841,20 +841,20 @@ Each row is one thing the chain calculates: the question it answers, its equatio
 <a id="numbers"></a>
 ### IAMCell by the numbers
 
-Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,481 functions (1,040 public, the rest internal helpers of their module), plus 165 small helpers defined inside other functions; 23,227 lines of code, 4,312 lines of documentation inside the code and 904 comment lines (blank lines not counted). **The checks:** 122 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 201 instruments and tools; 49 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 404 reportable results in all: 312 on the sequencing route and 152 on the array route (some on both); by kind 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
+Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,493 functions (1,049 public, the rest internal helpers of their module), plus 167 small helpers defined inside other functions; 23,469 lines of code, 4,353 lines of documentation inside the code and 906 comment lines (blank lines not counted). **The checks:** 126 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 201 instruments and tools; 49 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 404 reportable results in all: 312 on the sequencing route and 152 on the array route (some on both); by kind 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
 
 | Part of the chain | Modules | Functions | Public | Inner helpers | Lines of code | Lines of documentation | Comment lines |
 |---|---|---|---|---|---|---|---|
-| the instruments (stage modules) | 63 | 883 | 682 | 59 | 11,830 | 2,787 | 492 |
-| the one button and the report | 14 | 220 | 117 | 35 | 5,187 | 405 | 221 |
-| the planted checks | 14 | 225 | 140 | 57 | 4,022 | 689 | 116 |
+| the instruments (stage modules) | 63 | 891 | 687 | 61 | 11,977 | 2,812 | 492 |
+| the one button and the report | 14 | 220 | 117 | 35 | 5,216 | 405 | 223 |
+| the planted checks | 14 | 229 | 144 | 57 | 4,088 | 705 | 116 |
 | the chain's tools | 8 | 29 | 12 | 3 | 343 | 50 | 8 |
 | other chain modules | 17 | 124 | 89 | 11 | 1,845 | 381 | 67 |
-| **Total** | **116** | **1,481** | **1,040** | **165** | **23,227** | **4,312** | **904** |
+| **Total** | **116** | **1,493** | **1,049** | **167** | **23,469** | **4,353** | **906** |
 
 ### IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit b4efa6b each time the documents are built.
+Counted from the instrument's code and outputs at commit d6eb597 each time the documents are built.
 
 | | Count |
 |---|---:|
@@ -869,14 +869,14 @@ Counted from the instrument's code and outputs at commit b4efa6b each time the d
 | &nbsp;&nbsp;&nbsp;Meter and calibration results | 73 |
 | &nbsp;&nbsp;&nbsp;Fragment readings | 13 |
 | &nbsp;&nbsp;&nbsp;From options | 23 |
-| Planted checks | 122 |
+| Planted checks | 126 |
 | Options of the one button | 90 |
 | Routes into it | 5 |
 | Reference files | 215 |
 | Settings and run details | 263 |
 | Modules | 116 |
-| Public functions | 1,040 |
-| Lines of code | 23,227 |
+| Public functions | 1,049 |
+| Lines of code | 23,469 |
 
 ### Terms used here
 

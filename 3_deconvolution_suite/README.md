@@ -284,7 +284,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 
 </details>
 
-<details><summary>Deconvolution toolkit (45)</summary>
+<details><summary>Deconvolution toolkit (46)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
@@ -306,6 +306,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 | Sibling-pair markers | Finds the CpG markers that best separate two closely related sibling cell types and reads each sequenced fragment at those markers, so that a molecule can be assigned to the right sibling before any per-cell scoring. | MEASURED LAYOUT | in use |
 | Anomalous read detection, then tissue of origin (score first, identify after) | Reads cfDNA score-first: it flags fragments whose run of methylation states departs from what the law predicts at held and unmethylated CpGs, then hands only flagged fragments to tissue-of-origin assignment, so that a rare clone's fragments are not washed out by forcing deconvolution first. | DERIVED | in use |
 | Per-cell maintenance methylation fidelity in a mixture (maintenance error rate) | Scores each cell type identified in a mixture by dividing its own maintenance error by the law's reference error at its PMD fraction and domain looseness, giving a reading on the law's scale (1 the reference point, right of 1 more writing) for every cell in plasma without reference samples. | DERIVED | in use |
+| Per-cell maintenance and de novo readings by component separation | Scores every cell the Deconvolver confirms, faint cells included, with two readings on IAM's Law each: its maintenance reading and its de novo reading, never pooled into one number for the sample. | DERIVED | in use |
 | Per-cell de novo methylation rate in a mixture (bare score per cell) | Scores each cell type called in a plasma mixture on its de novo methylation at its own distinguishing CpG sites against the rate the law predicts for that cell's domain looseness, the unmethylated-side half of scoring each cell on its performance. | DERIVED | in use |
 | Sporadic de novo errors versus coordinated methylation blocks on one read | Tests whether the methylated CpGs on one molecule look like independent stray writing (the writer's one-step selection error) or like a coordinated block written together, and searches for such blocks in both directions before assigning each to its cell. | DERIVED | in use |
 | Stacked per-cell signal across marker CpGs (brilliance-weighted z) | Stacks weak evidence across all of a candidate cell type's marker CpGs, each weighted by its precision, into one combined detection score for whether that cell's signature is present in a plasma mixture. | DERIVED | in use |

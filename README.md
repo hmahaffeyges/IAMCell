@@ -19,7 +19,7 @@ We offer the field a physically derived reference scale for DNA methylation: an 
 
 ## Two uses of IAMCell
 
-IAMCell has two uses. **Measuring a sample:** each cell is placed on the law's scale, its distance from 1 is read against the normal operating range, and the genes blocked on the unmethylated side are named, for early detection of departure. **Asking questions of the methylome itself:** because the law fixes the scale from physics, a question about how the record is kept becomes a measurement with an uncertainty rather than a comparison between groups, and anyone can ask it of their own data. Each page below is one question IAMCell has answered: the question, how it was answered, the result with its standing (derived, measured, or open), what it teaches, and where it may matter. See [what IAMCell has taught us](5_IAMCell_Documents/what_we_learned/README.md).
+IAMCell has two uses. **Measuring a sample:** each cell is placed on the law's scale, its distance from 1 is read against the normal operating range, and the genes blocked on the unmethylated side are named, for early detection of departure. **Asking questions of the methylome itself:** because the law fixes the scale from physics, a question about how the record is kept becomes a measurement with an uncertainty rather than a comparison between groups, and anyone can ask it of their own data. Each page below is one question IAMCell has answered: the question, how it was answered, the result with its standing (derived, measured, or open), what it teaches, and where it may matter. See [what IAMCell has taught us](5_IAMCell_Documents/what_we_learned/README.md), and [how each kind of sample is read](5_IAMCell_Documents/HOW_EACH_SAMPLE_IS_READ.md): every path a sample can take, each instrument in the order it runs, linked to its Handbook row.
 
 ## IAMCell beside current practice
 
@@ -110,7 +110,7 @@ IAMCell uses the field's words wherever the field has one. Where the idea is new
 
 Counted from the chain's code at each release ([details in the Handbook](5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md#numbers)).
 
-- **The code:** 116 modules; 1,481 functions plus 165 inner helpers; 23,227 lines of code and 4,312 lines of in-code documentation; 122 planted checks, each a sample with a known answer the chain must recover.
+- **The code:** 116 modules; 1,493 functions plus 167 inner helpers; 23,469 lines of code and 4,353 lines of in-code documentation; 126 planted checks, each a sample with a known answer the chain must recover.
 - **What goes in:** 90 options of the one button, 5 routes into it, and 215 reference files, each linked to the instruments that read it.
 - **What comes out:** 404 reportable results, 312 on the sequencing route and 152 on the array route (some on both). By kind: 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options. Beside them, 263 settings and run details.
 - **What is described:** 201 instruments and tools; 49 pieces of IAM's Law.
@@ -200,7 +200,7 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 
 ## IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit b4efa6b each time the documents are built.
+Counted from the instrument's code and outputs at commit d6eb597 each time the documents are built.
 
 | | Count |
 |---|---:|
@@ -215,14 +215,14 @@ Counted from the instrument's code and outputs at commit b4efa6b each time the d
 | &nbsp;&nbsp;&nbsp;Meter and calibration results | 73 |
 | &nbsp;&nbsp;&nbsp;Fragment readings | 13 |
 | &nbsp;&nbsp;&nbsp;From options | 23 |
-| Planted checks | 122 |
+| Planted checks | 126 |
 | Options of the one button | 90 |
 | Routes into it | 5 |
 | Reference files | 215 |
 | Settings and run details | 263 |
 | Modules | 116 |
-| Public functions | 1,040 |
-| Lines of code | 23,227 |
+| Public functions | 1,049 |
+| Lines of code | 23,469 |
 
 ## Published data (Zenodo)
 
@@ -1015,7 +1015,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 </details>
 
-<details><summary>Deconvolution toolkit (45)</summary>
+<details><summary>Deconvolution toolkit (46)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
@@ -1037,6 +1037,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 | Sibling-pair markers | Finds the CpG markers that best separate two closely related sibling cell types and reads each sequenced fragment at those markers, so that a molecule can be assigned to the right sibling before any per-cell scoring. | MEASURED LAYOUT | in use |
 | Anomalous read detection, then tissue of origin (score first, identify after) | Reads cfDNA score-first: it flags fragments whose run of methylation states departs from what the law predicts at held and unmethylated CpGs, then hands only flagged fragments to tissue-of-origin assignment, so that a rare clone's fragments are not washed out by forcing deconvolution first. | DERIVED | in use |
 | Per-cell maintenance methylation fidelity in a mixture (maintenance error rate) | Scores each cell type identified in a mixture by dividing its own maintenance error by the law's reference error at its PMD fraction and domain looseness, giving a reading on the law's scale (1 the reference point, right of 1 more writing) for every cell in plasma without reference samples. | DERIVED | in use |
+| Per-cell maintenance and de novo readings by component separation | Scores every cell the Deconvolver confirms, faint cells included, with two readings on IAM's Law each: its maintenance reading and its de novo reading, never pooled into one number for the sample. | DERIVED | in use |
 | Per-cell de novo methylation rate in a mixture (bare score per cell) | Scores each cell type called in a plasma mixture on its de novo methylation at its own distinguishing CpG sites against the rate the law predicts for that cell's domain looseness, the unmethylated-side half of scoring each cell on its performance. | DERIVED | in use |
 | Sporadic de novo errors versus coordinated methylation blocks on one read | Tests whether the methylated CpGs on one molecule look like independent stray writing (the writer's one-step selection error) or like a coordinated block written together, and searches for such blocks in both directions before assigning each to its cell. | DERIVED | in use |
 | Stacked per-cell signal across marker CpGs (brilliance-weighted z) | Stacks weak evidence across all of a candidate cell type's marker CpGs, each weighted by its precision, into one combined detection score for whether that cell's signature is present in a plasma mixture. | DERIVED | in use |
