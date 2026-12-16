@@ -5,9 +5,187 @@
 <a id="part-a"></a>
 # A. Annexes
 
+<a id="sec-inputs-detail"></a>
+## A.1 Every input, option and route in detail
+
+The full reference behind the summary in Part 4: every option of the one button, what it takes, what the instrument does with it and what it cannot give; how each specimen word is routed; and the routes by which data reach the instrument.
+
+### Sample data
+
+| Option | Takes | What the chain does with it | What it cannot give |
+|---|---|---|---|
+| `--grn` | the array's green-channel raw file (IDAT, .gz allowed), given with --red: Illumina EPIC v1, EPIC v2 or 450K, read from the file's header | EPIC v1 and 450K: Stage 0 custody, detection and control-probe checks, Stage 1 calibration (methylprep 1.7.1, pinned manifests); EPIC v2: the same detection limits (SeSAMe's pOOBAH) and the same control-probe checks, calibration by SeSAMe, replicate probes averaged onto EPIC v1 names; then every array reading on the IAM-Atlas v2.1 sites the array carries | 450K covers fewer of the atlas's sites; the coverage gate states how many. Arrays carry no molecules: the molecule readings (counter, coupling, run lengths, origin) do not apply |
+| `--red` | the array's red-channel raw file (IDAT, .gz allowed), given with --grn | as --grn | as --grn |
+| `--betas` | a table of methylation values per array site (CSV: site id, value) read as an array sample; the Deconvolver and every array reading run on it | every array reading on the values as given | no custody or control-probe checks (no raw files); the calibration that produced the values is the provider's |
+| `--pat` | a molecule file of a bisulfite or enzymatic sequencing library (wgbstools .pat or .pat.gz, hg19 CpG numbering): every molecule with its CpG pattern | every sequencing reading: intake and sex from chrX/chrY, the Deconvolver on Atlas_IAMCell v3, each cell scored on IAM's Law, the whole-sample count read by origin, the Law Sphere, the Locator, regions, the window reader | no fragment ends or lengths (give --fragment-bam beside it for the fragment family) |
+| `--geo-pat` | a GEO sample accession (GSM...) whose molecule file is fetched and read as --pat | as --pat | only samples GEO publishes as .pat files |
+| `--geo-dir` | where --geo-pat files are written (default: a temporary folder) | - | - |
+| `--bam` | an aligned bisulfite or enzymatic sequencing BAM (bwa-meth or Bismark), given with --ref-fasta; the chain counts the molecules itself | as --pat, plus the fragment family from the same file when it is paired-end, and the conversion rate from non-CpG cytosines | - |
+| `--ref-fasta` | the indexed reference FASTA the --bam was aligned to | - | - |
+| `--assembly` | the genome build of --bam (hg19; mm10 is read for counts only) | - | - |
+| `--fragment-bam` | an aligned paired-end BAM of the same library as --pat, read only for fragment ends and lengths (size profile, nucleosome footprint, positioning sharpness, and their check against the Deconvolver's shares); with --bam that same file is read | the fragment family | - |
+| `--coverage` | a per-CpG methylation file: Bismark coverage (.cov), a CpG table (chrom, position, methylated, all reads) or a bedGraph of levels | every reading made from per-CpG counts: the Deconvolver, regions, the globes, the residual sky | the molecule readings (counter, coupling, run lengths, origin): the file keeps no molecule linkage; the report says so |
+| `--coverage-format` | the --coverage file's format: auto (read from its first line), bismark-cov, cpg-table or level-bedgraph | - | - |
+| `--genome` | the genome build of --coverage positions: hg19, or hg38 (moved to hg19 with the UCSC chain) | - | - |
+| `--cpg-bed` | the hg19 CpG dictionary (CpG.bed.gz of the aligner index release hg19-bwameth-index-v1); needed with --coverage (or IAM_CPG_BED) | - | - |
+| `--alignment-qc` | a JSON from the alignment step with its conversion rate and duplicate fraction, read by intake | - | - |
+| `--seq-beta` | a .beta file of per-CpG counts (hg19 CpG numbering), or CALL.bw,COV.bw, a GRCh38 bigWig pair of per-CpG levels and coverage: read as the sample's values at IAM-Atlas v2.1's sites; every reading but those that need molecules (Maintenance reading, the counter); with --seq-values N, sites with fewer than N reads have no value | turned on by the one button itself | - |
+
+### About the sample
+
+| Option | What it is |
+|---|---|
+| `--specimen` | what the sample is (whole blood, buffy coat, plasma, serum, tissue, sorted cells, ...); picks the route only, never the cell: the Deconvolver decides what is in it |
+| `--sex` | declared sex (F or M), optional; when given it is compared with the sample's own sex chromosomes, otherwise the sample's sex is recorded |
+| `--age` | declared age in years, optional; recorded, read by no stage |
+| `--id` | the sample's name in the report and bundle |
+| `--patient-id` | an already-hashed identifier of the person; a cleartext one is hashed here |
+| `--covariate` | a phenotype or covariate recorded with this run, repeatable (for example --covariate cohort=X); recorded, read by no stage |
+| `--covariates` | a JSON object of covariates, merged with any --covariate |
+| `--array-type` | the declared array type (EPIC_v1, EPIC_v2, HM450); omit to take it from the IDAT header |
+| `--seq-chemistry` | the chemistry of the sequencing input (bisulfite or enzymatic conversion) |
+| `--seq-cell` | the cell type of a sorted or isolated sequenced sample, when known; otherwise the Deconvolver's main cell is used, never the specimen's words |
+| `--cell-panel` | the cells the Deconvolver splits the sample into: 'atlas' (every cell type of the reference atlas: Atlas_IAMCell v3 for sequencing, IAM-Atlas v2.1 for arrays) or 'blood' (the six blood cells) |
+| `--metaa-atlas` | the cell Methylation entropy reading reads on an array sample (an IAM-Atlas v2.1 cell name, e.g. monocytes), against that cell in IAM-Atlas v2.1 on the self-tared values; without it a sorted or isolated sample's Methylation entropy reading reads the cell the Deconvolver found most of; recorded as set by the operator |
+
+### An earlier sample of the same person
+
+| Option | What it is |
+|---|---|
+| `--prior-betas` | the values of an earlier array of the same person (as written by --save-betas), given with --prior-bundle, for the difference map |
+| `--prior-bundle` | the bundle of that earlier sample; the difference is refused unless both carry the same identifier hash, array type and pipeline |
+| `--prior-pat` | a molecule file of an earlier sample of the same person or specimen, for the genome globe's comparison |
+| `--prior-geo-pat` | the same as --prior-pat, fetched from GEO |
+| `--prior-name` | what the earlier file is, as the globe names it |
+
+### Outputs
+
+| Option | What it is |
+|---|---|
+| `--out` | the report (HTML) to write; the researcher and plain PDFs are written beside it |
+| `--bundle` | where to write the bundle (JSON): every stage's output |
+| `--no-bundle` | do not write the bundle beside the report (it is written by default) |
+| `--ledger` | append one row per run to this JSONL ledger (default: evidence_ledger.jsonl beside the report) |
+| `--intake-log` | append intake and integrity records here |
+| `--manifest-dir` | write the immutable per-sample manifest here |
+| `--save-betas` | also write the sample's calibrated array values (after the detection mask) as cpg_id,beta (.parquet or .csv) |
+| `--globe-blocks-out` | save the Globe's score per block of 10 neighboring sites (kept for pooling across samples) |
+| `--q2-counts-out` | save the maintenance counter's raw tallies, stamped with the counter's fingerprint (kept for re-reading without the molecules) |
+| `--law-counts-out` | save the sample's per-unit molecule counts and its shares (what --build law-sphere-sweep and law-sphere-fit read) |
+| `--law-sphere-out` | save the Law Sphere's per-unit layers |
+| `--explorer-spec` | also write the report globe's layers as a Globe Explorer spec (JSON) |
+| `--banner` | a statement printed at the top of the report and both PDFs (for example that a change was planted into the sample for a test) |
+
+### Run controls
+
+| Option | What it is |
+|---|---|
+| `--workers` | processes used to count --bam |
+| `--q2-positions` | the hg19 CpG positions file (hg19_cpg_positions.npz; or IAM_Q2_POSITIONS): the counter also tallies the maintenance error by CpG density |
+| `--sesame-rscript` | the Rscript of an environment with Bioconductor sesame, for EPIC v2 arrays (default: Rscript on the PATH, or METHYLPHYS_SESAME_RSCRIPT) |
+| `--no-territories` | skip the region readings |
+| `--no-locator` | skip the Locator (where the sample changed, place by place) |
+| `--no-info-sphere` | skip the information sphere |
+| `--no-prefetch` | run each molecule pass on its own, one after another, instead of side by side (results are identical; uses less memory) |
+| `--no-intake` | skip Stage 0 (recorded in the report as skipped) |
+| `--seq-values` | with --pat: also make a value at each IAM-Atlas v2.1 site from the molecules (methylated calls over calls, sites with at least MIN_CALLS calls; stage_seq_values.py), so the readings that take values read the same run the molecule readings read; the one button sets 1 for a molecule file |
+| `--thin` | for tests: read a seeded thinned copy of --pat, each molecule kept with this probability (stage_seq_values.thin_pat), so a deep sample stands in for a shallow one; every reading reads the thinned copy; recorded and shown in the banner |
+| `--plant` | for known-answer tests: plant a constructed loss of CELL's pattern (an IAM-Atlas v2.1 cell) in an array's values after Stage 1, before every reading (stage_metaa_atlas.plant); in a mixed specimen the loss is scaled by CELL's share as the Deconvolver reads it on the unplanted values; every report and bundle says PLANTED (bundle key 'planted') |
+| `--allow-partial-genome` | skip the genome-coverage intake check, for a sample that covers part of the genome on purpose (a single-chromosome test sample); recorded in the bundle |
+| `--plant-ends` | for known-answer tests: on a .pat input, at each molecule's outermost call a C read as T with probability END_CT and a T read as C with END_TC, and at every call a C read as T with ALL_CT (stage_seq_values.plant_ends); the banner says PLANTED |
+| `--seq-trim-ends` | on a .pat input: leave out the N outermost CpG calls at each end of every molecule before any reading (library chemistry at read ends; stage_seq_values.trim_pat); recorded |
+
+### Measurements by role (readings that need a measurement no sequencing file carries)
+
+| Option | What it is |
+|---|---|
+| `--hairpin-pairs` | double-stranded (hairpin-linked) pairs at held CpGs: columns nM, nH, nU (both, one, no strand marked) and optional x (looseness); without it the dyad triple is not available |
+| `--nascent` | a pulse-labeled nascent-strand time course at held CpGs: columns hours, meth, calls, x; without it the copy-timing lag is not available |
+| `--cycle-hours` | the measured cell-cycle time in hours; without it the lag's share of held loss is not read |
+| `--cycle-hours-se` | the standard uncertainty of --cycle-hours |
+| `--donor-ratio` | the measured SAM/SAH ratio of the sample's tissue; without it the methyl-donor pressure is not available |
+| `--donor-ratio-se` | the standard uncertainty of --donor-ratio |
+| `--lambda-bam` | the same reads aligned to the lambda spike-in genome alone, for the conversion meter on lambda |
+| `--lambda-fasta` | the lambda genome FASTA (NC_001416.1) for --lambda-bam |
+
+### Builders (tools; no sample is read)
+
+| Option | What it is |
+|---|---|
+| `--build` | build a reference or a reference picture instead of reading a sample (see the --build-* options) |
+| `--build-about` | with --build info-globe: the explanation beside the picture |
+| `--build-input` | with --build: the input file (a level matrix for info-sphere; a per-CpG table for seq-table) |
+| `--build-groups` | with --build info-sphere: JSON {name: [site ids]} of site groups |
+| `--build-random` | with --build info-sphere: random groups per named group (default 500) |
+| `--build-out` | with --build: where the built file is written |
+| `--build-samples` | with --build: the samples list or the table's FORMAT:GENOME:CPG_BED |
+| `--build-cell` | with --build: the cell's name |
+| `--build-block` | with --build seq-atlas: the block of hg19 CpGs, 0-based, end excluded |
+| `--build-name` | the atlas's name on a picture built from --build-input |
+| `--build-construction` | with --build info-sphere: the construction used |
+| `--build-mix` | with --build constructed-draw: atlas tissues added and their shares (test material only) |
+| `--build-depth` | with --build constructed-draw: reads per site in each half |
+| `--build-with-mk` | with --build seq-deconv-ref: keep the megakaryocyte column |
+| `--law-counts` | with --build law-sphere-sweep or law-sphere-fit: the run's saved counts (its shares), with --pat |
+| `--law-vary` | with --build law-sphere-sweep or law-sphere-fit: the run-time input varied and its range, KEY=LO:HI:N |
+| `--law-vary-cell` | with --law-vary share=LO:HI:N: the cell whose share is varied |
+| `--genome-region` | with the genome globe: CpGs per region (default 1000) |
+| `--count-only` | with --pat: record Stage Q2's count (held losses and their opportunities) even where Stage Q0 stops an Maintenance reading reading; for building reference tables and for samples outside the atlas (cell lines, other species) |
+| `--count-genome` | with --count-only: the genome the .pat file was made on (recorded) |
+| `--count-tiles` | with --count-only: also write the held losses tile by tile (2,000 consecutive CpGs per tile, in two independent halves of the molecules) |
+| `--count-sites` | with --count-only: also count the held losses only at a named set of CpGs, by Stage Q2's own rules (stage_q2_selfref.count_pat_sites): a cell's Methylation entropy reading identity sites (e.g. neutrophils), islands (the islands region, loss and stray-mark sides), or epitoc2 (the mitotic clock's 163 CpGs and 25 CpGs either side); a comma list counts each set from the same file |
+
+### Specimen routes
+
+No specimen is refused for its type. Each word below was sent through the intake's own functions when this text was built.
+
+| Specimen word | Route |
+|---|---|
+| whole blood | whole blood |
+| buffy coat | buffy coat |
+| PBMC | cellular mixture |
+| plasma | cell-free DNA |
+| serum | cell-free DNA |
+| cfDNA | cell-free DNA |
+| cell-free DNA | cell-free DNA |
+| liquid biopsy | cell-free DNA |
+| urine cfDNA | cell-free DNA |
+| CSF cell-free DNA | cell-free DNA |
+| urine | cellular mixture |
+| saliva | cellular mixture |
+| buccal swab | cellular mixture |
+| stool | cellular mixture |
+| CSF | cellular mixture |
+| bone marrow | cellular mixture |
+| tissue | cellular mixture |
+| tumor | cellular mixture |
+| biopsy | cellular mixture |
+| FFPE tissue | cellular mixture |
+| cell line | cellular mixture |
+| cultured cells | cellular mixture |
+| sorted CD8 T cells | named cell |
+| isolated neutrophils | isolated neutrophils |
+| sperm | cellular mixture |
+| unknown | cellular mixture |
+| (none given) | cellular mixture |
+
+### Routes into the one button
+
+| Route | Takes | Where | What it does | Machine | Note |
+|---|---|---|---|---|---|
+| split_align | FASTQ in SRA (by run accession) | .github/workflows/split_align.yml with Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_gh.sh | reads fetched in blocks from SRA (fastq-dump), aligned by bwa-meth to hg19 + lambda + pUC19 on up to 20 GitHub machines (the index streamed from the release hg19-bwameth-index-v1 and checked against its SHA256SUMS), duplicates marked, molecules written as .pat per chunk and merged (merge_pats.py), then read once by the one button | GitHub, up to 20 machines; a 30-60 GB run in a few hours | takes SRA run accessions; the one button then reads the merged molecule file |
+| cov_read | published per-CpG tables (Bismark .cov, CpG tables) | .github/workflows/cov_read.yml with a committed job script | the hg19 CpG dictionary taken once from the index release (checksum verified), each table written onto the chain's CpG numbering and read by the one button, one sample per job | GitHub | now also the one button's own --coverage option |
+| geo_pat | GEO molecule files | .github/workflows/geo_pat.yml; the one button's --geo-pat | the .pat file fetched from GEO by accession and read as --pat | GitHub (the researcher's own fork) or the researcher's own machine | - |
+| my_samples | IDAT pairs in a repository folder | .github/workflows/my_samples.yml | each IDAT pair in the folder read by the one button | GitHub | to update: it still offers same-run control references (the retired tare) and names older specimen words |
+| own_machine | any input, whole genome | the researcher's own machine or their own cloud account | Atlas_IAMCell v3 downloaded from Zenodo and checked by atlas/tools/fetch_atlas_v3.py (one command), then the one button | about 25 GB of disk for the sequencing atlas, 16-32 GB of memory | arrays need only IAM-Atlas v2.1, which is in the repository |
+
+
+
+[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+
 <a id="stages"></a>
 
-## A.1 Stages of identification and measurement, beside Planck and the CMB
+## A.2 Stages of identification and measurement, beside Planck and the CMB
 
 Planck could measure temperature differences of a few millionths of a kelvin across the cosmic microwave background because it calibrated on a signal whose size is known from physics (the dipole from the spacecraft's known velocity), built its noise model from its own data splits, found sources by their own signatures, separated the sky into physical components, validated every source independently, and only then measured. IAMCell follows the same order, for the same reason: each stage needs the one before it.
 
@@ -28,21 +206,21 @@ This is not stochastic information theory. There, a methylation pattern is a sta
 
 | Stage | Item | Planck / CMB counterpart | Purpose | Rests on | In the Handbook |
 |---|---|---|---|---|---|
-| 0 | Reference level at every CpG, for every cell type | the Planck Sky Model: a physical model of each component | Why here: every reading needs a reference level fixed before any sample is seen. Why invented: Planck built a physical sky model so components could be separated by physics, not fitted from the data being tested. | IAM's derived law: each level from one ATP's free energy at 310 K and the cell's own layout; the layout is measured | [AT03](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at03), [AT01](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at01) |
-| 0 | Noise maps: donor halves and read halves, and the person-to-person variance | half-mission and half-ring noise maps | Why here: errors must reflect real person-to-person and read noise. Why invented: data splits give the noise directly from the data, without trusting a model of the instrument. | measured on the atlas's libraries; their difference is the person term | [AT05](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at05), [AT06](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at06), [AT07](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at07) |
-| 0 | Covariance along the genome | the noise covariance matrix | Why here: neighboring CpGs depart together, so independent-site errors are too small. Why invented: correlated noise inflates false detections unless its covariance is in the error budget. | measured | [AT08](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at08) |
-| 0 | Brilliance and birthmarks (each cell's identifying CpGs and their weight) | the source templates and beam | Why here: each cell needs identifying CpGs whose weight is known. Why invented: a source's expected shape (template, beam) is what a matched filter looks for. | measured | [AT09](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at09), [AT10](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at10) |
-| 0 | Masks (sex chromosomes, chrM, allelic sites) | the Galactic and point-source masks | Why here: sites where a one-half level does not mean the law's coin flip would bias calibration. Why invented: the Galactic plane is too bright to calibrate on and is masked first. | genome annotation | [AT16](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at16) |
-| 0 | Domains, unmethylated regions (UMRs), DNA methylation valleys and unique runs | regions of the sky map | Why here: domains and runs are where cells differ in how they keep their record. Why invented: the sky is read in regions with different physics. | the domain boundary is IAM's derived law (1/e); the runs are measured layout | [AT11](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at11), [AT12](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at12) |
+| 0 | Reference level at every CpG, for every cell type | the Planck Sky Model: a physical model of each component | Why here: every reading needs a reference level fixed before any sample is seen. Why invented: Planck built a physical sky model so components could be separated by physics, not fitted from the data being tested. | IAM's derived law: each level from one ATP's free energy at 310 K and the cell's own layout; the layout is measured | [AT03](HB_3_the_reference_the_atlas_and_everything_t.md#row-at03), [AT01](HB_3_the_reference_the_atlas_and_everything_t.md#row-at01) |
+| 0 | Noise maps: donor halves and read halves, and the person-to-person variance | half-mission and half-ring noise maps | Why here: errors must reflect real person-to-person and read noise. Why invented: data splits give the noise directly from the data, without trusting a model of the instrument. | measured on the atlas's libraries; their difference is the person term | [AT05](HB_3_the_reference_the_atlas_and_everything_t.md#row-at05), [AT06](HB_3_the_reference_the_atlas_and_everything_t.md#row-at06), [AT07](HB_3_the_reference_the_atlas_and_everything_t.md#row-at07) |
+| 0 | Covariance along the genome | the noise covariance matrix | Why here: neighboring CpGs depart together, so independent-site errors are too small. Why invented: correlated noise inflates false detections unless its covariance is in the error budget. | measured | [AT08](HB_3_the_reference_the_atlas_and_everything_t.md#row-at08) |
+| 0 | Brilliance and birthmarks (each cell's identifying CpGs and their weight) | the source templates and beam | Why here: each cell needs identifying CpGs whose weight is known. Why invented: a source's expected shape (template, beam) is what a matched filter looks for. | measured | [AT09](HB_3_the_reference_the_atlas_and_everything_t.md#row-at09), [AT10](HB_3_the_reference_the_atlas_and_everything_t.md#row-at10) |
+| 0 | Masks (sex chromosomes, chrM, allelic sites) | the Galactic and point-source masks | Why here: sites where a one-half level does not mean the law's coin flip would bias calibration. Why invented: the Galactic plane is too bright to calibrate on and is masked first. | genome annotation | [AT16](HB_3_the_reference_the_atlas_and_everything_t.md#row-at16) |
+| 0 | Domains, unmethylated regions (UMRs), DNA methylation valleys and unique runs | regions of the sky map | Why here: domains and runs are where cells differ in how they keep their record. Why invented: the sky is read in regions with different physics. | the domain boundary is IAM's derived law (1/e); the runs are measured layout | [AT11](HB_3_the_reference_the_atlas_and_everything_t.md#row-at11), [AT12](HB_3_the_reference_the_atlas_and_everything_t.md#row-at12) |
 | 0 | The Globe's pixels (one address per region, the same for every sample) | HEALPix pixelization | Why here: every sample is mapped onto the same addresses, so places can be compared. Why invented: HEALPix gives equal-area pixels so every part of the sky is treated alike. | geometry | [T02](HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t02) |
-| 0 | Simulation set and known-answer runs: planted samples drawn from the atlas and the law, read end to end to measure the pipeline's bias and coverage | the FFP10 end-to-end simulations (they validate the pipeline and calibrate its errors; they are not run on each map) | Why here: the pipeline's bias and coverage are measured on samples with known answers. Why invented: FFP10 validated Planck's pipeline end to end before the real data were trusted. | IAM's derived law plus measured layout | [AT21](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at21) |
-| 1 | Masks applied to the identifying CpGs, before calibration | the Galactic plane masked before calibration on the dipole | Why here: masks must act before the calibration that would be biased by them. Why invented: Planck masked the Galactic plane before calibrating on the dipole. | genome annotation | [AT16](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at16), [B31](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31) |
-| 2 | Platform calibration line (the null channel): level read = a + b x the law's level, on CpGs every cell holds alike | gain from the orbital dipole, whose size is known from physics | Why here: the laboratory's offset and gain, and the plasma background, are read on a signal the law fixes, before any cell is named. Why invented: the orbital dipole, known from the spacecraft's velocity, gives a calibration independent of the sky. | IAM's derived law gives the expected levels on those CpGs; a and b are measured in the sample itself | [B07](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07), [AT24](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at24), [B31](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31) |
-| 2 | Calibration certificate: offset, gain, unmethylated admixture and the held-call loss ratio, each with its error | the calibration uncertainty budget | Why here: every later error carries the calibration's uncertainty. Why invented: a calibration is only usable with its uncertainty budget. | measured | [B07](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07), [AT04](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at04) |
-| 3 | The sample's own noise from its two read halves, with a null test | half-ring difference maps and null tests | Why here: the sample's own noise weights every marker, and the null test checks the noise model. Why invented: half-ring differences measure noise directly and expose anything that is not noise. | statistics (counting) | [AT06](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at06), [B31](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31) |
-| 3 | Person-to-person spread in each CpG's weight | the noise model's sky-signal term | Why here: markers that vary between people must weigh less. Why invented: the sky signal itself is a noise term for a component it is not. | measured | [AT05](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at05) |
-| 3 | Covariance along the genome in every interval (block bootstrap) | noise covariance in the error budget | Why here: intervals must carry the correlation along the genome. Why invented: correlated noise must be in every error bar. | statistics | [AT08](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at08) |
-| 4 | Each cell detected by its own stacked evidence, independent of its share | matched filtering (Mexican-hat wavelet) for compact sources | Why here: a cell must be seen by its own evidence, not only by its share. Why invented: matched filtering finds compact sources by their expected shape. | statistics, on levels the law fixes | [B19](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19), [AT27](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at27), [B32](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32) |
+| 0 | Simulation set and known-answer runs: planted samples drawn from the atlas and the law, read end to end to measure the pipeline's bias and coverage | the FFP10 end-to-end simulations (they validate the pipeline and calibrate its errors; they are not run on each map) | Why here: the pipeline's bias and coverage are measured on samples with known answers. Why invented: FFP10 validated Planck's pipeline end to end before the real data were trusted. | IAM's derived law plus measured layout | [AT21](HB_3_the_reference_the_atlas_and_everything_t.md#row-at21) |
+| 1 | Masks applied to the identifying CpGs, before calibration | the Galactic plane masked before calibration on the dipole | Why here: masks must act before the calibration that would be biased by them. Why invented: Planck masked the Galactic plane before calibrating on the dipole. | genome annotation | [AT16](HB_3_the_reference_the_atlas_and_everything_t.md#row-at16), [B31](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31) |
+| 2 | Platform calibration line (the null channel): level read = a + b x the law's level, on CpGs every cell holds alike | gain from the orbital dipole, whose size is known from physics | Why here: the laboratory's offset and gain, and the plasma background, are read on a signal the law fixes, before any cell is named. Why invented: the orbital dipole, known from the spacecraft's velocity, gives a calibration independent of the sky. | IAM's derived law gives the expected levels on those CpGs; a and b are measured in the sample itself | [B07](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07), [AT24](HB_3_the_reference_the_atlas_and_everything_t.md#row-at24), [B31](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31) |
+| 2 | Calibration certificate: offset, gain, unmethylated admixture and the held-call loss ratio, each with its error | the calibration uncertainty budget | Why here: every later error carries the calibration's uncertainty. Why invented: a calibration is only usable with its uncertainty budget. | measured | [B07](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07), [AT04](HB_3_the_reference_the_atlas_and_everything_t.md#row-at04) |
+| 3 | The sample's own noise from its two read halves, with a null test | half-ring difference maps and null tests | Why here: the sample's own noise weights every marker, and the null test checks the noise model. Why invented: half-ring differences measure noise directly and expose anything that is not noise. | statistics (counting) | [AT06](HB_3_the_reference_the_atlas_and_everything_t.md#row-at06), [B31](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31) |
+| 3 | Person-to-person spread in each CpG's weight | the noise model's sky-signal term | Why here: markers that vary between people must weigh less. Why invented: the sky signal itself is a noise term for a component it is not. | measured | [AT05](HB_3_the_reference_the_atlas_and_everything_t.md#row-at05) |
+| 3 | Covariance along the genome in every interval (block bootstrap) | noise covariance in the error budget | Why here: intervals must carry the correlation along the genome. Why invented: correlated noise must be in every error bar. | statistics | [AT08](HB_3_the_reference_the_atlas_and_everything_t.md#row-at08) |
+| 4 | Each cell detected by its own stacked evidence, independent of its share | matched filtering (Mexican-hat wavelet) for compact sources | Why here: a cell must be seen by its own evidence, not only by its share. Why invented: matched filtering finds compact sources by their expected shape. | statistics, on levels the law fixes | [B19](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19), [AT27](HB_3_the_reference_the_atlas_and_everything_t.md#row-at27), [B32](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32) |
 | 4 | Look-elsewhere control over all 74 cell types | false-detection control in the source catalogs | Why here: testing 74 cell types invites false detections by chance. Why invented: false-detection control keeps a catalog's reliability known. | statistics | [B02](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02), [T20](HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t20) |
 | 4 | Reliability by injection: the fitted mixture redrawn at the sample's own read depth | Monte Carlo quality assessment by injecting sources | Why here: how often a cell at this share and depth would be found. Why invented: injecting sources into the real maps measures completeness and reliability. | statistics, on the law's model of this sample | [B32](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32) |
 | 5 | The Deconvolver on the law's levels, with an unknown-cell column | Commander: components with physical spectra | Why here: shares are separated on the law's levels with an unknown-cell column for unmodeled writing. Why invented: Commander separates components with physical models. | IAM's derived law levels; the fit is statistics | [B13](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b13), [B01](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01), [B10](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b10), [B21](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21) |
@@ -51,12 +229,12 @@ This is not stochastic information theory. There, a methylation pattern is a sta
 | 5 | The Globe's departure map in the fitted shares | the residual map | Why here: regions departing from the law in the fitted shares. Why invented: the residual map shows what the model leaves. | IAM's derived law (the expected point per region) | [G05](HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g05), [G01](HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g01) |
 | 6 | Faint shares read with the bounded posterior: detected, or an upper limit | CosmoMC's bounded intervals (the banana) | Why here: faint shares near zero need a detection or an honest upper limit. Why invented: bounded posteriors respect a physical wall. | statistics | [B03](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03) |
 | 6 | Cells the data cannot separate, reported together | degenerate components and Fisher directions | Why here: lineage relatives may be inseparable on the markers. Why invented: Fisher analysis reports what the data can separate. | statistics | [B04](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04) |
-| 6 | Witness: birthmarks stacked with brilliance weights | stacking | Why here: an independent witness from CpGs the call did not use. Why invented: stacking detects sources too faint to see singly. | statistics with measured weights | [B19](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19), [AT27](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at27) |
+| 6 | Witness: birthmarks stacked with brilliance weights | stacking | Why here: an independent witness from CpGs the call did not use. Why invented: stacking detects sources too faint to see singly. | statistics with measured weights | [B19](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19), [AT27](HB_3_the_reference_the_atlas_and_everything_t.md#row-at27) |
 | 6 | Witness: the cell's matched filter (constrained ILC) | constrained ILC | Why here: a same-marker check with a different method. Why invented: constrained ILC recovers one component and nulls others. | statistics | [B05](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05) |
-| 6 | Witness: the cell's own unique runs and valleys | the source's own pixels | Why here: a present cell must show at its own unique runs and valleys. Why invented: a source must appear in its own pixels. | IAM's derived law levels | [B28](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b28), [AT12](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at12) |
+| 6 | Witness: the cell's own unique runs and valleys | the source's own pixels | Why here: a present cell must show at its own unique runs and valleys. Why invented: a source must appear in its own pixels. | IAM's derived law levels | [B28](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b28), [AT12](HB_3_the_reference_the_atlas_and_everything_t.md#row-at12) |
 | 6 | Witness: molecules read by origin | none | Why here: molecules carry which marks sit together, which levels lose. Why invented: no counterpart; this is information a map does not carry. | IAM's derived law levels per molecule | [B12](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12) |
-| 6 | Witness: the law's numbers name the cell type (law fingerprint) | none | Why here: the cell's rates on the law name its type by how it runs, not where. Why invented: no counterpart. | IAM's derived law | [AT26](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at26), [B20](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20) |
-| 6 | Witness: each molecule assigned over the present cells, and fragments on aligned read inputs | a second frequency band | Why here: fragments are a separate physical channel. Why invented: a second frequency band sees a source through different physics. | measured fragment physics | [B12](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12), [AT28](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at28) |
+| 6 | Witness: the law's numbers name the cell type (law fingerprint) | none | Why here: the cell's rates on the law name its type by how it runs, not where. Why invented: no counterpart. | IAM's derived law | [AT26](HB_3_the_reference_the_atlas_and_everything_t.md#row-at26), [B20](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20) |
+| 6 | Witness: each molecule assigned over the present cells, and fragments on aligned read inputs | a second frequency band | Why here: fragments are a separate physical channel. Why invented: a second frequency band sees a source through different physics. | measured fragment physics | [B12](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12), [AT28](HB_3_the_reference_the_atlas_and_everything_t.md#row-at28) |
 | 6 | Witness: sibling markers that separate it from a cell of its own lineage | none | Why here: lineage relatives are separated at the markers that tell them apart. Why invented: no counterpart. | statistics, on the atlas's measured levels | [B14](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14) |
 | 6 | Witness: the call on two disjoint halves of the identifying CpGs (evidence family 2) | half-mission and half-ring maps; jackknife null tests | Why here: a cell's presence must be carried by both halves of its markers, not by chance in a few. Why invented: data split in time give independent noise, so a real signal shows in both halves. | statistics, on the law's levels | [B35](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35) |
 | 6 | Witness: the Information Sphere's angle with and without the cell, outside the call's markers (family 3) | the change in chi-square when a component is removed from the sky model | Why here: a genome-wide test on a different metric, from data the call never read. Why invented: a component is kept only when the data demand it, not because an extra parameter improves the fit. | IAM's derived law (expected state) with statistics (jackknife) | [B36](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36) |
@@ -77,7 +255,7 @@ This is not stochastic information theory. There, a methylation pattern is a sta
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="new"></a>
-## A.2 New to the field
+## A.3 New to the field
 
 > ### New to the field: all four releases
 >
@@ -119,7 +297,7 @@ This is not stochastic information theory. There, a methylation pattern is a sta
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="releases"></a>
-## A.3 The four releases
+## A.4 The four releases
 
 The work is released as four linked records, each with its own DOI, and the IAMCell repository has one folder for each. Every row of this database belongs to exactly one of them; the build refuses a row that does not.
 
@@ -144,7 +322,7 @@ For comparison, the array references the field uses give a single average level 
 
 **What is new.** Other atlases measure levels and call markers by cut-offs, and their reference is a cohort mean. These carry a reference level from physics at every CpG, separate the person from the counting at every CpG, and grade each marker by uniqueness, so any single sample is read against the law rather than against controls.
 
-**In this database (40 rows):** [K17](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k17), [AT01](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at01), [AT02](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at02), [AT03](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at03), [AT04](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at04), [AT05](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at05), [AT06](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at06), [AT07](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at07), [AT08](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at08), [AT09](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at09), [AT10](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at10), [AT11](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at11), [AT12](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at12), [AT13](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at13), [AT14](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at14), [AT15](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at15), [AT16](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at16), [AT29](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at29), [AT17](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at17), [AT19](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at19), [AT20](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at20), [AT21](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at21), [AT23](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at23), [AT24](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at24), [AT25](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at25), [AT26](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at26), [AT27](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at27), [AT28](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at28), [T01](HB_3_the_reference_the_atlas_and_every_file_t.md#row-t01), [AV01](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av01), [AV02](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av02), [AV03](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av03), [AV04](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av04), [AV05](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av05), [AV06](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av06), [AV07](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av07), [AV08](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av08), [AV09](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av09), [AV10](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av10), [R05](HB_4_7_the_array_route_450k_and_epic.md#row-r05).
+**In this database (40 rows):** [K17](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k17), [AT01](HB_3_the_reference_the_atlas_and_everything_t.md#row-at01), [AT02](HB_3_the_reference_the_atlas_and_everything_t.md#row-at02), [AT03](HB_3_the_reference_the_atlas_and_everything_t.md#row-at03), [AT04](HB_3_the_reference_the_atlas_and_everything_t.md#row-at04), [AT05](HB_3_the_reference_the_atlas_and_everything_t.md#row-at05), [AT06](HB_3_the_reference_the_atlas_and_everything_t.md#row-at06), [AT07](HB_3_the_reference_the_atlas_and_everything_t.md#row-at07), [AT08](HB_3_the_reference_the_atlas_and_everything_t.md#row-at08), [AT09](HB_3_the_reference_the_atlas_and_everything_t.md#row-at09), [AT10](HB_3_the_reference_the_atlas_and_everything_t.md#row-at10), [AT11](HB_3_the_reference_the_atlas_and_everything_t.md#row-at11), [AT12](HB_3_the_reference_the_atlas_and_everything_t.md#row-at12), [AT13](HB_3_the_reference_the_atlas_and_everything_t.md#row-at13), [AT14](HB_3_the_reference_the_atlas_and_everything_t.md#row-at14), [AT15](HB_3_the_reference_the_atlas_and_everything_t.md#row-at15), [AT16](HB_3_the_reference_the_atlas_and_everything_t.md#row-at16), [AT29](HB_3_the_reference_the_atlas_and_everything_t.md#row-at29), [AT17](HB_3_the_reference_the_atlas_and_everything_t.md#row-at17), [AT19](HB_3_the_reference_the_atlas_and_everything_t.md#row-at19), [AT20](HB_3_the_reference_the_atlas_and_everything_t.md#row-at20), [AT21](HB_3_the_reference_the_atlas_and_everything_t.md#row-at21), [AT23](HB_3_the_reference_the_atlas_and_everything_t.md#row-at23), [AT24](HB_3_the_reference_the_atlas_and_everything_t.md#row-at24), [AT25](HB_3_the_reference_the_atlas_and_everything_t.md#row-at25), [AT26](HB_3_the_reference_the_atlas_and_everything_t.md#row-at26), [AT27](HB_3_the_reference_the_atlas_and_everything_t.md#row-at27), [AT28](HB_3_the_reference_the_atlas_and_everything_t.md#row-at28), [T01](HB_3_the_reference_the_atlas_and_everything_t.md#row-t01), [AV01](HB_3_the_reference_the_atlas_and_everything_t.md#row-av01), [AV02](HB_3_the_reference_the_atlas_and_everything_t.md#row-av02), [AV03](HB_3_the_reference_the_atlas_and_everything_t.md#row-av03), [AV04](HB_3_the_reference_the_atlas_and_everything_t.md#row-av04), [AV05](HB_3_the_reference_the_atlas_and_everything_t.md#row-av05), [AV06](HB_3_the_reference_the_atlas_and_everything_t.md#row-av06), [AV07](HB_3_the_reference_the_atlas_and_everything_t.md#row-av07), [AV08](HB_3_the_reference_the_atlas_and_everything_t.md#row-av08), [AV09](HB_3_the_reference_the_atlas_and_everything_t.md#row-av09), [AV10](HB_3_the_reference_the_atlas_and_everything_t.md#row-av10), [R05](HB_4_7_the_array_route_450k_and_epic.md#row-r05).
 
 **Methods and data credited.** Data: Loyfer N. et al. (2023) Nature 613:355 (GSE186458); the array atlas's 21 source studies are listed in its record. Methods borrowed from cosmic-microwave-background analysis, named as their field names them: **half-mission difference maps** (Planck Collaboration 2020, A&A 641:A3): each cell type's donors are split into two halves; the half-difference contains no biology and measures noise, and the sum against the difference gives donor-to-donor variability per CpG; **noise covariance** of person differences along the genome; **foreground masks** (sex chromosomes, allelic sites); a **foreground template** (plasma background); a **residual / unknown component** column; **signal stacking** with informativeness weights; **jackknife by detector** (the laboratory-split map); **end-to-end simulations** (synthetic plasma). Bayesian hierarchical fitting of the array atlas: Hoffman & Gelman (2014) NUTS; Lewis & Bridle (2002) CosmoMC practice. Array references compared: Salas L.A. et al. (2018) Genome Biol. 19:64 (FlowSorted.Blood.EPIC); Salas L.A. et al. (2022) Nat. Commun. 13:761 (FlowSorted.BloodExtended.EPIC); Moss J. et al. (2018) Nat. Commun. 9:5068; Zhu T. et al. (2022) Nat. Methods 19:296 (EpiSCORE pan-tissue atlas).
 
@@ -206,7 +384,7 @@ A small software package that anyone can use on its own: the scale's fixed point
 
 **What is new.** Methylation studies compare samples with controls, so the answer moves with the choice of controls and there is no zero and no scale. This package supplies the scale: one sample, one reading, its distance from the reference point and from the bounds, with its uncertainty.
 
-**In this database (2 rows, plus the 50 pieces of IAM's Law in [section 1](../IAMCELL_INSTRUMENT_HANDBOOK.md#law)):** [T23](HB_5_validation.md#row-t23), [H10](HB_5_validation.md#row-h10).
+**In this database (2 rows, plus the 49 pieces of IAM's Law in [section 1](../IAMCELL_INSTRUMENT_HANDBOOK.md#law)):** [T23](HB_5_validation.md#row-t23), [H10](HB_5_validation.md#row-h10).
 
 **Methods and data credited.** Landauer R. (1961) IBM J. Res. Dev. 5:183; the free energy of ATP hydrolysis in cells (measured band 53.5-61.7 kJ/mol; sources in the record); JCGM 100:2008 (GUM) for the uncertainty and the k = 2 ranges; the SI defining constants (2019).
 
@@ -377,7 +555,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="sec-prior"></a>
-## A.4 Prior art: what the field has, and what this adds
+## A.5 Prior art: what the field has, and what this adds
 
 <a id="prior-deconvolution"></a>
 ### Deconvolution
@@ -438,7 +616,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="primer"></a>
-## A.5 The power-grid primer
+## A.6 The power-grid primer
 
 The same quantities in a grid operator's terms. *same equation*: the mathematics is identical; *analogy*: a picture, not a result; *method*: the same engineering practice.
 

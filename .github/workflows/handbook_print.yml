@@ -1,10 +1,10 @@
 name: handbook-print
 # The whole IAMCell Instrument Handbook in one file: a printable PDF and a single-page HTML, rebuilt from the Handbook's parts
-# and committed to 5_IAMCell_Documents beside them.
+# and committed to 5_Explanatory_Supplement beside them.
 on:
   workflow_dispatch:
   push:
-    paths: ["5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md", "5_IAMCell_Documents/handbook/**"]
+    paths: ["5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md", "5_Explanatory_Supplement/handbook/**"]
 permissions:
   contents: write
 jobs:
@@ -31,9 +31,9 @@ jobs:
           ls -la $RUNNER_TEMP/*.pdf $RUNNER_TEMP/*.html
       - name: Commit beside the parts
         run: |
-          cp $RUNNER_TEMP/IAMCELL_INSTRUMENT_HANDBOOK.pdf $RUNNER_TEMP/IAMCELL_INSTRUMENT_HANDBOOK.html 5_IAMCell_Documents/
+          cp $RUNNER_TEMP/IAMCELL_INSTRUMENT_HANDBOOK.pdf $RUNNER_TEMP/IAMCELL_INSTRUMENT_HANDBOOK.html 5_Explanatory_Supplement/
           git config user.name "$(git log -1 --format=%an)"; git config user.email "$(git log -1 --format=%ae)"
-          git add 5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.pdf 5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.html
+          git add 5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.pdf 5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.html
           git diff --cached --quiet || { git commit -q -m "The whole Handbook in one file: printable PDF and single-page HTML"; git push -q; }
       - uses: actions/upload-artifact@v4
         with: {name: handbook-print, path: "${{ runner.temp }}/IAMCELL_INSTRUMENT_HANDBOOK.*"}

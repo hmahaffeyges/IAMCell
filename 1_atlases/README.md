@@ -57,52 +57,112 @@ Current methods compare: a sample is read against control samples chosen for the
 
 **Intake, meters and calibration** (1)
 
-- Atlas column calibration flag — in use
+- [Atlas column calibration flag](../5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k17) — in use
 
 **Atlas layers** (38)
 
-- Per-CpG methylation level, atlas layout (74 cell types) — in use
-- Methylation state per CpG (methylated / unmethylated / intermediate) — in use
-- Reference methylation level per CpG — in use
-- Laboratory-term calibration of the held-CpG methylation level — in use
-- Biological variability per CpG (donor-to-donor) — in use
-- Read-half noise per CpG (counting) — in use
-- Borrowed noise for thin cells — in use
-- Covariance of person differences along the genome — in use
-- Marker informativeness per CpG (brilliance) — in use
-- Cell-type-specific markers (identifiers) — in use
-- PMDs and HMDs (loose and highly methylated domains) — in use
-- Unmethylated regions and DNA methylation valleys (unmethylated runs) — in use
-- Genomic region (CpG island context) — in use
-- Array probe coverage — in use
-- Fragment-length windows — in use
-- Masks — in use
-- Problematic regions set aside (ENCODE Blacklist v2) — in use
-- Plasma background — in use
-- Per-cell reference — in use
-- Laboratory-split map — in use
-- Simulation set (synthetic plasma) — in use
-- Packaging and deposit — in use
-- Constitutively methylated background — in use
-- Atlas dictionary (one entry per cell type) — in use
-- Law fingerprint per library — in use
-- Signal stacking with brilliance weights — in use
-- Fragment channel: size, footprint, fuzziness — in use
-- Posterior reference for arrays (Markov chain Monte Carlo, No-U-Turn sampler) — in use
-- IAM-Atlas v2.1: per-site level of 79 cell types (the array reference) — in use
-- IAM-Atlas v2.1: the 95 % range of every reference value — in use
-- IAM-Atlas v2.1: donor spread per site (the next person, not only the average) — in use
-- IAM-Atlas v2.1: convergence certificate and observation count at every value — in use
-- IAM-Atlas v2.1: the site table and its genome keys — in use
-- IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere) — in use
-- IAM-Atlas v2.1: sex-chromosome sites — in use
-- IAM-Atlas v2.1: the measured line from array levels to sequencing levels — in use
-- IAM-Atlas v2.1: the reference band of the CpG-island and domain readings on sequencing — in use
-- IAM-Atlas v2.1: uncertainty maps (where the atlas is unsure) — in use
+- [Per-CpG methylation level, atlas layout (74 cell types)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at01) — in use
+- [Methylation state per CpG (methylated / unmethylated / intermediate)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at02) — in use
+- [Reference methylation level per CpG](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at03) — in use
+- [Laboratory-term calibration of the held-CpG methylation level](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at04) — in use
+- [Biological variability per CpG (donor-to-donor)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at05) — in use
+- [Read-half noise per CpG (counting)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at06) — in use
+- [Borrowed noise for thin cells](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at07) — in use
+- [Covariance of person differences along the genome](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at08) — in use
+- [Marker informativeness per CpG (brilliance)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at09) — in use
+- [Cell-type-specific markers (identifiers)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at10) — in use
+- [PMDs and HMDs (loose and highly methylated domains)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at11) — in use
+- [Unmethylated regions and DNA methylation valleys (unmethylated runs)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at12) — in use
+- [Genomic region (CpG island context)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at13) — in use
+- [Array probe coverage](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at14) — in use
+- [Fragment-length windows](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at15) — in use
+- [Masks](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at16) — in use
+- [Problematic regions set aside (ENCODE Blacklist v2)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at29) — in use
+- [Plasma background](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at17) — in use
+- [Per-cell reference](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at19) — in use
+- [Laboratory-split map](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at20) — in use
+- [Simulation set (synthetic plasma)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at21) — in use
+- [Packaging and deposit](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at23) — in use
+- [Constitutively methylated background](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at24) — in use
+- [Atlas dictionary (one entry per cell type)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at25) — in use
+- [Law fingerprint per library](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at26) — in use
+- [Signal stacking with brilliance weights](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at27) — in use
+- [Fragment channel: size, footprint, fuzziness](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at28) — in use
+- [Posterior reference for arrays (Markov chain Monte Carlo, No-U-Turn sampler)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-t01) — in use
+- [IAM-Atlas v2.1: per-site level of 79 cell types (the array reference)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av01) — in use
+- [IAM-Atlas v2.1: the 95 % range of every reference value](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av02) — in use
+- [IAM-Atlas v2.1: donor spread per site (the next person, not only the average)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av03) — in use
+- [IAM-Atlas v2.1: convergence certificate and observation count at every value](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av04) — in use
+- [IAM-Atlas v2.1: the site table and its genome keys](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av05) — in use
+- [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av06) — in use
+- [IAM-Atlas v2.1: sex-chromosome sites](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av07) — in use
+- [IAM-Atlas v2.1: the measured line from array levels to sequencing levels](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av08) — in use
+- [IAM-Atlas v2.1: the reference band of the CpG-island and domain readings on sequencing](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av09) — in use
+- [IAM-Atlas v2.1: uncertainty maps (where the atlas is unsure)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av10) — in use
 
 **Methylation arrays** (1)
 
-- Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it — in use
+- [Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it](../5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r05) — in use
+
+## Published data (Zenodo)
+
+<details><summary><b>Show: Published data (Zenodo)</b></summary>
+
+
+| Record | DOI | What it holds |
+|---|---|---|
+| Atlas_IAMCell v3 | [10.5281/zenodo.25001829](https://doi.org/10.5281/zenodo.25001829) | the human methylation atlas at one CpG per pixel on IAM's Law: 28,217,448 CpGs, 74 cell types, every layer the instrument reads (inventory in 1_atlases) |
+| Sequencing Atlas molecule files | [10.5281/zenodo.24518180](https://doi.org/10.5281/zenodo.24518180) | the molecule files (.pat) of the 205 atlas libraries the sequencing atlas was built from |
+| IAM-Atlas v2.1 (array atlas) | [10.5281/zenodo.23441999](https://doi.org/10.5281/zenodo.23441999) | the fitted array atlas for 450K and EPIC arrays (also in 1_atlases) |
+| IAM-Atlas v2.1 posterior draws | [10.5281/zenodo.23422688](https://doi.org/10.5281/zenodo.23422688) | the array atlas fit's full outputs, 100 draws per block |
+| IAM's Law and Order (the book) | [10.5281/zenodo.23151068](https://doi.org/10.5281/zenodo.23151068) | the book: the law from the cosmic horizon to the cell |
+| IAM Sequencing Atlas and noise maps (earlier version) | [10.5281/zenodo.24051846](https://doi.org/10.5281/zenodo.24051846) | superseded by Atlas_IAMCell v3 |
+| IAM Sequencing Atlas Globe textures v1.1 | [10.5281/zenodo.24029332](https://doi.org/10.5281/zenodo.24029332) | the Globe's sky textures, 58 cell types |
+| IAM-Atlas v2 (array atlas, earlier version) | [10.5281/zenodo.23325865](https://doi.org/10.5281/zenodo.23325865) | superseded by v2.1 |
+| Repository archive | [10.5281/zenodo.24008693](https://doi.org/10.5281/zenodo.24008693) | an archived copy of the development repository |
+
+
+</details>
+
+## What is in Atlas_IAMCell v3, and what reads it
+
+<details><summary><b>Show: What is in Atlas_IAMCell v3, and what reads it</b></summary>
+
+
+Atlas_IAMCell v3 (28,217,448 CpGs, 74 cell types) is published on Zenodo ([10.5281/zenodo.25001829](https://doi.org/10.5281/zenodo.25001829)). Tier 0 is small and always downloaded; tier 1 holds one file per layer and chromosome (Parquet, one column per cell). Sizes are as published.
+
+| Piece | Tier | Files | Size (MB) | What it is | Read by |
+|---|---|---|---|---|---|
+| `README` | top | 2 | 0.0 | the archive's description | not read at run time |
+| `chrdone` | top | 25 | 0.1 | per-chromosome build records | not read at run time |
+| `dict_runs` | tier 0 | 1 | 16.5 | the dictionary's runs | stage_atlas_layers |
+| `dictionary` | tier 0 | 1 | 0.0 | per cell: relatives, birth marks at three uniqueness levels, the law's readings | the Deconvolver's tools, the unwritten side, the Globe |
+| `dictionary_v1` | tier 0 | 2 | 0.2 | the dictionary as a table | not read at run time |
+| `env_summary` | tier 0 | 1 | 0.0 | summary of the build environment | not read at run time |
+| `identifiers_stable` | tier 0 | 1 | 59.7 | birth marks stable across persons | stage_atlas_layers |
+| `labsplit` | tier 0 | 5 | 40.0 | the laboratory split of the libraries | the laboratory term (stage_atlas_layers) |
+| `lawprint_libraries` | tier 0 | 1 | 0.1 | each library's reading on the law (the law fingerprint) | the law fingerprint (stage_lawprint) |
+| `libraries` | tier 0 | 1 | 0.0 | the libraries used, with purity and donor halves | stage_atlas_layers, stage_lawprint |
+| `loose_domains` | tier 0 | 1 | 1.1 | the loose domains | stage_atlas_layers |
+| `percell_ref_v3` | tier 0 | 1 | 59.9 | each cell's unique runs with the other cells' law levels there (the per-cell score's reference) | the per-cell score (stage_percell_law), the Deconvolver's call |
+| `runs` | tier 0 | 1 | 77.7 | held and unmethylated runs with their context | stage_atlas_layers |
+| `units_part` | tier 0 | 3 | 415.4 | the Law Sphere's unit count tables | the Law Sphere |
+| `brill10` | tier 1 | 25 | 4,000.5 | brilliance at 10 calls: how strongly the CpG names its cell (the stacking weight) | the Deconvolver's tools (stage_deconv_tools), stage_atlas_layers |
+| `c1` | tier 1 | 25 | 2,488.6 | noise map 1, its counting part | stage_iamcell_atlas |
+| `c2` | tier 1 | 25 | 3,193.0 | noise map 2, its exact counting part | stage_iamcell_atlas, stage_law_sphere |
+| `cls` | tier 1 | 25 | 441.8 | the law's state of each CpG per cell: 0 unclassed, 1 held, 2 bare, 3 loose | stage_atlas_layers (identification, the per-cell score's classes) |
+| `d1` | tier 1 | 25 | 2,803.4 | noise map 1 (donor halves) | stage_iamcell_atlas (noise), the Sphere viewer |
+| `d2` | tier 1 | 25 | 3,303.6 | noise map 2 (read halves) | stage_iamcell_atlas (noise), the Sphere viewer |
+| `identifiers` | tier 1 | 25 | 113.9 | each cell's birth marks: brilliance at 10x and 30x, stability across persons, per-call likelihood ratios, nearest gene | stage_atlas_layers, the report |
+| `law_level` | tier 1 | 25 | 1,727.1 | the law's level per cell (held 1 - eps(x, L); bare 1/(1 + D(x, L)); loose measured) | stage_atlas_layers, stage_iamcell_atlas, stage_entropy_law |
+| `m` | tier 1 | 25 | 1,858.9 | methylated calls per cell (the layout, measured) | stage_iamcell_atlas |
+| `n` | tier 1 | 25 | 1,920.5 | calls per cell (the layout, measured) | stage_iamcell_atlas, the atlas ruler |
+| `sigma2` | tier 1 | 25 | 3,265.1 | person-to-person variance per CpG and cell | stage_iamcell_atlas, the per-cell score (stage_percell_law, stage_percell_sep) |
+| `sites` | tier 1 | 25 | 210.2 | each CpG's genomic region class, array visibility, mask bits, fragment window and catch-all states | the atlas ruler and the place tables |
+| `x250` | tier 1 | 25 | 330.8 | domain looseness x 250 (loose where x > 1/e) | stage_atlas_layers, the Deconvolver's tools, the fragment channel |
+
+
+</details>
 
 ## Methods brought from cosmic-microwave-background analysis
 
@@ -412,7 +472,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 
 </details>
 
-<details><summary>Seq_Atlas: the sequencing atlas v1.x: held, floor and input references, Met-A reference, deconvolution reference, half and donor counts, Law Sphere and noise columns (66 files)</summary>
+<details><summary>Seq_Atlas: the sequencing atlas v1.x: held, floor and input references, Methylation entropy reading reference, deconvolution reference, half and donor counts, Law Sphere and noise columns (66 files)</summary>
 
 | File | Bytes | sha256 (first 16) | What is inside | Named in |
 |---|---|---|---|---|

@@ -19,7 +19,7 @@ We offer the field a physically derived reference scale for DNA methylation: an 
 
 ## Two uses of IAMCell
 
-IAMCell has two uses. **Measuring a sample:** each cell is placed on the law's scale, its distance from 1 is read against the normal operating range, and the genes blocked on the unmethylated side are named, for early detection of departure. **Asking questions of the methylome itself:** because the law fixes the scale from physics, a question about how the record is kept becomes a measurement with an uncertainty rather than a comparison between groups, and anyone can ask it of their own data. Each page below is one question IAMCell has answered: the question, how it was answered, the result with its standing (derived, measured, or open), what it teaches, and where it may matter. See [what IAMCell has taught us](5_what_we_learned/README.md).
+IAMCell has two uses. **Measuring a sample:** each cell is placed on the law's scale, its distance from 1 is read against the normal operating range, and the genes blocked on the unmethylated side are named, for early detection of departure. **Asking questions of the methylome itself:** because the law fixes the scale from physics, a question about how the record is kept becomes a measurement with an uncertainty rather than a comparison between groups, and anyone can ask it of their own data. Each page below is one question IAMCell has answered: the question, how it was answered, the result with its standing (derived, measured, or open), what it teaches, and where it may matter. See [what IAMCell has taught us](5_Explanatory_Supplement/what_we_learned/README.md), and [how each kind of sample is read](5_Explanatory_Supplement/HOW_EACH_SAMPLE_IS_READ.md): every path a sample can take, each instrument in the order it runs, linked to its Handbook row.
 
 ## IAMCell beside current practice
 
@@ -70,6 +70,9 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 
 ## Terms used here
 
+<details><summary><b>Show: Terms used here</b></summary>
+
+
 IAMCell uses the field's words wherever the field has one. Where the idea is new, it keeps its own word, defined here with the field's nearest term.
 
 | Term | Meaning | Field's nearest term |
@@ -86,16 +89,31 @@ IAMCell uses the field's words wherever the field has one. Where the idea is new
 | **equations of state** | the relations that fix what a continuously paid record must read: a driven steady state, not equilibrium. | none (new) |
 | **power-system terms** | operating range, rating, load, power factor and angle are used beside the field's terms because the record behaves like a driven grid, paid continuously, with losses and restores. | none (analogy) |
 | **instrument** | a measurement procedure that returns a value traceable to a physical reference, with its uncertainty (the metrology sense); IAMCell's readings and scores are each made by one. | tool, pipeline step |
+| **the Deconvolver** | IAMCell's reference-based deconvolution: which cell types' DNA is in the sample and in what shares, with 95 % intervals, from the atlas's 74 purified cell types (sequencing) or 79 (arrays). | reference-based cell-type deconvolution |
+| **maintenance reading** | a cell's steady-state maintenance error read against IAM's Law, as a ratio: 1 at the reference point, left of 1 less writing, right of 1 more. | maintenance error rate, against control samples |
+| **de novo reading** | a cell's writing at sites it keeps unmethylated, read against IAM's Law the same way. | de novo methylation rate |
+| **methylation entropy reading** | the disorder of a cell's methylation at its identity sites, read against IAM's Law. | methylation entropy |
+| **clustering reading** | whether departures from the law gather in particular regions of the genome rather than spread evenly. | differentially methylated regions |
+| **operating range** | the band around 1 within which a reading on the law falls for a person without disease: twice the combined uncertainty of the sample's own measurement and the person-to-person spread. | reference interval |
+| **laboratory term** | one number per laboratory that places its libraries on the law's scale, measured once on that laboratory's own non-cancer samples. | batch correction |
+| **the Information Sphere** | a map of the genome's units that differ between cell types, laid out so that units behaving alike sit close together; each sample is drawn on it. | none (new) |
+| **the Globe** | every CpG of the genome on one equal-area map of the sphere (HEALPix), so samples and cell types can be compared site for site. | genome browser track |
+| **the Locator** | names where along the genome a departure sits: the region, the nearby genes and the CpG-island context. | region annotation |
+| **self-tare** | an array's own fixed sites, which every cell type holds alike, used to put its levels on the reference arrays' scale. | normalization |
+| **the one button** | the single command that reads a sample from intake to report. | pipeline run |
 
+
+
+</details>
 
 ### IAMCell by the numbers
 
-Counted from the chain's code at each release ([details in the Handbook](IAMCELL_INSTRUMENT_HANDBOOK.md#numbers)).
+Counted from the chain's code at each release ([details in the Handbook](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#numbers)).
 
-- **The code:** 116 modules; 1,479 functions plus 165 inner helpers; 23,200 lines of code and 4,307 lines of in-code documentation; 121 planted checks, each a sample with a known answer the chain must recover.
+- **The code:** 116 modules; 1,493 functions plus 167 inner helpers; 23,469 lines of code and 4,353 lines of in-code documentation; 126 planted checks, each a sample with a known answer the chain must recover.
 - **What goes in:** 90 options of the one button, 5 routes into it, and 215 reference files, each linked to the instruments that read it.
 - **What comes out:** 404 reportable results, 312 on the sequencing route and 152 on the array route (some on both). By kind: 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options. Beside them, 263 settings and run details.
-- **What is described:** 201 instruments and tools; 50 pieces of IAM's Law.
+- **What is described:** 201 instruments and tools; 49 pieces of IAM's Law.
 
 ## The equations of state of the methylome
 
@@ -178,6 +196,48 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 | [`2_reference_scale/`](2_reference_scale/README.md) | **IAMCell Reference Scale**: a physically derived reference scale for DNA methylation maintenance and de novo writing, computed from ATP free energy and temperature | in preparation |
 | [`3_deconvolution_suite/`](3_deconvolution_suite/README.md) | **IAMCell Deconvolution Suite**: the IAMCell Deconvolver, a physically referenced, cross-platform reference-based deconvolution method for DNA methylation sequencing and array data, with its toolkit | in preparation |
 | [`4_fidelity_suite/`](4_fidelity_suite/README.md) | **IAMCell Fidelity Suite**: physical-metrology software for single-sample measurement of DNA methylation maintenance and de novo fidelity, cell by cell, from sequencing and array data including plasma cfDNA | in preparation |
+| [`5_Explanatory_Supplement/`](5_Explanatory_Supplement/README.md) | **IAMCell Documents**: the Instrument Handbook, the inputs and reference files, and what IAMCell has taught us | |
+
+## IAMCell in numbers
+
+Counted from the instrument's code and outputs at commit d6eb597 each time the documents are built.
+
+| | Count |
+|---|---:|
+| Instruments and tools | 201 |
+| Pieces of IAM's Law | 49 |
+| Reportable results | 404 |
+| &nbsp;&nbsp;&nbsp;On the sequencing route | 312 |
+| &nbsp;&nbsp;&nbsp;On the array route | 152 |
+| &nbsp;&nbsp;&nbsp;Identification | 76 |
+| &nbsp;&nbsp;&nbsp;Readings on IAM's Law | 191 |
+| &nbsp;&nbsp;&nbsp;Locations | 51 |
+| &nbsp;&nbsp;&nbsp;Meter and calibration results | 73 |
+| &nbsp;&nbsp;&nbsp;Fragment readings | 13 |
+| &nbsp;&nbsp;&nbsp;From options | 23 |
+| Planted checks | 126 |
+| Options of the one button | 90 |
+| Routes into it | 5 |
+| Reference files | 215 |
+| Settings and run details | 263 |
+| Modules | 116 |
+| Public functions | 1,049 |
+| Lines of code | 23,469 |
+
+## Published data (Zenodo)
+
+| Record | DOI | What it holds |
+|---|---|---|
+| Atlas_IAMCell v3 | [10.5281/zenodo.25001829](https://doi.org/10.5281/zenodo.25001829) | the human methylation atlas at one CpG per pixel on IAM's Law: 28,217,448 CpGs, 74 cell types, every layer the instrument reads (inventory in 1_atlases) |
+| Sequencing Atlas molecule files | [10.5281/zenodo.24518180](https://doi.org/10.5281/zenodo.24518180) | the molecule files (.pat) of the 205 atlas libraries the sequencing atlas was built from |
+| IAM-Atlas v2.1 (array atlas) | [10.5281/zenodo.23441999](https://doi.org/10.5281/zenodo.23441999) | the fitted array atlas for 450K and EPIC arrays (also in 1_atlases) |
+| IAM-Atlas v2.1 posterior draws | [10.5281/zenodo.23422688](https://doi.org/10.5281/zenodo.23422688) | the array atlas fit's full outputs, 100 draws per block |
+| IAM's Law and Order (the book) | [10.5281/zenodo.23151068](https://doi.org/10.5281/zenodo.23151068) | the book: the law from the cosmic horizon to the cell |
+| IAM Sequencing Atlas and noise maps (earlier version) | [10.5281/zenodo.24051846](https://doi.org/10.5281/zenodo.24051846) | superseded by Atlas_IAMCell v3 |
+| IAM Sequencing Atlas Globe textures v1.1 | [10.5281/zenodo.24029332](https://doi.org/10.5281/zenodo.24029332) | the Globe's sky textures, 58 cell types |
+| IAM-Atlas v2 (array atlas, earlier version) | [10.5281/zenodo.23325865](https://doi.org/10.5281/zenodo.23325865) | superseded by v2.1 |
+| Repository archive | [10.5281/zenodo.24008693](https://doi.org/10.5281/zenodo.24008693) | an archived copy of the development repository |
+
 ## Stages of identification and measurement, beside Planck and the CMB
 
 <details><summary><b>Show: Stages of identification and measurement, beside Planck and the CMB</b></summary>
@@ -202,47 +262,47 @@ This is not stochastic information theory. There, a methylation pattern is a sta
 
 | Stage | Item | Planck / CMB counterpart | Purpose | Rests on | In the Handbook |
 |---|---|---|---|---|---|
-| 0 | Reference level at every CpG, for every cell type | the Planck Sky Model: a physical model of each component | Why here: every reading needs a reference level fixed before any sample is seen. Why invented: Planck built a physical sky model so components could be separated by physics, not fitted from the data being tested. | IAM's derived law: each level from one ATP's free energy at 310 K and the cell's own layout; the layout is measured | [AT03](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at03), [AT01](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at01) |
-| 0 | Noise maps: donor halves and read halves, and the person-to-person variance | half-mission and half-ring noise maps | Why here: errors must reflect real person-to-person and read noise. Why invented: data splits give the noise directly from the data, without trusting a model of the instrument. | measured on the atlas's libraries; their difference is the person term | [AT05](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at05), [AT06](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at06), [AT07](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at07) |
-| 0 | Covariance along the genome | the noise covariance matrix | Why here: neighboring CpGs depart together, so independent-site errors are too small. Why invented: correlated noise inflates false detections unless its covariance is in the error budget. | measured | [AT08](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at08) |
-| 0 | Brilliance and birthmarks (each cell's identifying CpGs and their weight) | the source templates and beam | Why here: each cell needs identifying CpGs whose weight is known. Why invented: a source's expected shape (template, beam) is what a matched filter looks for. | measured | [AT09](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at09), [AT10](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at10) |
-| 0 | Masks (sex chromosomes, chrM, allelic sites) | the Galactic and point-source masks | Why here: sites where a one-half level does not mean the law's coin flip would bias calibration. Why invented: the Galactic plane is too bright to calibrate on and is masked first. | genome annotation | [AT16](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at16) |
-| 0 | Domains, unmethylated regions (UMRs), DNA methylation valleys and unique runs | regions of the sky map | Why here: domains and runs are where cells differ in how they keep their record. Why invented: the sky is read in regions with different physics. | the domain boundary is IAM's derived law (1/e); the runs are measured layout | [AT11](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at11), [AT12](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at12) |
-| 0 | The Globe's pixels (one address per region, the same for every sample) | HEALPix pixelization | Why here: every sample is mapped onto the same addresses, so places can be compared. Why invented: HEALPix gives equal-area pixels so every part of the sky is treated alike. | geometry | [T02](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t02) |
-| 0 | Simulation set and known-answer runs: planted samples drawn from the atlas and the law, read end to end to measure the pipeline's bias and coverage | the FFP10 end-to-end simulations (they validate the pipeline and calibrate its errors; they are not run on each map) | Why here: the pipeline's bias and coverage are measured on samples with known answers. Why invented: FFP10 validated Planck's pipeline end to end before the real data were trusted. | IAM's derived law plus measured layout | [AT21](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at21) |
-| 1 | Masks applied to the identifying CpGs, before calibration | the Galactic plane masked before calibration on the dipole | Why here: masks must act before the calibration that would be biased by them. Why invented: Planck masked the Galactic plane before calibrating on the dipole. | genome annotation | [AT16](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at16), [B31](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31) |
-| 2 | Platform calibration line (the null channel): level read = a + b x the law's level, on CpGs every cell holds alike | gain from the orbital dipole, whose size is known from physics | Why here: the laboratory's offset and gain, and the plasma background, are read on a signal the law fixes, before any cell is named. Why invented: the orbital dipole, known from the spacecraft's velocity, gives a calibration independent of the sky. | IAM's derived law gives the expected levels on those CpGs; a and b are measured in the sample itself | [B07](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07), [AT24](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at24), [B31](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31) |
-| 2 | Calibration certificate: offset, gain, unmethylated admixture and the held-call loss ratio, each with its error | the calibration uncertainty budget | Why here: every later error carries the calibration's uncertainty. Why invented: a calibration is only usable with its uncertainty budget. | measured | [B07](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07), [AT04](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at04) |
-| 3 | The sample's own noise from its two read halves, with a null test | half-ring difference maps and null tests | Why here: the sample's own noise weights every marker, and the null test checks the noise model. Why invented: half-ring differences measure noise directly and expose anything that is not noise. | statistics (counting) | [AT06](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at06), [B31](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31) |
-| 3 | Person-to-person spread in each CpG's weight | the noise model's sky-signal term | Why here: markers that vary between people must weigh less. Why invented: the sky signal itself is a noise term for a component it is not. | measured | [AT05](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at05) |
-| 3 | Covariance along the genome in every interval (block bootstrap) | noise covariance in the error budget | Why here: intervals must carry the correlation along the genome. Why invented: correlated noise must be in every error bar. | statistics | [AT08](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at08) |
-| 4 | Each cell detected by its own stacked evidence, independent of its share | matched filtering (Mexican-hat wavelet) for compact sources | Why here: a cell must be seen by its own evidence, not only by its share. Why invented: matched filtering finds compact sources by their expected shape. | statistics, on levels the law fixes | [B19](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19), [AT27](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at27), [B32](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32) |
-| 4 | Look-elsewhere control over all 74 cell types | false-detection control in the source catalogs | Why here: testing 74 cell types invites false detections by chance. Why invented: false-detection control keeps a catalog's reliability known. | statistics | [B02](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02), [T20](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t20) |
-| 4 | Reliability by injection: the fitted mixture redrawn at the sample's own read depth | Monte Carlo quality assessment by injecting sources | Why here: how often a cell at this share and depth would be found. Why invented: injecting sources into the real maps measures completeness and reliability. | statistics, on the law's model of this sample | [B32](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32) |
-| 5 | The Deconvolver on the law's levels, with an unknown-cell column | Commander: components with physical spectra | Why here: shares are separated on the law's levels with an unknown-cell column for unmodeled writing. Why invented: Commander separates components with physical models. | IAM's derived law levels; the fit is statistics | [B13](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b13), [B01](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01), [B10](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b10), [B21](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21) |
-| 5 | A second method beside it (unconstrained inverse-variance solution) | NILC beside Commander | Why here: a second method with different assumptions shows the answer does not hinge on one method. Why invented: NILC needs no model of the other components. | statistics | [B32](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32) |
-| 5 | Confidence map: CpGs the named cells cannot explain | Commander's chi-square confidence mask | Why here: markers the named cells cannot explain are where an unnamed writer shows. Why invented: the chi-square mask removes pixels where the model breaks down. | statistics | [B33](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b33), [B06](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b06) |
-| 5 | The Globe's departure map in the fitted shares | the residual map | Why here: regions departing from the law in the fitted shares. Why invented: the residual map shows what the model leaves. | IAM's derived law (the expected point per region) | [G05](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g05), [G01](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g01) |
-| 6 | Faint shares read with the bounded posterior: detected, or an upper limit | CosmoMC's bounded intervals (the banana) | Why here: faint shares near zero need a detection or an honest upper limit. Why invented: bounded posteriors respect a physical wall. | statistics | [B03](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03) |
-| 6 | Cells the data cannot separate, reported together | degenerate components and Fisher directions | Why here: lineage relatives may be inseparable on the markers. Why invented: Fisher analysis reports what the data can separate. | statistics | [B04](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04) |
-| 6 | Witness: birthmarks stacked with brilliance weights | stacking | Why here: an independent witness from CpGs the call did not use. Why invented: stacking detects sources too faint to see singly. | statistics with measured weights | [B19](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19), [AT27](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at27) |
-| 6 | Witness: the cell's matched filter (constrained ILC) | constrained ILC | Why here: a same-marker check with a different method. Why invented: constrained ILC recovers one component and nulls others. | statistics | [B05](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05) |
-| 6 | Witness: the cell's own unique runs and valleys | the source's own pixels | Why here: a present cell must show at its own unique runs and valleys. Why invented: a source must appear in its own pixels. | IAM's derived law levels | [B28](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b28), [AT12](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at12) |
-| 6 | Witness: molecules read by origin | none | Why here: molecules carry which marks sit together, which levels lose. Why invented: no counterpart; this is information a map does not carry. | IAM's derived law levels per molecule | [B12](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12) |
-| 6 | Witness: the law's numbers name the cell type (law fingerprint) | none | Why here: the cell's rates on the law name its type by how it runs, not where. Why invented: no counterpart. | IAM's derived law | [AT26](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at26), [B20](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20) |
-| 6 | Witness: each molecule assigned over the present cells, and fragments on aligned read inputs | a second frequency band | Why here: fragments are a separate physical channel. Why invented: a second frequency band sees a source through different physics. | measured fragment physics | [B12](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12), [AT28](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at28) |
-| 6 | Witness: sibling markers that separate it from a cell of its own lineage | none | Why here: lineage relatives are separated at the markers that tell them apart. Why invented: no counterpart. | statistics, on the atlas's measured levels | [B14](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14) |
-| 6 | Witness: the call on two disjoint halves of the identifying CpGs (evidence family 2) | half-mission and half-ring maps; jackknife null tests | Why here: a cell's presence must be carried by both halves of its markers, not by chance in a few. Why invented: data split in time give independent noise, so a real signal shows in both halves. | statistics, on the law's levels | [B35](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35) |
-| 6 | Witness: the Information Sphere's angle with and without the cell, outside the call's markers (family 3) | the change in chi-square when a component is removed from the sky model | Why here: a genome-wide test on a different metric, from data the call never read. Why invented: a component is kept only when the data demand it, not because an extra parameter improves the fit. | IAM's derived law (expected state) with statistics (jackknife) | [B36](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36) |
-| 6 | Witness: the restore balance on the cell's own molecules (family 3) | a source confirmed by its physical signature (the thermal SZ spectral shape) | Why here: reads how the record is kept, not where its marks sit. Why invented: a signature only the source's physics produces tells it from noise. | IAM's derived law | [B37](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b37) |
-| 6 | The evidence-family rule: family 1 must hold, and family 2 or 3 must back the cell | catalog validation and reliability classes | Why here: same-marker tools agree even on false cells; only independent evidence confirms. Why invented: a catalog is useful only when each entry's reliability is known. | statistics (decision rule) | [B38](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b38) |
-| 6 | Every tool's finding for each candidate cell, side by side, grouped by family | the comparison of Commander, NILC, SEVEM and SMICA | Why here: shows the researcher which tools agree and whether the agreement is independent. Why invented: agreement across methods with different assumptions is the test of robustness. | statistics (comparison) | [B39](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b39) |
-| 6 | Arrays: the same order and family rule with the witnesses an array can give (masks, call, marker halves, birthmarks at probes, the Sphere on probes) | the same pipeline run on a different instrument (LFI beside HFI) | Why here: array results must rest on confirmed cells like sequencing results. Why invented: running one validated pipeline on each instrument makes their results comparable and states each instrument's limits. | statistics, on the atlas's measured levels | [B41](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41) |
-| 6 | Witness: the nucleosome footprint at the cell's own unmethylated runs (family 3; BAM inputs) | calibration on the brightest source and confirmation at an independent band | Why here: confirms or refutes each called cell from nuclease protection, with no methylation involved. Why invented: a detection confirmed in a band with different physics cannot share the first band's noise or systematics. | statistics, on measured runs | [B42](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b42) |
-| 7 | Each confirmed cell scored on IAM's Law, through the same masks, calibration and noise | photometry through one common mask and noise model | Why here: each confirmed cell is scored through the same masks, calibration and noise. Why invented: photometry through one common mask and noise model keeps fluxes comparable. | IAM's derived law sets the reference point, floor and ceiling; statistics sets only the error bars | [B16](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16), [B17](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17), [F03](handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f03) |
-| 7 | The whole sample as a summary line | the full-sky power spectrum | Why here: one line for the whole sample, never the answer. Why invented: the power spectrum summarizes the whole sky. | IAM's derived law | [F07](handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f07) |
-| 7 | Every flagged place side by side, named with its genes | multi-frequency cross-identification of sources by position | Why here: most readings are also locators; places flagged by several readings, named with their genes, are leads to where an unnamed writer is. Why invented: independent detections at one position, matched to a known catalog, identify what is there. | IAM's derived law (each flag) with statistics | [B40](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b40) |
-| 7 | Fragment places: footprint blocks and size bins in the table of flagged places | independent observables mapped and cross-matched by position | Why here: the fragment channel gets the same gene-named places as the other readings. Why invented: places flagged by independent physics are the strongest leads. | statistics, on measured runs | [B43](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b43) |
+| 0 | Reference level at every CpG, for every cell type | the Planck Sky Model: a physical model of each component | Why here: every reading needs a reference level fixed before any sample is seen. Why invented: Planck built a physical sky model so components could be separated by physics, not fitted from the data being tested. | IAM's derived law: each level from one ATP's free energy at 310 K and the cell's own layout; the layout is measured | [AT03](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at03), [AT01](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at01) |
+| 0 | Noise maps: donor halves and read halves, and the person-to-person variance | half-mission and half-ring noise maps | Why here: errors must reflect real person-to-person and read noise. Why invented: data splits give the noise directly from the data, without trusting a model of the instrument. | measured on the atlas's libraries; their difference is the person term | [AT05](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at05), [AT06](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at06), [AT07](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at07) |
+| 0 | Covariance along the genome | the noise covariance matrix | Why here: neighboring CpGs depart together, so independent-site errors are too small. Why invented: correlated noise inflates false detections unless its covariance is in the error budget. | measured | [AT08](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at08) |
+| 0 | Brilliance and birthmarks (each cell's identifying CpGs and their weight) | the source templates and beam | Why here: each cell needs identifying CpGs whose weight is known. Why invented: a source's expected shape (template, beam) is what a matched filter looks for. | measured | [AT09](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at09), [AT10](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at10) |
+| 0 | Masks (sex chromosomes, chrM, allelic sites) | the Galactic and point-source masks | Why here: sites where a one-half level does not mean the law's coin flip would bias calibration. Why invented: the Galactic plane is too bright to calibrate on and is masked first. | genome annotation | [AT16](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at16) |
+| 0 | Domains, unmethylated regions (UMRs), DNA methylation valleys and unique runs | regions of the sky map | Why here: domains and runs are where cells differ in how they keep their record. Why invented: the sky is read in regions with different physics. | the domain boundary is IAM's derived law (1/e); the runs are measured layout | [AT11](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at11), [AT12](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at12) |
+| 0 | The Globe's pixels (one address per region, the same for every sample) | HEALPix pixelization | Why here: every sample is mapped onto the same addresses, so places can be compared. Why invented: HEALPix gives equal-area pixels so every part of the sky is treated alike. | geometry | [T02](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t02) |
+| 0 | Simulation set and known-answer runs: planted samples drawn from the atlas and the law, read end to end to measure the pipeline's bias and coverage | the FFP10 end-to-end simulations (they validate the pipeline and calibrate its errors; they are not run on each map) | Why here: the pipeline's bias and coverage are measured on samples with known answers. Why invented: FFP10 validated Planck's pipeline end to end before the real data were trusted. | IAM's derived law plus measured layout | [AT21](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at21) |
+| 1 | Masks applied to the identifying CpGs, before calibration | the Galactic plane masked before calibration on the dipole | Why here: masks must act before the calibration that would be biased by them. Why invented: Planck masked the Galactic plane before calibrating on the dipole. | genome annotation | [AT16](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at16), [B31](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31) |
+| 2 | Platform calibration line (the null channel): level read = a + b x the law's level, on CpGs every cell holds alike | gain from the orbital dipole, whose size is known from physics | Why here: the laboratory's offset and gain, and the plasma background, are read on a signal the law fixes, before any cell is named. Why invented: the orbital dipole, known from the spacecraft's velocity, gives a calibration independent of the sky. | IAM's derived law gives the expected levels on those CpGs; a and b are measured in the sample itself | [B07](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07), [AT24](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at24), [B31](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31) |
+| 2 | Calibration certificate: offset, gain, unmethylated admixture and the held-call loss ratio, each with its error | the calibration uncertainty budget | Why here: every later error carries the calibration's uncertainty. Why invented: a calibration is only usable with its uncertainty budget. | measured | [B07](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07), [AT04](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at04) |
+| 3 | The sample's own noise from its two read halves, with a null test | half-ring difference maps and null tests | Why here: the sample's own noise weights every marker, and the null test checks the noise model. Why invented: half-ring differences measure noise directly and expose anything that is not noise. | statistics (counting) | [AT06](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at06), [B31](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31) |
+| 3 | Person-to-person spread in each CpG's weight | the noise model's sky-signal term | Why here: markers that vary between people must weigh less. Why invented: the sky signal itself is a noise term for a component it is not. | measured | [AT05](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at05) |
+| 3 | Covariance along the genome in every interval (block bootstrap) | noise covariance in the error budget | Why here: intervals must carry the correlation along the genome. Why invented: correlated noise must be in every error bar. | statistics | [AT08](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at08) |
+| 4 | Each cell detected by its own stacked evidence, independent of its share | matched filtering (Mexican-hat wavelet) for compact sources | Why here: a cell must be seen by its own evidence, not only by its share. Why invented: matched filtering finds compact sources by their expected shape. | statistics, on levels the law fixes | [B19](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19), [AT27](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at27), [B32](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32) |
+| 4 | Look-elsewhere control over all 74 cell types | false-detection control in the source catalogs | Why here: testing 74 cell types invites false detections by chance. Why invented: false-detection control keeps a catalog's reliability known. | statistics | [B02](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02), [T20](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t20) |
+| 4 | Reliability by injection: the fitted mixture redrawn at the sample's own read depth | Monte Carlo quality assessment by injecting sources | Why here: how often a cell at this share and depth would be found. Why invented: injecting sources into the real maps measures completeness and reliability. | statistics, on the law's model of this sample | [B32](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32) |
+| 5 | The Deconvolver on the law's levels, with an unknown-cell column | Commander: components with physical spectra | Why here: shares are separated on the law's levels with an unknown-cell column for unmodeled writing. Why invented: Commander separates components with physical models. | IAM's derived law levels; the fit is statistics | [B13](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b13), [B01](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01), [B10](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b10), [B21](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21) |
+| 5 | A second method beside it (unconstrained inverse-variance solution) | NILC beside Commander | Why here: a second method with different assumptions shows the answer does not hinge on one method. Why invented: NILC needs no model of the other components. | statistics | [B32](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32) |
+| 5 | Confidence map: CpGs the named cells cannot explain | Commander's chi-square confidence mask | Why here: markers the named cells cannot explain are where an unnamed writer shows. Why invented: the chi-square mask removes pixels where the model breaks down. | statistics | [B33](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b33), [B06](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b06) |
+| 5 | The Globe's departure map in the fitted shares | the residual map | Why here: regions departing from the law in the fitted shares. Why invented: the residual map shows what the model leaves. | IAM's derived law (the expected point per region) | [G05](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g05), [G01](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g01) |
+| 6 | Faint shares read with the bounded posterior: detected, or an upper limit | CosmoMC's bounded intervals (the banana) | Why here: faint shares near zero need a detection or an honest upper limit. Why invented: bounded posteriors respect a physical wall. | statistics | [B03](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03) |
+| 6 | Cells the data cannot separate, reported together | degenerate components and Fisher directions | Why here: lineage relatives may be inseparable on the markers. Why invented: Fisher analysis reports what the data can separate. | statistics | [B04](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04) |
+| 6 | Witness: birthmarks stacked with brilliance weights | stacking | Why here: an independent witness from CpGs the call did not use. Why invented: stacking detects sources too faint to see singly. | statistics with measured weights | [B19](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19), [AT27](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at27) |
+| 6 | Witness: the cell's matched filter (constrained ILC) | constrained ILC | Why here: a same-marker check with a different method. Why invented: constrained ILC recovers one component and nulls others. | statistics | [B05](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05) |
+| 6 | Witness: the cell's own unique runs and valleys | the source's own pixels | Why here: a present cell must show at its own unique runs and valleys. Why invented: a source must appear in its own pixels. | IAM's derived law levels | [B28](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b28), [AT12](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at12) |
+| 6 | Witness: molecules read by origin | none | Why here: molecules carry which marks sit together, which levels lose. Why invented: no counterpart; this is information a map does not carry. | IAM's derived law levels per molecule | [B12](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12) |
+| 6 | Witness: the law's numbers name the cell type (law fingerprint) | none | Why here: the cell's rates on the law name its type by how it runs, not where. Why invented: no counterpart. | IAM's derived law | [AT26](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at26), [B20](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20) |
+| 6 | Witness: each molecule assigned over the present cells, and fragments on aligned read inputs | a second frequency band | Why here: fragments are a separate physical channel. Why invented: a second frequency band sees a source through different physics. | measured fragment physics | [B12](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12), [AT28](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at28) |
+| 6 | Witness: sibling markers that separate it from a cell of its own lineage | none | Why here: lineage relatives are separated at the markers that tell them apart. Why invented: no counterpart. | statistics, on the atlas's measured levels | [B14](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14) |
+| 6 | Witness: the call on two disjoint halves of the identifying CpGs (evidence family 2) | half-mission and half-ring maps; jackknife null tests | Why here: a cell's presence must be carried by both halves of its markers, not by chance in a few. Why invented: data split in time give independent noise, so a real signal shows in both halves. | statistics, on the law's levels | [B35](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35) |
+| 6 | Witness: the Information Sphere's angle with and without the cell, outside the call's markers (family 3) | the change in chi-square when a component is removed from the sky model | Why here: a genome-wide test on a different metric, from data the call never read. Why invented: a component is kept only when the data demand it, not because an extra parameter improves the fit. | IAM's derived law (expected state) with statistics (jackknife) | [B36](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36) |
+| 6 | Witness: the restore balance on the cell's own molecules (family 3) | a source confirmed by its physical signature (the thermal SZ spectral shape) | Why here: reads how the record is kept, not where its marks sit. Why invented: a signature only the source's physics produces tells it from noise. | IAM's derived law | [B37](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b37) |
+| 6 | The evidence-family rule: family 1 must hold, and family 2 or 3 must back the cell | catalog validation and reliability classes | Why here: same-marker tools agree even on false cells; only independent evidence confirms. Why invented: a catalog is useful only when each entry's reliability is known. | statistics (decision rule) | [B38](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b38) |
+| 6 | Every tool's finding for each candidate cell, side by side, grouped by family | the comparison of Commander, NILC, SEVEM and SMICA | Why here: shows the researcher which tools agree and whether the agreement is independent. Why invented: agreement across methods with different assumptions is the test of robustness. | statistics (comparison) | [B39](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b39) |
+| 6 | Arrays: the same order and family rule with the witnesses an array can give (masks, call, marker halves, birthmarks at probes, the Sphere on probes) | the same pipeline run on a different instrument (LFI beside HFI) | Why here: array results must rest on confirmed cells like sequencing results. Why invented: running one validated pipeline on each instrument makes their results comparable and states each instrument's limits. | statistics, on the atlas's measured levels | [B41](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41) |
+| 6 | Witness: the nucleosome footprint at the cell's own unmethylated runs (family 3; BAM inputs) | calibration on the brightest source and confirmation at an independent band | Why here: confirms or refutes each called cell from nuclease protection, with no methylation involved. Why invented: a detection confirmed in a band with different physics cannot share the first band's noise or systematics. | statistics, on measured runs | [B42](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b42) |
+| 7 | Each confirmed cell scored on IAM's Law, through the same masks, calibration and noise | photometry through one common mask and noise model | Why here: each confirmed cell is scored through the same masks, calibration and noise. Why invented: photometry through one common mask and noise model keeps fluxes comparable. | IAM's derived law sets the reference point, floor and ceiling; statistics sets only the error bars | [B16](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16), [B17](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17), [F03](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f03) |
+| 7 | The whole sample as a summary line | the full-sky power spectrum | Why here: one line for the whole sample, never the answer. Why invented: the power spectrum summarizes the whole sky. | IAM's derived law | [F07](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f07) |
+| 7 | Every flagged place side by side, named with its genes | multi-frequency cross-identification of sources by position | Why here: most readings are also locators; places flagged by several readings, named with their genes, are leads to where an unnamed writer is. Why invented: independent detections at one position, matched to a known catalog, identify what is there. | IAM's derived law (each flag) with statistics | [B40](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b40) |
+| 7 | Fragment places: footprint blocks and size bins in the table of flagged places | independent observables mapped and cross-matched by position | Why here: the fragment channel gets the same gene-named places as the other readings. Why invented: places flagged by independent physics are the strongest leads. | statistics, on measured runs | [B43](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b43) |
 
 "IAM's derived law" means the value comes from physics (one ATP's free energy at the cell's temperature), not from samples. "Measured" means read once on the atlas's purified cells. "Statistics" means noise, uncertainty and decision rules around those values.
 
@@ -252,7 +312,7 @@ This is not stochastic information theory. There, a methylation pattern is a sta
 
 ## What the chain reads, and its instruments
 
-Each section opens with a click. Every table is generated from the same records as the SOP and the [IAMCell Instrument Handbook](IAMCELL_INSTRUMENT_HANDBOOK.md).
+Each section opens with a click. Every table is generated from the same records as the SOP and the [IAMCell Instrument Handbook](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md).
 
 <details><summary><b>What the chain can read</b></summary>
 
@@ -275,7 +335,7 @@ Each section opens with a click. Every table is generated from the same records 
 | `--genome` | the genome build of --coverage positions: hg19, or hg38 (moved to hg19 with the UCSC chain) | - | - |
 | `--cpg-bed` | the hg19 CpG dictionary (CpG.bed.gz of the aligner index release hg19-bwameth-index-v1); needed with --coverage (or IAM_CPG_BED) | - | - |
 | `--alignment-qc` | a JSON from the alignment step with its conversion rate and duplicate fraction, read by intake | - | - |
-| `--seq-beta` | a .beta file of per-CpG counts (hg19 CpG numbering), or CALL.bw,COV.bw, a GRCh38 bigWig pair of per-CpG levels and coverage: read as the sample's values at IAM-Atlas v2.1's sites; every reading but those that need molecules (IAM-A, the counter); with --seq-values N, sites with fewer than N reads have no value | turned on by the one button itself | - |
+| `--seq-beta` | a .beta file of per-CpG counts (hg19 CpG numbering), or CALL.bw,COV.bw, a GRCh38 bigWig pair of per-CpG levels and coverage: read as the sample's values at IAM-Atlas v2.1's sites; every reading but those that need molecules (Maintenance reading, the counter); with --seq-values N, sites with fewer than N reads have no value | turned on by the one button itself | - |
 
 #### About the sample
 
@@ -292,7 +352,7 @@ Each section opens with a click. Every table is generated from the same records 
 | `--seq-chemistry` | the chemistry of the sequencing input (bisulfite or enzymatic conversion) |
 | `--seq-cell` | the cell type of a sorted or isolated sequenced sample, when known; otherwise the Deconvolver's main cell is used, never the specimen's words |
 | `--cell-panel` | the cells the Deconvolver splits the sample into: 'atlas' (every cell type of the reference atlas: Atlas_IAMCell v3 for sequencing, IAM-Atlas v2.1 for arrays) or 'blood' (the six blood cells) |
-| `--metaa-atlas` | the cell Met-A reads on an array sample (an IAM-Atlas v2.1 cell name, e.g. monocytes), against that cell in IAM-Atlas v2.1 on the self-tared values; without it a sorted or isolated sample's Met-A reads the cell the Deconvolver found most of; recorded as set by the operator |
+| `--metaa-atlas` | the cell Methylation entropy reading reads on an array sample (an IAM-Atlas v2.1 cell name, e.g. monocytes), against that cell in IAM-Atlas v2.1 on the self-tared values; without it a sorted or isolated sample's Methylation entropy reading reads the cell the Deconvolver found most of; recorded as set by the operator |
 
 #### An earlier sample of the same person
 
@@ -376,10 +436,10 @@ Each section opens with a click. Every table is generated from the same records 
 | `--law-vary` | with --build law-sphere-sweep or law-sphere-fit: the run-time input varied and its range, KEY=LO:HI:N |
 | `--law-vary-cell` | with --law-vary share=LO:HI:N: the cell whose share is varied |
 | `--genome-region` | with the genome globe: CpGs per region (default 1000) |
-| `--count-only` | with --pat: record Stage Q2's count (held losses and their opportunities) even where Stage Q0 stops an IAM-A reading; for building reference tables and for samples outside the atlas (cell lines, other species) |
+| `--count-only` | with --pat: record Stage Q2's count (held losses and their opportunities) even where Stage Q0 stops an Maintenance reading reading; for building reference tables and for samples outside the atlas (cell lines, other species) |
 | `--count-genome` | with --count-only: the genome the .pat file was made on (recorded) |
 | `--count-tiles` | with --count-only: also write the held losses tile by tile (2,000 consecutive CpGs per tile, in two independent halves of the molecules) |
-| `--count-sites` | with --count-only: also count the held losses only at a named set of CpGs, by Stage Q2's own rules (stage_q2_selfref.count_pat_sites): a cell's Met-A identity sites (e.g. neutrophils), islands (the islands region, loss and stray-mark sides), or epitoc2 (the mitotic clock's 163 CpGs and 25 CpGs either side); a comma list counts each set from the same file |
+| `--count-sites` | with --count-only: also count the held losses only at a named set of CpGs, by Stage Q2's own rules (stage_q2_selfref.count_pat_sites): a cell's Methylation entropy reading identity sites (e.g. neutrophils), islands (the islands region, loss and stray-mark sides), or epitoc2 (the mitotic clock's 163 CpGs and 25 CpGs either side); a comma list counts each set from the same file |
 
 </details>
 
@@ -711,7 +771,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 </details>
 
-<details><summary>Seq_Atlas: the sequencing atlas v1.x: held, floor and input references, Met-A reference, deconvolution reference, half and donor counts, Law Sphere and noise columns (66 files)</summary>
+<details><summary>Seq_Atlas: the sequencing atlas v1.x: held, floor and input references, Methylation entropy reading reference, deconvolution reference, half and donor counts, Law Sphere and noise columns (66 files)</summary>
 
 | File | Bytes | sha256 (first 16) | What is inside | Named in |
 |---|---|---|---|---|
@@ -955,7 +1015,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 </details>
 
-<details><summary>Deconvolution toolkit (45)</summary>
+<details><summary>Deconvolution toolkit (46)</summary>
 
 | Instrument | What it measures | Read against | Status |
 |---|---|---|---|
@@ -977,6 +1037,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 | Sibling-pair markers | Finds the CpG markers that best separate two closely related sibling cell types and reads each sequenced fragment at those markers, so that a molecule can be assigned to the right sibling before any per-cell scoring. | MEASURED LAYOUT | in use |
 | Anomalous read detection, then tissue of origin (score first, identify after) | Reads cfDNA score-first: it flags fragments whose run of methylation states departs from what the law predicts at held and unmethylated CpGs, then hands only flagged fragments to tissue-of-origin assignment, so that a rare clone's fragments are not washed out by forcing deconvolution first. | DERIVED | in use |
 | Per-cell maintenance methylation fidelity in a mixture (maintenance error rate) | Scores each cell type identified in a mixture by dividing its own maintenance error by the law's reference error at its PMD fraction and domain looseness, giving a reading on the law's scale (1 the reference point, right of 1 more writing) for every cell in plasma without reference samples. | DERIVED | in use |
+| Per-cell maintenance and de novo readings by component separation | Scores every cell the Deconvolver confirms, faint cells included, with two readings on IAM's Law each: its maintenance reading and its de novo reading, never pooled into one number for the sample. | DERIVED | in use |
 | Per-cell de novo methylation rate in a mixture (bare score per cell) | Scores each cell type called in a plasma mixture on its de novo methylation at its own distinguishing CpG sites against the rate the law predicts for that cell's domain looseness, the unmethylated-side half of scoring each cell on its performance. | DERIVED | in use |
 | Sporadic de novo errors versus coordinated methylation blocks on one read | Tests whether the methylated CpGs on one molecule look like independent stray writing (the writer's one-step selection error) or like a coordinated block written together, and searches for such blocks in both directions before assigning each to its cell. | DERIVED | in use |
 | Stacked per-cell signal across marker CpGs (brilliance-weighted z) | Stacks weak evidence across all of a candidate cell type's marker CpGs, each weighted by its precision, into one combined detection score for whether that cell's signature is present in a plasma mixture. | DERIVED | in use |
@@ -1141,678 +1202,677 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 ## Everything IAMCell offers, one line each
 
-Every piece of IAM's Law the chain uses, every instrument and tool, and every result a sample's report can carry, in the order they appear in the [Instrument Handbook](IAMCELL_INSTRUMENT_HANDBOOK.md). Open a list and follow any line to its full entry: a law piece to its equation, value and the instruments that use it; an instrument to its equation, inputs, tests and credits; a result to what it determines and the instrument that produces it.
+Every piece of IAM's Law the chain uses, every instrument and tool, and every result a sample's report can carry, in the order they appear in the [Instrument Handbook](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md). Open a list and follow any line to its full entry: a law piece to its equation, value and the instruments that use it; an instrument to its equation, inputs, tests and credits; a result to what it determines and the instrument that produces it.
 
 <details>
-<summary><b>The pieces of IAM's Law (50)</b></summary>
+<summary><b>The pieces of IAM's Law (49)</b></summary>
 
-1. [Boltzmann constant (`K_B`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-k-b)
-2. [Avogadro constant (`N_A`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-a)
-3. [Cell temperature (37 C) (`T_CELL`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-t-cell)
-4. [In-cell free energy of ATP hydrolysis (`DG_ATP`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-dg-atp)
-5. [The atlas laboratory's calibration term (`ATLAS_TERM_LAW`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-atlas-term-law)
-6. [Pooled response of the unmethylated side (`KAPPA_POOLED`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-kappa-pooled)
-7. [Person-to-person width on the unmethylated side (`SD_PERSON_LND_BARE`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-sd-person-lnd-bare)
-8. [Person-to-person width, maintenance side (`SD_PERSON_LN_HELD`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-sd-person-ln-held)
-9. [The coin in thermal kicks (`M`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-m)
-10. [Lower fixed point (the least error one ATP can buy) (`FLOOR`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-floor)
-11. [Work per maintenance restore (`W`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-w)
-12. [Restores per loss (maintenance odds) (`G_OVER_F`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-g-over-f)
-13. [Reference maintenance error per methylated CpG (`EPS_LAW`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-law)
-14. [Retention energy of a methylated CpG (`E_HOLD`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-hold)
-15. [Maintenance efficiency (`PHI`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-phi)
-16. [The person's share of the person-to-person variance (1/6) (`PERSON_SHARE`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-person-share)
-17. [Maintenance efficiency, compact form (`PHI_COMPACT`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-phi-compact)
-18. [Restore balance (held plus lost) (`Q_CELL`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-cell)
-19. [Domain-term amount at a typical cell (`N_TYPICAL`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-typical)
-20. [Lower fixed point in balance units (`KOIDE_FLOOR`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-balance-floor)
-21. [Balance of a sudden write (`KOIDE_SUDDEN`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-balance-sudden)
-22. [Pump ceiling (`PUMP_CEILING`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-pump-ceiling)
-23. [Upper fixed point (the full surface) (`CEILING_EPS`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-ceiling-eps)
-24. [Hold gained per extra kick of push (`DEDW_2M`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-dedw-2m)
-25. [Hold gained per extra coin (`DE_DC`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-de-dc)
-26. [Coins lost per e-fold of domain looseness (`DRIVE_COEF`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-drive-coef)
-27. [Reference domain looseness (1/e) (`L_STAR`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-l-star)
-28. [Reference de novo selectivity (before the cell's own amount) (`LND_LEVEL`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-level)
-29. [Maintenance error rate on the law (control-free) (`A_CONTROL_FREE`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-a-control-free)
-30. [Coins per restore from the push (`COINS_OF_PUSH`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-coins-of-push)
-31. [Push lost per e-fold of looseness at a sample's L (`DRIVE_SLOPE`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-drive-slope)
-32. [Reference maintenance error at one CpG (`EPS_DOMAIN`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain)
-33. [Reference retention energy at one CpG (`E_DOMAIN`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-domain)
-34. [Retention energy from an observed error (`E_OF_EPS`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-of-eps)
-35. [Response of the unmethylated side (`KAPPA_OF`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-kappa-of)
-36. [De novo selectivity at the reference looseness (`LND_AT_LSTAR`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-at-lstar)
-37. [De novo selectivity at one CpG (`LND_DOMAIN`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-domain)
-38. [The law's de novo selectivity for a sample (`LND_LAW`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-law)
-39. [Shift of selectivity with PMD fraction (`LND_SHIFT`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-shift)
-40. [Domain intercept from a sample's line (`LSTAR_OF_E0`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-lstar-of-e0)
-41. [Unmethylated-side amount (`NB_BARE`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-nb-bare)
-42. [Methylated-side amount (`N_HELD`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-held)
-43. [Maintenance odds from a push (`ODDS_OF_PUSH`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-odds-of-push)
-44. [Efficiency from observed odds (`PHI_OF_ODDS`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-phi-of-odds)
-45. [Restore balance of the unmethylated side (`Q_BARE`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-bare)
-46. [Reference de novo stray level at one CpG (`STRAY_DOMAIN`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain)
-47. [Steady-state maintenance error as a laboratory reads it (`EPS_LAB`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-lab)
-48. [Normal operating range (`OPERATING_HALFWIDTH`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-operating-halfwidth)
-49. [Half-width of a reading against the same person (`WITHIN_PERSON_HALFWIDTH`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-within-person-halfwidth)
-50. [Half-width of the mean of a sample's cells around 1 (`SHARED_OFFSET_HALFWIDTH`)](IAMCELL_INSTRUMENT_HANDBOOK.md#law-shared-offset-halfwidth)
+1. [Boltzmann constant (`K_B`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-k-b) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece K_B`
+2. [Avogadro constant (`N_A`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-a) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece N_A`
+3. [Cell temperature (37 C) (`T_CELL`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-t-cell) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece T_CELL`
+4. [In-cell free energy of ATP hydrolysis (`DG_ATP`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-dg-atp) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DG_ATP`
+5. [The atlas laboratory's calibration term (`ATLAS_TERM_LAW`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-atlas-term-law) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece ATLAS_TERM_LAW`
+6. [Pooled response of the unmethylated side (`KAPPA_POOLED`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-kappa-pooled) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece KAPPA_POOLED`
+7. [Person-to-person width on the unmethylated side (`SD_PERSON_LND_BARE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-sd-person-lnd-bare) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece SD_PERSON_LND_BARE`
+8. [Person-to-person width, maintenance side (`SD_PERSON_LN_HELD`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-sd-person-ln-held) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece SD_PERSON_LN_HELD`
+9. [The coin in thermal kicks (`M`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-m) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece M`
+10. [Lower fixed point (the least error one ATP can buy) (`FLOOR`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-floor) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece FLOOR`
+11. [Work per maintenance restore (`W`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-w) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece W`
+12. [Restores per loss (maintenance odds) (`G_OVER_F`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-g-over-f) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece G_OVER_F`
+13. [Reference maintenance error per methylated CpG (`EPS_LAW`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-law) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece EPS_LAW`
+14. [Retention energy of a methylated CpG (`E_HOLD`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-hold) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece E_HOLD`
+15. [Maintenance efficiency (`PHI`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-phi) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PHI`
+16. [The person's share of the person-to-person variance (1/6) (`PERSON_SHARE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-person-share) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PERSON_SHARE`
+17. [Restore balance (held plus lost) (`Q_CELL`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-cell) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece Q_CELL`
+18. [Domain-term amount at a typical cell (`N_TYPICAL`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-typical) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece N_TYPICAL`
+19. [Lower fixed point in balance units (`BALANCE_AT_FLOOR`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-balance-at-floor) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece BALANCE_AT_FLOOR`
+20. [Balance of a sudden write (`BALANCE_AT_COIN_FLIP`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-balance-at-coin-flip) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece BALANCE_AT_COIN_FLIP`
+21. [Pump ceiling (`PUMP_CEILING`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-pump-ceiling) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PUMP_CEILING`
+22. [Upper fixed point (the full surface) (`CEILING_EPS`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-ceiling-eps) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece CEILING_EPS`
+23. [Hold gained per extra kick of push (`DEDW_2M`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-dedw-2m) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DEDW_2M`
+24. [Hold gained per extra coin (`DE_DC`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-de-dc) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DE_DC`
+25. [Coins lost per e-fold of domain looseness (`DRIVE_COEF`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-drive-coef) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DRIVE_COEF`
+26. [Reference domain looseness (1/e) (`L_STAR`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-l-star) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece L_STAR`
+27. [Reference de novo selectivity (before the cell's own amount) (`LND_LEVEL`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-level) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_LEVEL`
+28. [Maintenance error rate on the law (control-free) (`A_CONTROL_FREE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-a-control-free) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece A_CONTROL_FREE`
+29. [Coins per restore from the push (`COINS_OF_PUSH`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-coins-of-push) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece COINS_OF_PUSH`
+30. [Push lost per e-fold of looseness at a sample's L (`DRIVE_SLOPE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-drive-slope) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DRIVE_SLOPE`
+31. [Reference maintenance error at one CpG (`EPS_DOMAIN`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece EPS_DOMAIN`
+32. [Reference retention energy at one CpG (`E_DOMAIN`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece E_DOMAIN`
+33. [Retention energy from an observed error (`E_OF_EPS`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-of-eps) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece E_OF_EPS`
+34. [Response of the unmethylated side (`KAPPA_OF`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-kappa-of) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece KAPPA_OF`
+35. [De novo selectivity at the reference looseness (`LND_AT_LSTAR`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-at-lstar) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_AT_LSTAR`
+36. [De novo selectivity at one CpG (`LND_DOMAIN`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_DOMAIN`
+37. [The law's de novo selectivity for a sample (`LND_LAW`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-law) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_LAW`
+38. [Shift of selectivity with PMD fraction (`LND_SHIFT`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-shift) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_SHIFT`
+39. [Domain intercept from a sample's line (`LSTAR_OF_E0`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lstar-of-e0) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LSTAR_OF_E0`
+40. [Unmethylated-side amount (`NB_BARE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-nb-bare) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece NB_BARE`
+41. [Methylated-side amount (`N_HELD`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-held) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece N_HELD`
+42. [Maintenance odds from a push (`ODDS_OF_PUSH`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-odds-of-push) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece ODDS_OF_PUSH`
+43. [Efficiency from observed odds (`PHI_OF_ODDS`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-phi-of-odds) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PHI_OF_ODDS`
+44. [Restore balance of the unmethylated side (`Q_BARE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-bare) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece Q_BARE`
+45. [Reference de novo stray level at one CpG (`STRAY_DOMAIN`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece STRAY_DOMAIN`
+46. [Steady-state maintenance error as a laboratory reads it (`EPS_LAB`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-lab) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece EPS_LAB`
+47. [Normal operating range (`OPERATING_HALFWIDTH`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-operating-halfwidth) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece OPERATING_HALFWIDTH`
+48. [Half-width of a reading against the same person (`WITHIN_PERSON_HALFWIDTH`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-within-person-halfwidth) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece WITHIN_PERSON_HALFWIDTH`
+49. [Half-width of the mean of a sample's cells around 1 (`SHARED_OFFSET_HALFWIDTH`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-shared-offset-halfwidth) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece SHARED_OFFSET_HALFWIDTH`
 
 </details>
 
 <details>
 <summary><b>The instruments and tools (201)</b></summary>
 
-1. [Per-CpG methylation level, atlas layout (74 cell types)](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at01)
-2. [Methylation state per CpG (methylated / unmethylated / intermediate)](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at02)
-3. [Reference methylation level per CpG](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at03)
-4. [Laboratory-term calibration of the held-CpG methylation level](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at04)
-5. [Biological variability per CpG (donor-to-donor)](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at05)
-6. [Read-half noise per CpG (counting)](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at06)
-7. [Borrowed noise for thin cells](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at07)
-8. [Covariance of person differences along the genome](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at08)
-9. [Marker informativeness per CpG (brilliance)](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at09)
-10. [Cell-type-specific markers (identifiers)](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at10)
-11. [PMDs and HMDs (loose and highly methylated domains)](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at11)
-12. [Unmethylated regions and DNA methylation valleys (unmethylated runs)](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at12)
-13. [Genomic region (CpG island context)](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at13)
-14. [Array probe coverage](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at14)
-15. [Fragment-length windows](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at15)
-16. [Masks](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at16)
-17. [Problematic regions set aside (ENCODE Blacklist v2)](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at29)
-18. [Plasma background](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at17)
-19. [Per-cell reference](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at19)
-20. [Laboratory-split map](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at20)
-21. [Simulation set (synthetic plasma)](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at21)
-22. [Packaging and deposit](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at23)
-23. [Constitutively methylated background](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at24)
-24. [Atlas dictionary (one entry per cell type)](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at25)
-25. [Law fingerprint per library](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at26)
-26. [Signal stacking with brilliance weights](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at27)
-27. [Fragment channel: size, footprint, fuzziness](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-at28)
-28. [Posterior reference for arrays (Markov chain Monte Carlo, No-U-Turn sampler)](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-t01)
-29. [IAM-Atlas v2.1: per-site level of 79 cell types (the array reference)](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-av01)
-30. [IAM-Atlas v2.1: the 95 % range of every reference value](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-av02)
-31. [IAM-Atlas v2.1: donor spread per site (the next person, not only the average)](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-av03)
-32. [IAM-Atlas v2.1: convergence certificate and observation count at every value](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-av04)
-33. [IAM-Atlas v2.1: the site table and its genome keys](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-av05)
-34. [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-av06)
-35. [IAM-Atlas v2.1: sex-chromosome sites](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-av07)
-36. [IAM-Atlas v2.1: the measured line from array levels to sequencing levels](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-av08)
-37. [IAM-Atlas v2.1: the reference band of the CpG-island and domain readings on sequencing](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-av09)
-38. [IAM-Atlas v2.1: uncertainty maps (where the atlas is unsure)](handbook/HB_3_the_reference_the_atlas_and_every_file_t.md#row-av10)
-39. [Sample intake checks (file, genome build, conversion, coverage, duplicates)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a01)
-40. [Genetic sex from the molecules](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a02)
-41. [Per-chromosome CpG coverage](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a03)
-42. [Read depth (calls per CpG, per unit)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a04)
-43. [Conversion correction to the reference's scale (to_ref)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k04)
-44. [Bisulfite non-conversion rate (CpH, lambda spike-in)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a05)
-45. [Sequencing T>C error rate](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a06)
-46. [Islands meter (library false-call floor)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07)
-47. [Pile-up mask](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k07)
-48. [M-bias / read-end damage](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a08)
-49. [Variant guard (common-variant CpG mask)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k09)
-50. [Split-half reproducibility (noise-corrected)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a10)
-51. [Laboratory term (instrument calibration to the law)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a11)
-52. [Genome build and sex chromosomes](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k11)
-53. [Counting band](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k12)
-54. [Reference integrity and provenance](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a13)
-55. [CpG-density standardization](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k15)
-56. [Atlas column calibration flag](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k17)
-57. [Calibrated uncertainty of each share](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k20)
-58. [Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k21)
-59. [Array dye bias, background and probe-type normalization](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k22)
-60. [Array probe and sample quality](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k23)
-61. [Copy overdispersion (read-half phi)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24)
-62. [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25)
-63. [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01)
-64. [The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-r04)
-65. [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41)
-66. [Array composition (constrained internal linear combination)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-t33)
-67. [The array's own calibration line (offset and gain before the call)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b45)
-68. [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02)
-69. [Small-share credible interval](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03)
-70. [Lineage-level fraction (cell types the reference cannot separate)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04)
-71. [Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05)
-72. [Deconvolution goodness of fit (residual, unexplained signal)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b06)
-73. [Platform calibration line (offset and gain of methylation levels)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07)
-74. [Sample identity / purity check (declared cell type vs measured)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09)
-75. [Joint unknown component (reference-free extra column in cfDNA deconvolution)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b10)
-76. [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12)
-77. [Methylation-level deconvolution with physics-based reference channels](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b13)
-78. [Sibling-pair markers](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14)
-79. [Anomalous read detection, then tissue of origin (score first, identify after)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b15)
-80. [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16)
-81. [Per-cell de novo methylation rate in a mixture (bare score per cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17)
-82. [Sporadic de novo errors versus coordinated methylation blocks on one read](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b18)
-83. [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19)
-84. [Cell-type consistency check (law fingerprint check)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20)
-85. [Unknown cell type (reference-free deconvolution catch-all column)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21)
-86. [cfDNA fragment size profile (fragmentomics, DELFI short/long ratio)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b22)
-87. [Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b23)
-88. [Nucleosome positioning sharpness by domain (fuzziness)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b24)
-89. [Fragmentomics versus methylation discordance per cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b25)
-90. [Mixture check (second lineage above its limit)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b26)
-91. [Dominant cell type and its share](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b27)
-92. [Unmethylated runs where every cell type is methylated (loss side of score first)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b28)
-93. [Each cell against the person's own other cells (organ-specific departure)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b29)
-94. [Shared offset of all cells of one sample (sample-level check)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b30)
-95. [Identification preparation (masks, calibration line and read-half noise before the call)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31)
-96. [Candidate confirmation by its own evidence (reliability by injection, second method)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32)
-97. [Marker confidence map (where the named cells cannot explain the sample)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b33)
-98. [Candidate witnesses (independent evidence for each called cell before its scores are reported)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b34)
-99. [Marker halves: the call on two disjoint halves of the identifying CpGs](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35)
-100. [The Information Sphere's with-and-without test for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36)
-101. [The restore balance on a candidate cell's own molecules](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b37)
-102. [Evidence families: the confirmation rule for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b38)
-103. [Is each called cell needed? Its share at its own unmethylated runs](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b44)
-104. [Identification side by side: every tool's finding for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b39)
-105. [Every flagged place side by side, named with its genes](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b40)
-106. [The nucleosome footprint as a witness of a called cell's presence](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b42)
-107. [Fragment places: footprint blocks and size bins, named with their genes](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b43)
-108. [Maintenance error rate at methylated CpGs (observed over the law)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01)
-109. [Stray writing rate at unmethylated CpGs (1/(1+D))](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01)
-110. [Normalized methylation entropy at cell-identity CpGs](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01)
-111. [Maintenance error rate (raw), interior lone losses on held reads](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c02)
-112. [Writer selectivity (odds against writing a unmethylated site)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02)
-113. [Methylation entropy ratio by genomic compartment](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e02)
-114. [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03)
-115. [Distance to maximum entropy (headroom)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e03)
-116. [Retention energy per methylated CpG](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04)
-117. [Response of the unmethylated side to domain looseness (kappa)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d04)
-118. [Sensitivity: entropy shift per 1 % methylation loss](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e04)
-119. [Thermodynamic efficiency of the methylation hold (phi)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05)
-120. [Active demethylation share (TET share of losses, e)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05)
-121. [Island and PMD regions (entropy, level change)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e05)
-122. [ATP cost per restore (coins paid per mark restored)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06)
-123. [Stray-traffic power (t)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d06)
-124. [Push lost per e-fold of domain looseness (drive slope)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07)
-125. [Stray hypermethylation at never-marked CpG islands (array and off-array)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07)
-126. [Hold alarm (steady-state maintenance error vs reference, in sigma)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c08)
-127. [Restore balance of the unmethylated record](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d08)
-128. [Steady-state maintenance error by molecule length and by CpG distance](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c09)
-129. [Loss over-dispersion across molecules](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10)
-130. [Co-methylation loss between neighboring CpGs](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c11)
-131. [Run lengths of consecutive losses (processive vs distributive)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c12)
-132. [Error in firm vs loose (intermediate) tiles](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c13)
-133. [PMD fraction (loose share L)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c14)
-134. [U/X/M read fractions](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c15)
-135. [Mitotic clock (epiTOC2) gain and loss](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c16)
-136. [Late- vs early-replication hypomethylation](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17)
-137. [Whole-sample maintenance error in a mixture](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c18)
-138. [Retention energy per CpG (map, kT)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c20)
-139. [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f01)
-140. [Regions changed on the information sphere](handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f02)
-141. [Angle to the law's predicted state, and its alarm over the counting floor](handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f03)
-142. [State fidelity to the law (cos^2)](handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f04)
-143. [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f05)
-144. [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f06)
-145. [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f07)
-146. [Law Sphere readings per tissue family (Jobs)](handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f08)
-147. [Distance between methylation states (Fisher-Rao, Bhattacharyya)](handbook/HB_4_5_the_information_sphere_law_sphere.md#row-t12)
-148. [Methylation entropy (Shannon entropy)](handbook/HB_4_5_the_information_sphere_law_sphere.md#row-t16)
-149. [Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)](handbook/HB_4_5_the_information_sphere_law_sphere.md#row-v01)
-150. [Suddenness by region (where restores come in bursts rather than steadily)](handbook/HB_4_5_the_information_sphere_law_sphere.md#row-v02)
-151. [Copy-timing lag layer (the extra loss while the new strand waits for its marks)](handbook/HB_4_5_the_information_sphere_law_sphere.md#row-v03)
-152. [Coin size by cell type (ATP free energy per type)](handbook/HB_4_5_the_information_sphere_law_sphere.md#row-v04)
-153. [Methyl-donor pressure (SAM/SAH) by tissue](handbook/HB_4_5_the_information_sphere_law_sphere.md#row-v05)
-154. [Spatial clustering of departures (entropy side, whole genome, own cell)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g01)
-155. [Epimutation load (stochastic epigenetic mutations, SEM load)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g02)
-156. [Overdispersion of maintenance error between regions](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g03)
-157. [Scale spectrum of the methylation departure map (pseudo-C_l / MASTER, Hivon et al. 2002)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g04)
-158. [Differentially methylated blocks (genome globe; on X/Y separately)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g05)
-159. [Differentially methylated places (DMRs), FDR-controlled with loss/gain direction](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g07)
-160. [Nearest gene, promoter/body, CpG context (island/shore/shelf/open sea)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g08)
-161. [Array-blind regions](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g09)
-162. [Per-CpG detection limit at sequencing depth](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g10)
-163. [Region families (copy timing, clock, islands, domains runs)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g12)
-164. [Windows of changed co-methylation and run lengths (2 kb and 10 kb)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g13)
-165. [Changed places vs reference chance-call allowance](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g14)
-166. [Morphology of methylation-departure regions (Minkowski functionals)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g15)
-167. [Large-scale tilt of the departure map (monopole, dipole)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g16)
-168. [Equal-area genome map (HEALPix pixelization)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t02)
-169. [Null tests (shuffled and sign-flipped)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t04)
-170. [Scale of departures along the genome (angular power spectrum, MASTER)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t05)
-171. [Shape of departing regions (Minkowski functionals)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t06)
-172. [Mean and large-scale tilt of the departure map (monopole, dipole)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t11)
-173. [False discovery rate (Benjamini-Hochberg)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t20)
-174. [Mitotic clock CpGs (epiTOC2)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t21)
-175. [Replication timing (Repli-seq)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t22)
-176. [Block-shuffle null](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t32)
-177. [Index of dispersion](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t34)
-178. [Within-person comparison of two samples (difference imaging)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t35)
-179. [Array intake QC (control probes, detection p, bead counts, call rate, sex)](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r01)
-180. [noob background and dye-bias calibration; SNP-probe array noise read](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r02)
-181. [Array noise index and gate](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r03)
-182. [Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r05)
-183. [Normalized methylation entropy at identity CpGs (arrays)](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r06)
-184. [Spatial clustering of departures (arrays)](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r07)
-185. [Array globe of per-CpG departure from atlas](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r09)
-186. [Fisher-Rao distance from the expected reference state (arrays)](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r10)
-187. [Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law)](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r11)
-188. [Derived physics in the array readings (law levels through the array transfer, pooled sites)](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r12)
-189. [Array self-tare: the array's own fixed sites put its levels on the reference arrays' scale](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r13)
-190. [Foreign DNA template fit, arrays](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-j03)
-191. [Within-person change between two samples](handbook/HB_5_validation.md#row-i01)
-192. [Group shift (two groups of one series)](handbook/HB_5_validation.md#row-i02)
-193. [Blind analysis and pre-registration](handbook/HB_5_validation.md#row-t08)
-194. [End-to-end simulation (inject and recover)](handbook/HB_5_validation.md#row-t09)
-195. [Cross-calibration of two methods (Bland-Altman)](handbook/HB_5_validation.md#row-t10)
-196. [Measurement uncertainty (GUM)](handbook/HB_5_validation.md#row-t17)
-197. [Jackknife errors](handbook/HB_5_validation.md#row-t18)
-198. [Per-unit readings (per-unit system)](handbook/HB_5_validation.md#row-t23)
-199. [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](handbook/HB_5_validation.md#row-h10)
-200. [Report safeguards: claim scan, scope, red flags](handbook/HB_5_validation.md#row-s02)
-201. [The sample's results report: every result in its place, with its gauge and operating range](handbook/HB_5_validation.md#row-s03)
+1. [Per-CpG methylation level, atlas layout (74 cell types)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at01)
+2. [Methylation state per CpG (methylated / unmethylated / intermediate)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at02)
+3. [Reference methylation level per CpG](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at03)
+4. [Laboratory-term calibration of the held-CpG methylation level](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at04)
+5. [Biological variability per CpG (donor-to-donor)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at05)
+6. [Read-half noise per CpG (counting)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at06)
+7. [Borrowed noise for thin cells](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at07)
+8. [Covariance of person differences along the genome](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at08)
+9. [Marker informativeness per CpG (brilliance)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at09)
+10. [Cell-type-specific markers (identifiers)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at10)
+11. [PMDs and HMDs (loose and highly methylated domains)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at11)
+12. [Unmethylated regions and DNA methylation valleys (unmethylated runs)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at12)
+13. [Genomic region (CpG island context)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at13)
+14. [Array probe coverage](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at14)
+15. [Fragment-length windows](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at15)
+16. [Masks](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at16)
+17. [Problematic regions set aside (ENCODE Blacklist v2)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at29)
+18. [Plasma background](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at17)
+19. [Per-cell reference](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at19)
+20. [Laboratory-split map](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at20)
+21. [Simulation set (synthetic plasma)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at21)
+22. [Packaging and deposit](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at23)
+23. [Constitutively methylated background](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at24)
+24. [Atlas dictionary (one entry per cell type)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at25)
+25. [Law fingerprint per library](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at26)
+26. [Signal stacking with brilliance weights](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at27)
+27. [Fragment channel: size, footprint, fuzziness](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at28)
+28. [Posterior reference for arrays (Markov chain Monte Carlo, No-U-Turn sampler)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-t01)
+29. [IAM-Atlas v2.1: per-site level of 79 cell types (the array reference)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av01)
+30. [IAM-Atlas v2.1: the 95 % range of every reference value](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av02)
+31. [IAM-Atlas v2.1: donor spread per site (the next person, not only the average)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av03)
+32. [IAM-Atlas v2.1: convergence certificate and observation count at every value](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av04)
+33. [IAM-Atlas v2.1: the site table and its genome keys](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av05)
+34. [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av06)
+35. [IAM-Atlas v2.1: sex-chromosome sites](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av07)
+36. [IAM-Atlas v2.1: the measured line from array levels to sequencing levels](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av08)
+37. [IAM-Atlas v2.1: the reference band of the CpG-island and domain readings on sequencing](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av09)
+38. [IAM-Atlas v2.1: uncertainty maps (where the atlas is unsure)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av10)
+39. [Sample intake checks (file, genome build, conversion, coverage, duplicates)](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a01)
+40. [Genetic sex from the molecules](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a02)
+41. [Per-chromosome CpG coverage](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a03)
+42. [Read depth (calls per CpG, per unit)](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a04)
+43. [Conversion correction to the reference's scale (to_ref)](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k04)
+44. [Bisulfite non-conversion rate (CpH, lambda spike-in)](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a05)
+45. [Sequencing T>C error rate](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a06)
+46. [Islands meter (library false-call floor)](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07)
+47. [Pile-up mask](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k07)
+48. [M-bias / read-end damage](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a08)
+49. [Variant guard (common-variant CpG mask)](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k09)
+50. [Split-half reproducibility (noise-corrected)](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a10)
+51. [Laboratory term (instrument calibration to the law)](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a11)
+52. [Genome build and sex chromosomes](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k11)
+53. [Counting band](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k12)
+54. [Reference integrity and provenance](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a13)
+55. [CpG-density standardization](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k15)
+56. [Atlas column calibration flag](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k17)
+57. [Calibrated uncertainty of each share](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k20)
+58. [Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k21)
+59. [Array dye bias, background and probe-type normalization](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k22)
+60. [Array probe and sample quality](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k23)
+61. [Copy overdispersion (read-half phi)](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24)
+62. [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25)
+63. [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01)
+64. [The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-r04)
+65. [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41)
+66. [Array composition (constrained internal linear combination)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-t33)
+67. [The array's own calibration line (offset and gain before the call)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b45)
+68. [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02)
+69. [Small-share credible interval](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03)
+70. [Lineage-level fraction (cell types the reference cannot separate)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04)
+71. [Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05)
+72. [Deconvolution goodness of fit (residual, unexplained signal)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b06)
+73. [Platform calibration line (offset and gain of methylation levels)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07)
+74. [Sample identity / purity check (declared cell type vs measured)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09)
+75. [Joint unknown component (reference-free extra column in cfDNA deconvolution)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b10)
+76. [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12)
+77. [Methylation-level deconvolution with physics-based reference channels](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b13)
+78. [Sibling-pair markers](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14)
+79. [Anomalous read detection, then tissue of origin (score first, identify after)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b15)
+80. [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16)
+81. [Per-cell de novo methylation rate in a mixture (bare score per cell)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17)
+82. [Sporadic de novo errors versus coordinated methylation blocks on one read](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b18)
+83. [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19)
+84. [Cell-type consistency check (law fingerprint check)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20)
+85. [Unknown cell type (reference-free deconvolution catch-all column)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21)
+86. [cfDNA fragment size profile (fragmentomics, DELFI short/long ratio)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b22)
+87. [Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b23)
+88. [Nucleosome positioning sharpness by domain (fuzziness)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b24)
+89. [Fragmentomics versus methylation discordance per cell](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b25)
+90. [Mixture check (second lineage above its limit)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b26)
+91. [Dominant cell type and its share](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b27)
+92. [Unmethylated runs where every cell type is methylated (loss side of score first)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b28)
+93. [Each cell against the person's own other cells (organ-specific departure)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b29)
+94. [Shared offset of all cells of one sample (sample-level check)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b30)
+95. [Identification preparation (masks, calibration line and read-half noise before the call)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31)
+96. [Candidate confirmation by its own evidence (reliability by injection, second method)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32)
+97. [Marker confidence map (where the named cells cannot explain the sample)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b33)
+98. [Candidate witnesses (independent evidence for each called cell before its scores are reported)](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b34)
+99. [Marker halves: the call on two disjoint halves of the identifying CpGs](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35)
+100. [The Information Sphere's with-and-without test for each candidate cell](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36)
+101. [The restore balance on a candidate cell's own molecules](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b37)
+102. [Evidence families: the confirmation rule for each candidate cell](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b38)
+103. [Is each called cell needed? Its share at its own unmethylated runs](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b44)
+104. [Identification side by side: every tool's finding for each candidate cell](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b39)
+105. [Every flagged place side by side, named with its genes](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b40)
+106. [The nucleosome footprint as a witness of a called cell's presence](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b42)
+107. [Fragment places: footprint blocks and size bins, named with their genes](5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b43)
+108. [Maintenance error rate at methylated CpGs (observed over the law)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01)
+109. [Stray writing rate at unmethylated CpGs (1/(1+D))](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01)
+110. [Normalized methylation entropy at cell-identity CpGs](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01)
+111. [Maintenance error rate (raw), interior lone losses on held reads](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c02)
+112. [Writer selectivity (odds against writing a unmethylated site)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02)
+113. [Methylation entropy ratio by genomic compartment](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e02)
+114. [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03)
+115. [Distance to maximum entropy (headroom)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e03)
+116. [Retention energy per methylated CpG](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04)
+117. [Response of the unmethylated side to domain looseness (kappa)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d04)
+118. [Sensitivity: entropy shift per 1 % methylation loss](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e04)
+119. [Thermodynamic efficiency of the methylation hold (phi)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05)
+120. [Active demethylation share (TET share of losses, e)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05)
+121. [Island and PMD regions (entropy, level change)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e05)
+122. [ATP cost per restore (coins paid per mark restored)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06)
+123. [Stray-traffic power (t)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d06)
+124. [Push lost per e-fold of domain looseness (drive slope)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07)
+125. [Stray hypermethylation at never-marked CpG islands (array and off-array)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07)
+126. [Hold alarm (steady-state maintenance error vs reference, in sigma)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c08)
+127. [Restore balance of the unmethylated record](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d08)
+128. [Steady-state maintenance error by molecule length and by CpG distance](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c09)
+129. [Loss over-dispersion across molecules](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10)
+130. [Co-methylation loss between neighboring CpGs](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c11)
+131. [Run lengths of consecutive losses (processive vs distributive)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c12)
+132. [Error in firm vs loose (intermediate) tiles](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c13)
+133. [PMD fraction (loose share L)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c14)
+134. [U/X/M read fractions](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c15)
+135. [Mitotic clock (epiTOC2) gain and loss](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c16)
+136. [Late- vs early-replication hypomethylation](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17)
+137. [Whole-sample maintenance error in a mixture](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c18)
+138. [Retention energy per CpG (map, kT)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c20)
+139. [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f01)
+140. [Regions changed on the information sphere](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f02)
+141. [Angle to the law's predicted state, and its alarm over the counting floor](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f03)
+142. [State fidelity to the law (cos^2)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f04)
+143. [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f05)
+144. [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f06)
+145. [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f07)
+146. [Law Sphere readings per tissue family (Jobs)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-f08)
+147. [Distance between methylation states (Fisher-Rao, Bhattacharyya)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-t12)
+148. [Methylation entropy (Shannon entropy)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-t16)
+149. [Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-v01)
+150. [Suddenness by region (where restores come in bursts rather than steadily)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-v02)
+151. [Copy-timing lag layer (the extra loss while the new strand waits for its marks)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-v03)
+152. [Coin size by cell type (ATP free energy per type)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-v04)
+153. [Methyl-donor pressure (SAM/SAH) by tissue](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere_law_sphere.md#row-v05)
+154. [Spatial clustering of departures (entropy side, whole genome, own cell)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g01)
+155. [Epimutation load (stochastic epigenetic mutations, SEM load)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g02)
+156. [Overdispersion of maintenance error between regions](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g03)
+157. [Scale spectrum of the methylation departure map (pseudo-C_l / MASTER, Hivon et al. 2002)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g04)
+158. [Differentially methylated blocks (genome globe; on X/Y separately)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g05)
+159. [Differentially methylated places (DMRs), FDR-controlled with loss/gain direction](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g07)
+160. [Nearest gene, promoter/body, CpG context (island/shore/shelf/open sea)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g08)
+161. [Array-blind regions](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g09)
+162. [Per-CpG detection limit at sequencing depth](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g10)
+163. [Region families (copy timing, clock, islands, domains runs)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g12)
+164. [Windows of changed co-methylation and run lengths (2 kb and 10 kb)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g13)
+165. [Changed places vs reference chance-call allowance](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g14)
+166. [Morphology of methylation-departure regions (Minkowski functionals)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g15)
+167. [Large-scale tilt of the departure map (monopole, dipole)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g16)
+168. [Equal-area genome map (HEALPix pixelization)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t02)
+169. [Null tests (shuffled and sign-flipped)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t04)
+170. [Scale of departures along the genome (angular power spectrum, MASTER)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t05)
+171. [Shape of departing regions (Minkowski functionals)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t06)
+172. [Mean and large-scale tilt of the departure map (monopole, dipole)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t11)
+173. [False discovery rate (Benjamini-Hochberg)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t20)
+174. [Mitotic clock CpGs (epiTOC2)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t21)
+175. [Replication timing (Repli-seq)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t22)
+176. [Block-shuffle null](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t32)
+177. [Index of dispersion](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t34)
+178. [Within-person comparison of two samples (difference imaging)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-t35)
+179. [Array intake QC (control probes, detection p, bead counts, call rate, sex)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r01)
+180. [noob background and dye-bias calibration; SNP-probe array noise read](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r02)
+181. [Array noise index and gate](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r03)
+182. [Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r05)
+183. [Normalized methylation entropy at identity CpGs (arrays)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r06)
+184. [Spatial clustering of departures (arrays)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r07)
+185. [Array globe of per-CpG departure from atlas](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r09)
+186. [Fisher-Rao distance from the expected reference state (arrays)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r10)
+187. [Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r11)
+188. [Derived physics in the array readings (law levels through the array transfer, pooled sites)](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r12)
+189. [Array self-tare: the array's own fixed sites put its levels on the reference arrays' scale](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r13)
+190. [Foreign DNA template fit, arrays](5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-j03)
+191. [Within-person change between two samples](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-i01)
+192. [Group shift (two groups of one series)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-i02)
+193. [Blind analysis and pre-registration](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t08)
+194. [End-to-end simulation (inject and recover)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t09)
+195. [Cross-calibration of two methods (Bland-Altman)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t10)
+196. [Measurement uncertainty (GUM)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t17)
+197. [Jackknife errors](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t18)
+198. [Per-unit readings (per-unit system)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t23)
+199. [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-h10)
+200. [Report safeguards: claim scan, scope, red flags](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-s02)
+201. [The sample's results report: every result in its place, with its gauge and operating range](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-s03)
 
 </details>
 
 <details>
 <summary><b>The results (404)</b></summary>
 
-1. [Birthmark stack on array probes](handbook/HB_6_everything_iamcell_reports.md#res-array-identifier-stack)
-2. [Is each called cell needed? (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-array-needed)
-3. [Sphere with-and-without witness (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-array-sphere)
-4. [Sphere witness per cell (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-array-sphere-cells)
-5. [Confirmation across evidence families](handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses)
-6. [Each called cell's witnesses and verdict](handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-cells)
-7. [Nucleosome footprint witness (each called cell)](handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-footprint)
-8. [Laboratory split witness](handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-laboratory-split)
-9. [Is each called cell needed? (sequencing)](handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-needed)
-10. [Cells not confirmed](handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-not-confirmed)
-11. [Reliability by injection](handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-reliability-by-injection)
-12. [Restore-balance witness](handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-restore-balance)
-13. [Sibling-marker witness](handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-siblings)
-14. [Sphere with-and-without witness](handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-sphere)
-15. [Valley witness](handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-valleys)
-16. [Cell-type composition (the Deconvolver's shares)](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares)
-17. [Fit with every atlas cell](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-all-cell-fit)
-18. [Array identification record](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-array-identification)
-19. [Plasma background share](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-background)
-20. [Each cell's share](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-cells)
-21. [Cells called present](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-cells-called)
-22. [Confidence map](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confidence-map)
-23. [Confirmation of each called cell](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation)
-24. [Banana interval of each small share](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-banana)
-25. [Marker halves](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-halves)
-26. [Lineages in the confirmation](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-lineages)
-27. [Cells rejected by their own evidence](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-rejected)
-28. [Reliability by injection](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-reliability-by-injection)
-29. [Second method](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-second-method)
-30. [Each called cell's own stacked evidence (z)](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-z)
-31. [Signed-off array solver's shares](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-main-solver-beside)
-32. [Reading name](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-reading)
-33. [Refit without cells not needed](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-refit)
-34. [Unknown-cell share](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-unknown-cell)
-35. [Composition on arrays (the array Deconvolver)](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6)
-36. [Fit with every atlas cell (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-all-cell-fit)
-37. [Array identification record](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-array-identification)
-38. [Six blood cells' shares (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-cells)
-39. [Cells called present (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-cells-called)
-40. [Confidence map (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-confidence-map)
-41. [Confirmation (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-confirmation)
-42. [Signed-off solver's shares (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-main-solver-beside)
-43. [Unknown-cell share (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-unknown-cell)
-44. [Cells withheld (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-withheld)
-45. [Cells found, each read on its own reference](handbook/HB_6_everything_iamcell_reports.md#res-cells-found)
-46. [Cells found and their instruments](handbook/HB_6_everything_iamcell_reports.md#res-cells-found-cells)
-47. [The Deconvolver's tools](handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools)
-48. [Per-cell tool readings](handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-cells)
-49. [Goodness of fit](handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-goodness-of-fit)
-50. [Calibration line inside the Deconvolver (offset a, gain b)](handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-instrument)
-51. [Laboratory correction in the tools](handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-laboratory-correction)
-52. [Shares on the law's channels](handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-law-channel)
-53. [Lineage shares](handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-lineages)
-54. [Copy overdispersion phi](handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-overdispersion)
-55. [Cells present by the tools](handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-present)
-56. [Read origin summary](handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-read-origin)
-57. [Unknown cell (tools)](handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-unknown-cell)
-58. [Direction of departure toward another cell type](handbook/HB_6_everything_iamcell_reports.md#res-direction)
-59. [Stand-in null (in-sample)](handbook/HB_6_everything_iamcell_reports.md#res-each-cell-standin-null)
-60. [Foreign DNA template fit (extras)](handbook/HB_6_everything_iamcell_reports.md#res-foreign)
-61. [Foreign DNA called](handbook/HB_6_everything_iamcell_reports.md#res-foreign-called)
-62. [Foreign DNA share](handbook/HB_6_everything_iamcell_reports.md#res-foreign-f)
-63. [Its standard error](handbook/HB_6_everything_iamcell_reports.md#res-foreign-se)
-64. [Identification side by side](handbook/HB_6_everything_iamcell_reports.md#res-identification-compare)
-65. [Identification side by side](handbook/HB_6_everything_iamcell_reports.md#res-identification-compare-cells)
-66. [Identification preparation (Planck's order, stages 1-3)](handbook/HB_6_everything_iamcell_reports.md#res-identification-prep)
-67. [Label check](handbook/HB_6_everything_iamcell_reports.md#res-label-check)
-68. [Label agrees with the cells found](handbook/HB_6_everything_iamcell_reports.md#res-label-check-agrees)
-69. [Cell named in the label](handbook/HB_6_everything_iamcell_reports.md#res-label-check-claimed-cell)
-70. [Cells found against the label](handbook/HB_6_everything_iamcell_reports.md#res-label-check-found)
-71. [Mixture check](handbook/HB_6_everything_iamcell_reports.md#res-mixture-check)
-72. [Lineage groups](handbook/HB_6_everything_iamcell_reports.md#res-mixture-check-groups)
-73. [Mixture called](handbook/HB_6_everything_iamcell_reports.md#res-mixture-check-mixed)
-74. [Mixture refusal](handbook/HB_6_everything_iamcell_reports.md#res-mixture-check-refusal)
-75. [Array composition by matched combination (extras)](handbook/HB_6_everything_iamcell_reports.md#res-nilc)
-76. [Trace blood-cell candidates](handbook/HB_6_everything_iamcell_reports.md#res-trace)
-77. [Clustering of departures on the array map](handbook/HB_6_everything_iamcell_reports.md#res-array-clustering)
-78. [Clustering ratio](handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-c)
-79. [Clustering ratio, wide runs](handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-c-wide)
-80. [Clustering limit](handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-limit)
-81. [Clustering limit, wide runs](handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-limit-wide)
-82. [Neighbor correlation](handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-neighbor-corr)
-83. [Pixels read](handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-pixels)
-84. [Run length](handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-run)
-85. [Wide run length](handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-run-wide)
-86. [Within the limit](handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-within)
-87. [Within the wide limit](handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-within-wide)
-88. [Derived physics in the array readings](handbook/HB_6_everything_iamcell_reports.md#res-array-derived)
-89. [Distance from the expected state (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-array-distance)
-90. [Angle to the expected state](handbook/HB_6_everything_iamcell_reports.md#res-array-distance-angle)
-91. [Angle, methylated side](handbook/HB_6_everything_iamcell_reports.md#res-array-distance-held-side)
-92. [Reference angle](handbook/HB_6_everything_iamcell_reports.md#res-array-distance-reference-angle)
-93. [Site groups past their limit](handbook/HB_6_everything_iamcell_reports.md#res-array-distance-site-groups)
-94. [Angle, unmethylated side](handbook/HB_6_everything_iamcell_reports.md#res-array-distance-unmethylated-side)
-95. [Angle over its reference, whole sample](handbook/HB_6_everything_iamcell_reports.md#res-array-distance-whole)
-96. [Entropy on the array (Met-A route)](handbook/HB_6_everything_iamcell_reports.md#res-array-entropy)
-97. [mean H expected bits](handbook/HB_6_everything_iamcell_reports.md#res-array-entropy-mean-h-expected-bits)
-98. [mean H sample bits](handbook/HB_6_everything_iamcell_reports.md#res-array-entropy-mean-h-sample-bits)
-99. [Entropy ratio on the array](handbook/HB_6_everything_iamcell_reports.md#res-array-entropy-ratio)
-100. [Entropy ratio's error](handbook/HB_6_everything_iamcell_reports.md#res-array-entropy-ratio-se)
-101. [Angle to the law's predicted state (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-array-law-projection)
-102. [Met-A against the atlas (extras)](handbook/HB_6_everything_iamcell_reports.md#res-atlas-e)
-103. [IAM's Law on the unmethylated side](handbook/HB_6_everything_iamcell_reports.md#res-bare-side)
-104. [De novo selectivity D](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-d)
-105. [Loose share used](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-l)
-106. [Unmethylated-side bins](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-bare-bins)
-107. [Unmethylated-side line](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-bare-line)
-108. [Depth dilution of the counted looseness](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-dilution)
-109. [The law's drive](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-drive-law)
-110. [Drive slope](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-drive-slope)
-111. [Eraser's share](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-eraser-share)
-112. [Held-side amount on the law](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-held-amount-on-law)
-113. [Held-side bins](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-held-bins)
-114. [Response of the unmethylated side](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-kappa)
-115. [ln D](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-lnd)
-116. [lnD counting se](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-lnd-counting-se)
-117. [lnD less nb](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-lnd-less-nb)
-118. [lnD less nb law](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-lnd-less-nb-law)
-119. [Unmethylated-side amount n_b](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-n-b)
-120. [Held-side amount n_h](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-n-h)
-121. [De novo reading (unmethylated side)](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-score)
-122. [Stray power t](handbook/HB_6_everything_iamcell_reports.md#res-bare-side-t)
-123. [Each cell confirmed](handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-cells-confirmed)
-124. [Each cell scored on IAM's Law](handbook/HB_6_everything_iamcell_reports.md#res-each-cell)
-125. [Per-cell scores](handbook/HB_6_everything_iamcell_reports.md#res-each-cell-cells)
-126. [Each cell's stray writing rate](handbook/HB_6_everything_iamcell_reports.md#res-each-cell-cells-bare)
-127. [Each cell's maintenance error rate](handbook/HB_6_everything_iamcell_reports.md#res-each-cell-cells-held)
-128. [Each cell's law fingerprint](handbook/HB_6_everything_iamcell_reports.md#res-each-cell-cells-law-fingerprint)
-129. [Island excess per cell](handbook/HB_6_everything_iamcell_reports.md#res-each-cell-island-excess)
-130. [Cells not detected for scoring](handbook/HB_6_everything_iamcell_reports.md#res-each-cell-not-detected)
-131. [Cells separated on the law](handbook/HB_6_everything_iamcell_reports.md#res-each-cell-separated)
-132. [Each cell against the person's other cells](handbook/HB_6_everything_iamcell_reports.md#res-each-cell-within-person)
-133. [The readings gathered for the report](handbook/HB_6_everything_iamcell_reports.md#res-iamrcell)
-134. [Readings by family](handbook/HB_6_everything_iamcell_reports.md#res-iamrcell-families)
-135. [Readings gathered](handbook/HB_6_everything_iamcell_reports.md#res-iamrcell-gathered)
-136. [The gauge's marks for this run](handbook/HB_6_everything_iamcell_reports.md#res-iamrcell-gauge)
-137. [Readings not gathered](handbook/HB_6_everything_iamcell_reports.md#res-iamrcell-not-gathered)
-138. [The Information Sphere (Law Sphere)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere)
-139. [Sphere on the unmethylated side](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-bare-side)
-140. [Chromosomes read](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-chromosomes)
-141. [Maintenance error rate on the law (control-free)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-control-free)
-142. [Readings by tissue family](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-jobs)
-143. [The law's values used](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-law)
-144. [E_hold](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-law-e-hold)
-145. [M, the coin in kT](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-law-m)
-146. [The law's steady-state maintenance error](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-law-eps-law)
-147. [The floor](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-law-floor)
-148. [Per-unit layers](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers)
-149. [Alarm over the counting floor (per unit)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-alarm-law)
-150. [Angle to the atlas (per unit)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-atlas)
-151. [Angle to the law (per unit)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-law)
-152. [Angle between law and atlas (per unit)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-law-atlas)
-153. [Coins per restore (per unit)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-coins-per-restore)
-154. [State fidelity to the law (per unit)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-fidelity-law)
-155. [Held-versus-lost balance (per unit)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-held-lost-balance)
-156. [The law's balance (per unit)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-held-lost-balance-law)
-157. [Hold against the law (per unit)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-hold-vs-law)
-158. [Hold against the law before the term (per unit)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-hold-vs-law-raw)
-159. [Kicks held (per unit)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-kicks-held)
-160. [Efficiency phi (per unit)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-phi)
-161. [Power factor (per unit)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-power-factor)
-162. [Retention energy per pixel](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-retention-energy)
-163. [Whole-sample Sphere readings](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole)
-164. [Alarm over the counting floor](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-alarm-law)
-165. [Angle to the atlas (rms)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-atlas-rms)
-166. [Angle between law and atlas (rms)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-law-atlas-rms)
-167. [Angle to the law (rms)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-law-rms)
-168. [Coins per restore](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-coins-per-restore)
-169. [State fidelity to the law](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-fidelity-law)
-170. [Counting floor angle (rms)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-floor-rms)
-171. [Read halves agreement](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-halves)
-172. [Steady-state maintenance error (Sphere)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-err)
-173. [Held losses counted](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-losses-counted)
-174. [Held losses expected by the law](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-losses-expected)
-175. [Restore balance (held against lost)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance)
-176. [The law's restore balance](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance-law)
-177. [Its standard error](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance-se)
-178. [Hold against the law, whole sample](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law)
-179. [Hold against the law, all molecules](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law-all-molecules)
-180. [Hold against the law before the term](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law-raw)
-181. [Its standard error](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law-se)
-182. [Retention energy (kicks held), kT](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-kicks-held)
-183. [Efficiency phi](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-phi)
-184. [Power factor](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-power-factor)
-185. [Maintenance error rate (whole sample)](handbook/HB_6_everything_iamcell_reports.md#res-maintenance)
-186. [Molecule counts behind the maintenance reading](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count)
-187. [Non-conversion rate (CpH)](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-conv-fail)
-188. [Non-conversion on the lambda spike-in](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-conv-fail-lambda)
-189. [Coupling of neighboring losses](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-coupling)
-190. [Coupled share of losses](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-coupling-err-share)
-191. [Coupled pair share](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-coupling-pair-share)
-192. [Molecule-end damage](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-end-damage)
-193. [Gains at unmethylated sites (measured)](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-gain-err)
-194. [Steady-state maintenance error by CpG distance](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-held-by-distance)
-195. [Steady-state maintenance error by molecule length](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-held-by-length)
-196. [Steady-state maintenance error per call](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-held-e-call)
-197. [Steady-state maintenance error per site (measured)](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err)
-198. [Steady-state maintenance error by tile call](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err-by-tile-call)
-199. [Steady-state maintenance error, firm tiles](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err-firm-tiles)
-200. [Steady-state maintenance error, length bias removed](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err-length)
-201. [Steady-state maintenance error, loose tiles](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err-loose-tiles)
-202. [Loose share L (counted)](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-loose-share)
-203. [Loss overdispersion across molecules](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-dispersion)
-204. [Excess of runs of 2](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-run-excess-2)
-205. [Excess of runs of 3 or more](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-run-excess-3)
-206. [Loss-run ratio](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-run-ratio)
-207. [Loss runs counted](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-runs)
-208. [The run's false-call meter](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-meter)
-209. [Sequencer T>C miscall rate](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-tc-err)
-210. [Held slope n_h (tiles)](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-tile-line-n)
-211. [Tile held-error 10th percentile](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-tile-p10)
-212. [Steady-state maintenance error](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-held-err)
-213. [Steady-state maintenance errors counted](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-held-errors-counted)
-214. [The law's expected steady-state maintenance error](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-law-expected-held-error)
-215. [Maintenance error rate on IAM's Law](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-maintenance-error-rate)
-216. [Its standard error](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-maintenance-error-rate-se)
-217. [Measured steady-state maintenance error](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-measured-held-error)
-218. [Mixture check for maintenance](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-mixture)
-219. [Operating range half-width](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-operating-halfwidth-ln)
-220. [Operating range](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-operating-range)
-221. [Per cell](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-per-cell)
-222. [Error on the log scale](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-se-ln)
-223. [Single-layout reading](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-single-layout-reading)
-224. [Sites behind the maintenance reading](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-sites)
-225. [Mitotic clock sites (epiTOC2): gains and losses](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-sites-epitoc2)
-226. [Islands steady-state maintenance error and gain (islands meter)](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-sites-islands)
-227. [Copy timing: early against late replicating](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-sites-timing)
-228. [Copy timing by tissue family](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-sites-timing-by-family)
-229. [Whole-sample maintenance in a mixture](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture)
-230. [Whole-sample maintenance in a mixture](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-beside)
-231. [Each cell's part](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-each-cell)
-232. [Steady-state maintenance error (mixture)](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-held-error)
-233. [The law's steady-state maintenance error (mixture)](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-law-held-error)
-234. [Maintenance error rate (mixture)](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-maintenance-error-rate)
-235. [Its standard error](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-maintenance-error-rate-se)
-236. [Operating range half-width (mixture)](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-operating-halfwidth-ln)
-237. [Operating range (mixture)](handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-operating-range)
-238. [Met-A against the atlas (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas)
-239. [Met-A against the atlas](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-a)
-240. [H ref atlas](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-h-ref-atlas)
-241. [Levels at identity sites](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-levels-at-identity)
-242. [Met-A self-tare](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-selftare)
-243. [Sensitivity per 1 % loss](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-shift-per-1pct-loss)
-244. [Met-A values](handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-values)
-245. [Methylation entropy on the law](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy)
-246. [Entropy readings beside](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-beside)
-247. [Entropy by compartment](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-by-compartment)
-248. [Entropy per cell](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-each-cell)
-249. [Entropy at identity CpGs](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity)
-250. [Headroom to the full surface](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-headroom)
-251. [Level change at identity CpGs](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-level-change)
-252. [Entropy ratio on the law (the old Met-A)](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio)
-253. [Ratio at the floor](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio-at-floor)
-254. [Ratio at the full surface (the ceiling)](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio-at-full-surface)
-255. [Its standard error](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio-se)
-256. [Shift per 1 % loss](handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-sensitivity-per-1pct-loss)
-257. [Stray writing at never-marked islands](handbook/HB_6_everything_iamcell_reports.md#res-never-marked-islands)
-258. [Stray writing at never-marked islands](handbook/HB_6_everything_iamcell_reports.md#res-never-marked-islands-all)
-259. [Islands meter beside](handbook/HB_6_everything_iamcell_reports.md#res-never-marked-islands-meter-beside)
-260. [Never-marked islands off the array](handbook/HB_6_everything_iamcell_reports.md#res-never-marked-islands-off-array)
-261. [Second per-cell score (extras)](handbook/HB_6_everything_iamcell_reports.md#res-percell-b)
-262. [Inputs to the Information Sphere](handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs)
-263. [Coin size by cell type](handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-coin-by-type)
-264. [Copy-timing lag](handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-copy-lag)
-265. [Methyl-donor pressure](handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-donor-pressure)
-266. [Dyad triple](handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-dyad-triple)
-267. [Loose share L](handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-loose-share)
-268. [Array Globe: where on the genome the sample departs](handbook/HB_6_everything_iamcell_reports.md#res-array-globe)
-269. [Array blocks called](handbook/HB_6_everything_iamcell_reports.md#res-array-globe-blocks)
-270. [Array blocks changed](handbook/HB_6_everything_iamcell_reports.md#res-array-globe-blocks-changed)
-271. [Array blocks changed, by direction](handbook/HB_6_everything_iamcell_reports.md#res-array-globe-blocks-changed-by)
-272. [Clustering on the array map](handbook/HB_6_everything_iamcell_reports.md#res-array-globe-clustering)
-273. [Maintained methylated sites read](handbook/HB_6_everything_iamcell_reports.md#res-array-globe-held-sites)
-274. [Shape of departing regions on the array map](handbook/HB_6_everything_iamcell_reports.md#res-array-globe-morphology)
-275. [Per-site departure](handbook/HB_6_everything_iamcell_reports.md#res-array-globe-site-z)
-276. [Angular spectrum of the array map](handbook/HB_6_everything_iamcell_reports.md#res-array-globe-spectrum)
-277. [Tilt of the array map](handbook/HB_6_everything_iamcell_reports.md#res-array-globe-tilt)
-278. [Unmethylated sites read](handbook/HB_6_everything_iamcell_reports.md#res-array-globe-unmethylated-sites)
-279. [Fragment-size places](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-f1-places)
-280. [Footprint places](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-f2-places)
-281. [The Globe: where on the genome the sample departs from the law](handbook/HB_6_everything_iamcell_reports.md#res-globe)
-282. [Blocks read](handbook/HB_6_everything_iamcell_reports.md#res-globe-blocks)
-283. [Blocks changed](handbook/HB_6_everything_iamcell_reports.md#res-globe-blocks-changed)
-284. [Blocks changed, by direction](handbook/HB_6_everything_iamcell_reports.md#res-globe-blocks-changed-by)
-285. [Blocks changed on X and Y](handbook/HB_6_everything_iamcell_reports.md#res-globe-blocks-changed-on-xy)
-286. [Blocks changed per cell](handbook/HB_6_everything_iamcell_reports.md#res-globe-cell-blocks-changed)
-287. [Clustering of departures](handbook/HB_6_everything_iamcell_reports.md#res-globe-clustering)
-288. [Entropy of the Globe against the law](handbook/HB_6_everything_iamcell_reports.md#res-globe-entropy)
-289. [Epimutation load](handbook/HB_6_everything_iamcell_reports.md#res-globe-epimutation-load)
-290. [Shape of departing regions](handbook/HB_6_everything_iamcell_reports.md#res-globe-morphology)
-291. [Overdispersion between pixels](handbook/HB_6_everything_iamcell_reports.md#res-globe-overdispersion-between-pixels)
-292. [Places called, with genes](handbook/HB_6_everything_iamcell_reports.md#res-globe-places)
-293. [Angular spectrum of the Globe](handbook/HB_6_everything_iamcell_reports.md#res-globe-spectrum)
-294. [Maintenance by region](handbook/HB_6_everything_iamcell_reports.md#res-globe-regions)
-295. [Each region's angle over its floor](handbook/HB_6_everything_iamcell_reports.md#res-globe-regions-regions)
-296. [Regions changed](handbook/HB_6_everything_iamcell_reports.md#res-globe-regions-regions-changed)
-297. [Tilt of the map (monopole and dipole)](handbook/HB_6_everything_iamcell_reports.md#res-globe-tilt)
-298. [Sky in the mixture](handbook/HB_6_everything_iamcell_reports.md#res-sky)
-299. [The Locator: places that depart, at full resolution](handbook/HB_6_everything_iamcell_reports.md#res-where)
-300. [Places gaining marks](handbook/HB_6_everything_iamcell_reports.md#res-where-gain)
-301. [Places losing marks](handbook/HB_6_everything_iamcell_reports.md#res-where-loss)
-302. [Pixels tested](handbook/HB_6_everything_iamcell_reports.md#res-where-pixels)
-303. [Variant check of each place](handbook/HB_6_everything_iamcell_reports.md#res-where-variant-check)
-304. [Every flagged place, side by side](handbook/HB_6_everything_iamcell_reports.md#res-where-compare)
-305. [Every flagged place, side by side](handbook/HB_6_everything_iamcell_reports.md#res-where-compare-places)
-306. [Places flagged by two or more readings](handbook/HB_6_everything_iamcell_reports.md#res-where-compare-places-flagged-by-two-or-more)
-307. [Readings without places](handbook/HB_6_everything_iamcell_reports.md#res-where-compare-unplaced)
-308. [Places judged per reader](handbook/HB_6_everything_iamcell_reports.md#res-where-judged)
-309. [Places judged per cell](handbook/HB_6_everything_iamcell_reports.md#res-where-judged-cell)
-310. [Places judged changed](handbook/HB_6_everything_iamcell_reports.md#res-where-judged-changed)
-311. [Departures by region family](handbook/HB_6_everything_iamcell_reports.md#res-where-regions)
-312. [Region families](handbook/HB_6_everything_iamcell_reports.md#res-where-regions-families)
-313. [Shape of losses on single molecules](handbook/HB_6_everything_iamcell_reports.md#res-where-shape)
-314. [Expected under the law](handbook/HB_6_everything_iamcell_reports.md#res-where-shape-expected)
-315. [Molecules read](handbook/HB_6_everything_iamcell_reports.md#res-where-shape-molecules)
-316. [Sites read](handbook/HB_6_everything_iamcell_reports.md#res-where-shape-sites)
-317. [Whole-sample shape reading](handbook/HB_6_everything_iamcell_reports.md#res-where-shape-whole)
-318. [By window size](handbook/HB_6_everything_iamcell_reports.md#res-where-shape-windows)
-319. [The fragment channel](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel)
-320. [Fragment size profile (short/long)](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-f1)
-321. [Nucleosome footprint](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-f2)
-322. [Nucleosome positioning sharpness](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-f3)
-323. [Fragments versus methylation](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-f4)
-324. [Anomalous molecules, scored first](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-anomalous)
-325. [Read-level cell of origin](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-assignment)
-326. [All-bare-site background](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-background)
-327. [Sporadic versus coordinated writing](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-blocks)
-328. [Loss runs on molecules](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-loss-runs)
-329. [Sibling-pair molecule classes](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-siblings)
-330. [U/X/M molecule fractions on the law](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-uxm)
-331. [Fragment-length windows](handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-windows)
-332. [Array's own fixed-probe line](handbook/HB_6_everything_iamcell_reports.md#res-array-needed-line)
-333. [CpGs this array can report](handbook/HB_6_everything_iamcell_reports.md#res-array-visibility-n-cpgs)
-334. [Probes placed on a CpG](handbook/HB_6_everything_iamcell_reports.md#res-array-visibility-probes-keyed)
-335. [Probes with a value](handbook/HB_6_everything_iamcell_reports.md#res-array-visibility-probes-with-value)
-336. [Atlas cell named for the sample](handbook/HB_6_everything_iamcell_reports.md#res-atlas-cell)
-337. [Atlas layers applied to this sample](handbook/HB_6_everything_iamcell_reports.md#res-atlas-layers)
-338. [Unmethylated runs of the present cells](handbook/HB_6_everything_iamcell_reports.md#res-atlas-layers-bare-runs)
-339. [Loose and highly methylated domains](handbook/HB_6_everything_iamcell_reports.md#res-atlas-layers-loose-firm-domains)
-340. [Library purity rule](handbook/HB_6_everything_iamcell_reports.md#res-atlas-layers-purity-rule)
-341. [Brightness (level-scale interval)](handbook/HB_6_everything_iamcell_reports.md#res-brightness)
-342. [Array's own calibration line](handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-array-identification-calibration-line)
-343. [EPIC v2 through SeSAMe](handbook/HB_6_everything_iamcell_reports.md#res-epic-v2)
-344. [Hard failures at intake](handbook/HB_6_everything_iamcell_reports.md#res-hard-failures)
-345. [Calibration line and certificate](handbook/HB_6_everything_iamcell_reports.md#res-identification-prep-line)
-346. [Masks before the call](handbook/HB_6_everything_iamcell_reports.md#res-identification-prep-mask)
-347. [Read-half noise and its null test](handbook/HB_6_everything_iamcell_reports.md#res-identification-prep-noise)
-348. [Intake (arrays)](handbook/HB_6_everything_iamcell_reports.md#res-intake)
-349. [Array platform](handbook/HB_6_everything_iamcell_reports.md#res-intake-array-type)
-350. [Bead-count check](handbook/HB_6_everything_iamcell_reports.md#res-intake-bead-qc)
-351. [Call rate](handbook/HB_6_everything_iamcell_reports.md#res-intake-call-rate)
-352. [Call-rate status](handbook/HB_6_everything_iamcell_reports.md#res-intake-call-rate-status)
-353. [Control-probe check](handbook/HB_6_everything_iamcell_reports.md#res-intake-ctrl-qc)
-354. [Control-probe measurements](handbook/HB_6_everything_iamcell_reports.md#res-intake-ctrl-qc-metrics)
-355. [Detection-p check](handbook/HB_6_everything_iamcell_reports.md#res-intake-detection-qc)
-356. [EPIC identity-site coverage](handbook/HB_6_everything_iamcell_reports.md#res-intake-epic-identity-site-coverage)
-357. [450K coverage gate](handbook/HB_6_everything_iamcell_reports.md#res-intake-hm450-coverage-gate)
-358. [450K reference coverage](handbook/HB_6_everything_iamcell_reports.md#res-intake-hm450-reference-coverage)
-359. [File integrity](handbook/HB_6_everything_iamcell_reports.md#res-intake-integrity-status)
-360. [Probes with 3 or more beads](handbook/HB_6_everything_iamcell_reports.md#res-intake-pct-probes-bead-count-ge-3)
-361. [Probes detected](handbook/HB_6_everything_iamcell_reports.md#res-intake-pct-probes-detected-p-le-01)
-362. [Sex predicted from the array](handbook/HB_6_everything_iamcell_reports.md#res-intake-predicted-sex)
-363. [Sex check](handbook/HB_6_everything_iamcell_reports.md#res-intake-sex-check)
-364. [Borderline checks](handbook/HB_6_everything_iamcell_reports.md#res-intake-stage0-borderline)
-365. [Stopping checks](handbook/HB_6_everything_iamcell_reports.md#res-intake-stage0-hard-fail)
-366. [Intake verdict](handbook/HB_6_everything_iamcell_reports.md#res-intake-stage0-verdict)
-367. [Stage 1 record](handbook/HB_6_everything_iamcell_reports.md#res-intake-stage1-qc)
-368. [Laboratory false-call correction](handbook/HB_6_everything_iamcell_reports.md#res-lab-correction)
-369. [Atlas laboratory's floor](handbook/HB_6_everything_iamcell_reports.md#res-lab-correction-q-atlas)
-370. [This sample's floor](handbook/HB_6_everything_iamcell_reports.md#res-lab-correction-q-sample)
-371. [Its standard error](handbook/HB_6_everything_iamcell_reports.md#res-lab-correction-q-sample-se)
-372. [Shift applied](handbook/HB_6_everything_iamcell_reports.md#res-lab-correction-shift)
-373. [Depth (per unit)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-depth)
-374. [Read halves (per unit)](handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-halves)
-375. [The reference used](handbook/HB_6_everything_iamcell_reports.md#res-reference)
-376. [Sequencing atlas used](handbook/HB_6_everything_iamcell_reports.md#res-reference-atlas-v3)
-377. [Calibration terms used](handbook/HB_6_everything_iamcell_reports.md#res-reference-calibrated-terms)
-378. [Reference files checked](handbook/HB_6_everything_iamcell_reports.md#res-reference-files-checked)
-379. [Atlas columns on the law](handbook/HB_6_everything_iamcell_reports.md#res-reference-law-calibration)
-380. [References refused](handbook/HB_6_everything_iamcell_reports.md#res-reference-refused)
-381. [Report safeguards](handbook/HB_6_everything_iamcell_reports.md#res-report-safeguards)
-382. [Claim scan](handbook/HB_6_everything_iamcell_reports.md#res-report-safeguards-claim-scan)
-383. [Red flags](handbook/HB_6_everything_iamcell_reports.md#res-report-safeguards-red-flags)
-384. [Genetic sex from the molecules](handbook/HB_6_everything_iamcell_reports.md#res-sample-sex)
-385. [Agreement with the record](handbook/HB_6_everything_iamcell_reports.md#res-sample-sex-agreement)
-386. [Sex read](handbook/HB_6_everything_iamcell_reports.md#res-sample-sex-read)
-387. [Self-tare II (alias)](handbook/HB_6_everything_iamcell_reports.md#res-selftare-ii)
-388. [Intake (sequencing)](handbook/HB_6_everything_iamcell_reports.md#res-sequencing-intake)
-389. [File checks failed](handbook/HB_6_everything_iamcell_reports.md#res-sequencing-intake-file-checks-failed)
-390. [Depth and coverage of the run](handbook/HB_6_everything_iamcell_reports.md#res-sequencing-values)
-391. [Atlas CpGs](handbook/HB_6_everything_iamcell_reports.md#res-sequencing-values-atlas-sites)
-392. [Median calls per CpG](handbook/HB_6_everything_iamcell_reports.md#res-sequencing-values-calls-per-site-median)
-393. [10th percentile of calls per CpG](handbook/HB_6_everything_iamcell_reports.md#res-sequencing-values-calls-per-site-p10)
-394. [Genome coverage](handbook/HB_6_everything_iamcell_reports.md#res-sequencing-values-genome-coverage)
-395. [CpGs with a call](handbook/HB_6_everything_iamcell_reports.md#res-sequencing-values-sites-with-any-call)
-396. [CpGs with a value](handbook/HB_6_everything_iamcell_reports.md#res-sequencing-values-sites-with-value)
-397. [CpGs set aside before any reading](handbook/HB_6_everything_iamcell_reports.md#res-set-aside)
-398. [Set-aside mask](handbook/HB_6_everything_iamcell_reports.md#res-set-aside--aside)
-399. [Set aside, by reason](handbook/HB_6_everything_iamcell_reports.md#res-set-aside-by-bit)
-400. [Calls set aside](handbook/HB_6_everything_iamcell_reports.md#res-set-aside-calls-total)
-401. [CpGs left out](handbook/HB_6_everything_iamcell_reports.md#res-set-aside-cpgs-left-out)
-402. [Reasons applied](handbook/HB_6_everything_iamcell_reports.md#res-set-aside-set-aside-from-readings)
-403. [Probes detected (Stage 1)](handbook/HB_6_everything_iamcell_reports.md#res-stage1-detection)
-404. [Probes carried forward](handbook/HB_6_everything_iamcell_reports.md#res-stage1-n-cpgs)
+1. [Birthmark stack on array probes](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-identifier-stack)
+2. [Is each called cell needed? (arrays)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-needed)
+3. [Sphere with-and-without witness (arrays)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-sphere)
+4. [Sphere witness per cell (arrays)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-sphere-cells)
+5. [Confirmation across evidence families](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses)
+6. [Each called cell's witnesses and verdict](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-cells)
+7. [Nucleosome footprint witness (each called cell)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-footprint)
+8. [Laboratory split witness](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-laboratory-split)
+9. [Is each called cell needed? (sequencing)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-needed)
+10. [Cells not confirmed](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-not-confirmed)
+11. [Reliability by injection](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-reliability-by-injection)
+12. [Restore-balance witness](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-restore-balance)
+13. [Sibling-marker witness](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-siblings)
+14. [Sphere with-and-without witness](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-sphere)
+15. [Valley witness](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-valleys)
+16. [Cell-type composition (the Deconvolver's shares)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares)
+17. [Fit with every atlas cell](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-all-cell-fit)
+18. [Array identification record](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-array-identification)
+19. [Plasma background share](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-background)
+20. [Each cell's share](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-cells)
+21. [Cells called present](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-cells-called)
+22. [Confidence map](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confidence-map)
+23. [Confirmation of each called cell](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation)
+24. [Banana interval of each small share](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-banana)
+25. [Marker halves](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-halves)
+26. [Lineages in the confirmation](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-lineages)
+27. [Cells rejected by their own evidence](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-rejected)
+28. [Reliability by injection](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-reliability-by-injection)
+29. [Second method](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-second-method)
+30. [Each called cell's own stacked evidence (z)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-z)
+31. [Signed-off array solver's shares](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-main-solver-beside)
+32. [Reading name](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-reading)
+33. [Refit without cells not needed](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-refit)
+34. [Unknown-cell share](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-unknown-cell)
+35. [Composition on arrays (the array Deconvolver)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6)
+36. [Fit with every atlas cell (arrays)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-all-cell-fit)
+37. [Array identification record](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-array-identification)
+38. [Six blood cells' shares (arrays)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-cells)
+39. [Cells called present (arrays)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-cells-called)
+40. [Confidence map (arrays)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-confidence-map)
+41. [Confirmation (arrays)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-confirmation)
+42. [Signed-off solver's shares (arrays)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-main-solver-beside)
+43. [Unknown-cell share (arrays)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-unknown-cell)
+44. [Cells withheld (arrays)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-blood6-withheld)
+45. [Cells found, each read on its own reference](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cells-found)
+46. [Cells found and their instruments](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cells-found-cells)
+47. [The Deconvolver's tools](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools)
+48. [Per-cell tool readings](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-cells)
+49. [Goodness of fit](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-goodness-of-fit)
+50. [Calibration line inside the Deconvolver (offset a, gain b)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-instrument)
+51. [Laboratory correction in the tools](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-laboratory-correction)
+52. [Shares on the law's channels](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-law-channel)
+53. [Lineage shares](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-lineages)
+54. [Copy overdispersion phi](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-overdispersion)
+55. [Cells present by the tools](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-present)
+56. [Read origin summary](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-read-origin)
+57. [Unknown cell (tools)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-deconv-tools-unknown-cell)
+58. [Direction of departure toward another cell type](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-direction)
+59. [Stand-in null (in-sample)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-each-cell-standin-null)
+60. [Foreign DNA template fit (extras)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-foreign)
+61. [Foreign DNA called](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-foreign-called)
+62. [Foreign DNA share](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-foreign-f)
+63. [Its standard error](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-foreign-se)
+64. [Identification side by side](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-identification-compare)
+65. [Identification side by side](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-identification-compare-cells)
+66. [Identification preparation (Planck's order, stages 1-3)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-identification-prep)
+67. [Label check](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-label-check)
+68. [Label agrees with the cells found](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-label-check-agrees)
+69. [Cell named in the label](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-label-check-claimed-cell)
+70. [Cells found against the label](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-label-check-found)
+71. [Mixture check](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-mixture-check)
+72. [Lineage groups](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-mixture-check-groups)
+73. [Mixture called](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-mixture-check-mixed)
+74. [Mixture refusal](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-mixture-check-refusal)
+75. [Array composition by matched combination (extras)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-nilc)
+76. [Trace blood-cell candidates](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-trace)
+77. [Clustering of departures on the array map](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-clustering)
+78. [Clustering ratio](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-c)
+79. [Clustering ratio, wide runs](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-c-wide)
+80. [Clustering limit](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-limit)
+81. [Clustering limit, wide runs](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-limit-wide)
+82. [Neighbor correlation](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-neighbor-corr)
+83. [Pixels read](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-pixels)
+84. [Run length](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-run)
+85. [Wide run length](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-run-wide)
+86. [Within the limit](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-within)
+87. [Within the wide limit](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-clustering-within-wide)
+88. [Derived physics in the array readings](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-derived)
+89. [Distance from the expected state (arrays)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-distance)
+90. [Angle to the expected state](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-distance-angle)
+91. [Angle, methylated side](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-distance-held-side)
+92. [Reference angle](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-distance-reference-angle)
+93. [Site groups past their limit](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-distance-site-groups)
+94. [Angle, unmethylated side](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-distance-unmethylated-side)
+95. [Angle over its reference, whole sample](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-distance-whole)
+96. [Entropy on the array](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-entropy)
+97. [mean H expected bits](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-entropy-mean-h-expected-bits)
+98. [mean H sample bits](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-entropy-mean-h-sample-bits)
+99. [Entropy ratio on the array](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-entropy-ratio)
+100. [Entropy ratio's error](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-entropy-ratio-se)
+101. [Angle to the law's predicted state (arrays)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-law-projection)
+102. [Methylation entropy against the atlas (extras)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-atlas-e)
+103. [IAM's Law on the unmethylated side](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side)
+104. [De novo selectivity D](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-d)
+105. [Loose share used](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-l)
+106. [Unmethylated-side bins](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-bare-bins)
+107. [Unmethylated-side line](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-bare-line)
+108. [Depth dilution of the counted looseness](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-dilution)
+109. [The law's drive](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-drive-law)
+110. [Drive slope](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-drive-slope)
+111. [Eraser's share](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-eraser-share)
+112. [Held-side amount on the law](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-held-amount-on-law)
+113. [Held-side bins](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-held-bins)
+114. [Response of the unmethylated side](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-kappa)
+115. [ln D](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-lnd)
+116. [lnD counting se](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-lnd-counting-se)
+117. [lnD less nb](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-lnd-less-nb)
+118. [lnD less nb law](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-lnd-less-nb-law)
+119. [Unmethylated-side amount n_b](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-n-b)
+120. [Held-side amount n_h](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-n-h)
+121. [De novo reading (unmethylated side)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-score)
+122. [Stray power t](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-bare-side-t)
+123. [Each cell confirmed](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-candidate-witnesses-cells-confirmed)
+124. [Each cell scored on IAM's Law](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-each-cell)
+125. [Per-cell scores](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-each-cell-cells)
+126. [Each cell's stray writing rate](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-each-cell-cells-bare)
+127. [Each cell's maintenance error rate](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-each-cell-cells-held)
+128. [Each cell's law fingerprint](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-each-cell-cells-law-fingerprint)
+129. [Island excess per cell](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-each-cell-island-excess)
+130. [Cells not detected for scoring](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-each-cell-not-detected)
+131. [Cells separated on the law](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-each-cell-separated)
+132. [Each cell against the person's other cells](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-each-cell-within-person)
+133. [The readings gathered for the report](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-iamrcell)
+134. [Readings by family](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-iamrcell-families)
+135. [Readings gathered](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-iamrcell-gathered)
+136. [The gauge's marks for this run](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-iamrcell-gauge)
+137. [Readings not gathered](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-iamrcell-not-gathered)
+138. [The Information Sphere (Law Sphere)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere)
+139. [Sphere on the unmethylated side](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-bare-side)
+140. [Chromosomes read](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-chromosomes)
+141. [Maintenance error rate on the law (control-free)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-control-free)
+142. [Readings by tissue family](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-jobs)
+143. [The law's values used](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-law)
+144. [E_hold](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-law-e-hold)
+145. [M, the coin in kT](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-law-m)
+146. [The law's steady-state maintenance error](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-law-eps-law)
+147. [The floor](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-law-floor)
+148. [Per-unit layers](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers)
+149. [Alarm over the counting floor (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-alarm-law)
+150. [Angle to the atlas (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-atlas)
+151. [Angle to the law (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-law)
+152. [Angle between law and atlas (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-law-atlas)
+153. [Coins per restore (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-coins-per-restore)
+154. [State fidelity to the law (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-fidelity-law)
+155. [Held-versus-lost balance (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-held-lost-balance)
+156. [The law's balance (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-held-lost-balance-law)
+157. [Hold against the law (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-hold-vs-law)
+158. [Hold against the law before the term (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-hold-vs-law-raw)
+159. [Kicks held (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-kicks-held)
+160. [Efficiency phi (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-phi)
+161. [Power factor (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-power-factor)
+162. [Retention energy per pixel](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-retention-energy)
+163. [Whole-sample Sphere readings](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole)
+164. [Alarm over the counting floor](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-alarm-law)
+165. [Angle to the atlas (rms)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-atlas-rms)
+166. [Angle between law and atlas (rms)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-law-atlas-rms)
+167. [Angle to the law (rms)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-law-rms)
+168. [Coins per restore](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-coins-per-restore)
+169. [State fidelity to the law](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-fidelity-law)
+170. [Counting floor angle (rms)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-floor-rms)
+171. [Read halves agreement](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-halves)
+172. [Steady-state maintenance error (Sphere)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-err)
+173. [Held losses counted](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-losses-counted)
+174. [Held losses expected by the law](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-losses-expected)
+175. [Restore balance (held against lost)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance)
+176. [The law's restore balance](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance-law)
+177. [Its standard error](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance-se)
+178. [Hold against the law, whole sample](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law)
+179. [Hold against the law, all molecules](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law-all-molecules)
+180. [Hold against the law before the term](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law-raw)
+181. [Its standard error](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law-se)
+182. [Retention energy (kicks held), kT](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-kicks-held)
+183. [Efficiency phi](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-phi)
+184. [Power factor](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-power-factor)
+185. [Maintenance error rate (whole sample)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance)
+186. [Molecule counts behind the maintenance reading](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count)
+187. [Non-conversion rate (CpH)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-conv-fail)
+188. [Non-conversion on the lambda spike-in](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-conv-fail-lambda)
+189. [Coupling of neighboring losses](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-coupling)
+190. [Coupled share of losses](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-coupling-err-share)
+191. [Coupled pair share](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-coupling-pair-share)
+192. [Molecule-end damage](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-end-damage)
+193. [Gains at unmethylated sites (measured)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-gain-err)
+194. [Steady-state maintenance error by CpG distance](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-held-by-distance)
+195. [Steady-state maintenance error by molecule length](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-held-by-length)
+196. [Steady-state maintenance error per call](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-held-e-call)
+197. [Steady-state maintenance error per site (measured)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err)
+198. [Steady-state maintenance error by tile call](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err-by-tile-call)
+199. [Steady-state maintenance error, firm tiles](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err-firm-tiles)
+200. [Steady-state maintenance error, length bias removed](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err-length)
+201. [Steady-state maintenance error, loose tiles](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err-loose-tiles)
+202. [Loose share L (counted)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-loose-share)
+203. [Loss overdispersion across molecules](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-dispersion)
+204. [Excess of runs of 2](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-run-excess-2)
+205. [Excess of runs of 3 or more](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-run-excess-3)
+206. [Loss-run ratio](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-run-ratio)
+207. [Loss runs counted](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-runs)
+208. [The run's false-call meter](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-meter)
+209. [Sequencer T>C miscall rate](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-tc-err)
+210. [Held slope n_h (tiles)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-tile-line-n)
+211. [Tile held-error 10th percentile](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-count-tile-p10)
+212. [Steady-state maintenance error](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-held-err)
+213. [Steady-state maintenance errors counted](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-held-errors-counted)
+214. [The law's expected steady-state maintenance error](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-law-expected-held-error)
+215. [Maintenance error rate on IAM's Law](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-maintenance-error-rate)
+216. [Its standard error](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-maintenance-error-rate-se)
+217. [Measured steady-state maintenance error](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-measured-held-error)
+218. [Mixture check for maintenance](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-mixture)
+219. [Operating range half-width](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-operating-halfwidth-ln)
+220. [Operating range](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-operating-range)
+221. [Per cell](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-per-cell)
+222. [Error on the log scale](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-se-ln)
+223. [Single-layout reading](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-single-layout-reading)
+224. [Sites behind the maintenance reading](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-sites)
+225. [Mitotic clock sites (epiTOC2): gains and losses](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-sites-epitoc2)
+226. [Islands steady-state maintenance error and gain (islands meter)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-sites-islands)
+227. [Copy timing: early against late replicating](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-sites-timing)
+228. [Copy timing by tissue family](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-sites-timing-by-family)
+229. [Whole-sample maintenance in a mixture](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture)
+230. [Whole-sample maintenance in a mixture](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-beside)
+231. [Each cell's part](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-each-cell)
+232. [Steady-state maintenance error (mixture)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-held-error)
+233. [The law's steady-state maintenance error (mixture)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-law-held-error)
+234. [Maintenance error rate (mixture)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-maintenance-error-rate)
+235. [Its standard error](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-maintenance-error-rate-se)
+236. [Operating range half-width (mixture)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-operating-halfwidth-ln)
+237. [Operating range (mixture)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-operating-range)
+238. [Methylation entropy against the atlas (arrays)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas)
+239. [Methylation entropy against the atlas](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-a)
+240. [H ref atlas](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-h-ref-atlas)
+241. [Levels at identity sites](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-levels-at-identity)
+242. [Methylation entropy self-tare](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-selftare)
+243. [Sensitivity per 1 % loss](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-shift-per-1pct-loss)
+244. [Methylation entropy values](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-metaa-atlas-values)
+245. [Methylation entropy on the law](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy)
+246. [Entropy readings beside](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-beside)
+247. [Entropy by compartment](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-by-compartment)
+248. [Entropy per cell](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-each-cell)
+249. [Entropy at identity CpGs](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity)
+250. [Headroom to the full surface](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-headroom)
+251. [Level change at identity CpGs](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-level-change)
+252. [Entropy ratio on the law](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio)
+253. [Ratio at the floor](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio-at-floor)
+254. [Ratio at the full surface (the ceiling)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio-at-full-surface)
+255. [Its standard error](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio-se)
+256. [Shift per 1 % loss](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-sensitivity-per-1pct-loss)
+257. [Stray writing at never-marked islands](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-never-marked-islands)
+258. [Stray writing at never-marked islands](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-never-marked-islands-all)
+259. [Islands meter beside](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-never-marked-islands-meter-beside)
+260. [Never-marked islands off the array](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-never-marked-islands-off-array)
+261. [Second per-cell score (extras)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-percell-b)
+262. [Inputs to the Information Sphere](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs)
+263. [Coin size by cell type](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-coin-by-type)
+264. [Copy-timing lag](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-copy-lag)
+265. [Methyl-donor pressure](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-donor-pressure)
+266. [Dyad triple](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-dyad-triple)
+267. [Loose share L](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-loose-share)
+268. [Array Globe: where on the genome the sample departs](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-globe)
+269. [Array blocks called](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-globe-blocks)
+270. [Array blocks changed](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-globe-blocks-changed)
+271. [Array blocks changed, by direction](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-globe-blocks-changed-by)
+272. [Clustering on the array map](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-globe-clustering)
+273. [Maintained methylated sites read](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-globe-held-sites)
+274. [Shape of departing regions on the array map](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-globe-morphology)
+275. [Per-site departure](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-globe-site-z)
+276. [Angular spectrum of the array map](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-globe-spectrum)
+277. [Tilt of the array map](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-globe-tilt)
+278. [Unmethylated sites read](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-globe-unmethylated-sites)
+279. [Fragment-size places](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-f1-places)
+280. [Footprint places](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-f2-places)
+281. [The Globe: where on the genome the sample departs from the law](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-globe)
+282. [Blocks read](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-globe-blocks)
+283. [Blocks changed](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-globe-blocks-changed)
+284. [Blocks changed, by direction](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-globe-blocks-changed-by)
+285. [Blocks changed on X and Y](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-globe-blocks-changed-on-xy)
+286. [Blocks changed per cell](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-globe-cell-blocks-changed)
+287. [Clustering of departures](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-globe-clustering)
+288. [Entropy of the Globe against the law](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-globe-entropy)
+289. [Epimutation load](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-globe-epimutation-load)
+290. [Shape of departing regions](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-globe-morphology)
+291. [Overdispersion between pixels](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-globe-overdispersion-between-pixels)
+292. [Places called, with genes](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-globe-places)
+293. [Angular spectrum of the Globe](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-globe-spectrum)
+294. [Maintenance by region](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-globe-regions)
+295. [Each region's angle over its floor](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-globe-regions-regions)
+296. [Regions changed](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-globe-regions-regions-changed)
+297. [Tilt of the map (monopole and dipole)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-globe-tilt)
+298. [Sky in the mixture](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sky)
+299. [The Locator: places that depart, at full resolution](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where)
+300. [Places gaining marks](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-gain)
+301. [Places losing marks](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-loss)
+302. [Pixels tested](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-pixels)
+303. [Variant check of each place](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-variant-check)
+304. [Every flagged place, side by side](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-compare)
+305. [Every flagged place, side by side](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-compare-places)
+306. [Places flagged by two or more readings](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-compare-places-flagged-by-two-or-more)
+307. [Readings without places](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-compare-unplaced)
+308. [Places judged per reader](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-judged)
+309. [Places judged per cell](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-judged-cell)
+310. [Places judged changed](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-judged-changed)
+311. [Departures by region family](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-regions)
+312. [Region families](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-regions-families)
+313. [Shape of losses on single molecules](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-shape)
+314. [Expected under the law](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-shape-expected)
+315. [Molecules read](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-shape-molecules)
+316. [Sites read](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-shape-sites)
+317. [Whole-sample shape reading](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-shape-whole)
+318. [By window size](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-where-shape-windows)
+319. [The fragment channel](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel)
+320. [Fragment size profile (short/long)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-f1)
+321. [Nucleosome footprint](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-f2)
+322. [Nucleosome positioning sharpness](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-f3)
+323. [Fragments versus methylation](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-f4)
+324. [Anomalous molecules, scored first](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-anomalous)
+325. [Read-level cell of origin](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-assignment)
+326. [All-bare-site background](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-background)
+327. [Sporadic versus coordinated writing](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-blocks)
+328. [Loss runs on molecules](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-loss-runs)
+329. [Sibling-pair molecule classes](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-siblings)
+330. [U/X/M molecule fractions on the law](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-uxm)
+331. [Fragment-length windows](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-fragment-channel-windows)
+332. [Array's own fixed-probe line](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-needed-line)
+333. [CpGs this array can report](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-visibility-n-cpgs)
+334. [Probes placed on a CpG](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-visibility-probes-keyed)
+335. [Probes with a value](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-array-visibility-probes-with-value)
+336. [Atlas cell named for the sample](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-atlas-cell)
+337. [Atlas layers applied to this sample](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-atlas-layers)
+338. [Unmethylated runs of the present cells](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-atlas-layers-bare-runs)
+339. [Loose and highly methylated domains](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-atlas-layers-loose-firm-domains)
+340. [Library purity rule](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-atlas-layers-purity-rule)
+341. [Brightness (level-scale interval)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-brightness)
+342. [Array's own calibration line](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-cell-shares-array-identification-calibration-line)
+343. [EPIC v2 through SeSAMe](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-epic-v2)
+344. [Hard failures at intake](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-hard-failures)
+345. [Calibration line and certificate](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-identification-prep-line)
+346. [Masks before the call](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-identification-prep-mask)
+347. [Read-half noise and its null test](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-identification-prep-noise)
+348. [Intake (arrays)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake)
+349. [Array platform](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-array-type)
+350. [Bead-count check](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-bead-qc)
+351. [Call rate](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-call-rate)
+352. [Call-rate status](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-call-rate-status)
+353. [Control-probe check](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-ctrl-qc)
+354. [Control-probe measurements](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-ctrl-qc-metrics)
+355. [Detection-p check](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-detection-qc)
+356. [EPIC identity-site coverage](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-epic-identity-site-coverage)
+357. [450K coverage gate](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-hm450-coverage-gate)
+358. [450K reference coverage](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-hm450-reference-coverage)
+359. [File integrity](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-integrity-status)
+360. [Probes with 3 or more beads](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-pct-probes-bead-count-ge-3)
+361. [Probes detected](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-pct-probes-detected-p-le-01)
+362. [Sex predicted from the array](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-predicted-sex)
+363. [Sex check](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-sex-check)
+364. [Borderline checks](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-stage0-borderline)
+365. [Stopping checks](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-stage0-hard-fail)
+366. [Intake verdict](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-stage0-verdict)
+367. [Stage 1 record](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-intake-stage1-qc)
+368. [Laboratory false-call correction](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-lab-correction)
+369. [Atlas laboratory's floor](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-lab-correction-q-atlas)
+370. [This sample's floor](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-lab-correction-q-sample)
+371. [Its standard error](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-lab-correction-q-sample-se)
+372. [Shift applied](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-lab-correction-shift)
+373. [Depth (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-depth)
+374. [Read halves (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-halves)
+375. [The reference used](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-reference)
+376. [Sequencing atlas used](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-reference-atlas-v3)
+377. [Calibration terms used](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-reference-calibrated-terms)
+378. [Reference files checked](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-reference-files-checked)
+379. [Atlas columns on the law](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-reference-law-calibration)
+380. [References refused](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-reference-refused)
+381. [Report safeguards](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-report-safeguards)
+382. [Claim scan](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-report-safeguards-claim-scan)
+383. [Red flags](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-report-safeguards-red-flags)
+384. [Genetic sex from the molecules](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sample-sex)
+385. [Agreement with the record](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sample-sex-agreement)
+386. [Sex read](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sample-sex-read)
+387. [Self-tare II (alias)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-selftare-ii)
+388. [Intake (sequencing)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sequencing-intake)
+389. [File checks failed](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sequencing-intake-file-checks-failed)
+390. [Depth and coverage of the run](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sequencing-values)
+391. [Atlas CpGs](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sequencing-values-atlas-sites)
+392. [Median calls per CpG](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sequencing-values-calls-per-site-median)
+393. [10th percentile of calls per CpG](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sequencing-values-calls-per-site-p10)
+394. [Genome coverage](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sequencing-values-genome-coverage)
+395. [CpGs with a call](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sequencing-values-sites-with-any-call)
+396. [CpGs with a value](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sequencing-values-sites-with-value)
+397. [CpGs set aside before any reading](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-set-aside)
+398. [Set-aside mask](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-set-aside--aside)
+399. [Set aside, by reason](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-set-aside-by-bit)
+400. [Calls set aside](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-set-aside-calls-total)
+401. [CpGs left out](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-set-aside-cpgs-left-out)
+402. [Reasons applied](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-set-aside-set-aside-from-readings)
+403. [Probes detected (Stage 1)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-stage1-detection)
+404. [Probes carried forward](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-stage1-n-cpgs)
 
 </details>
 

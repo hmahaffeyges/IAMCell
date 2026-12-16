@@ -81,7 +81,7 @@ Half-width = 2 sqrt(SE^2 + W^2) in ln. For a well-read sample (SE 0.011) on the 
 <a id="results"></a>
 ## 6.4 Everything IAMCell reports
 
-Every result the chain writes for a sample: 398 results, each with its key in the run's bundle, the routes that produce it, and the instrument that computes it. Readings on IAM's Law are placed on the gauge (above); the others are reported with their own uncertainty and limits. Values each result records about how it was computed are listed under it. Every result is drawn from the chain's own output on sequencing and array runs and from its code for the BAM-only fragment readings; a check refuses the Handbook when a result the chain writes is missing here.
+Every result the chain writes for a sample: 404 results, each with its key in the run's bundle, the routes that produce it, and the instrument that computes it. Readings on IAM's Law are placed on the gauge (above); the others are reported with their own uncertainty and limits. Values each result records about how it was computed are listed under it. Every result is drawn from the chain's own output on sequencing and array runs and from its code for the BAM-only fragment readings; a check refuses the Handbook when a result the chain writes is missing here.
 
 
 <a id="res-kind-identification"></a>
@@ -91,10 +91,10 @@ Every result the chain writes for a sample: 398 results, each with its key in th
 
 | Stage | Sequencing (Atlas_IAMCell v3) | Arrays (IAM-Atlas v2.1) |
 |---|---|---|
-| **Reference** | Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs, with the law's level at every CpG ([The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Per-CpG methylation level, atlas layout (74 cell types)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at01)) | IAM-Atlas v2.1: 79 cell types at 813,951 array sites, posterior levels with their range and donor spread ([The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-r04); [IAM-Atlas v2.1: per-site level of 79 cell types (the array reference)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av01)) |
-| **Masks before the call** | chrX, chrY, chrM and allelic-candidate CpGs set aside ([Identification preparation (masks, calibration line and read-half noise before the call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31); [Genome build and sex chromosomes](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k11)) | chrX, chrY and unplaced probes set aside ([Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41); [IAM-Atlas v2.1: sex-chromosome sites](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av07)) |
+| **Reference** | Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs, with the law's level at every CpG ([The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Per-CpG methylation level, atlas layout (74 cell types)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at01)) | IAM-Atlas v2.1: 79 cell types at 813,951 array sites, posterior levels with their range and donor spread ([The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-r04); [IAM-Atlas v2.1: per-site level of 79 cell types (the array reference)](HB_3_the_reference_the_atlas_and_everything_t.md#row-av01)) |
+| **Masks before the call** | chrX, chrY, chrM and allelic-candidate CpGs set aside ([Identification preparation (masks, calibration line and read-half noise before the call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31); [Genome build and sex chromosomes](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k11)) | chrX, chrY and unplaced probes set aside ([Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41); [IAM-Atlas v2.1: sex-chromosome sites](HB_3_the_reference_the_atlas_and_everything_t.md#row-av07)) |
 | **Calibration line (offset and gain)** | Read on the atlas's all-held and all-bare CpGs; removes the plasma background and the false-mark offset ([Identification preparation (masks, calibration line and read-half noise before the call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31); [Platform calibration line (offset and gain of methylation levels)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07)) | Not applied: arrays read on the measured array atlas, whose levels already carry the platform; the forward array transfer (the array level predicted from the law's level) is the route that will give arrays the line ([Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41); [Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law)](HB_4_7_the_array_route_450k_and_epic.md#row-r11)) |
-| **Noise weighting** | Each marker weighted by its effective calls and the run's read-half overdispersion ([Identification preparation (masks, calibration line and read-half noise before the call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31); [Copy overdispersion (read-half phi)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24)) | Each probe weighted by the reference spread and donor spread; no reads on an array ([Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41); [IAM-Atlas v2.1: donor spread per site (the next person, not only the average)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av03)) |
+| **Noise weighting** | Each marker weighted by its effective calls and the run's read-half overdispersion ([Identification preparation (masks, calibration line and read-half noise before the call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31); [Copy overdispersion (read-half phi)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24)) | Each probe weighted by the reference spread and donor spread; no reads on an array ([Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41); [IAM-Atlas v2.1: donor spread per site (the next person, not only the average)](HB_3_the_reference_the_atlas_and_everything_t.md#row-av03)) |
 | **The call** | Non-negative fit with the unknown-cell column; cells called at Benjamini-Hochberg 5 % and share at least 2 SE; the called cells refitted ([The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02); [Unknown cell type (reference-free deconvolution catch-all column)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21)) | The same call on IAM-Atlas v2.1, with its own unknown-cell column ([The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-r04); [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41)) |
 | **Intervals** | Bootstrap of the whole procedure by genome blocks; the small-share bounded interval ([Small-share credible interval](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03); [Jackknife errors](HB_5_validation.md#row-t18)) | The same, with probes ordered by their CpG number ([Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41)) |
 | **Lineages** | Shares of lineages the markers cannot split ([Lineage-level fraction (cell types the reference cannot separate)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04)) | The same on arrays ([Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41)) |
@@ -1245,7 +1245,7 @@ The sample's angle over the reference angle; 1 when the sample sits where its ex
 
 
 <a id="res-array-entropy"></a>
-#### Entropy on the array (Met-A route)
+#### Entropy on the array
 
 `array_entropy` · arrays
 
@@ -1321,7 +1321,7 @@ The Fisher-Rao angle from the sample's array levels to the law's predicted state
 
 
 <a id="res-atlas-e"></a>
-#### Met-A against the atlas (extras)
+#### Methylation entropy against the atlas (extras)
 
 `atlas_e` · arrays · option (extras runner)
 
@@ -1653,7 +1653,7 @@ Whether each called cell is confirmed across the evidence families (family 1 hol
 
 Every called cell's own maintenance and de novo readings inside the mixture, against the law at that cell's own loose share, with its operating range (B16, B17).
 
-**Computed by.** [Law fingerprint per library](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at26); [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12); [Cell-type consistency check (law fingerprint check)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20); [Each cell against the person's own other cells (organ-specific departure)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b29); [Shared offset of all cells of one sample (sample-level check)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b30); [Candidate witnesses (independent evidence for each called cell before its scores are reported)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b34).
+**Computed by.** [Law fingerprint per library](HB_3_the_reference_the_atlas_and_everything_t.md#row-at26); [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12); [Cell-type consistency check (law fingerprint check)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20); [Each cell against the person's own other cells (organ-specific departure)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b29); [Shared offset of all cells of one sample (sample-level check)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b30); [Candidate witnesses (independent evidence for each called cell before its scores are reported)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b34).
 
 **Equation (Normalized methylation entropy at cell-identity CpGs).** `the entropy ratio = mean_i H(beta_i) / mean_i H(e_i), identity sites i; H(b) = -b log2 b - (1 - b) log2(1 - b); e_i = sum_g f_g mu_g,i (mu from the law x layout once the dictionary is built)`
 
@@ -1727,7 +1727,7 @@ Each cell's readings, ranges and flags.
 
 The sample's mark rate at CpGs every called cell keeps unmethylated, less the expected.
 
-**Computed by.** [Law fingerprint per library](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at26); [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12); [Cell-type consistency check (law fingerprint check)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20).
+**Computed by.** [Law fingerprint per library](HB_3_the_reference_the_atlas_and_everything_t.md#row-at26); [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12); [Cell-type consistency check (law fingerprint check)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20).
 
 
 <a id="res-each-cell-not-detected"></a>
@@ -1737,7 +1737,7 @@ The sample's mark rate at CpGs every called cell keeps unmethylated, less the ex
 
 Called cells whose own molecules were too few to score.
 
-**Computed by.** [Law fingerprint per library](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at26); [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12); [Cell-type consistency check (law fingerprint check)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20).
+**Computed by.** [Law fingerprint per library](HB_3_the_reference_the_atlas_and_everything_t.md#row-at26); [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12); [Cell-type consistency check (law fingerprint check)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20).
 
 
 <a id="res-each-cell-separated"></a>
@@ -1747,7 +1747,7 @@ Called cells whose own molecules were too few to score.
 
 Each cell's share of the held losses fitted jointly at all-held CpGs (weighted least squares), giving each cell's own maintenance reading.
 
-**Computed by.** [Law fingerprint per library](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at26); [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12); [Cell-type consistency check (law fingerprint check)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20).
+**Computed by.** [Law fingerprint per library](HB_3_the_reference_the_atlas_and_everything_t.md#row-at26); [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12); [Cell-type consistency check (law fingerprint check)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20).
 
 
 <a id="res-each-cell-within-person"></a>
@@ -2993,7 +2993,7 @@ The range around 1.
 
 
 <a id="res-metaa-atlas"></a>
-#### Met-A against the atlas (arrays)
+#### Methylation entropy against the atlas (arrays)
 
 `metaa_atlas` · arrays · option (extras runner)
 
@@ -3005,7 +3005,7 @@ The entropy reading A at the cell's identity sites, read against IAM-Atlas v2.1 
 
 
 <a id="res-metaa-atlas-a"></a>
-##### Met-A against the atlas
+##### Methylation entropy against the atlas
 
 `metaa_atlas.A` · arrays · option (extras runner)
 
@@ -3019,7 +3019,7 @@ The entropy reading A against IAM-Atlas v2.1 (array route).
 
 `metaa_atlas.H_ref_atlas` · arrays · option (extras runner)
 
-Met-A against IAM-Atlas v2.1
+Methylation entropy reading against IAM-Atlas v2.1
 
 **Computed by.** [Normalized methylation entropy at cell-identity CpGs](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01); [Sensitivity: entropy shift per 1 % methylation loss](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e04).
 
@@ -3035,11 +3035,11 @@ The sample's levels at the cell's identity sites.
 
 
 <a id="res-metaa-atlas-selftare"></a>
-##### Met-A self-tare
+##### Methylation entropy self-tare
 
 `metaa_atlas.selftare` · arrays · option (extras runner)
 
-The same-run tare applied to Met-A.
+The same-run tare applied to Methylation entropy reading.
 
 **Computed by.** [Array self-tare: the array's own fixed sites put its levels on the reference arrays' scale](HB_4_7_the_array_route_450k_and_epic.md#row-r13).
 
@@ -3055,7 +3055,7 @@ How far A moves per 1 % methylation loss (E04).
 
 
 <a id="res-metaa-atlas-values"></a>
-##### Met-A values
+##### Methylation entropy values
 
 `metaa_atlas.values` · arrays · option (extras runner)
 
@@ -3167,7 +3167,7 @@ The sample's entropy over the law's reference entropy at the cells' identity CpG
 
 
 <a id="res-methylation-entropy-identity-ratio"></a>
-##### Entropy ratio on the law (the old Met-A)
+##### Entropy ratio on the law
 
 `methylation_entropy.identity.ratio` · sequencing
 
@@ -3357,7 +3357,7 @@ The sample's PMD fraction, the loose share of its genome (C14).
 
 Each site's departure from its expected state in reference widths, oriented as the gauge reads (positive = more writing), laid on the array sky; blocks whose departure exceeds the false-discovery cut are called, with their genes (R09).
 
-**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av06).
+**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_everything_t.md#row-av06).
 
 **Also records.** `block_sites`, `cells_used`, `chromosomes`, `expected_state`, `layout`, `map_file`, `orientation`, `p_cut`, `sites_placed`, `sites_read`, `sky_pixels_read`, `what_it_is`.
 
@@ -3369,7 +3369,7 @@ Each site's departure from its expected state in reference widths, oriented as t
 
 Blocks of 10 neighboring sites whose summed departure passes the false-discovery cut.
 
-**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av06).
+**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_everything_t.md#row-av06).
 
 
 <a id="res-array-globe-blocks-changed"></a>
@@ -3379,7 +3379,7 @@ Blocks of 10 neighboring sites whose summed departure passes the false-discovery
 
 Blocks of 10 neighboring sites whose departure passes the false-discovery cut (z_block = sum z / sqrt(10), Benjamini-Hochberg 5 % over both directions).
 
-**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av06).
+**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_everything_t.md#row-av06).
 
 
 <a id="res-array-globe-blocks-changed-by"></a>
@@ -3389,7 +3389,7 @@ Blocks of 10 neighboring sites whose departure passes the false-discovery cut (z
 
 Changed blocks split right of the expected state (more writing) and left.
 
-**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av06).
+**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_everything_t.md#row-av06).
 
 
 <a id="res-array-globe-clustering"></a>
@@ -3399,7 +3399,7 @@ Changed blocks split right of the expected state (more writing) and left.
 
 Whether the array departures gather into patches (ratio and limit).
 
-**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av06).
+**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_everything_t.md#row-av06).
 
 
 <a id="res-array-globe-held-sites"></a>
@@ -3409,7 +3409,7 @@ Whether the array departures gather into patches (ratio and limit).
 
 Array sites the expected state holds, read on the map.
 
-**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av06).
+**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_everything_t.md#row-av06).
 
 
 <a id="res-array-globe-morphology"></a>
@@ -3419,7 +3419,7 @@ Array sites the expected state holds, read on the map.
 
 Minkowski functionals of the regions above each threshold against their null.
 
-**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av06).
+**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_everything_t.md#row-av06).
 
 
 <a id="res-array-globe-site-z"></a>
@@ -3429,7 +3429,7 @@ Minkowski functionals of the regions above each threshold against their null.
 
 Each site's departure from its expected state in reference widths, oriented as the gauge reads.
 
-**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av06).
+**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_everything_t.md#row-av06).
 
 
 <a id="res-array-globe-spectrum"></a>
@@ -3451,7 +3451,7 @@ The departure map's power at each angular scale (pseudo-C_l on the cut sky), ove
 
 Monopole and dipole of the departure map against their nulls.
 
-**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av06).
+**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_everything_t.md#row-av06).
 
 
 <a id="res-array-globe-unmethylated-sites"></a>
@@ -3461,7 +3461,7 @@ Monopole and dipole of the departure map against their nulls.
 
 Array sites the expected state keeps unmethylated, read on the map.
 
-**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-av06).
+**Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_everything_t.md#row-av06).
 
 
 <a id="res-fragment-channel-f1-places"></a>
@@ -3743,7 +3743,7 @@ The departure map read inside the mixture's shares (extras runner option --dev-s
 
 Each pixel of the genome tested against the law; places past the false-discovery cut and the operating limit, with their genes (G05, G07).
 
-**Computed by.** [Per-chromosome CpG coverage](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a03); [Islands meter (library false-call floor)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07); [Laboratory-term calibration of the held-CpG methylation level](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at04); [Sibling-pair markers](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14); [Retention energy per methylated CpG](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04); [Thermodynamic efficiency of the methylation hold (phi)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05).
+**Computed by.** [Per-chromosome CpG coverage](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a03); [Islands meter (library false-call floor)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07); [Laboratory-term calibration of the held-CpG methylation level](HB_3_the_reference_the_atlas_and_everything_t.md#row-at04); [Sibling-pair markers](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14); [Retention energy per methylated CpG](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04); [Thermodynamic efficiency of the methylation hold (phi)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05).
 
 **Equation (Differentially methylated places, FDR-controlled, with direction (loss/gain)).** `per place: counts against the reference expectation at the sample's depth and mix; Benjamini-Hochberg q; direction loss/gain`
 
@@ -3793,7 +3793,7 @@ Held pixels with more unmethylated calls than the law's expected point: held mar
 
 Pixels the Locator tested.
 
-**Computed by.** [Per-chromosome CpG coverage](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a03); [Islands meter (library false-call floor)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07); [Laboratory-term calibration of the held-CpG methylation level](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at04).
+**Computed by.** [Per-chromosome CpG coverage](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a03); [Islands meter (library false-call floor)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07); [Laboratory-term calibration of the held-CpG methylation level](HB_3_the_reference_the_atlas_and_everything_t.md#row-at04).
 
 
 <a id="res-where-variant-check"></a>
@@ -3803,7 +3803,7 @@ Pixels the Locator tested.
 
 Places where one or two CpGs carry 60 % or more of the changed calls: a likely genetic variant, flagged.
 
-**Computed by.** [Per-chromosome CpG coverage](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a03); [Islands meter (library false-call floor)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07); [Laboratory-term calibration of the held-CpG methylation level](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at04).
+**Computed by.** [Per-chromosome CpG coverage](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a03); [Islands meter (library false-call floor)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07); [Laboratory-term calibration of the held-CpG methylation level](HB_3_the_reference_the_atlas_and_everything_t.md#row-at04).
 
 
 <a id="res-where-compare"></a>
@@ -4007,7 +4007,7 @@ The same at windows of 2,000 units and wider.
 
 Readings from the fragments themselves: read-level assignment, siblings, the loss runs, the U/X/M classes, the all-bare background, and on BAM inputs the size profile, the nucleosome footprint, positioning sharpness and the discordance with methylation.
 
-**Computed by.** [Fragment-length windows](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at15); [Plasma background](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at17); [Fragment channel: size, footprint, fuzziness](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at28); [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12); [Sibling-pair markers](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14); [Anomalous read detection, then tissue of origin (score first, identify after)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b15).
+**Computed by.** [Fragment-length windows](HB_3_the_reference_the_atlas_and_everything_t.md#row-at15); [Plasma background](HB_3_the_reference_the_atlas_and_everything_t.md#row-at17); [Fragment channel: size, footprint, fuzziness](HB_3_the_reference_the_atlas_and_everything_t.md#row-at28); [Read-level cell-of-origin assignment (each cfDNA fragment's cell)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12); [Sibling-pair markers](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14); [Anomalous read detection, then tissue of origin (score first, identify after)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b15).
 
 **Equation (cfDNA fragment size profile (fragmentomics, DELFI short/long ratio)).** `R = short / long per bin; split by the law's domains (x > 1/e vs < 1/e)`
 
@@ -4097,7 +4097,7 @@ Each molecule's posterior over the cells present (B12).
 
 Written calls and fully written molecules at CpGs every atlas cell keeps unmethylated, beside the law's stray level (K21).
 
-**Computed by.** [Fragment-length windows](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at15); [Plasma background](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at17); [Fragment channel: size, footprint, fuzziness](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at28).
+**Computed by.** [Fragment-length windows](HB_3_the_reference_the_atlas_and_everything_t.md#row-at15); [Plasma background](HB_3_the_reference_the_atlas_and_everything_t.md#row-at17); [Fragment channel: size, footprint, fuzziness](HB_3_the_reference_the_atlas_and_everything_t.md#row-at28).
 
 
 <a id="res-fragment-channel-blocks"></a>
@@ -4155,7 +4155,7 @@ Each molecule's most likely law state: bare, held, or the coin flip of the full 
 
 The CpGs one 167 bp cell-free fragment can carry together.
 
-**Computed by.** [Fragment-length windows](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at15); [Plasma background](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at17); [Fragment channel: size, footprint, fuzziness](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at28).
+**Computed by.** [Fragment-length windows](HB_3_the_reference_the_atlas_and_everything_t.md#row-at15); [Plasma background](HB_3_the_reference_the_atlas_and_everything_t.md#row-at17); [Fragment channel: size, footprint, fuzziness](HB_3_the_reference_the_atlas_and_everything_t.md#row-at28).
 
 
 <a id="res-kind-the"></a>
@@ -4179,7 +4179,7 @@ The array's level scale on its own fixed probes (offset a and gain g), so the pl
 
 How many CpGs the sample's own probes with a value can report (the array's view of the genome).
 
-**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at14); [Array-blind regions](HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g09).
+**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_everything_t.md#row-at14); [Array-blind regions](HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g09).
 
 
 <a id="res-array-visibility-probes-keyed"></a>
@@ -4189,7 +4189,7 @@ How many CpGs the sample's own probes with a value can report (the array's view 
 
 Probes the atlas's key places on a CpG number.
 
-**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at14).
+**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_everything_t.md#row-at14).
 
 
 <a id="res-array-visibility-probes-with-value"></a>
@@ -4199,7 +4199,7 @@ Probes the atlas's key places on a CpG number.
 
 Probes that carry a level in this sample after intake.
 
-**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at14); [Array intake QC (control probes, detection p, bead counts, call rate, sex)](HB_4_7_the_array_route_450k_and_epic.md#row-r01).
+**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_everything_t.md#row-at14); [Array intake QC (control probes, detection p, bead counts, call rate, sex)](HB_4_7_the_array_route_450k_and_epic.md#row-r01).
 
 
 <a id="res-atlas-cell"></a>
@@ -4219,7 +4219,7 @@ The atlas cell type the sample's declared cell maps to (isolated-cell route).
 
 What the atlas's layers contributed to this run: the loose and highly methylated domains, the unmethylated runs, the purity rule, the noise source, the person covariance, the laboratory split, the identifier stack and the constitutive background.
 
-**Computed by.** [Borrowed noise for thin cells](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at07); [Covariance of person differences along the genome](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at08); [Marker informativeness per CpG (brilliance)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at09); [Masks](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at16); [Laboratory-split map](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at20); [Constitutively methylated background](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at24).
+**Computed by.** [Borrowed noise for thin cells](HB_3_the_reference_the_atlas_and_everything_t.md#row-at07); [Covariance of person differences along the genome](HB_3_the_reference_the_atlas_and_everything_t.md#row-at08); [Marker informativeness per CpG (brilliance)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at09); [Masks](HB_3_the_reference_the_atlas_and_everything_t.md#row-at16); [Laboratory-split map](HB_3_the_reference_the_atlas_and_everything_t.md#row-at20); [Constitutively methylated background](HB_3_the_reference_the_atlas_and_everything_t.md#row-at24).
 
 **Also records.** `atlas`, `constitutive_background`, `identifier_stack`, `lab_split`, `noise_source`, `person_covariance`, `published_tables`, `set_aside`.
 
@@ -4231,7 +4231,7 @@ What the atlas's layers contributed to this run: the loose and highly methylated
 
 Runs of 3 or more CpGs every present cell keeps unmethylated (the loss runs' and footprints' sites).
 
-**Computed by.** [Borrowed noise for thin cells](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at07); [Covariance of person differences along the genome](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at08); [Marker informativeness per CpG (brilliance)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at09).
+**Computed by.** [Borrowed noise for thin cells](HB_3_the_reference_the_atlas_and_everything_t.md#row-at07); [Covariance of person differences along the genome](HB_3_the_reference_the_atlas_and_everything_t.md#row-at08); [Marker informativeness per CpG (brilliance)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at09).
 
 
 <a id="res-atlas-layers-loose-firm-domains"></a>
@@ -4241,7 +4241,7 @@ Runs of 3 or more CpGs every present cell keeps unmethylated (the loss runs' and
 
 Each cell's own looseness x_c: loose above l*, firm below; the domains each reading uses.
 
-**Computed by.** [Borrowed noise for thin cells](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at07); [Covariance of person differences along the genome](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at08); [Marker informativeness per CpG (brilliance)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at09).
+**Computed by.** [Borrowed noise for thin cells](HB_3_the_reference_the_atlas_and_everything_t.md#row-at07); [Covariance of person differences along the genome](HB_3_the_reference_the_atlas_and_everything_t.md#row-at08); [Marker informativeness per CpG (brilliance)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at09).
 
 
 <a id="res-atlas-layers-purity-rule"></a>
@@ -4251,7 +4251,7 @@ Each cell's own looseness x_c: loose above l*, firm below; the domains each read
 
 Atlas coefficients use only libraries at purity 0.85 or more (K18).
 
-**Computed by.** [Borrowed noise for thin cells](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at07); [Covariance of person differences along the genome](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at08); [Marker informativeness per CpG (brilliance)](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at09).
+**Computed by.** [Borrowed noise for thin cells](HB_3_the_reference_the_atlas_and_everything_t.md#row-at07); [Covariance of person differences along the genome](HB_3_the_reference_the_atlas_and_everything_t.md#row-at08); [Marker informativeness per CpG (brilliance)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at09).
 
 
 <a id="res-brightness"></a>
@@ -4985,7 +4985,7 @@ CpGs with enough calls for a level.
 
 CpGs left out of every reading, by reason: chrX, chrY, chrM, allelic candidates and the plasma's all-unmethylated sites, with their calls (K11, AT26).
 
-**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at14); [Masks](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at16).
+**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_everything_t.md#row-at14); [Masks](HB_3_the_reference_the_atlas_and_everything_t.md#row-at16).
 
 **Also records.** `applied`.
 
@@ -4997,7 +4997,7 @@ CpGs left out of every reading, by reason: chrX, chrY, chrM, allelic candidates 
 
 The per-CpG mask.
 
-**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at14); [Masks](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at16).
+**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_everything_t.md#row-at14); [Masks](HB_3_the_reference_the_atlas_and_everything_t.md#row-at16).
 
 
 <a id="res-set-aside-by-bit"></a>
@@ -5007,7 +5007,7 @@ The per-CpG mask.
 
 CpGs and calls set aside for each reason.
 
-**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at14); [Masks](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at16).
+**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_everything_t.md#row-at14); [Masks](HB_3_the_reference_the_atlas_and_everything_t.md#row-at16).
 
 
 <a id="res-set-aside-calls-total"></a>
@@ -5017,7 +5017,7 @@ CpGs and calls set aside for each reason.
 
 Calls left out in total.
 
-**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at14); [Masks](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at16).
+**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_everything_t.md#row-at14); [Masks](HB_3_the_reference_the_atlas_and_everything_t.md#row-at16).
 
 
 <a id="res-set-aside-cpgs-left-out"></a>
@@ -5027,7 +5027,7 @@ Calls left out in total.
 
 CpGs left out in total.
 
-**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at14); [Masks](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at16).
+**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_everything_t.md#row-at14); [Masks](HB_3_the_reference_the_atlas_and_everything_t.md#row-at16).
 
 
 <a id="res-set-aside-set-aside-from-readings"></a>
@@ -5037,7 +5037,7 @@ CpGs left out in total.
 
 The reasons that applied to this sample.
 
-**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at14); [Masks](HB_3_the_reference_the_atlas_and_every_file_t.md#row-at16).
+**Computed by.** [Array probe coverage](HB_3_the_reference_the_atlas_and_everything_t.md#row-at14); [Masks](HB_3_the_reference_the_atlas_and_everything_t.md#row-at16).
 
 
 <a id="res-stage1-detection"></a>

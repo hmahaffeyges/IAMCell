@@ -3,7 +3,7 @@
 
 
 <a id="part-3"></a>
-# 3. The reference: the atlas and every file the chain reads
+# 3. The reference: the atlas and everything the instrument reads
 
 <a id="sec-atlas"></a>
 ## 3.1 The atlases and their tools: Atlas_IAMCell v3 (sequencing) and IAM-Atlas v2.1 (arrays)
@@ -74,7 +74,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **How it was tested.** W1 in wire_checks.py checks that a synthetic atlas folder is read through its manifest, that a slice returns the planted rows, and that a one-bit change in a file is refused; this protects the level layer as read by the chain. No planted check yet covers the one-pass summation itself (pooling halves and libraries into m and n); a check that sums a small set of synthetic .beta files and compares with brute force would cover this. The completion builder's per-cell known answer (held and unmethylated median ratios against the law) is a check on the layer's use, not on its construction.
 
-**How to change or replicate it.** The library list (gsm, cell, half, purity, condition, use, flag) is the input to change: set use or add a library in the build's library table (onepass_libs_v3.csv in the atlas build code). Re-run the one-pass builder (atlas_onepass.py, block by block), then every builder that reads its flat blocks: the domain builder (atlas_domains.py), the completion builder (atlas_complete.py), the read-half noise builder (noisemap2.py), the per-cell reference (percell_ref_build.py), the dictionary (atlas_dictionary.py) and packaging (atlas_package.py), and publish a new manifest. Every stage that reads the atlas through stage_iamcell_atlas will refuse the old files once the manifest changes.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT01](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at01).
 
 **What is new against the field.** The per-CpG levels come from the published human methylation atlas of Loyfer et al. (Nature 2023), credited as the source library set; per-CpG pooled levels by cell type are what that atlas and its tools already provide. This row adds the reorganization around IAM's Law: the counts are kept so that every level can be read as calls against the law's derived levels, the donor halves are carried for the noise maps, a megakaryocyte column is added, and every file is manifest-checked. The level itself is the same quantity the field uses.
 
@@ -109,13 +109,11 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **IAM's Law used.** Calls **The coin in thermal kicks** (`M`); **Restores per loss (maintenance odds)** (`G_OVER_F`); **Reference maintenance error per methylated CpG** (`EPS_LAW`); **Reference de novo selectivity (before the cell's own amount)** (`LND_LEVEL`).
 
-**How it works.** For every CpG and every cell type, the one-pass builder takes the cell's pooled calls (m methylated of n) and computes the binomial log-likelihood m ln p + (n - m) ln(1 - p) at three fixed levels set by IAM's Law: held at 1 - EPS_LAW = 0.95546, unmethylated at the stray rate 1/(1 + D) with ln D = LND_LEVEL, giving 0.016859, and loose at the coin flip 1/2. The state with the highest likelihood is kept only if it beats the next by at least 3 nats and n is at least 10; otherwise the CpG is unclassed for that cell. Output: the cls layer (0 unclassed, 1 held, 2 unmethylated, 3 loose), one value per CpG per cell. Law pieces: M, G_OVER_F, EPS_LAW, LND_LEVEL, CEILING_EPS.
-
 **Why it is built this way.** The three levels are the law's own states, so no cutoff is fitted to the data: held at the reference steady-state maintenance error derived from M through the slow-write rule, unmethylated at the writer's selection step D derived from M, loose at the full surface where a site is a coin flip. Fixed cutoffs such as 0.2 and 0.8 put a site in a class by its level alone, ignoring how many calls support it; a likelihood margin in nats treats a CpG with 12 calls and one with 200 calls on the same footing of evidence. The 3-nat margin and the 10-call minimum are measurement choices: below them the class is left open rather than forced, so a thin or ambiguous CpG cannot create a false identifier or a false domain.
 
 **How it was tested.** W_IDENT_LAYOUT in wire_checks_ident.py checks that each planted class is read back exactly through the manifest-checked atlas reader. No planted check yet covers the classifier itself (synthetic calls drawn at each of the three levels, recovered at the stated rate, and unclassed when the margin is not met). The run summary reports per cell the count of held, unmethylated, loose and unclassed CpGs per block, which is a record, not a known-answer test.
 
-**How to change or replicate it.** The three levels come from the law module (EPS_LAW and LND_LEVEL). The law's constants live in stage_law_constants.py, computed from the law's measured inputs; changes are made there and the chain's checks are rerun. In the build they are passed to the one-pass builder (atlas_onepass.py) as its EPS and PB arguments, and the margin (MARGIN = 3.0 nats) and minimum calls (MINN = 10) are constants at the top of that file. Any change requires re-running the one-pass builder and everything downstream of the class layer: domains and runs, completion (law level, masks, identifiers), the per-cell reference, the dictionary, packaging and the manifest.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT02](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at02).
 
 **What is new against the field.** Calling a CpG's methylation status from its read counts with a binomial model is established: the binomial method and binomial-mixture classifiers (the methylation status calling procedure in Bioinformatics 2014; Bis-class) assign methylated or unmethylated status per site, and segmentation tools use fixed level cutoffs. What this row adds: the class levels are not estimated from the data but fixed by the Law from the coin M, computed in stage_law_constants.py from the Law's measured inputs; a third state is the full surface at 1/2, and a CpG is classed only by a likelihood margin in nats. No prior use of physically derived class levels has been found.
 
@@ -146,13 +144,9 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **IAM's Law used.** Calls **Retention energy of a methylated CpG** (`E_HOLD`); **Restore balance (held plus lost)** (`Q_CELL`); **Reference domain looseness (1/e)** (`L_STAR`); **Reference de novo selectivity (before the cell's own amount)** (`LND_LEVEL`); **Reference maintenance error at one CpG** (`EPS_DOMAIN`); **Unmethylated-side amount** (`NB_BARE`).
 
-**How it works.** The completion builder computes, for every CpG and every cell type, the level the law sets there. At a held CpG it uses EPS_DOMAIN: the steady-state maintenance error 1/(1 + exp(E_HOLD - Q_CELL (1 - L) ln(x / L_STAR))), where x is the cell's domain looseness at that CpG (the share of loose CpGs within 125 kb) and L is the cell's loose share; the level is 1 minus that error. At an unmethylated CpG it uses the stray level 1/(1 + D), ln D = LND_LEVEL + n_b - n_b ln(x / L_STAR), with n_b = kappa Q_CELL (1 - L) (NB_BARE). Loose and unclassed CpGs keep the measured level as layout. L and kappa come from the measured unmethylated-side reference per cell; cells without them take L from their classed loose share and the pooled kappa, flagged. Output: the law_level layer, one value per CpG per cell.
-
 **Why it is built this way.** A reference level taken from a control cohort's mean moves with the choice of controls and has no zero. The law's level is fixed by the cost of a hold (E_HOLD from M), by the restore balance per restore (Q_CELL), and by the domain the CpG sits in: a held CpG in a looser domain is held with less energy, by the amount Q_CELL (1 - L) per e-fold of looseness, so its reference error rises. The domain intercept l* = 1/e is the stationary point of the looseness term, so at x = 1/e the domain term vanishes and the level is the reference hold. The loose level is left measured because the law does not set where a cell keeps its loose sites; that is layout. The result lets one read be placed against its own reference with no panel.
 
-**How it was tested.** W_LAWREF in wire_checks_lawref.py compares, on the same planted mixtures, identification using the law-level reference against the measured-level reference (coverage of planted shares and detection of zero shares, k = 2); W_LAWREF_MAIN checks that the main Deconvolver's held and unmethylated levels equal the law channel's values exactly and its loose levels equal the measured values. The completion builder reports a known answer per cell (median held and unmethylated ratios of measured to law level on held molecules). No planted check yet covers the builder's own law_level arithmetic against stage_law_constants.py.
-
-**How to change or replicate it.** The law pieces (E_HOLD, Q_CELL, L_STAR, LND_LEVEL and the functions EPS_DOMAIN, NB_BARE) are constants computed from the law's measured inputs and are kept in stage_law_constants.py; the completion builder loads that module file directly. Each cell's L and kappa come from the unmethylated-side reference and the dictionary. A change to either means re-running atlas_complete.py (function law_level) and packaging, then rerunning the law-level reference check in the Deconvolver (stage_deconv_tools.law_reference_v3) with W_LAWREF and W_LAWREF_MAIN.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT03](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at03).
 
 **What is new against the field.** The reference level at a CpG is the mean of purified reference samples (Loyfer et al. 2023; Moss et al. 2018), providing a comparison with the reference cohort. This row replaces that mean, at held and unmethylated CpGs, with a level computed from physical constants: the cost of a hold from one ATP, the restore balance, and the CpG's own domain looseness. These constants are defined in stage_law_constants.py, computed from the law's measured inputs. The atlas still supplies the layout (which CpGs are held, unmethylated or loose) and the loose levels. No planted check yet covers a physically derived per-CpG reference level.
 
@@ -185,13 +179,11 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **IAM's Law used.** Calls **Reference maintenance error at one CpG** (`EPS_DOMAIN`); **The law's de novo selectivity for a sample** (`LND_LAW`).
 
-**How it works.** At held CpGs the calibrated level is level_cal = 1 - (1 - level) / T_lab, where T_lab is a laboratory-specific term: the departure from full methylation is divided by one number per laboratory. The term enters through the law's constants: A_CONTROL_FREE(rate, eps) = rate / (ATLAS_TERM_LAW x eps) divides every steady-state maintenance error by the term, and EPS_LAB(eps) = ATLAS_TERM_LAW x eps gives the steady-state maintenance error as read by the atlas laboratory. The constant is ATLAS_TERM_LAW = 1 on held calls (measured 0.992, 95 % 0.975 to 1.013: one library per atlas cell type, 73 types, each read as its own type on Atlas_IAMCell v3 through the counter's exact expectation on held-only molecules, every call at a CpG the cell holds; the earlier 0.919 was the ratio on all molecules, pulled down by the expectation's model of non-held calls). Earlier readings (1.109 against the per-CpG form; 0.9114 on 132 libraries) are superseded. The term is computed from the law's measured inputs in stage_law_constants.py; changes are made there and the chain's checks are rerun. level_cal itself is a formula, not a stored layer. Resolution: one term per laboratory, applied at every held CpG.
-
 **Why it is built this way.** Every laboratory's bisulfite counter reads held molecules with its own small offset (incomplete conversion, damage, 5-hydroxymethylcytosine read as methylation). If that offset is left in, every cell read by that laboratory appears off the law by the same factor. A batch correction against control samples would remove it by averaging toward the controls, and with it any real departure the controls happen to share. Dividing by one named term keeps the law's reference point derived and the laboratory's offset visible as one number. The term is applied on the methylated side only, on held molecules, because that is where it is measured; applying a held-side term to the level side would mix two quantities.
 
 **How it was tested.** W_EXACT in wire_checks.py checks, on molecules drawn whole on the law, that the Law Sphere and the control-free reading read 1 and that the atlas laboratory's term acts as a pure divisor. W_ATLAS_LAYERS plants the constitutive background at the law's steady-state maintenance error as the atlas laboratory reads it and recovers 1 and 1.3. The completion builder's per-cell known answer reports the median of (1 - measured level) / term over held CpGs against the law's steady-state maintenance error for every atlas cell.
 
-**How to change or replicate it.** The term is computed from the law's measured inputs in stage_law_constants.py, where A_CONTROL_FREE and EPS_LAB carry it. A second laboratory needs its own term measured on its own libraries; the laboratory-split map measures a second laboratory's held-side ratio and is where such a term is read. After a change, rerun the completion builder's known answer, the checks W_EXACT and W_ATLAS_LAYERS, and every sample reading that divides by the term (ATLAS_TERM_LAW).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT04](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at04).
 
 **What is new against the field.** No planted check yet covers a laboratory-term correction measured against the law's reference rather than against control samples. Correcting laboratory or batch effects is standard practice (ComBat and related methods adjust samples toward a reference set; arrays use normalization against control probes). This differs in two ways: the correction is one named number per laboratory, measured against IAM's Law rather than against control samples, and it is applied only where it is measured, on held molecules. The offset remains visible instead of being absorbed. The law's constants live in stage_law_constants.py, computed from the law's measured inputs; changes are made there and the chain's checks are rerun.
 
@@ -236,7 +228,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **How it was tested.** W_PERSON in wire_checks.py checks the within-person half-widths that use the measured person width on synthetic persons (false calls between 0.02 and 0.08, planted departures called at least 0.90). W_ATLAS_LAYERS checks the noise-source record and the covariance sum factor that consume this layer. No planted check yet covers the sigma2 estimator itself (synthetic donors with a known person variance recovered within its standard error).
 
-**How to change or replicate it.** The donor-half assignment is the half column of the build's library table; the window (WIN = 500 bp), the minimum reads per half (MINR = 10) and the minimum CpGs (3) are constants in atlas_onepass.py. A change requires rerunning the one-pass builder, followed by completion (borrowed sigma2, brilliance, covariance), packaging and the manifest. The law's constants SD_PERSON_LN_HELD and SD_PERSON_LND_BARE live in stage_law_constants.py, computed from the law's measured inputs; they are updated only if those inputs change, and the chain's checks are rerun after any change.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT05](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at05).
 
 **What is new against the field.** Separating biological from technical variance is established: BSmooth models biological variability apart from binomial sampling, and beta-binomial methods (DSS, RADMeth, MOABS, MACAU) estimate overdispersion across replicates. Split-half differencing with the counting expectation subtracted is credited to the Planck mission's half-mission maps. This row's addition is where the width is used: it sets the operating range around the law's derived reference point, per CpG and per cell, rather than the spread of a control group around its own mean.
 
@@ -319,7 +311,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **How it was tested.** W_ATLAS_LAYERS in wire_checks.py plants one cell with both donor halves and one with a single half, and checks that noise_source reports the first as its own and the second as borrowed. A leave-one-out check evaluates the borrowing rule itself: for every seventh cell with its own halves, it computes the borrowed value as if the cell were thin and reports the median ratio of borrowed to own sigma2 per cell. No planted check yet covers whether the borrowed value equals the stratum median exactly.
 
-**How to change or replicate it.** The stratum definition and the own-or-borrowed rule are in atlas_complete.py (the borrowed sigma2 step); the half assignment is in the library table. Changing either requires re-running the completion builder, re-packaging the sigma2 layer, rebuilding the Deconvolver's v3 reference spread, and publishing a new manifest. The reporting function is stage_atlas_layers.py::noise_source. The borrowing table is rebuilt block by block, so a change to the stratum definition affects every thin cell at once; the leave-one-out ratios in the completion summary should be compared before and after.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT07](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at07).
 
 **What is new against the field.** Borrowing variance from similar features is established statistics: empirical Bayes shrinkage of dispersion (DSS, limma-style moderation) pools information across sites. What this row adds is a stratified borrowing across cell types, matched on the law's class, level decile and region, so that every atlas cell has a width around the law's reference point and the record states which cells carry a borrowed one. The row claims only that difference.
 
@@ -359,9 +351,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Why it is built this way.** Readings that sum many CpGs (a region, a domain, a marker set) assume, if nothing else is said, that each CpG's departure is independent, so their error shrinks as 1 over the square root of the count. If neighboring CpGs move together in a person, that error is too small and a group of CpGs can appear to depart from the law when it is only one person's shift spread over several sites. Measuring the correlation by lag from the donor halves, with counting removed, gives the actual covariance; the sum factor then states how much larger the error of a sum must be. The lags are spaced roughly logarithmically so that both the short-range and the domain-scale correlation are seen.
 
-**How it was tested.** W_ATLAS_LAYERS checks that sum_factor equals the brute-force sum of the correlation matrix to 1e-9 for several block sizes, that a constant correlation of 0.2 gives 1 + 0.2 (n - 1), and that a cell without halves is reported as not measured. W_GOF_COV in wire_checks_decisions.py checks that the chi-square variance under this covariance equals the brute-force double sum, that it is N with no correlation, and that a Monte Carlo of correlated residuals has the variance it states.
-
-**How to change or replicate it.** The lags (LAGS) and the estimator are in atlas_complete.py (the person-covariance step); the result is written to the dictionary by the packaging of tier 0. The chain's use is in stage_atlas_layers.py (person_covariance, sum_factor, rho_at, correlated_chi2_var) and stage_deconv_tools.py (the goodness of fit). A change to the lags or estimator requires re-running completion, rebuilding the dictionary, and re-running W_ATLAS_LAYERS and W_GOF_COV. The chain holds lags beyond 100 CpGs at the value measured at 100.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT08](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at08).
 
 **What is new against the field.** That methylation at neighboring CpGs is correlated across individuals, and that the correlation decays with distance, is established (for example Zhang et al., Genome Biology 2015, on 450K arrays; local correlation of maintenance kinetics, Busto-Moner et al. 2022). Treating correlated noise with a measured covariance is the practice of cosmic microwave background maps, credited. This row adds the measurement per atlas cell type from donor halves with counting removed, and its use as the error model of every summed reading on the law.
 
@@ -398,13 +388,11 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **IAM's Law used.** none: a statistic on the atlas's levels and noise maps
 
-**How it works.** For every CpG and every cell type, the completion builder computes the brilliance b = |level_c - mean of the other cells' levels| / sqrt(sigma2_c + mean of the other cells' sigma2 + level_c (1 - level_c)/d), with sigma2 the (filled) person variance and d the depth in calls. It stores b at d = 10 as the brill10 layer, and for identifier CpGs also at d = 30 (brill30). The levels used are the measured pooled levels. The chain reads brill10 in two places: the Deconvolver's v3 reference picks markers by top brilliance per cell and class, and the atlas-layer signal stacking (stage_atlas_layers.identifier_stack) uses brill10 as each identifier's weight. Resolution: CpG by cell type, at a stated depth.
-
 **Why it is built this way.** A CpG identifies a cell only if the gap between that cell and the rest is large compared with everything that can blur it: the person-to-person spread of the cell, the spread of the others, and the counting noise at the depth the sample is read. Writing the score as a signal-to-noise ratio with those three terms separated, rather than as a raw difference in level, means a large gap at a highly variable CpG is not over-trusted and a modest gap at a very stable CpG is not wasted. Stating the depth makes the score honest for shallow plasma: at 10 calls the counting term dominates many CpGs, at 30 calls fewer. The score is a statistic on the measured layout; the law does not set it.
 
 **How it was tested.** W_IDENT_LAYOUT in wire_checks_ident.py checks that planted brilliance values are read back exactly through the manifest-checked reader at the marker CpGs. W_ATLAS_LAYERS uses brilliance weights in the stacking check and recovers the planted share. No planted check yet covers the brilliance formula itself (synthetic levels and variances, brute-force comparison). The layout check covers reading only: it does not test that the stored value equals the formula applied to the stored levels and sigma2.
 
-**How to change or replicate it.** The formula and the depths (10 and 30) are in atlas_complete.py (the brilliance step); other depths can be computed from the stored levels and sigma2 by the same formula. Changing the formula requires re-running completion, re-packaging brill10, rebuilding the Deconvolver's v3 reference markers and the stable identifier table, and re-running W_IDENT_LAYOUT, W_IDENT_SHARES and W_ATLAS_LAYERS. The marker selection in the Deconvolver's reference reads the top brill10 per cell and class, so its marker list changes with the formula.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT09](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at09).
 
 **What is new against the field.** Selecting cell-type markers by effect size is established (Loyfer et al. 2023; Moss et al. 2018), credited. The sensitivity-at-a-given-depth form is borrowed from observational astronomy, and the separation of person and counting noise from the half-mission practice. What this row adds is the combination of the two noise maps of this atlas into one score per CpG and depth, used both to choose markers and to weight them. The underlying idea, signal over noise, is the field's.
 
@@ -445,7 +433,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **How it was tested.** W_IDENT_LAYOUT reads planted classes, looseness and brilliance at markers exactly through the reader. W_ATLAS_LAYERS stacks synthetic identifiers and recovers a planted share of 0.05 for a present cell and 0 for an absent one, and leaves out identifiers on set-aside CpGs. No planted check yet covers the identifier rule in the builder (synthetic class tables with known unique CpGs). Constants used for this law live in stage_law_constants.py, computed from the law's measured inputs; changes are made there and the chain's checks are rerun.
 
-**How to change or replicate it.** The rule (one confident cell in a class, at least all but MISS = 2 cells confident) is in atlas_onepass.py; enrichment and the stability rule are in atlas_complete.py. Changes require re-running both, rebuilding the stable identifier table in tier 0, re-packaging and a new manifest, then re-running W_IDENT_LAYOUT and W_ATLAS_LAYERS. The identifier tables are written per block (ident files), so a rule change touches every block; the stable flag uses the filled sigma2, so a change in noise borrowing also changes which identifiers are stable.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT10](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at10).
 
 **What is new against the field.** Cell-type-specific markers, especially CpGs unmethylated in one cell type only, are the basis of the published atlas (Loyfer et al. 2023), credited. This row's difference is that the classes behind each identifier are the law's three states called by likelihood margin, that loose-class identifiers are included, and that each identifier carries the law's level as its reference. The concept of a unique marker is the field's.
 
@@ -482,9 +470,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Why it is built this way.** The law's domain term needs a looseness at every CpG, not only a list of domains: the steady-state maintenance error at a CpG depends on ln(x / l*). Measuring x as the share of loose sites around each CpG ties it to the law's own classes rather than to a methylation-level cutoff. The boundary between loose and firm is the law's intercept l* = 1/e, the stationary point of the looseness term, so a domain is called loose where the law says the domain term starts to cost hold, not where a chosen percentage is crossed. The 125 kb half-window and the 100 kb minimum are measurement choices matched to the scale of partially methylated domains; the 20-CpG minimum avoids an x set by a handful of CpGs.
 
-**How it was tested.** W_IDENT_LAYOUT checks that planted looseness values are read back exactly. The fragment checks (W_FRAG_BAM, W_FRAG_PAT) use x from a tiny atlas folder and split at l*. W_ATLAS_LAYERS uses planted x to set the law's steady-state maintenance error at each CpG, computed from stage_law_constants.py from the law's measured inputs; changes are made there and the chain's checks are rerun. No planted check yet covers the domain builder itself (a synthetic class track with domains of known x and length).
-
-**How to change or replicate it.** The half-window, minimum domain length and uniqueness share are arguments of atlas_domains.py (HALF, MIN_DOM, UNIQ; the build used 125000, 100000, 0.8); the 20-CpG minimum is in the code. L_STAR is a constant computed from the law's measured inputs in stage_law_constants.py. Any change requires rerunning the domain builder and every product that reads x (completion, per-cell reference, dictionary, packaging), then rerunning the checks above. Because x enters every domain-term reading through ln(x / l*), any change in the window moves every law level at held and unmethylated CpGs and must be followed by the law-level reference check W_LAWREF.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT11](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at11).
 
 **What is new against the field.** Partially methylated domains and highly methylated domains are established (Lister et al. 2011; Zhou et al. 2018), with callers such as MethylSeekR (Burger et al. 2013) using hidden Markov models or level cutoffs. This row adds a looseness value at every CpG for every cell, built from the law's classes, and a domain boundary set by the law's derived intercept 1/e rather than by a fitted or chosen level. No planted check yet covers a domain threshold derived from physics.
 
@@ -525,9 +511,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Why it is built this way.** Unique unmethylated runs are where one cell type's own DNA can be read inside a mixture: there, every other cell holds, so the cell's de novo strays and its share are read against the law's level of the other cells rather than against a mixture average. Using runs rather than single CpGs gives several calls per molecule, which is what makes per-molecule assignment and per-cell scoring possible at plasma depth. Bridging unclassed CpGs keeps runs intact across thin coverage, while never bridging a held or loose CpG keeps the run's state clean. The 80 % rule tolerates a few cells that share part of a run, which otherwise would erase most runs of closely related cells.
 
-**How it was tested.** W2 in wire_checks.py scores two planted cells at their unique runs and recovers held and unmethylated scores of 1; W_FRAG_PAT recovers planted shares from molecules at unique runs. No planted check yet covers the run builder itself (a synthetic class track with known runs, bridges and uniqueness). The rule that a run never bridges a held or loose CpG, and the 80% uniqueness rule, are not exercised by any check at present. The law's constants live in stage_law_constants.py, computed from the law's measured inputs; changes are made there and the chain's checks are rerun.
-
-**How to change or replicate it.** The run rule, uniqueness share (UNIQ, 0.8) and valley length (5 kb) are in atlas_domains.py. Changing them requires re-running the domain builder, the per-cell reference builder (percell_ref_build.py), the dictionary, packaging and the manifest, then W2 and W_FRAG_PAT. The dictionary's stricter birth-mark runs (atlas_dictionary.py) are built separately from the same classes, so a change to the run rule should be made in both places or the two definitions documented side by side.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT12](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at12).
 
 **What is new against the field.** Unmethylated and low-methylated regions (Burger et al. 2013) and DNA methylation valleys (Xie et al. 2013) are established, credited. This row calls them on the law's classes rather than on a level cutoff, and adds uniqueness to one cell type so that each run can serve as that cell's reading address in a mixture. The region types themselves are the field's.
 
@@ -567,7 +551,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **How it was tested.** W_ATLAS_LAYERS builds a synthetic sites layer with mask bits and checks the readings that use it. W_FRAG_PAT plants an all-unmethylated background at a known rate and recovers it over the law's stray level. W2 reads the all-unmethylated meter in the per-cell scores. No planted check yet covers the region assignment (synthetic island coordinates, known distances). The two all-unmethylated definitions (85% of cells for the mask bit, 50 classed cells for the per-cell reference list) are not compared by any check. The law's constants live in stage_law_constants.py, computed from the law's measured inputs; changes are made there and the chain's checks are rerun.
 
-**How to change or replicate it.** Region bands (2 kb, 4 kb) and the island file are in atlas_domains.py; mask bit 16 is in atlas_complete.py (the 85 % rule); the chain's all-unmethylated list is in percell_ref_build.py (the 50-cell rule). Changing any requires re-running the builder concerned and packaging, and the two all-unmethylated definitions should be made one before either is changed. The chain reads the per-cell reference list, not the mask bit, for the plasma background and the meter.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT13](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at13).
 
 **What is new against the field.** CpG island, shore, shelf and open-sea annotation is the field's standard (UCSC annotation; shore and shelf bands as in array annotations), credited. Selecting CpGs unmethylated in all normal tissues as a low-background template for plasma is also practiced in marker design. This row's addition is that the all-unmethylated set is called on the law's classes and then read against the law's stray level, not against control plasma.
 
@@ -608,7 +592,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 W_ATLAS_LAYERS includes a bit-32 region in its synthetic sites layer and checks that the set-aside record counts calls per bit. No planted check yet covers the mapping from probe identifiers to CpG indices; it rests on the array atlas's sequencing key, whose files are hash-checked by the release check (F2 in release_check_v4.py checks the array atlas compact copy). No check of the mapping exists yet.
 
-**How to change or replicate it.** The flag is built in atlas_domains.py from the array atlas's sites_sequencing_key.parquet. Distinguishing HM450K from EPIC requires a second key with platform membership, with two bits added to atlas_complete.py's mask. No planted check yet covers the array route on the new atlas, including the Deconvolver and the law readings at array-visible CpGs. After a change, the sites layer is re-packaged and the manifest rebuilt.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT14](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at14).
 
 **What is new against the field.** Array manifests and their coverage are the manufacturer's (Illumina HM450K, EPIC), and annotating sequencing CpGs with array visibility is common practice. This row claims only the bookkeeping: per-CpG visibility carried into every run and identifier, and the share of each cell's identity that no array can see. The flag says only whether any array probes a CpG; it does not separate the 450K probes from the EPIC probes. The array route on the new atlas, when built, will read law levels only at these CpGs, which is where this flag becomes a gate rather than a note.
 
@@ -647,13 +631,9 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **IAM's Law used.** none: genome geometry
 
-**How it works.** For each CpG, the fragment window holds the CpGs within plus or minus 83 bp of it on the same chromosome, the span of one 167 bp cell-free fragment centered there. stage_fragments.windows computes the window by binary search on sorted positions; window_summary reports CpGs per window (mean, 10th, median, 90th percentile) and, at the Deconvolver's marker CpGs, how many other markers share a marker's window. When the atlas sites layer carries its published window column (the completion builder writes frag_n, frag_left, frag_right per CpG), the reading is the published column and the recomputation from positions is kept as its check, reported as the share of CpGs where the two agree. Resolution: CpG; geometry only, no law piece.
-
 **Why it is built this way.** What one molecule can show is limited by its length: a cell-free fragment wraps one nucleosome plus linker, with a mode near 167 bp, so CpGs further apart than that are rarely seen on the same molecule. Molecule-level readings (cell of origin per molecule, sibling classes, runs on one molecule) need to know which CpGs can be read together, and marker choice needs to know when two markers are effectively one observation. Publishing the window with the atlas and recomputing it as a check makes the reading reproducible and catches a mismatch in coordinates.
 
-**How it was tested.** W_FRAG_WINDOWS in wire_checks_fragments.py compares the windows with brute force and checks the marker windows. W_FRAG_PUBLISHED in wire_checks_decisions.py checks that the published column is the reading when present, that the recomputation is its check with the agreement share exact, and that without the column the recomputation is the reading. Both are planted checks with exact answers, since window membership is pure geometry and has no counting uncertainty.
-
-**How to change or replicate it.** The fragment length is FRAGMENT_BP (167) and the half-window FRAGMENT_HALF_BP (83) in stage_fragments.py; the published column is written by atlas_complete.py with the same 83 bp. Changing the length means changing both, re-packaging the sites layer, and re-running W_FRAG_WINDOWS and W_FRAG_PUBLISHED. The marker-window summary reads the Deconvolver's marker list, so a change in markers changes that part of the record without any change here.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT15](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at15).
 
 **What is new against the field.** The nucleosome core of 147 bp and the cell-free fragment mode near 167 bp are established (Luger et al. 1997; Lo et al. 2010; Snyder et al. 2016), credited. Grouping CpGs by what a read can cover is common in read-level methylation tools. This row claims only the per-CpG window stored with the atlas and its use to state what each molecule-level reading can see.
 
@@ -694,7 +674,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **How it was tested.** W_SET_ASIDE in wire_checks_decisions.py, on a synthetic atlas with mask bits, checks that the set-aside CpGs are zeroed in every count array and only they, that their calls are recorded first per bit exactly, that the atlas-layer readings take the same record, and that without the atlas nothing changes. W_ATLAS_LAYERS plants every opportunity as an error at allelic CpGs and all calls written at chrX identifiers and checks both are left out.
 
-**How to change or replicate it.** The mask rules are in atlas_complete.py (mask step); the names of the bits set aside are SET_ASIDE_NAMES in stage_atlas_layers.py, and the bit names come from the dictionary's mask_bits. Adding a pile-up or variant mask means a new bit in the builder, its name in the dictionary, and its name in SET_ASIDE_NAMES; then re-package and re-run W_SET_ASIDE and W_ATLAS_LAYERS. Because the set-aside counts are recorded before zeroing, adding a bit keeps every data point visible in the bundle.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT16](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at16).
 
 **What is new against the field.** Excluding sex chromosomes, blacklisted regions and imprinted or allele-specific sites is common practice (ENCODE blacklists; imprinting catalogs), credited. This row adds an allelic-candidate mask called from the atlas itself across all cell types, applied before every law reading, with the reason stated in the law's terms: an allelic one half is a fact of the genome, not the upper fixed point.
 
@@ -783,9 +763,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Why it is built this way.** Plasma carries fully written molecules at CpGs that no reference cell writes. If that background is not read first, it is attributed to whichever cell is scored on its unmethylated side and appears as that cell writing more. Reading it against the law's stray level, at the looseness and loose share of the cells actually present, gives a zero set by physics: at the law, the excess is zero within counting. The excess is then reported as the sample's own term and removed before any cell's unmethylated-side score, so a right-of-1 score on that side must come from the cell, not from the background.
 
-**How it was tested.** W_FRAG_PAT in wire_checks_fragments.py plants the all-unmethylated background at a known rate on a tiny atlas folder and recovers it over the law's stray level within its counting uncertainty (k = 2). W2 in wire_checks.py reads the per-cell meter as the excess over the law at the all-unmethylated CpGs and recovers unmethylated-side scores of 1. The background is also read before any cell is identified, at the all-unmethylated CpGs, by the per-cell stage's score-first record, which W2 covers.
-
-**How to change or replicate it.** The site table is built by stage_fragments.tables_from_arrays and atlas_tables (the all-unmethylated list from percell_ref_v3, the stray level from STRAY_DOMAIN in the law module); the reading is in pat_pass and its record at the end of that function. Changing the all-unmethylated definition means changing percell_ref_build.py and re-packaging; changing the law's stray level means editing the law's measured inputs in stage_law_constants.py. Rerun W_FRAG_PAT and W2.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT17](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at17).
 
 **What is new against the field.** The field knows that plasma from people without disease carries background methylation and designs markers to avoid it, typically by excluding CpGs methylated in control plasma (for example multi-CpG markers in Lehmann-Werman et al. 2016 and panel filters on cfDNA from controls). This row measures that background in each sample against the law's derived stray level, with no control plasma, and carries it as its own term before any cell is scored.
 
@@ -824,7 +802,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **How it was tested.** W2 in wire_checks.py plants two cells at shares one half, draws molecules whole across unique runs, loose CpGs and all-unmethylated CpGs, each from one cell at its per-call level, and checks that the held and unmethylated scores read 1 (10-seed means within 2 standard errors). W_LAWPRINT reads a planted cell through stage_percell_law and checks its position against its type's point.
 
-**How to change or replicate it.** The reference is built by percell_ref_build.py from the run table, flat blocks and looseness blocks; it is published as tier0/percell_ref_v3.npz. The scoring model is in stage_percell_law.py; constants used by the law are computed from its measured inputs and live in stage_law_constants.py. Changing the run rule means re-running the domain builder and this builder, re-packaging, and rerunning the checks W2 and W_LAWPRINT. Cells without their own kappa take the pooled value from the law constants and are flagged in the record; giving them their own value requires an unmethylated-side reading of their libraries.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT19](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at19).
 
 **What is new against the field.** Read-level deconvolution at cell-type-specific markers is established (the UXM fragment-level method of Loyfer et al. 2023, and read-level methods such as CelFEER). This adds scoring of each cell's own maintenance error and de novo rate at its unique runs, with every other cell's level taken from the law. No prior per-cell maintenance-error reading inside a mixture against a physically derived reference has been identified.
 
@@ -952,7 +930,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **How it was tested.** W1 in wire_checks.py reads a synthetic atlas folder through its manifest, returns a planted slice, and refuses a file with one bit changed. W_IDENT_LAYOUT reads markers across chromosomes and small row groups through the same reader.
 
-**How to change or replicate it.** Row-group size (RG = 250,000) and the layer list are in atlas_package.py; the reader is stage_iamcell_atlas.py (root, manifest, checked, layer, tier0). A new layer needs a builder output, an entry in the packaging layer list, a name in the reader's LAYERS tuple, and a new manifest; every stage refuses the old manifest's files once the folder changes. Re-run W1 and W_IDENT_LAYOUT.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT23](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at23).
 
 **What is new against the field.** Chunked columnar storage with checksums and public deposit is established data practice. This row claims only the package's design for this atlas and the rule that the chain reads nothing it has not verified. Manifest-checked reading with refusal on any mismatch and no fallback is common in software supply chains; its use as the gate of every reading on a methylation reference is this work's practice, not a new method.
 
@@ -983,13 +961,11 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **IAM's Law used.** Calls **Reference maintenance error per methylated CpG** (`EPS_LAW`).
 
-**How it works.** stage_atlas_layers.constitutive_background takes the CpGs every classed atlas cell holds (the per-cell reference's all-held list: at least 50 classed cells, all held), leaves out set-aside CpGs, and sums the sample's steady-state maintenance errors and held opportunities there with the same per-CpG molecule counts the Law Sphere reads. The law's steady-state maintenance error at each of those CpGs is EPS_DOMAIN at that CpG's domain looseness (the atlas x layer) and each present cell's own loose share, mixed in the Deconvolver's shares and weighted by the sample's opportunities. The reading is A_CONTROL_FREE(rate, law steady-state maintenance error) = rate / (ATLAS_TERM_LAW x law steady-state maintenance error), with its counting standard error, the operating half-width OPERATING_HALFWIDTH(se, SD_PERSON_LN_HELD), and an exceedance when ln A lies beyond it. Without cell shares the reading is not assessable.
-
 **Why it is built this way.** At CpGs every cell keeps methylated, an unmethylated call is a maintenance loss whatever cell the molecule came from, so the maintenance error of all the DNA present can be read without first naming its cells. The law's steady-state maintenance error there is not one flat number: it depends on how loose the domain around each CpG is in each cell, so the reference is computed CpG by CpG and mixed in the cells actually present. Dividing by the laboratory term puts the reading on the law's scale, with 1 the reference point and more writing to the right. The operating range combines the sample's own counting uncertainty with the person-to-person width, so an exceedance is beyond both.
 
 **How it was tested.** W_ATLAS_LAYERS plants steady-state maintenance errors at the law's steady-state maintenance error as the atlas laboratory reads it at each all-held CpG (EPS_DOMAIN at the planted looseness and the planted cells' loose shares) and checks that the reading is 1, that at 1.3 times it reads 1.3 with an exceedance above in every seed, and that allelic-candidate CpGs planted as all errors are left out (10-seed means within 2 standard errors of the mean).
 
-**How to change or replicate it.** The all-held list is built in percell_ref_build.py (50-cell rule); the reading is stage_atlas_layers.py::constitutive_background and the looseness lookup ::_x_at. The law pieces (EPS_DOMAIN, A_CONTROL_FREE, EPS_LAB, OPERATING_HALFWIDTH, SD_PERSON_LN_HELD, ATLAS_TERM_LAW) are constants computed from the law's measured inputs, held in stage_law_constants.py. Changes are made there and W_ATLAS_LAYERS is rerun. The person width SD_PERSON_LN_HELD is a measured input, one number for every type; changing it changes the operating range and therefore which readings are called exceedances, not the reading itself.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT24](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at24).
 
 **What is new against the field.** Maintenance failure rates have been estimated from hairpin-bisulfite data (Genereux et al. 2005; Fu et al. 2010, which also modeled conversion error), and error rates have been read at sites known in advance to be methylated (Wreczycka et al. 2017). This row reads a sample's maintenance error at the constitutively methylated CpGs against the law's steady-state maintenance error at each CpG, without control samples and without naming the cells. That reference is new to this work.
 
@@ -1069,13 +1045,9 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **IAM's Law used.** Calls **Reference de novo selectivity (before the cell's own amount)** (`LND_LEVEL`); **Reference maintenance error at one CpG** (`EPS_DOMAIN`); **Response of the unmethylated side** (`KAPPA_OF`).
 
-**How it works.** Every atlas library was read on the law by the chain's own stage functions, exactly as a sample is read: the control-free held reading (stage_law_expect) and the unmethylated side (stage_bare_side: n_h, n_b, kappa, ln D, t, active demethylation (TET) share, the meter), with the library's loose share L. The table is published in tier 0 (lawprint_libraries.csv). stage_lawprint.type_points keeps libraries with use = 1 and takes each type's point as the median of its libraries: ln A, ln D read through l* = 1/e, L and kappa, plus the held numbers E_hold, phi and l* computed from A with law-module functions (EPS_DOMAIN, E_OF_EPS, PHI_OF_ODDS, LSTAR_OF_E0, N_HELD). A found cell's own numbers are then compared with its type's point on two axes, held and unmethylated, with half-widths from OPERATING_HALFWIDTH.
-
 **Why it is built this way.** Naming a cell by its address (the Deconvolver) and scoring it on the law are two separate readings. A second question is whether the found cell's own law numbers sit where its cell type's law numbers sit; if they do not, the cell is either misnamed or departs from its type. Reading the reference libraries with the same functions that read the sample makes the comparison like with like. At A = 1 the held numbers return the law module's E_HOLD, PHI and L_STAR exactly, so the type points are on the law's own scale. Positive departures are right of the type's point, more writing.
 
-**How it was tested.** W_LAWPRINT in wire_checks.py checks that at A = 1 the held numbers equal E_HOLD, PHI and L_STAR to 1e-9; that a planted cell off the law sits inside its own type's operating range on both axes, its own type is the nearest named by the law, a far type is not, and a library with use = 0 is not used; and that the same cell planted with three times its type's stray writing is an exceedance right of its type's point on the unmethylated axis and inside on the held axis.
-
-**How to change or replicate it.** The table is produced by the library-reading script in the atlas build code (lawprint_read.py, run per library on its stored chain counts) and published in tier 0; the type point and comparison are in stage_lawprint.py (type_points, cell_numbers, compare). Re-reading the libraries after a change in the law module or in the stage functions requires re-running the script on every library, re-publishing the table, and re-running W_LAWPRINT.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT26](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at26).
 
 **What is new against the field.** The field compares a sample with reference cell types by correlation or deconvolution. This row reads each reference library against the law's reference points, computed in stage_law_constants.py from the law's measured inputs, and names a cell by where its law numbers fall relative to each type's point, as a second, independent naming channel. Credited beside it: the spectral consistency check of separated components (Planck 2016) and template matching of source colors (Bolzonella et al. 2000). No planted check yet covers per-library reading of a methylation atlas against a physical law.
 
@@ -1110,13 +1082,11 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **IAM's Law used.** the reference at each marker is the law's level ([Reference methylation level per CpG](#row-at03))
 
-**How it works.** stage_atlas_layers.identifier_stack reads the stable identifiers (tier 0: identifiers stable across persons with brilliance at 30 calls of at least 1), each with its cell, the law's level for that cell l, the other cells' mean o, and the weight w = brill10. Set-aside CpGs and identifiers outside the sample's range are left out. Per cell it forms the matched filter f = sum_i w_i sgn(l_i - o_i)(k_i - n_i o_i) / sum_i w_i n_i |l_i - o_i|, with k_i of n_i the sample's methylated calls at identifier i, which estimates the cell's share; its counting error from the binomial variance at the stacked share; and S_X = sum_i w_i k_i beside its value with none of the cell's DNA, sum_i w_i n_i o_i. Output per cell: stacked share, its standard error and their ratio, S_X and S_X without the cell, identifiers and calls used.
-
 **Why it is built this way.** A cell at a small share leaves too little at any single marker to be seen; adding all its markers, each weighted by how well it separates that cell, gathers the evidence into one number. The filter compares the sample with the other cells' mean at each identifier and measures the excess toward the cell's own level, normalized so that the result is a share. The cell's level is the law's level rather than a measured mean, so the stacked share is read against the law. Brilliance weights favor identifiers with a wide, stable gap. Reporting S_X beside its value without the cell gives the zero against which presence is judged.
 
 **How it was tested.** W_ATLAS_LAYERS plants a present cell at share 0.05 and an absent cell at 0 and recovers 0.05 and 0 (10-seed means within 2 standard errors), with chrX identifiers planted fully written left out. W_IDENT_SHARES checks that the Deconvolver's matched filter is unbiased for planted cells and that the stacked signal of absent cells has mean 0. Both checks judge the mean over seeds against its standard error of the mean, k = 2, the agreed bar.
 
-**How to change or replicate it.** The stable identifier table is built by atlas_complete.py (stability, brilliance, law level) and published in tier 0; the stack is stage_atlas_layers.py::identifier_stack. Changing the weight (for example to brill30) or the stability rule means re-publishing the table and re-running W_ATLAS_LAYERS and W_IDENT_SHARES. The law_level column in the identifier table comes from the completion builder's law level layer, so a change in the law module also requires re-publishing the table.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT27](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at27).
 
 **What is new against the field.** Signal stacking is established in astronomy and cosmic microwave background analysis (galaxy and CMB stacking), credited, and aggregating signal over many methylation markers to detect a small fraction is common in cell-free DNA work (for example CancerDetector, Li et al. 2018; cfSort). This row adds a matched filter whose reference at each identifier is the law's level, weighted by the atlas's brilliance. The aggregation idea is the field's.
 
@@ -1155,7 +1125,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **How it was tested.** W_FRAG_BAM in wire_checks_fragments.py reads a planted paired-end BAM (junk reads skipped and counted exactly) on a tiny atlas folder and recovers the planted size profile, footprint, sharpness and discordance; .pat-only, single-end and hg38 inputs return not available with their reason and no number. The tiny atlas folder carries planted domain looseness, so the split at l* is exercised. The candidate relation between fuzziness and looseness is reported as loose minus firm with its error, not judged.
 
-**How to change or replicate it.** The classes (SHORT_BP, LONG_BP), bin (DELFI_BIN_BP), mapping quality (MAPQ_MIN), footprint center and flanks (CENTRE_BP, FLANK_BP), helical repeat and jackknife blocks are constants in stage_fragments.py; the functions are fragments_from_bam, size_profile, footprint, sharpness. The run needs --bam or --fragment-bam. After a change re-run W_FRAG_BAM. The domain split needs atlas v3 and a BAM on hg19, the atlas's numbering; otherwise the domain part says not available.
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT28](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at28).
 
 **What is new against the field.** Fragment size ratios (DELFI, Cristiano et al. 2019), nucleosome footprints at open sites (Snyder et al. 2016; Griffin, Doebley et al. 2022) and positioning fuzziness (NucleoATAC, Schep et al. 2015) are established, credited. This row adds their split at the law's domain boundary 1/e and their reading at each atlas cell's unique unmethylated runs beside the same sample's methylation readings.
 
@@ -1631,460 +1601,39 @@ The atlas is fetched from Zenodo (tools/fetch_atlas_v3.py; each archive checked 
 | `chrdone` | build receipts: one per chromosome, recording that its layers were written |  | 25 | 0 MB |
 | `top` | the atlas README and the manifest of every file (sha256, rows, CpG range) | AT23 (Packaging and deposit) | 1 | 0 MB |
 
-**Every file.** Path, size, rows, CpG range and sha256 (the first 12 characters; the full value is in the atlas manifest).
-
-| File | Size | Rows | CpGs | sha256 |
-|---|---|---|---|---|
-| `README.md` | 0.0 MB |  |  | `657a5849e8bb` |
-| `chrdone/chr1.json` | 0.0 MB |  |  | `8e0832b129c7` |
-| `chrdone/chr10.json` | 0.0 MB |  |  | `5f456c92e706` |
-| `chrdone/chr11.json` | 0.0 MB |  |  | `7dd1eaa6e4da` |
-| `chrdone/chr12.json` | 0.0 MB |  |  | `d34cd40078d2` |
-| `chrdone/chr13.json` | 0.0 MB |  |  | `96c74b4b3ff1` |
-| `chrdone/chr14.json` | 0.0 MB |  |  | `e4b93d1a8a36` |
-| `chrdone/chr15.json` | 0.0 MB |  |  | `6a406818c312` |
-| `chrdone/chr16.json` | 0.0 MB |  |  | `ed23130b227f` |
-| `chrdone/chr17.json` | 0.0 MB |  |  | `e2b30baa6143` |
-| `chrdone/chr18.json` | 0.0 MB |  |  | `05170cf1b0fe` |
-| `chrdone/chr19.json` | 0.0 MB |  |  | `3c91bca44eab` |
-| `chrdone/chr2.json` | 0.0 MB |  |  | `048df3ab7a18` |
-| `chrdone/chr20.json` | 0.0 MB |  |  | `0aa5dd49f78b` |
-| `chrdone/chr21.json` | 0.0 MB |  |  | `d0bd873bfae5` |
-| `chrdone/chr22.json` | 0.0 MB |  |  | `fc5c1d98a99d` |
-| `chrdone/chr3.json` | 0.0 MB |  |  | `680d32cd78b5` |
-| `chrdone/chr4.json` | 0.0 MB |  |  | `2d1aca6cfd39` |
-| `chrdone/chr5.json` | 0.0 MB |  |  | `6ca037e3af20` |
-| `chrdone/chr6.json` | 0.0 MB |  |  | `a726171c1cc8` |
-| `chrdone/chr7.json` | 0.0 MB |  |  | `9de328aec869` |
-| `chrdone/chr8.json` | 0.0 MB |  |  | `52f30d542b8f` |
-| `chrdone/chr9.json` | 0.0 MB |  |  | `6d1c01816cd8` |
-| `chrdone/chrM.json` | 0.0 MB |  |  | `65e8469c4163` |
-| `chrdone/chrX.json` | 0.0 MB |  |  | `795e84987829` |
-| `chrdone/chrY.json` | 0.0 MB |  |  | `473b755da1e3` |
-| `tier0/README.md` | 0.0 MB |  |  | `657a5849e8bb` |
-| `tier0/dict_runs.parquet` | 16.5 MB |  |  | `e89c9a00970b` |
-| `tier0/dictionary.json` | 0.0 MB |  |  | `fe7dd1a5509b` |
-| `tier0/dictionary_v1.csv` | 0.0 MB |  |  | `23c82a96b6ff` |
-| `tier0/dictionary_v1.json` | 0.1 MB |  |  | `d5c5e0be4d43` |
-| `tier0/env_summary.json` | 0.0 MB |  |  | `5ed3d376514a` |
-| `tier0/identifiers_stable.parquet` | 59.7 MB |  |  | `b4591fd6a12a` |
-| `tier0/labsplit/labsplit_b_cells.npz` | 12.0 MB |  |  | `d38abeefe155` |
-| `tier0/labsplit/labsplit_cd4_t_cells.npz` | 9.2 MB |  |  | `9b8ae1abd17b` |
-| `tier0/labsplit/labsplit_cd8_t_cells.npz` | 9.9 MB |  |  | `2b239a5ec7f9` |
-| `tier0/labsplit/labsplit_monocytes.npz` | 8.9 MB |  |  | `8c07ea7601f9` |
-| `tier0/labsplit/labsplit_summary.json` | 0.0 MB |  |  | `a51f2c34dcb0` |
-| `tier0/lawprint_libraries.csv` | 0.1 MB |  |  | `c3c7baaa63e8` |
-| `tier0/libraries.csv` | 0.0 MB |  |  | `5a046d998b49` |
-| `tier0/loose_domains.parquet` | 1.1 MB |  |  | `2b80354734d6` |
-| `tier0/percell_ref_v3.npz` | 59.9 MB |  |  | `7f5364fba7bc` |
-| `tier0/runs.parquet` | 77.7 MB |  |  | `e5320bb01421` |
-| `tier0/units_part_000_014.npz` | 203.2 MB |  |  | `d1ff81a42b70` |
-| `tier0/units_part_014_028.npz` | 208.6 MB |  |  | `79904b80e1fe` |
-| `tier0/units_part_028_029.npz` | 3.5 MB |  |  | `da046480542d` |
-| `tier1/brill10/brill10_chr1.parquet` | 324.6 MB | 2284470 | 1-2,284,470 | `68faa7f88e68` |
-| `tier1/brill10/brill10_chr10.parquet` | 192.3 MB | 1351291 | 14,633,027-15,984,317 | `8397d3b60738` |
-| `tier1/brill10/brill10_chr11.parquet` | 183.3 MB | 1289987 | 15,984,318-17,274,304 | `587e4c57217c` |
-| `tier1/brill10/brill10_chr12.parquet` | 181.5 MB | 1277218 | 17,274,305-18,551,522 | `b32cb291aaa3` |
-| `tier1/brill10/brill10_chr13.parquet` | 114.6 MB | 803708 | 18,551,523-19,355,230 | `d526df486250` |
-| `tier1/brill10/brill10_chr14.parquet` | 122.6 MB | 859779 | 19,355,231-20,215,009 | `c3420c7744ea` |
-| `tier1/brill10/brill10_chr15.parquet` | 124.7 MB | 873464 | 20,215,010-21,088,473 | `0ec19056cb06` |
-| `tier1/brill10/brill10_chr16.parquet` | 156.4 MB | 1097776 | 21,088,474-22,186,249 | `4b4b1f8149b2` |
-| `tier1/brill10/brill10_chr17.parquet` | 164.5 MB | 1155600 | 22,186,250-23,341,849 | `fc7d09374183` |
-| `tier1/brill10/brill10_chr18.parquet` | 96.3 MB | 677214 | 23,341,850-24,019,063 | `912ba76ae207` |
-| `tier1/brill10/brill10_chr19.parquet` | 150.9 MB | 1057376 | 24,019,064-25,076,439 | `699ee24ac3a1` |
-| `tier1/brill10/brill10_chr2.parquet` | 306.9 MB | 2164335 | 2,284,471-4,448,805 | `ae5b4847dbc3` |
-| `tier1/brill10/brill10_chr20.parquet` | 101.8 MB | 717722 | 25,076,440-25,794,161 | `813b93a7a22e` |
-| `tier1/brill10/brill10_chr21.parquet` | 54.7 MB | 380444 | 25,794,162-26,174,605 | `e475ed47f4d6` |
-| `tier1/brill10/brill10_chr22.parquet` | 82.8 MB | 578097 | 26,174,606-26,752,702 | `b44c7fbe26fe` |
-| `tier1/brill10/brill10_chr3.parquet` | 230.6 MB | 1623646 | 4,448,806-6,072,451 | `d11a09d59027` |
-| `tier1/brill10/brill10_chr4.parquet` | 208.6 MB | 1473930 | 6,072,452-7,546,381 | `0b877787f2f2` |
-| `tier1/brill10/brill10_chr5.parquet` | 213.5 MB | 1506454 | 7,546,382-9,052,835 | `5d843fd7437e` |
-| `tier1/brill10/brill10_chr6.parquet` | 209.3 MB | 1475569 | 9,052,836-10,528,404 | `916c2e7b0398` |
-| `tier1/brill10/brill10_chr7.parquet` | 223.3 MB | 1568666 | 10,528,405-12,097,070 | `40891e0695b3` |
-| `tier1/brill10/brill10_chr8.parquet` | 186.0 MB | 1309135 | 12,097,071-13,406,205 | `9b34912a3fea` |
-| `tier1/brill10/brill10_chr9.parquet` | 173.5 MB | 1226821 | 13,406,206-14,633,026 | `15b61ac1335b` |
-| `tier1/brill10/brill10_chrM.parquet` | 0.1 MB | 439 | 28,217,010-28,217,448 | `6f9f5a1e159f` |
-| `tier1/brill10/brill10_chrX.parquet` | 174.0 MB | 1246401 | 26,752,703-27,999,103 | `33b7d8f81518` |
-| `tier1/brill10/brill10_chrY.parquet` | 23.8 MB | 217906 | 27,999,104-28,217,009 | `0305430873bf` |
-| `tier1/c1/c1_chr1.parquet` | 201.5 MB | 2284470 | 1-2,284,470 | `b896113a85f5` |
-| `tier1/c1/c1_chr10.parquet` | 121.1 MB | 1351291 | 14,633,027-15,984,317 | `9a68c77bcc60` |
-| `tier1/c1/c1_chr11.parquet` | 116.2 MB | 1289987 | 15,984,318-17,274,304 | `fcb3e09c2de9` |
-| `tier1/c1/c1_chr12.parquet` | 115.6 MB | 1277218 | 17,274,305-18,551,522 | `760fdf149e02` |
-| `tier1/c1/c1_chr13.parquet` | 74.0 MB | 803708 | 18,551,523-19,355,230 | `047bad70e772` |
-| `tier1/c1/c1_chr14.parquet` | 77.9 MB | 859779 | 19,355,231-20,215,009 | `6b7419b0bf73` |
-| `tier1/c1/c1_chr15.parquet` | 76.6 MB | 873464 | 20,215,010-21,088,473 | `8d39df5223ff` |
-| `tier1/c1/c1_chr16.parquet` | 96.0 MB | 1097776 | 21,088,474-22,186,249 | `0874f6f4ca21` |
-| `tier1/c1/c1_chr17.parquet` | 100.4 MB | 1155600 | 22,186,250-23,341,849 | `faf3dfec77fd` |
-| `tier1/c1/c1_chr18.parquet` | 62.1 MB | 677214 | 23,341,850-24,019,063 | `1de448428fba` |
-| `tier1/c1/c1_chr19.parquet` | 90.1 MB | 1057376 | 24,019,064-25,076,439 | `88c012398407` |
-| `tier1/c1/c1_chr2.parquet` | 194.7 MB | 2164335 | 2,284,471-4,448,805 | `bb83b65e0478` |
-| `tier1/c1/c1_chr20.parquet` | 64.9 MB | 717722 | 25,076,440-25,794,161 | `0b793c6e4e2b` |
-| `tier1/c1/c1_chr21.parquet` | 35.4 MB | 380444 | 25,794,162-26,174,605 | `9529e5cb9312` |
-| `tier1/c1/c1_chr22.parquet` | 50.6 MB | 578097 | 26,174,606-26,752,702 | `39c1722cb30d` |
-| `tier1/c1/c1_chr3.parquet` | 148.6 MB | 1623646 | 4,448,806-6,072,451 | `7466565440b1` |
-| `tier1/c1/c1_chr4.parquet` | 133.8 MB | 1473930 | 6,072,452-7,546,381 | `c3d1785480bb` |
-| `tier1/c1/c1_chr5.parquet` | 135.7 MB | 1506454 | 7,546,382-9,052,835 | `19fc9b7a3a74` |
-| `tier1/c1/c1_chr6.parquet` | 130.1 MB | 1475569 | 9,052,836-10,528,404 | `981e4c208724` |
-| `tier1/c1/c1_chr7.parquet` | 138.2 MB | 1568666 | 10,528,405-12,097,070 | `33c223bfb8ee` |
-| `tier1/c1/c1_chr8.parquet` | 117.4 MB | 1309135 | 12,097,071-13,406,205 | `075a27a36e8a` |
-| `tier1/c1/c1_chr9.parquet` | 104.7 MB | 1226821 | 13,406,206-14,633,026 | `283982cf15b8` |
-| `tier1/c1/c1_chrM.parquet` | 0.1 MB | 439 | 28,217,010-28,217,448 | `2ccffffefca3` |
-| `tier1/c1/c1_chrX.parquet` | 98.5 MB | 1246401 | 26,752,703-27,999,103 | `b21eb0f70ffd` |
-| `tier1/c1/c1_chrY.parquet` | 4.5 MB | 217906 | 27,999,104-28,217,009 | `fddec8612cea` |
-| `tier1/c2/c2_chr1.parquet` | 257.8 MB | 2284470 | 1-2,284,470 | `49952bcdadb0` |
-| `tier1/c2/c2_chr10.parquet` | 154.6 MB | 1351291 | 14,633,027-15,984,317 | `f39604f03964` |
-| `tier1/c2/c2_chr11.parquet` | 148.2 MB | 1289987 | 15,984,318-17,274,304 | `6301dc068f8f` |
-| `tier1/c2/c2_chr12.parquet` | 146.3 MB | 1277218 | 17,274,305-18,551,522 | `88da90ea53c9` |
-| `tier1/c2/c2_chr13.parquet` | 93.6 MB | 803708 | 18,551,523-19,355,230 | `b4650fbae072` |
-| `tier1/c2/c2_chr14.parquet` | 99.7 MB | 859779 | 19,355,231-20,215,009 | `2fa174bd071a` |
-| `tier1/c2/c2_chr15.parquet` | 98.8 MB | 873464 | 20,215,010-21,088,473 | `9a456e38a621` |
-| `tier1/c2/c2_chr16.parquet` | 124.2 MB | 1097776 | 21,088,474-22,186,249 | `1ee2f74c138b` |
-| `tier1/c2/c2_chr17.parquet` | 129.4 MB | 1155600 | 22,186,250-23,341,849 | `d999e494f0e2` |
-| `tier1/c2/c2_chr18.parquet` | 79.0 MB | 677214 | 23,341,850-24,019,063 | `9ac92d172919` |
-| `tier1/c2/c2_chr19.parquet` | 117.8 MB | 1057376 | 24,019,064-25,076,439 | `43048cd9dcc5` |
-| `tier1/c2/c2_chr2.parquet` | 247.2 MB | 2164335 | 2,284,471-4,448,805 | `58d1b528109f` |
-| `tier1/c2/c2_chr20.parquet` | 82.8 MB | 717722 | 25,076,440-25,794,161 | `da1ff8ac2a08` |
-| `tier1/c2/c2_chr21.parquet` | 45.6 MB | 380444 | 25,794,162-26,174,605 | `205e7893ff84` |
-| `tier1/c2/c2_chr22.parquet` | 65.6 MB | 578097 | 26,174,606-26,752,702 | `c2740a19b1e5` |
-| `tier1/c2/c2_chr3.parquet` | 187.3 MB | 1623646 | 4,448,806-6,072,451 | `51ec4a8a263b` |
-| `tier1/c2/c2_chr4.parquet` | 170.8 MB | 1473930 | 6,072,452-7,546,381 | `5da3488bcf3c` |
-| `tier1/c2/c2_chr5.parquet` | 173.0 MB | 1506454 | 7,546,382-9,052,835 | `e446c91eb1a5` |
-| `tier1/c2/c2_chr6.parquet` | 167.9 MB | 1475569 | 9,052,836-10,528,404 | `0c0883fcd089` |
-| `tier1/c2/c2_chr7.parquet` | 177.7 MB | 1568666 | 10,528,405-12,097,070 | `c969efd5a6a6` |
-| `tier1/c2/c2_chr8.parquet` | 150.3 MB | 1309135 | 12,097,071-13,406,205 | `a8531e728237` |
-| `tier1/c2/c2_chr9.parquet` | 136.0 MB | 1226821 | 13,406,206-14,633,026 | `cafac5649cdc` |
-| `tier1/c2/c2_chrM.parquet` | 0.1 MB | 439 | 28,217,010-28,217,448 | `b77181e1a709` |
-| `tier1/c2/c2_chrX.parquet` | 130.4 MB | 1246401 | 26,752,703-27,999,103 | `b89f2f850582` |
-| `tier1/c2/c2_chrY.parquet` | 8.9 MB | 217906 | 27,999,104-28,217,009 | `12c56585db27` |
-| `tier1/cls/cls_chr1.parquet` | 35.1 MB | 2284470 | 1-2,284,470 | `229001baf3f8` |
-| `tier1/cls/cls_chr10.parquet` | 21.4 MB | 1351291 | 14,633,027-15,984,317 | `ad709b7d657d` |
-| `tier1/cls/cls_chr11.parquet` | 20.5 MB | 1289987 | 15,984,318-17,274,304 | `062818df4d8d` |
-| `tier1/cls/cls_chr12.parquet` | 20.1 MB | 1277218 | 17,274,305-18,551,522 | `a2d7aa2d2659` |
-| `tier1/cls/cls_chr13.parquet` | 12.8 MB | 803708 | 18,551,523-19,355,230 | `c532c85d907d` |
-| `tier1/cls/cls_chr14.parquet` | 13.6 MB | 859779 | 19,355,231-20,215,009 | `80dd80b8a06c` |
-| `tier1/cls/cls_chr15.parquet` | 13.6 MB | 873464 | 20,215,010-21,088,473 | `24ef23d3812b` |
-| `tier1/cls/cls_chr16.parquet` | 17.3 MB | 1097776 | 21,088,474-22,186,249 | `976b6b7a3b96` |
-| `tier1/cls/cls_chr17.parquet` | 17.4 MB | 1155600 | 22,186,250-23,341,849 | `087d1294493b` |
-| `tier1/cls/cls_chr18.parquet` | 10.9 MB | 677214 | 23,341,850-24,019,063 | `8efb779f352d` |
-| `tier1/cls/cls_chr19.parquet` | 15.9 MB | 1057376 | 24,019,064-25,076,439 | `d5fc937a0738` |
-| `tier1/cls/cls_chr2.parquet` | 33.8 MB | 2164335 | 2,284,471-4,448,805 | `e3765beb6915` |
-| `tier1/cls/cls_chr20.parquet` | 11.4 MB | 717722 | 25,076,440-25,794,161 | `ad607575a621` |
-| `tier1/cls/cls_chr21.parquet` | 6.3 MB | 380444 | 25,794,162-26,174,605 | `e9eee7b743d0` |
-| `tier1/cls/cls_chr22.parquet` | 9.1 MB | 578097 | 26,174,606-26,752,702 | `d3ba2cae8c6f` |
-| `tier1/cls/cls_chr3.parquet` | 25.4 MB | 1623646 | 4,448,806-6,072,451 | `3c04983e5a8e` |
-| `tier1/cls/cls_chr4.parquet` | 23.4 MB | 1473930 | 6,072,452-7,546,381 | `5506c1169405` |
-| `tier1/cls/cls_chr5.parquet` | 24.0 MB | 1506454 | 7,546,382-9,052,835 | `cf03de930a54` |
-| `tier1/cls/cls_chr6.parquet` | 22.8 MB | 1475569 | 9,052,836-10,528,404 | `bc1ff1140f99` |
-| `tier1/cls/cls_chr7.parquet` | 24.4 MB | 1568666 | 10,528,405-12,097,070 | `e1cceb1d4ca4` |
-| `tier1/cls/cls_chr8.parquet` | 21.0 MB | 1309135 | 12,097,071-13,406,205 | `a7d99b0f8b96` |
-| `tier1/cls/cls_chr9.parquet` | 19.0 MB | 1226821 | 13,406,206-14,633,026 | `a706eb7b414c` |
-| `tier1/cls/cls_chrM.parquet` | 0.0 MB | 439 | 28,217,010-28,217,448 | `0bc0b326dd93` |
-| `tier1/cls/cls_chrX.parquet` | 20.3 MB | 1246401 | 26,752,703-27,999,103 | `3aef3f5fa3d5` |
-| `tier1/cls/cls_chrY.parquet` | 2.3 MB | 217906 | 27,999,104-28,217,009 | `757540cf9a0a` |
-| `tier1/d1/d1_chr1.parquet` | 226.2 MB | 2284470 | 1-2,284,470 | `60e5b62e6a0f` |
-| `tier1/d1/d1_chr10.parquet` | 136.6 MB | 1351291 | 14,633,027-15,984,317 | `930e43a1b0b7` |
-| `tier1/d1/d1_chr11.parquet` | 131.2 MB | 1289987 | 15,984,318-17,274,304 | `dc172f576bc0` |
-| `tier1/d1/d1_chr12.parquet` | 130.4 MB | 1277218 | 17,274,305-18,551,522 | `c04beb8be95e` |
-| `tier1/d1/d1_chr13.parquet` | 84.2 MB | 803708 | 18,551,523-19,355,230 | `1c82ed12773c` |
-| `tier1/d1/d1_chr14.parquet` | 88.1 MB | 859779 | 19,355,231-20,215,009 | `0d70a08b6400` |
-| `tier1/d1/d1_chr15.parquet` | 86.1 MB | 873464 | 20,215,010-21,088,473 | `f6d9cd171c9a` |
-| `tier1/d1/d1_chr16.parquet` | 107.7 MB | 1097776 | 21,088,474-22,186,249 | `685db1599c89` |
-| `tier1/d1/d1_chr17.parquet` | 112.0 MB | 1155600 | 22,186,250-23,341,849 | `5c998a5fa0fb` |
-| `tier1/d1/d1_chr18.parquet` | 70.2 MB | 677214 | 23,341,850-24,019,063 | `141df5716001` |
-| `tier1/d1/d1_chr19.parquet` | 100.4 MB | 1057376 | 24,019,064-25,076,439 | `35aa3ba93146` |
-| `tier1/d1/d1_chr2.parquet` | 219.3 MB | 2164335 | 2,284,471-4,448,805 | `2e0130244179` |
-| `tier1/d1/d1_chr20.parquet` | 73.1 MB | 717722 | 25,076,440-25,794,161 | `366b142fef9b` |
-| `tier1/d1/d1_chr21.parquet` | 40.2 MB | 380444 | 25,794,162-26,174,605 | `2d43de570c26` |
-| `tier1/d1/d1_chr22.parquet` | 56.6 MB | 578097 | 26,174,606-26,752,702 | `74fd19b8b4b0` |
-| `tier1/d1/d1_chr3.parquet` | 168.3 MB | 1623646 | 4,448,806-6,072,451 | `fb64d9a6ff65` |
-| `tier1/d1/d1_chr4.parquet` | 151.5 MB | 1473930 | 6,072,452-7,546,381 | `a20980448e8e` |
-| `tier1/d1/d1_chr5.parquet` | 153.6 MB | 1506454 | 7,546,382-9,052,835 | `8e2629e5aa58` |
-| `tier1/d1/d1_chr6.parquet` | 146.8 MB | 1475569 | 9,052,836-10,528,404 | `536ab3f3713e` |
-| `tier1/d1/d1_chr7.parquet` | 155.6 MB | 1568666 | 10,528,405-12,097,070 | `3d78eee58573` |
-| `tier1/d1/d1_chr8.parquet` | 133.0 MB | 1309135 | 12,097,071-13,406,205 | `f571e72a9f85` |
-| `tier1/d1/d1_chr9.parquet` | 117.5 MB | 1226821 | 13,406,206-14,633,026 | `2b635898bc84` |
-| `tier1/d1/d1_chrM.parquet` | 0.1 MB | 439 | 28,217,010-28,217,448 | `005f5166666b` |
-| `tier1/d1/d1_chrX.parquet` | 109.9 MB | 1246401 | 26,752,703-27,999,103 | `45ca6bdaf8b8` |
-| `tier1/d1/d1_chrY.parquet` | 4.8 MB | 217906 | 27,999,104-28,217,009 | `d5c3f7e82e4d` |
-| `tier1/d2/d2_chr1.parquet` | 265.7 MB | 2284470 | 1-2,284,470 | `95f3a13741a2` |
-| `tier1/d2/d2_chr10.parquet` | 160.3 MB | 1351291 | 14,633,027-15,984,317 | `87a600f57411` |
-| `tier1/d2/d2_chr11.parquet` | 153.7 MB | 1289987 | 15,984,318-17,274,304 | `f7b779395aaf` |
-| `tier1/d2/d2_chr12.parquet` | 151.6 MB | 1277218 | 17,274,305-18,551,522 | `6347c09b7562` |
-| `tier1/d2/d2_chr13.parquet` | 97.9 MB | 803708 | 18,551,523-19,355,230 | `4545fbfa3c38` |
-| `tier1/d2/d2_chr14.parquet` | 103.5 MB | 859779 | 19,355,231-20,215,009 | `8cde34ae5825` |
-| `tier1/d2/d2_chr15.parquet` | 102.0 MB | 873464 | 20,215,010-21,088,473 | `d0d1b4df19b9` |
-| `tier1/d2/d2_chr16.parquet` | 128.1 MB | 1097776 | 21,088,474-22,186,249 | `e40d8d77a6c5` |
-| `tier1/d2/d2_chr17.parquet` | 132.3 MB | 1155600 | 22,186,250-23,341,849 | `6a08bb5dc125` |
-| `tier1/d2/d2_chr18.parquet` | 82.2 MB | 677214 | 23,341,850-24,019,063 | `1dd528eddede` |
-| `tier1/d2/d2_chr19.parquet` | 120.5 MB | 1057376 | 24,019,064-25,076,439 | `31794e63e96b` |
-| `tier1/d2/d2_chr2.parquet` | 256.0 MB | 2164335 | 2,284,471-4,448,805 | `98f1aa805df8` |
-| `tier1/d2/d2_chr20.parquet` | 86.3 MB | 717722 | 25,076,440-25,794,161 | `cddc7bf35417` |
-| `tier1/d2/d2_chr21.parquet` | 48.1 MB | 380444 | 25,794,162-26,174,605 | `672fb997852e` |
-| `tier1/d2/d2_chr22.parquet` | 67.7 MB | 578097 | 26,174,606-26,752,702 | `151938f999e2` |
-| `tier1/d2/d2_chr3.parquet` | 195.1 MB | 1623646 | 4,448,806-6,072,451 | `b89b4acd304d` |
-| `tier1/d2/d2_chr4.parquet` | 176.8 MB | 1473930 | 6,072,452-7,546,381 | `5c74d728cd79` |
-| `tier1/d2/d2_chr5.parquet` | 179.3 MB | 1506454 | 7,546,382-9,052,835 | `64a1c3cba2fd` |
-| `tier1/d2/d2_chr6.parquet` | 173.3 MB | 1475569 | 9,052,836-10,528,404 | `ac67177df756` |
-| `tier1/d2/d2_chr7.parquet` | 183.6 MB | 1568666 | 10,528,405-12,097,070 | `7c0b05b6afb7` |
-| `tier1/d2/d2_chr8.parquet` | 155.7 MB | 1309135 | 12,097,071-13,406,205 | `b7ecf3c2f72e` |
-| `tier1/d2/d2_chr9.parquet` | 140.3 MB | 1226821 | 13,406,206-14,633,026 | `a30583aa4ff4` |
-| `tier1/d2/d2_chrM.parquet` | 0.1 MB | 439 | 28,217,010-28,217,448 | `31cf1103295e` |
-| `tier1/d2/d2_chrX.parquet` | 135.2 MB | 1246401 | 26,752,703-27,999,103 | `d6f12b88a1db` |
-| `tier1/d2/d2_chrY.parquet` | 8.5 MB | 217906 | 27,999,104-28,217,009 | `82344f93d2a0` |
-| `tier1/identifiers/identifiers_chr1.parquet` | 9.4 MB | 216374 | 188-2,284,354 | `c7000b268700` |
-| `tier1/identifiers/identifiers_chr10.parquet` | 5.9 MB | 127834 | 14,633,097-15,984,295 | `d1697a15c735` |
-| `tier1/identifiers/identifiers_chr11.parquet` | 5.2 MB | 112179 | 15,984,677-17,274,239 | `6955a9aaf934` |
-| `tier1/identifiers/identifiers_chr12.parquet` | 5.9 MB | 128040 | 17,275,138-18,551,445 | `d62f23ddfe06` |
-| `tier1/identifiers/identifiers_chr13.parquet` | 3.4 MB | 71206 | 18,551,579-19,355,224 | `191eaa18bf5d` |
-| `tier1/identifiers/identifiers_chr14.parquet` | 3.8 MB | 80844 | 19,355,260-20,214,989 | `8bf58a722247` |
-| `tier1/identifiers/identifiers_chr15.parquet` | 4.0 MB | 84859 | 20,215,037-21,088,445 | `04c98271472e` |
-| `tier1/identifiers/identifiers_chr16.parquet` | 4.3 MB | 91372 | 21,088,770-22,186,234 | `aebea279a40b` |
-| `tier1/identifiers/identifiers_chr17.parquet` | 5.2 MB | 112326 | 22,186,263-23,341,705 | `0adbf82d9826` |
-| `tier1/identifiers/identifiers_chr18.parquet` | 2.8 MB | 58567 | 23,341,879-24,019,048 | `31f895cf638d` |
-| `tier1/identifiers/identifiers_chr19.parquet` | 4.2 MB | 92577 | 24,019,545-25,076,122 | `38e7bc91ea19` |
-| `tier1/identifiers/identifiers_chr2.parquet` | 9.0 MB | 205579 | 2,284,498-4,448,771 | `88c02fd7d572` |
-| `tier1/identifiers/identifiers_chr20.parquet` | 2.9 MB | 61536 | 25,076,444-25,794,141 | `82286c5e1afa` |
-| `tier1/identifiers/identifiers_chr21.parquet` | 1.6 MB | 33283 | 25,794,162-26,174,377 | `a049dd3cbab2` |
-| `tier1/identifiers/identifiers_chr22.parquet` | 2.4 MB | 50986 | 26,174,653-26,752,642 | `675d23eea64d` |
-| `tier1/identifiers/identifiers_chr3.parquet` | 7.4 MB | 163346 | 4,448,849-6,072,054 | `ea31676c0204` |
-| `tier1/identifiers/identifiers_chr4.parquet` | 6.0 MB | 128879 | 6,072,733-7,546,375 | `0f05c244e581` |
-| `tier1/identifiers/identifiers_chr5.parquet` | 6.1 MB | 131307 | 7,546,589-9,052,808 | `ad92a76e9f13` |
-| `tier1/identifiers/identifiers_chr6.parquet` | 6.8 MB | 147345 | 9,053,464-10,527,711 | `12cefe9ef524` |
-| `tier1/identifiers/identifiers_chr7.parquet` | 6.5 MB | 139895 | 10,528,788-12,097,067 | `f4f48759ce88` |
-| `tier1/identifiers/identifiers_chr8.parquet` | 5.3 MB | 112922 | 12,098,641-13,406,145 | `e67224c0f6a0` |
-| `tier1/identifiers/identifiers_chr9.parquet` | 5.2 MB | 110690 | 13,406,298-14,632,509 | `c0132030f22e` |
-| `tier1/identifiers/identifiers_chrM.parquet` | 0.0 MB | 11 | 28,217,076-28,217,417 | `fd1061eb429b` |
-| `tier1/identifiers/identifiers_chrX.parquet` | 0.7 MB | 14940 | 26,804,523-27,996,016 | `cdfebb7a31db` |
-| `tier1/identifiers/identifiers_chrY.parquet` | 0.0 MB | 82 | 28,054,015-28,214,177 | `fa4529661e53` |
-| `tier1/law_level/law_level_chr1.parquet` | 134.9 MB | 2284470 | 1-2,284,470 | `f01a000a4c8d` |
-| `tier1/law_level/law_level_chr10.parquet` | 82.5 MB | 1351291 | 14,633,027-15,984,317 | `61bca102c0fe` |
-| `tier1/law_level/law_level_chr11.parquet` | 81.0 MB | 1289987 | 15,984,318-17,274,304 | `7642254d8f8a` |
-| `tier1/law_level/law_level_chr12.parquet` | 76.8 MB | 1277218 | 17,274,305-18,551,522 | `469223c56ec7` |
-| `tier1/law_level/law_level_chr13.parquet` | 51.1 MB | 803708 | 18,551,523-19,355,230 | `435af2a6b01a` |
-| `tier1/law_level/law_level_chr14.parquet` | 53.3 MB | 859779 | 19,355,231-20,215,009 | `e0cdc847b734` |
-| `tier1/law_level/law_level_chr15.parquet` | 51.5 MB | 873464 | 20,215,010-21,088,473 | `e8fa8aa2ca61` |
-| `tier1/law_level/law_level_chr16.parquet` | 66.5 MB | 1097776 | 21,088,474-22,186,249 | `d62dfd097569` |
-| `tier1/law_level/law_level_chr17.parquet` | 63.8 MB | 1155600 | 22,186,250-23,341,849 | `7502dcd0d777` |
-| `tier1/law_level/law_level_chr18.parquet` | 43.0 MB | 677214 | 23,341,850-24,019,063 | `1dfac4e26ae3` |
-| `tier1/law_level/law_level_chr19.parquet` | 59.0 MB | 1057376 | 24,019,064-25,076,439 | `43a5cd455fa1` |
-| `tier1/law_level/law_level_chr2.parquet` | 130.7 MB | 2164335 | 2,284,471-4,448,805 | `d2cb5e909320` |
-| `tier1/law_level/law_level_chr20.parquet` | 44.9 MB | 717722 | 25,076,440-25,794,161 | `c8953d619281` |
-| `tier1/law_level/law_level_chr21.parquet` | 24.9 MB | 380444 | 25,794,162-26,174,605 | `7b96338f0c8f` |
-| `tier1/law_level/law_level_chr22.parquet` | 34.0 MB | 578097 | 26,174,606-26,752,702 | `eb58690b6248` |
-| `tier1/law_level/law_level_chr3.parquet` | 98.4 MB | 1623646 | 4,448,806-6,072,451 | `a8aec069f58b` |
-| `tier1/law_level/law_level_chr4.parquet` | 94.6 MB | 1473930 | 6,072,452-7,546,381 | `56c19db77997` |
-| `tier1/law_level/law_level_chr5.parquet` | 95.6 MB | 1506454 | 7,546,382-9,052,835 | `78ab6e2a5e5d` |
-| `tier1/law_level/law_level_chr6.parquet` | 88.1 MB | 1475569 | 9,052,836-10,528,404 | `7eb1ffd4a974` |
-| `tier1/law_level/law_level_chr7.parquet` | 94.9 MB | 1568666 | 10,528,405-12,097,070 | `f6893e4347a7` |
-| `tier1/law_level/law_level_chr8.parquet` | 83.7 MB | 1309135 | 12,097,071-13,406,205 | `bb14b4b88bde` |
-| `tier1/law_level/law_level_chr9.parquet` | 73.3 MB | 1226821 | 13,406,206-14,633,026 | `cfefdeb69546` |
-| `tier1/law_level/law_level_chrM.parquet` | 0.1 MB | 439 | 28,217,010-28,217,448 | `30a85f742b76` |
-| `tier1/law_level/law_level_chrX.parquet` | 92.8 MB | 1246401 | 26,752,703-27,999,103 | `b4f9ddcb9aff` |
-| `tier1/law_level/law_level_chrY.parquet` | 7.8 MB | 217906 | 27,999,104-28,217,009 | `4dbb3922ada1` |
-| `tier1/m/m_chr1.parquet` | 151.6 MB | 2284470 | 1-2,284,470 | `9d1839d5a2ee` |
-| `tier1/m/m_chr10.parquet` | 89.0 MB | 1351291 | 14,633,027-15,984,317 | `a4060ab9f653` |
-| `tier1/m/m_chr11.parquet` | 84.2 MB | 1289987 | 15,984,318-17,274,304 | `b62da16e5f92` |
-| `tier1/m/m_chr12.parquet` | 82.6 MB | 1277218 | 17,274,305-18,551,522 | `5bdfd1229478` |
-| `tier1/m/m_chr13.parquet` | 52.7 MB | 803708 | 18,551,523-19,355,230 | `6af9f160f45b` |
-| `tier1/m/m_chr14.parquet` | 58.0 MB | 859779 | 19,355,231-20,215,009 | `5e52937e0b8f` |
-| `tier1/m/m_chr15.parquet` | 57.7 MB | 873464 | 20,215,010-21,088,473 | `ecb12c0b155d` |
-| `tier1/m/m_chr16.parquet` | 73.9 MB | 1097776 | 21,088,474-22,186,249 | `d9c34d9d7148` |
-| `tier1/m/m_chr17.parquet` | 75.2 MB | 1155600 | 22,186,250-23,341,849 | `63c837df701a` |
-| `tier1/m/m_chr18.parquet` | 45.7 MB | 677214 | 23,341,850-24,019,063 | `9a829f249e27` |
-| `tier1/m/m_chr19.parquet` | 68.8 MB | 1057376 | 24,019,064-25,076,439 | `5e3aed8e8efe` |
-| `tier1/m/m_chr2.parquet` | 142.3 MB | 2164335 | 2,284,471-4,448,805 | `876abbe92dc0` |
-| `tier1/m/m_chr20.parquet` | 46.3 MB | 717722 | 25,076,440-25,794,161 | `e3f1d36eb5ef` |
-| `tier1/m/m_chr21.parquet` | 28.4 MB | 380444 | 25,794,162-26,174,605 | `f49e7cbcc450` |
-| `tier1/m/m_chr22.parquet` | 38.6 MB | 578097 | 26,174,606-26,752,702 | `daabf2aef1b2` |
-| `tier1/m/m_chr3.parquet` | 106.4 MB | 1623646 | 4,448,806-6,072,451 | `64148c33a24b` |
-| `tier1/m/m_chr4.parquet` | 102.2 MB | 1473930 | 6,072,452-7,546,381 | `5d3b7f4472e1` |
-| `tier1/m/m_chr5.parquet` | 102.1 MB | 1506454 | 7,546,382-9,052,835 | `cb1de0eb836b` |
-| `tier1/m/m_chr6.parquet` | 97.1 MB | 1475569 | 9,052,836-10,528,404 | `2e6ee5df53be` |
-| `tier1/m/m_chr7.parquet` | 103.5 MB | 1568666 | 10,528,405-12,097,070 | `62082d332be2` |
-| `tier1/m/m_chr8.parquet` | 91.8 MB | 1309135 | 12,097,071-13,406,205 | `cb0fb780c37e` |
-| `tier1/m/m_chr9.parquet` | 79.1 MB | 1226821 | 13,406,206-14,633,026 | `d3a71e6eeab7` |
-| `tier1/m/m_chrM.parquet` | 0.1 MB | 439 | 28,217,010-28,217,448 | `d1b6ff6009d5` |
-| `tier1/m/m_chrX.parquet` | 75.0 MB | 1246401 | 26,752,703-27,999,103 | `cd89f27e5055` |
-| `tier1/m/m_chrY.parquet` | 6.7 MB | 217906 | 27,999,104-28,217,009 | `839217deb740` |
-| `tier1/n/n_chr1.parquet` | 158.2 MB | 2284470 | 1-2,284,470 | `3f0d05c66724` |
-| `tier1/n/n_chr10.parquet` | 91.2 MB | 1351291 | 14,633,027-15,984,317 | `5772f3b27298` |
-| `tier1/n/n_chr11.parquet` | 88.4 MB | 1289987 | 15,984,318-17,274,304 | `729abd599296` |
-| `tier1/n/n_chr12.parquet` | 84.3 MB | 1277218 | 17,274,305-18,551,522 | `8b0a42368cca` |
-| `tier1/n/n_chr13.parquet` | 53.1 MB | 803708 | 18,551,523-19,355,230 | `282ec215dd02` |
-| `tier1/n/n_chr14.parquet` | 60.1 MB | 859779 | 19,355,231-20,215,009 | `e7055e07d681` |
-| `tier1/n/n_chr15.parquet` | 60.2 MB | 873464 | 20,215,010-21,088,473 | `69c2facc684c` |
-| `tier1/n/n_chr16.parquet` | 77.1 MB | 1097776 | 21,088,474-22,186,249 | `e74340df69d1` |
-| `tier1/n/n_chr17.parquet` | 79.1 MB | 1155600 | 22,186,250-23,341,849 | `17189a782f3e` |
-| `tier1/n/n_chr18.parquet` | 47.1 MB | 677214 | 23,341,850-24,019,063 | `87f4c065f31f` |
-| `tier1/n/n_chr19.parquet` | 73.8 MB | 1057376 | 24,019,064-25,076,439 | `45ab89fea795` |
-| `tier1/n/n_chr2.parquet` | 145.5 MB | 2164335 | 2,284,471-4,448,805 | `2f749aff23e2` |
-| `tier1/n/n_chr20.parquet` | 48.4 MB | 717722 | 25,076,440-25,794,161 | `c57ee44f8393` |
-| `tier1/n/n_chr21.parquet` | 29.3 MB | 380444 | 25,794,162-26,174,605 | `0be52a90ad18` |
-| `tier1/n/n_chr22.parquet` | 40.2 MB | 578097 | 26,174,606-26,752,702 | `d53206741dfd` |
-| `tier1/n/n_chr3.parquet` | 108.6 MB | 1623646 | 4,448,806-6,072,451 | `cb3b470935dd` |
-| `tier1/n/n_chr4.parquet` | 104.7 MB | 1473930 | 6,072,452-7,546,381 | `39dd02a7d579` |
-| `tier1/n/n_chr5.parquet` | 103.7 MB | 1506454 | 7,546,382-9,052,835 | `6563c7a74966` |
-| `tier1/n/n_chr6.parquet` | 100.3 MB | 1475569 | 9,052,836-10,528,404 | `ae7a3d0db920` |
-| `tier1/n/n_chr7.parquet` | 108.2 MB | 1568666 | 10,528,405-12,097,070 | `f0b446096619` |
-| `tier1/n/n_chr8.parquet` | 92.7 MB | 1309135 | 12,097,071-13,406,205 | `4c73f0854a55` |
-| `tier1/n/n_chr9.parquet` | 82.7 MB | 1226821 | 13,406,206-14,633,026 | `62d4fedca582` |
-| `tier1/n/n_chrM.parquet` | 0.1 MB | 439 | 28,217,010-28,217,448 | `176892a0991d` |
-| `tier1/n/n_chrX.parquet` | 76.4 MB | 1246401 | 26,752,703-27,999,103 | `d55605fadf86` |
-| `tier1/n/n_chrY.parquet` | 7.1 MB | 217906 | 27,999,104-28,217,009 | `4573bfd72b73` |
-| `tier1/sigma2/sigma2_chr1.parquet` | 265.0 MB | 2284470 | 1-2,284,470 | `bed9d29ddfe6` |
-| `tier1/sigma2/sigma2_chr10.parquet` | 158.4 MB | 1351291 | 14,633,027-15,984,317 | `ec06bbb081e5` |
-| `tier1/sigma2/sigma2_chr11.parquet` | 152.6 MB | 1289987 | 15,984,318-17,274,304 | `7617b60d9ccd` |
-| `tier1/sigma2/sigma2_chr12.parquet` | 152.0 MB | 1277218 | 17,274,305-18,551,522 | `c11c39292a53` |
-| `tier1/sigma2/sigma2_chr13.parquet` | 96.0 MB | 803708 | 18,551,523-19,355,230 | `e2dadfd4bc43` |
-| `tier1/sigma2/sigma2_chr14.parquet` | 101.7 MB | 859779 | 19,355,231-20,215,009 | `50bce683d63e` |
-| `tier1/sigma2/sigma2_chr15.parquet` | 100.8 MB | 873464 | 20,215,010-21,088,473 | `0959c599160a` |
-| `tier1/sigma2/sigma2_chr16.parquet` | 127.4 MB | 1097776 | 21,088,474-22,186,249 | `04dfe04bd35f` |
-| `tier1/sigma2/sigma2_chr17.parquet` | 133.8 MB | 1155600 | 22,186,250-23,341,849 | `cf396d98f87f` |
-| `tier1/sigma2/sigma2_chr18.parquet` | 81.3 MB | 677214 | 23,341,850-24,019,063 | `90f2483fcaee` |
-| `tier1/sigma2/sigma2_chr19.parquet` | 119.6 MB | 1057376 | 24,019,064-25,076,439 | `ca7d4e6c3bff` |
-| `tier1/sigma2/sigma2_chr2.parquet` | 255.4 MB | 2164335 | 2,284,471-4,448,805 | `925324ce7602` |
-| `tier1/sigma2/sigma2_chr20.parquet` | 85.4 MB | 717722 | 25,076,440-25,794,161 | `fd70b4ccabc1` |
-| `tier1/sigma2/sigma2_chr21.parquet` | 45.3 MB | 380444 | 25,794,162-26,174,605 | `96c017f0ed2a` |
-| `tier1/sigma2/sigma2_chr22.parquet` | 67.5 MB | 578097 | 26,174,606-26,752,702 | `cafba9ccb9b8` |
-| `tier1/sigma2/sigma2_chr3.parquet` | 193.2 MB | 1623646 | 4,448,806-6,072,451 | `095cd18b8ff4` |
-| `tier1/sigma2/sigma2_chr4.parquet` | 174.5 MB | 1473930 | 6,072,452-7,546,381 | `12959123a59f` |
-| `tier1/sigma2/sigma2_chr5.parquet` | 176.7 MB | 1506454 | 7,546,382-9,052,835 | `74f521252db7` |
-| `tier1/sigma2/sigma2_chr6.parquet` | 170.3 MB | 1475569 | 9,052,836-10,528,404 | `059423932b7c` |
-| `tier1/sigma2/sigma2_chr7.parquet` | 181.6 MB | 1568666 | 10,528,405-12,097,070 | `cf0c5d4c61d9` |
-| `tier1/sigma2/sigma2_chr8.parquet` | 154.8 MB | 1309135 | 12,097,071-13,406,205 | `86a8a5fea2c0` |
-| `tier1/sigma2/sigma2_chr9.parquet` | 138.2 MB | 1226821 | 13,406,206-14,633,026 | `480be6db8376` |
-| `tier1/sigma2/sigma2_chrM.parquet` | 0.0 MB | 439 | 28,217,010-28,217,448 | `c5dd4c62d007` |
-| `tier1/sigma2/sigma2_chrX.parquet` | 132.4 MB | 1246401 | 26,752,703-27,999,103 | `a3ce1e0c8c83` |
-| `tier1/sigma2/sigma2_chrY.parquet` | 1.2 MB | 217906 | 27,999,104-28,217,009 | `5f3921525de8` |
-| `tier1/sites/sites_chr1.parquet` | 16.9 MB | 2284470 | 1-2,284,470 | `68bbf8d6aff0` |
-| `tier1/sites/sites_chr10.parquet` | 10.1 MB | 1351291 | 14,633,027-15,984,317 | `b066f53a2b52` |
-| `tier1/sites/sites_chr11.parquet` | 9.7 MB | 1289987 | 15,984,318-17,274,304 | `684d3e308506` |
-| `tier1/sites/sites_chr12.parquet` | 9.5 MB | 1277218 | 17,274,305-18,551,522 | `8ea2de05cf8c` |
-| `tier1/sites/sites_chr13.parquet` | 6.0 MB | 803708 | 18,551,523-19,355,230 | `ae009ecbedf4` |
-| `tier1/sites/sites_chr14.parquet` | 6.6 MB | 859779 | 19,355,231-20,215,009 | `65f54013f440` |
-| `tier1/sites/sites_chr15.parquet` | 6.6 MB | 873464 | 20,215,010-21,088,473 | `2101ee69a7d2` |
-| `tier1/sites/sites_chr16.parquet` | 8.3 MB | 1097776 | 21,088,474-22,186,249 | `5516a9e0c8eb` |
-| `tier1/sites/sites_chr17.parquet` | 8.7 MB | 1155600 | 22,186,250-23,341,849 | `d18e36520a91` |
-| `tier1/sites/sites_chr18.parquet` | 5.2 MB | 677214 | 23,341,850-24,019,063 | `0cc716b2415d` |
-| `tier1/sites/sites_chr19.parquet` | 7.8 MB | 1057376 | 24,019,064-25,076,439 | `4dae41bc0f28` |
-| `tier1/sites/sites_chr2.parquet` | 16.1 MB | 2164335 | 2,284,471-4,448,805 | `04346bd13b8c` |
-| `tier1/sites/sites_chr20.parquet` | 5.4 MB | 717722 | 25,076,440-25,794,161 | `5a56bed37382` |
-| `tier1/sites/sites_chr21.parquet` | 3.1 MB | 380444 | 25,794,162-26,174,605 | `695f61517c48` |
-| `tier1/sites/sites_chr22.parquet` | 4.4 MB | 578097 | 26,174,606-26,752,702 | `5563da19bcc3` |
-| `tier1/sites/sites_chr3.parquet` | 12.1 MB | 1623646 | 4,448,806-6,072,451 | `45d7bc24e65f` |
-| `tier1/sites/sites_chr4.parquet` | 10.9 MB | 1473930 | 6,072,452-7,546,381 | `807dd8644c35` |
-| `tier1/sites/sites_chr5.parquet` | 11.1 MB | 1506454 | 7,546,382-9,052,835 | `75be36a663e6` |
-| `tier1/sites/sites_chr6.parquet` | 10.8 MB | 1475569 | 9,052,836-10,528,404 | `1003fdd0b1cc` |
-| `tier1/sites/sites_chr7.parquet` | 11.6 MB | 1568666 | 10,528,405-12,097,070 | `4ed4b42597ba` |
-| `tier1/sites/sites_chr8.parquet` | 9.8 MB | 1309135 | 12,097,071-13,406,205 | `cfe84199c4eb` |
-| `tier1/sites/sites_chr9.parquet` | 9.0 MB | 1226821 | 13,406,206-14,633,026 | `737a2ba935d3` |
-| `tier1/sites/sites_chrM.parquet` | 0.0 MB | 439 | 28,217,010-28,217,448 | `9c0cb3c16efe` |
-| `tier1/sites/sites_chrX.parquet` | 9.0 MB | 1246401 | 26,752,703-27,999,103 | `a663ecf5dfbb` |
-| `tier1/sites/sites_chrY.parquet` | 1.6 MB | 217906 | 27,999,104-28,217,009 | `6ae08134c99e` |
-| `tier1/x250/x250_chr1.parquet` | 26.0 MB | 2284470 | 1-2,284,470 | `e344290450aa` |
-| `tier1/x250/x250_chr10.parquet` | 15.7 MB | 1351291 | 14,633,027-15,984,317 | `f840727213ff` |
-| `tier1/x250/x250_chr11.parquet` | 15.3 MB | 1289987 | 15,984,318-17,274,304 | `8e9c91057b3e` |
-| `tier1/x250/x250_chr12.parquet` | 14.8 MB | 1277218 | 17,274,305-18,551,522 | `c5a2f70a7033` |
-| `tier1/x250/x250_chr13.parquet` | 10.2 MB | 803708 | 18,551,523-19,355,230 | `55e2a654b459` |
-| `tier1/x250/x250_chr14.parquet` | 10.2 MB | 859779 | 19,355,231-20,215,009 | `5b58096fcd5d` |
-| `tier1/x250/x250_chr15.parquet` | 9.9 MB | 873464 | 20,215,010-21,088,473 | `a12ee0c62988` |
-| `tier1/x250/x250_chr16.parquet` | 11.2 MB | 1097776 | 21,088,474-22,186,249 | `713f58aca076` |
-| `tier1/x250/x250_chr17.parquet` | 11.0 MB | 1155600 | 22,186,250-23,341,849 | `1b214e8db603` |
-| `tier1/x250/x250_chr18.parquet` | 8.5 MB | 677214 | 23,341,850-24,019,063 | `72db9fb0fd9e` |
-| `tier1/x250/x250_chr19.parquet` | 9.3 MB | 1057376 | 24,019,064-25,076,439 | `9833dd9eb011` |
-| `tier1/x250/x250_chr2.parquet` | 26.1 MB | 2164335 | 2,284,471-4,448,805 | `7d686341366b` |
-| `tier1/x250/x250_chr20.parquet` | 7.9 MB | 717722 | 25,076,440-25,794,161 | `1cbb8810dbd4` |
-| `tier1/x250/x250_chr21.parquet` | 4.4 MB | 380444 | 25,794,162-26,174,605 | `ec030a813dfb` |
-| `tier1/x250/x250_chr22.parquet` | 5.5 MB | 578097 | 26,174,606-26,752,702 | `74bf783d96c6` |
-| `tier1/x250/x250_chr3.parquet` | 20.5 MB | 1623646 | 4,448,806-6,072,451 | `f8bfd2e49511` |
-| `tier1/x250/x250_chr4.parquet` | 19.3 MB | 1473930 | 6,072,452-7,546,381 | `1c606d1f75d5` |
-| `tier1/x250/x250_chr5.parquet` | 18.9 MB | 1506454 | 7,546,382-9,052,835 | `d53030dead28` |
-| `tier1/x250/x250_chr6.parquet` | 18.1 MB | 1475569 | 9,052,836-10,528,404 | `e9e4da379b4a` |
-| `tier1/x250/x250_chr7.parquet` | 18.1 MB | 1568666 | 10,528,405-12,097,070 | `0d8ee65dbcec` |
-| `tier1/x250/x250_chr8.parquet` | 16.1 MB | 1309135 | 12,097,071-13,406,205 | `e452cc1ceb6b` |
-| `tier1/x250/x250_chr9.parquet` | 14.0 MB | 1226821 | 13,406,206-14,633,026 | `52d4a1b9cbf7` |
-| `tier1/x250/x250_chrM.parquet` | 0.0 MB | 439 | 28,217,010-28,217,448 | `4d9d3c06be20` |
-| `tier1/x250/x250_chrX.parquet` | 17.3 MB | 1246401 | 26,752,703-27,999,103 | `e6af8fde4bec` |
-| `tier1/x250/x250_chrY.parquet` | 2.3 MB | 217906 | 27,999,104-28,217,009 | `5d67f9ab8519` |
-
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="sec-lib"></a>
-## 3.3 Reference libraries (every reference file the chain carries)
+## 3.3 The references the instrument reads
 
-One tracking row per file: 174 rows, 1.08 GB in the chain, plus the external references. Status: IN USE 68; REPLACED 66; RETIRED 40. 'In use' is confirmed by tracing which files a full run opens; a retired file leaves the chain when the instrument release is packaged (its history stays in git). The build refuses a file with no row and a row with no file. Which function reads each file, and for which instruments, comes from the chain's own traced runs (every specimen route on arrays and the .pat sequencing route).
+Each reference below is something the instrument reads to measure a sample: what it is, what it is used for, and which instruments read it (found by tracing which files a full run opens). Each one's files are checked against the instrument's reference manifest before every run.
 
-| Id | File | What it holds | Read by (traced) | Instruments | Status | sha256 |
-|---|---|---|---|---|---|---|
-| `L001` | `Runtime Matrices/Atlas_Law_Calibration/README.md` (0.0 MB) | the folder's description (each library's law calibration (laboratory terms)) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `b88a220b3a7f` |
-| `L002` | `Runtime Matrices/Atlas_Law_Calibration/atlas_law_calibration_v1.json` (0.0 MB) | each library's law calibration (laboratory terms); holds JSON, keys: laboratory_terms, columns, version | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `19e4ba91351a` |
-| `L172` | `Runtime Matrices/Atlas_Law_Calibration/atlas_law_calibration_v3.json` (0.0 MB) | 56 cell-type columns: median reading, its uncertainty and the on-the-law flag (k = 2), from 143 atlas libraries | stage_atlas_layers.py::column_calibration | [K17](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k17) | IN USE: each atlas cell type's maintenance reading on the law over the atlas laboratory's measured term (0.927): the column calibration the one button attaches | `24399731bfa4` |
-| `L003` | `Runtime Matrices/Atlas_V21/sequencing_term_v1.json` (0.0 MB) | the array atlas v2.1; holds JSON, keys: source, rule, a, b, basis, status, used_for | stage_metaa_atlas.py::<module> | [AV08](#row-av08), [E01](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01) | IN USE | `8413e6a5d5e1` |
-| `L004` | `Runtime Matrices/Atlas_V21/sex_chromosome_sites_v21.json` (0.5 MB) | the array atlas v2.1; holds JSON, keys: about, atlas_sites, x_sites, y_sites, sites_without_chromosome, manifests_sha256, array_probes, X_array, Y_array, source, X, Y | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `7cbb4a517fe4` |
-| `L005` | `Runtime Matrices/Atlas_V21/sky_order_v21.npz` (2.5 MB) | the array atlas v2.1; holds arrays: order (813950,), unplaced (), nside (), sites_sha256 (), epic_manifest_sha256 (), hm450_manifest_sha256 () | stage_array_law.py::sky_rank | [AV06](#row-av06) | IN USE | `c61c2f7efd8e` |
-| `L006` | `Runtime Matrices/Atlas_V21/territories_seq_band_v1.json` (0.0 MB) | the array atlas v2.1; holds JSON, keys: islands, domains, rule | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `b75d17db5751` |
-| `L007` | `Runtime Matrices/Bare_Side/README.md` (0.0 MB) | the folder's description (per-type measured D and spread (healthy_bare_side_v1)) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `9a405001b466` |
-| `L008` | `Runtime Matrices/Bare_Side/healthy_bare_side_v1.json` (0.0 MB) | per-type measured D and spread (healthy_bare_side_v1); holds JSON, keys: within_type_sd_lnD, between_type_sd_lnD, central_D0, types, slope_lnD_per_L | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `a399da6b692e` |
-| `L011` | `Runtime Matrices/Celltype_Marker/README.md` (0.0 MB) | the folder's description (marker panels (older tools)) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `8dbbd47e614a` |
-| `L012` | `Runtime Matrices/Celltype_Marker/detection_panel_v3.json` (0.6 MB) | marker panels (older tools); holds JSON, keys: markers, blood_ref, foreign_ref, blood_columns, noise_floor, not_detectable. version v3; built | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `30b3f774a286` |
-| `L013` | `Runtime Matrices/Celltype_Marker/iamatlas_celltype_markers_v0_2.json` (0.2 MB) | marker panels (older tools); holds JSON, keys: artifact_id, source_atlas, source_sha256, selection_method, selection_criterion, algorithm_provenance, n_top_per_celltype, n_celltypes, celltype_to_class, H_min_by_class, build_date, build_session ... | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `e63d518f7cb0` |
-| `L014` | `Runtime Matrices/Celltype_Marker/iamatlas_celltype_markers_v0_3_TRIAL.json` (0.4 MB) | marker panels (older tools); holds JSON, keys: markers_by_celltype, report. version v0_3_TRIAL; built | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `76b8f82a2b3d` |
-| `L015` | `Runtime Matrices/Celltype_Marker/percell_exclusivity_v0.json` (0.0 MB) | marker panels (older tools); holds JSON, keys: entries | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `bdbd8c3431f7` |
-| `L016` | `Runtime Matrices/Celltype_Marker/twin_family_thresholds_v1.json` (0.0 MB) | marker panels (older tools); holds JSON, keys: twin_r, cross_source_r, cross_source_low_coverage, cross_source_high_coverage, min_separating_loci, sep_delta, min_celltype_coverage, n_celltype_markers_per_celltype. version v1; built | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `ac7163ee1aad` |
-| `L017` | `Runtime Matrices/Clock_Sites/epitoc2_sites.csv` (0.0 MB) | age-clock sites; holds text table, 166 lines; header: # The 163 epiTOC2 mitotic-clock CpGs (Illumina probe IDs) with each site's per-round de novo methylation probability delta and fetal level beta0. | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `2839b1f6c163` |
-| `L018` | `Runtime Matrices/Clock_Sites/epitoc2_sites_v3.csv` (0.0 MB) | age-clock sites; holds text table, 166 lines; header: # The 163 epiTOC2 mitotic-clock CpGs (Teschendorff 2020, Genome Medicine 12:56) keyed by CpG number: the hg19 CpG index shared by the | stage_entropy_law.py::clock_cpgs | [C16](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c16) | IN USE | `7e7eddd052e3` |
-| `L019` | `Runtime Matrices/Coupling/coupling_reference_v1.json` (0.0 MB) | coupling reference; holds JSON, keys: rule, reference, band, n_read, n_listed, source | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `d80da242578a` |
-| `L020` | `Runtime Matrices/Deconv_Tools/README.md` (0.0 MB) | the folder's description (Deconvolver reference: class maps, levels, lineage groups, plasma ranges) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `8990e3c2edd6` |
-| `L034` | `Runtime Matrices/Gauge/cell_gauge_marks_v1.json` (0.0 MB) | the gauge marks; holds JSON, keys: book, floor, normal, breach, full_surface, left_region, right_region, direction_entry, normal_by_instrument, reading, misreading, forbidden ... | report_v4.py::_marks | [H10](HB_5_validation.md#row-h10) | IN USE: the gauge marks the report draws (floor, reference point, ceiling) | `f7071161476c` |
-| `L035` | `Runtime Matrices/IAMCell_v3/deconv_reference_v3.json` (0.0 MB) | holds JSON, keys: cells, markers, per_class, per_cell_kept, sd_floor, min_calls, thin_cell_cpg_pairs_from_law_level, rule, atlas_files_sha256, output_sha256 | stage_fragments.py::deconv_ref_constants | [B12](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12), [B01](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01) | IN USE | `d9aa62f167ba` |
-| `L036` | `Runtime Matrices/IAMCell_v3/deconv_reference_v3.parquet` (2.7 MB) | holds table: 6,646 rows x 149 columns (probe, adipocytes/mu, aorta endothelium/mu, b cells/mu, bladder epithelium/mu, breast basal epithelium/mu, breast luminal epithelium/mu, cardiomyocyte/mu ...) | stage_seq_atlas.py::deconv_reference_of | [A01](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a01), [A02](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a02), [A04](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a04), [A05](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a05) | IN USE | `4400367f787b` |
-| `L037` | `Runtime Matrices/IAMRCell/readings_v1.json` (0.1 MB) | IAMCell section readings list; holds JSON, keys: version, families, readings, sha256_12 | stage_iamrcell.py::assemble | [A04](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a04), [H10](HB_5_validation.md#row-h10) | IN USE | `13914c9213bf` |
-| `L038` | `Runtime Matrices/IAM_A_Positions/hg19_cpg_chrom_ranges.json` (0.0 MB) | each type's position on the derived line; holds JSON, keys: version, date, source, use, ranges | stage_q0_intake.py::_ranges | [A01](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a01), [A03](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a03) | IN USE | `fb08d2fbfd15` |
-| `L039` | `Runtime Matrices/IAM_A_Positions/iama_positions_v1.json` (0.0 MB) | each type's position on the derived line; holds JSON, keys: version, date, status, eps0, rule, cells, pipeline_note, evidence | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `0bfaefa27273` |
-| `L040` | `Runtime Matrices/IAM_A_Positions/iama_positions_v2.json` (0.0 MB) | each type's position on the derived line; holds JSON, keys: version, date, status, eps0, rule, cells, pipeline_note, supersedes, evidence | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `1bf9bf49b38c` |
-| `L048` | `Runtime Matrices/Info_Sphere/layout_v5.npz` (2.7 MB) | the Information Sphere's pixel map; holds arrays: ids (191458,), X (191458, 3), cell (191458,), sgn (191458,), size (191458,), margin (191458,), cells (79,), cell_family (79,) ... | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `4ac216bdaed1` |
-| `L049` | `Runtime Matrices/Intake/intake_thresholds_v1.json` (0.0 MB) | intake rules; holds JSON, keys: call_rate, detection, bead, bisulfite_conversion. version v1; built | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `58f7e6073e8f` |
-| `L050` | `Runtime Matrices/Intake/intake_thresholds_v2.json` (0.0 MB) | intake rules; holds JSON, keys: call_rate, detection, bead, bisulfite_conversion, hybridization, extension. version v2; built | stage_0_intake.py::_intake_thresholds | [R01](HB_4_7_the_array_route_450k_and_epic.md#row-r01) | IN USE | `c0941e5a58d2` |
-| `L051` | `Runtime Matrices/Lab_Correction/conversion_ref_v1.json` (0.0 MB) | conversion correction; holds JSON, keys: q_ref, libraries, skipped, q_p05, q_p95, q_mean, q_sd, basis, by_library | stage_conv_corr.py::load_ref | [B07](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07), [K04](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k04) | IN USE | `47f42efae906` |
-| `L069` | `Runtime Matrices/Replication_Timing/hg19_cpg_timing_thirds_blood_v1.npz` (0.0 MB) | Repli-seq timing (ENCODE); holds arrays: starts (2821,), labels (2821,), cuts (2,), n_cpg (1,), tracks (6,) | stage_q2_selfref.py::timing_runs | [C17](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17) | IN USE | `84a6abdbf582` |
-| `L070` | `Runtime Matrices/Replication_Timing/hg19_cpg_timing_thirds_endothelial_v1.npz` (0.0 MB) | Repli-seq timing (ENCODE); holds arrays: starts (4252,), labels (4252,), cuts (2,), n_cpg (1,), tracks (1,) | stage_q2_selfref.py::timing_runs | [C17](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17) | IN USE | `13372eebfa63` |
-| `L071` | `Runtime Matrices/Replication_Timing/hg19_cpg_timing_thirds_epithelial_v1.npz` (0.0 MB) | Repli-seq timing (ENCODE); holds arrays: starts (3111,), labels (3111,), cuts (2,), n_cpg (1,), tracks (4,) | stage_q2_selfref.py::timing_runs | [C17](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17) | IN USE | `2454f24260d0` |
-| `L072` | `Runtime Matrices/Replication_Timing/hg19_cpg_timing_thirds_v1.npz` (0.0 MB) | Repli-seq timing (ENCODE); holds arrays: starts (2855,), labels (2855,), cuts (2,), n_cpg (1,), tracks (15,) | stage_q2_selfref.py::timing_runs | [C17](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17) | IN USE | `f4a4835c8ff2` |
-| `L073` | `Runtime Matrices/Report/report_text.json` (0.1 MB) | report settings; holds JSON, keys: intro, sections, sequencing | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `5b23a921f67a` |
-| `L141` | `Runtime Matrices/Stage_T/selftare_typeII_EPIC_v1.json` (10.0 MB) | self-tare references; holds JSON, keys: version, label, date, rule, n, n_typeII_new, ref_arrays, ref_anchors, sets, ref_value, design, source_arrays ... | stage_t_selftare.py::_json |  | IN USE: Stage T step 1, the array self-tare, on every array reading (row R13) | `652906dff10a` |
-| `L142` | `Runtime Matrices/Variant_Mask/README.md` (0.0 MB) | the folder's description (variant mask) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `4871c91bc95b` |
-| `L173` | `Runtime Matrices/Mappability_Blacklist/hg19-blacklist.v2.bed.gz` (0.0 MB) | 834 hg19 regions (275 Mb), BED: chromosome, start, end, kind (High Signal Region, Low Mappability) | stage_atlas_layers.py::blacklist (read by the set-aside step on every sequencing run; the traces predate it) | [AT29](#row-at29) | IN USE: The regions where reads pile up or cannot be placed uniquely, whatever the assay; every atlas CpG inside leaves the law readings (set-aside bit 64). | `1a4ba636f791` |
-| `L174` | `Runtime Matrices/Mappability_Blacklist/README.md` (0.0 MB) | text | documentation of L173, not read by a run | [AT29](#row-at29) | IN USE: What the blacklist file is, its source and checksum, and what reads it. | `daccdcbaac51` |
-| `L143` | `Runtime Matrices/Variant_Mask/variant_cpg_mask_v1.npz` (3.1 MB) | variant mask; holds arrays: cpg_index (2139228,) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `d433cada07d6` |
-| `L144` | `Runtime Matrices/Where/README.md` (0.0 MB) | the folder's description (the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py)) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `17ee8fa6081d` |
-| `L145` | `Runtime Matrices/Where/where_groups_null_v5.json` (0.0 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds JSON, keys: kind, libraries, bins_edges, sets, note | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `0c0027949d93` |
-| `L146` | `Runtime Matrices/Where/where_null_v1.json` (0.3 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds JSON, keys: kind, libraries, types, units, bins, rule | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `1059ff2fbed7` |
-| `L147` | `Runtime Matrices/Where/where_null_v2.json` (0.3 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds JSON, keys: kind, libraries, types, units, bins, rule | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `aa3cd14cd4f8` |
-| `L148` | `Runtime Matrices/Where/where_rates_v1_part1.npz` (19.5 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds arrays: unit (237850,), types (19,), loss (19, 237850), gain (19, 237850) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `c0bd371ea48e` |
-| `L149` | `Runtime Matrices/Where/where_rates_v1_part2.npz` (19.0 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds arrays: unit (237850,), types (19,), loss (19, 237850), gain (19, 237850) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `c17c72f08103` |
-| `L150` | `Runtime Matrices/Where/where_rates_v1_part3.npz` (20.0 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds arrays: unit (237850,), types (19,), loss (19, 237850), gain (19, 237850) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `1157d17af0b1` |
-| `L151` | `Runtime Matrices/Where/where_rates_v2_part1.npz` (19.7 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds arrays: unit (592067,), types (8,), loss (8, 592067), gain (8, 592067) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `3680c4af1845` |
-| `L152` | `Runtime Matrices/Where/where_rates_v2_part2.npz` (18.5 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds arrays: unit (592067,), types (8,), loss (8, 592067), gain (8, 592067) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `ffb207f41aba` |
-| `L153` | `Runtime Matrices/Where/where_rates_v2_part3.npz` (21.1 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds arrays: unit (592067,), types (8,), loss (8, 592067), gain (8, 592067) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `19dd679a88c3` |
-| `L154` | `Runtime Matrices/Where/where_rates_v2_part4.npz` (20.1 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds arrays: unit (592067,), types (8,), loss (8, 592067), gain (8, 592067) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `b280b903c311` |
-| `L155` | `Runtime Matrices/Where/where_rates_v2_part5.npz` (17.1 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds arrays: unit (592067,), types (8,), loss (8, 592067), gain (8, 592067) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `0c9eb45e1c75` |
-| `L156` | `Runtime Matrices/Where/where_rates_v2_part6.npz` (20.3 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds arrays: unit (592067,), types (8,), loss (8, 592067), gain (8, 592067) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `06cec52d4aae` |
-| `L157` | `Runtime Matrices/Where/where_rates_v2_part7.npz` (19.8 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds arrays: unit (592067,), types (8,), loss (8, 592067), gain (8, 592067) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `208a88e42350` |
-| `L158` | `Runtime Matrices/Where/where_rates_v2_part8.npz` (3.4 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds arrays: unit (592067,), types (1,), loss (1, 592067), gain (1, 592067) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `6bccfa7d3520` |
-| `L159` | `Runtime Matrices/Where/where_ref_v1.json` (0.0 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds JSON, keys: kind, build, cpgs, units, regions, key_check, sources, array_blind_islands | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `e87a1d36f951` |
-| `L160` | `Runtime Matrices/Where/where_ref_v2.json` (0.0 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds JSON, keys: kind, build, definitions, sources, stats | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `1bb3d98d0824` |
-| `L161` | `Runtime Matrices/Where/where_regions_v1.parquet` (1.4 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds table: 28,218 rows x 9 columns (region, chr, start, end, cpgs, array_probes, island, gene ...) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `554c67824241` |
-| `L162` | `Runtime Matrices/Where/where_regions_v2.parquet` (3.3 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds table: 28,218 rows x 20 columns (region, chr, start, end, cpgs, array_probes, island, gene ...) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `cdb13b5b85c9` |
-| `L163` | `Runtime Matrices/Where/where_rules_v1.json` (0.0 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds JSON, keys: version, source, rule, pooled, types | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `59571d9faeb9` |
-| `L164` | `Runtime Matrices/Where/where_sets_v3.npz` (3.4 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds arrays: blood/copy_timing_early/units (190943,), blood/copy_timing_early/off (687,), blood/copy_timing_early/side (), blood/copy | stage_where_groups.py::load_sets | [G12](HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g12), [G13](HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g13) | IN USE | `25472a12c15d` |
-| `L165` | `Runtime Matrices/Where/where_shape_ref_v1.part1` (0.1 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `a92fedfe23f7` |
-| `L166` | `Runtime Matrices/Where/where_shape_ref_v1.part2` (0.0 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `e28253f73aa3` |
-| `L167` | `Runtime Matrices/Where/where_units_v1.parquet` (13.7 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds table: 592,067 rows x 10 columns (unit, chr, start, end, cpgs, array_probes, island, gene ...) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `c16ab272d8e6` |
-| `L168` | `Runtime Matrices/Where/where_units_v2.parquet` (23.4 MB) | the Locator: per-place rates, nulls, gene relation (promoter genes within 2 kb, CpG-island context; build_where_genes_v2.py); holds table: 592,067 rows x 21 columns (unit, chr, start, end, cpgs, array_probes, island, gene ...) | stage_where.py::name | [A01](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a01), [B15](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b15), [C04](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04), [C16](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c16), [C17](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17), [C20](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c20) | IN USE | `ad9eec4d15df` |
-| `L169` | `Runtime Matrices/trace_detection_panel_v1.json` (2.7 MB) | trace detection panel; holds JSON, keys: thresholds, addresses, class_means, class_sds | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `c660883f2e07` |
-| `L170` | `ref/hg19_cpg_positions.npz` (published with the chain release) | every CpG's genome position (hg19), read by the molecule counter (IAM_Q2_POSITIONS) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `` |
-| `L171` | `Atlas_IAMCell_v3 tier 0 and tier 1 (Zenodo 10.5281/zenodo.25001829)` | the atlas layers the chain reads through IAMCELL_ATLAS (checked by the atlas door) | not opened by a traced run |  | IN USE (not opened by the traced sequencing (.pat) and array runs; the BAM and FASTQ traces decide) | `` |
+| Reference | What it is for | Read by | Size |
+|---|---|---|---|
+| **Laboratory calibration terms** | each atlas laboratory's calibration to the law (the laboratory term), so a library from that laboratory is read on the law's scale | [K17](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k17) | 0.0 MB |
+| **Atlas_IAMCell v3 interface** | how the instrument finds and checks the atlas it downloads: the layer list and the per-cell reference | [A01](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a01), [A02](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a02), [A04](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a04), [A05](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a05), [B01](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01), [B12](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12) | 2.7 MB |
+| **Array atlas v2.1 interface** | the array atlas's calibration tables, used to place 450K and EPIC arrays on the same scale as sequencing | [AV06](#row-av06), [AV08](#row-av08), [E01](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01) | 3.0 MB |
+| **Unmethylated-side references** | each cell type's measured stray-mark level D and its person-to-person spread, for readings on the unmethylated side | the instrument at run time | 0.0 MB |
+| **The gauge marks** | the floor, the law's reference point and the ceiling, derived from the law, that every reading is placed between | [H10](HB_5_validation.md#row-h10) | 0.0 MB |
+| **Cell positions on the derived line** | each cell type's position on the law's derived line, used to score a cell against the law | [A01](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a01), [A03](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a03) | 0.0 MB |
+| **The readings list** | the list of readings the report prints, in order, with their sections | [A04](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a04), [H10](HB_5_validation.md#row-h10) | 0.1 MB |
+| **Information Sphere map** | the pixel map that places each genomic unit on the Information Sphere | the instrument at run time | 2.7 MB |
+| **The Locator** | per-place reference rates, null ranges and gene context (promoter genes within 2 kb, CpG-island context), used to say where along the genome a departure sits | [A01](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a01), [B15](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b15), [C04](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04), [C16](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c16), [C17](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17), [C20](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c20), [G12](HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g12), [G13](HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g13) | 244.6 MB |
+| **Intake rules** | what the instrument accepts and how it checks a sample on the way in | [R01](HB_4_7_the_array_route_450k_and_epic.md#row-r01) | 0.0 MB |
+| **Conversion correction** | the bisulfite-conversion correction applied before any reading | [B07](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07), [K04](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k04) | 0.0 MB |
+| **Age-clock sites** | the published epigenetic-clock CpGs, read beside the law's readings | [C16](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c16) | 0.0 MB |
+| **Replication timing** | ENCODE Repli-seq timing, to place each region early or late in DNA replication | [C17](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17) | 0.0 MB |
+| **Problematic regions (ENCODE Blacklist v2)** | regions of the genome set aside because reads there map unreliably | [AT29](#row-at29) | 0.0 MB |
+| **Common-variant mask** | CpGs a common genetic variant can destroy, set aside so a variant is not read as a methylation change | the instrument at run time | 3.1 MB |
+| **Trace-detection panel** | the panel used to detect a cell present at a trace share | the instrument at run time | 2.7 MB |
+| **Array self-tare reference** | the EPIC array's fixed type II sites and their reference levels, so an array's own fixed sites put its levels on the reference arrays' scale | the instrument at run time | 10.0 MB |
+| **Cell-type marker panels** | published marker panels, read by the tools that compare with the field's deconvolvers | the instrument at run time | 1.1 MB |
+| **Neighbor-coupling reference** | each cell type's rate at which losses on the same molecule fall on neighboring CpGs, the reference the coupling reading is placed against | the instrument at run time | 0.0 MB |
+| **Report settings** | the layout and the list of results the per-sample report places | the instrument at run time | 0.1 MB |
+| **External references** | references fetched from outside the repository (listed below with how to get each) | the instrument at run time | 0.0 MB |
+
+Each reference's files, sizes and checksums are in the instrument's reference manifest, which the instrument checks before every run.
 
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
