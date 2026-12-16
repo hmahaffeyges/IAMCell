@@ -37,7 +37,6 @@ The file is read into each CpG's calls and each molecule's pattern, and the run'
 - **K17** [Atlas column calibration flag](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k17): seen working
 - **K20** [Calibrated uncertainty of each share](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k20): feeds other readings (no output of its own)
 - **K21** [Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k21): feeds other readings (no output of its own)
-- **K23** [Array probe and sample quality](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k23): feeds other readings (no output of its own)
 - **K24** [Copy overdispersion (read-half phi)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24): seen working
 - **K25** [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25): seen working
 
@@ -61,9 +60,6 @@ The sample calibrates itself. Sites that every cell keeps methylated and sites t
 - **A11** [Laboratory term (instrument calibration to the law)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a11): seen working
 - **AT24** [Constitutively methylated background](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at24) (sequencing atlas, 74 cell types, 28.2 million CpGs): seen working
 - **AT04** [Laboratory-term calibration of the held-CpG methylation level](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at04) (sequencing atlas, 74 cell types, 28.2 million CpGs): seen working
-- **R05** [Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r05): seen working
-- **R01** [Array intake QC (control probes, detection p, bead counts, call rate, sex)](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r01): seen working
-- **R09** [Array globe of per-CpG departure from atlas](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r09): seen working
 
 ### Noise
 
@@ -269,7 +265,7 @@ Every result goes to the sample's record and its report, and the specimen label 
 - **S02** [Report safeguards: claim scan, scope, red flags](handbook/HB_5_validation.md#row-s02): seen working
 - **B09** [Sample identity / purity check (declared cell type vs measured)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09): seen working
 
-**This path, by evidence:** 140 seen working; 43 feeds other readings (no output of its own).
+**This path, by evidence:** 137 seen working; 42 feeds other readings (no output of its own).
 
 [Back to the top](#top)
 
@@ -305,7 +301,6 @@ The file is read into each CpG's calls and each molecule's pattern, and the run'
 - **K17** [Atlas column calibration flag](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k17): seen working
 - **K20** [Calibrated uncertainty of each share](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k20): feeds other readings (no output of its own)
 - **K21** [Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k21): feeds other readings (no output of its own)
-- **K23** [Array probe and sample quality](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k23): feeds other readings (no output of its own)
 - **K24** [Copy overdispersion (read-half phi)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24): seen working
 - **K25** [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25): seen working
 
@@ -329,9 +324,6 @@ The sample calibrates itself. Sites that every cell keeps methylated and sites t
 - **A11** [Laboratory term (instrument calibration to the law)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a11): seen working
 - **AT24** [Constitutively methylated background](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at24) (sequencing atlas, 74 cell types, 28.2 million CpGs): seen working
 - **AT04** [Laboratory-term calibration of the held-CpG methylation level](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at04) (sequencing atlas, 74 cell types, 28.2 million CpGs): seen working
-- **R05** [Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r05): seen working
-- **R01** [Array intake QC (control probes, detection p, bead counts, call rate, sex)](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r01): seen working
-- **R09** [Array globe of per-CpG departure from atlas](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r09): seen working
 
 ### Noise
 
@@ -525,7 +517,7 @@ Every result goes to the sample's record and its report, and the specimen label 
 - **S02** [Report safeguards: claim scan, scope, red flags](handbook/HB_5_validation.md#row-s02): seen working
 - **B09** [Sample identity / purity check (declared cell type vs measured)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09): seen working
 
-**This path, by evidence:** 136 seen working; 42 feeds other readings (no output of its own).
+**This path, by evidence:** 133 seen working; 41 feeds other readings (no output of its own).
 
 [Back to the top](#top)
 
@@ -561,7 +553,6 @@ The file is read into each CpG's calls and each molecule's pattern, and the run'
 - **K17** [Atlas column calibration flag](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k17): no real run of this path read yet
 - **K20** [Calibrated uncertainty of each share](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k20): no real run of this path read yet
 - **K21** [Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k21): no real run of this path read yet
-- **K23** [Array probe and sample quality](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k23): no real run of this path read yet
 - **K24** [Copy overdispersion (read-half phi)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24): no real run of this path read yet
 - **K25** [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25): no real run of this path read yet
 
@@ -778,7 +769,7 @@ Every result goes to the sample's record and its report, and the specimen label 
 - **S02** [Report safeguards: claim scan, scope, red flags](handbook/HB_5_validation.md#row-s02): no real run of this path read yet
 - **B09** [Sample identity / purity check (declared cell type vs measured)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09): no real run of this path read yet
 
-**This path, by evidence:** 170 no real run of this path read yet.
+**This path, by evidence:** 169 no real run of this path read yet.
 
 [Back to the top](#top)
 
