@@ -15,7 +15,7 @@ An atlas, in the field's sense, is a reference methylome: the methylation level 
 
 **IAM-Atlas v2.1 (methylation arrays; 10.5281/zenodo.23441999; posterior draws 10.5281/zenodo.23422688).** 79 purified human cell types at 813,951 Illumina array CpG sites, from one Bayesian hierarchical fit of 702 samples drawn from 21 public sources, with arrays and whole-genome bisulfite sequencing placed on one array scale. For every cell type at every site it gives the posterior mean level, its 95 % interval and the person-to-person spread of that cell, each with its convergence diagnostics (R-hat and effective sample size); each source study carries its own offset, so laboratory and batch differences are modeled rather than averaged in. Nothing is imputed: a cell type not measured at a site is marked as not measured. The fit ran as 700 separately sampled blocks by Markov chain Monte Carlo; every block, 100 posterior draws of each cell's mean and donor spread, the priors and the sampler warnings are published as their own record. Every site keeps one place on a HEALPix sphere, so any two cells, or a person's sample, can be compared site for site. Its uses were commissioned by tests whose rules were sealed before their data were read.
 
-For comparison, the array references the field uses give a single average level per cell type: six blood cell types (FlowSorted.Blood.EPIC), twelve (FlowSorted.BloodExtended.EPIC), 25 tissues and cell types (Moss et al. 2018), or 40 cell types across 13 tissues imputed from single-cell RNA data (EpiSCORE, Zhu et al. 2022). We found no other array atlas that gives, from one joint fit across sources, an interval and a person-to-person spread for every cell type at every site, or that publishes its posterior draws. That is what lets an array sample be read against a reference that states its own uncertainty, and it is the base on which the law's levels are carried onto arrays through each platform's own response (in progress; added as a new version of this record).
+For comparison, the array references the field uses give a single average level per cell type: six blood cell types (FlowSorted.Blood.EPIC), twelve (FlowSorted.BloodExtended.EPIC), 25 tissues and cell types (Moss et al. 2018), or 40 cell types across 13 tissues imputed from single-cell RNA data (EpiSCORE, Zhu et al. 2022). We found no other array atlas that gives, from one joint fit across sources, an interval and a person-to-person spread for every cell type at every site, or that publishes its posterior draws. That is what lets an array sample be read against a reference that states its own uncertainty, and it is the base on which the law's levels are carried onto arrays through each platform's own response.
 
 **What is new.** Other atlases measure levels and call markers by cut-offs, and their reference is a cohort mean. These carry a reference level from physics at every CpG, separate the person from the counting at every CpG, and grade each marker by uniqueness, so any single sample is read against the law rather than against controls.
 
@@ -115,6 +115,89 @@ Current methods compare: a sample is read against control samples chosen for the
 - [Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it](../5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r05) — in use
 
 </details>
+
+## The two atlases, and what each is for
+
+IAMCell carries two atlases. They answer different questions and are used on different inputs.
+
+
+<details><summary><b>Atlas_IAMCell v3: the sequencing ruler</b></summary>
+
+
+- **What it is.** Every one of 28,217,448 CpGs of the human genome (hg19 numbering), for 74 cell types (58 in the base atlas and 16 added for identification), from the deep whole-genome bisulfite sequencing of purified cells by Loyfer et al. 2023 (Nature 613:355; GSE186458). Public, with every file's checksum: [10.5281/zenodo.25001829](https://doi.org/10.5281/zenodo.25001829).
+- **What it holds.** For every CpG and cell type: the counts read ($m$ and $n$); the state on the law (kept methylated, kept unmethylated, or loose), chosen by likelihood where the field cuts at 0.2 and 0.8; the domain looseness $x$ over 250 neighboring CpGs, with partially methylated domains bounded at the law's $l^* = 1/e$ rather than by a fitted segmentation; the law's level at that site and cell (the law layer); the noise maps that separate the person from the counting; masks for sex chromosomes and allele-linked CpGs, so an allelic ½ is never read as the coin flip; and the markers that separate each cell from its nearest relatives. The full inventory of layers is in the [atlases README](README.md).
+- **What is measured and what is derived.** The layout (class, looseness, which cells hold which sites) and the noise maps are measured, once, on purified cells. The level at every held and unmethylated site, the law layer, is derived from $M$ and that layout. A sequenced sample's gauge readings are read against the law layer, never against the donors' measured levels.
+- **How a researcher gets it.** One command downloads it from Zenodo, checks every file and resumes if interrupted (about 26 GB unpacked); the one button refuses a partial copy.
+
+
+</details>
+
+
+<details><summary><b>IAM-Atlas v2.1: the array reference</b></summary>
+
+
+- **What it is.** 79 purified human cell types at 813,951 Illumina array CpG sites (450K, EPIC v1 and EPIC v2), from one Bayesian hierarchical fit of 702 samples drawn from 21 public sources. For every cell type at every site: the posterior mean level, its 95 % interval and the person-to-person spread, each with its convergence diagnostics (R-hat and effective sample size). Each source study carries its own offset, so laboratory and batch differences are modeled rather than averaged in, and nothing is imputed. The fit ran as 700 blocks by Markov chain Monte Carlo, and 100 posterior draws of every block are published as their own record ([10.5281/zenodo.23422688](https://doi.org/10.5281/zenodo.23422688)). Public: [10.5281/zenodo.23441999](https://doi.org/10.5281/zenodo.23441999).
+- **What it is for.** Identification on arrays (which cells are in a blood array, with posterior intervals on each share), and the measured reference against which each found cell's methylation entropy reading is read on arrays.
+- **Why arrays keep their own atlas.** An array's signal is a fluorescence ratio whose response to a given methylation level depends on the platform; reading arrays on the sequencing atlas would need a transfer that adds its own uncertainty. The array atlas is fitted on arrays, so the comparison is like for like, with its uncertainty carried into every reading.
+
+
+</details>
+
+### What neither atlas does
+
+Neither atlas is ever used as a control group for a sample. Neither is refitted when a sample is added. Neither decides the route a sample takes: the sample's own evidence does (the cells the Deconvolver finds, its mixture check and the form of the input), and the specimen label is only recorded and compared with what was found.
+
+## Where the 1 comes from: the law sets the level, the atlas gives the layout
+
+Every reading on IAMCell's gauge is a ratio: what the sample shows, divided by what IAM's Law says that same cell must show. A reading of 1 is the law's point. Left of 1 is less writing on the cell's surface, down to the floor; right of 1 is more writing, up to the ceiling where every identity site is at a coin flip. This section explains exactly where the denominator, the 1, comes from, because it is the single most important difference between IAMCell and the way the field reads methylation today.
+
+
+<details><summary><b>On sequencing, the 1 always comes from IAM's Law</b></summary>
+
+
+For every sequenced sample (whole-genome bisulfite or enzymatic conversion, plasma cell-free DNA, buffy coat, tissue, purified cells, single molecules), every reading that places a sample on the gauge takes its reference value from the law, computed from one ATP at body temperature ($M$ = 20.94) and the cell's own layout. None of them takes its reference value from the average of any group of people.
+
+| Reading | What it divides by |
+|---|---|
+| Maintenance reading (the whole sample, and each cell the Deconvolver finds) | the law's maintenance error at each CpG's domain looseness and the cell's own loose share, $\varepsilon(x, L)$, times the laboratory's term |
+| De novo reading (the unmethylated side) | the law's stray-writing level $D(L)$ at the sample's own layout |
+| Methylation entropy reading | the atlas's law layer: the law's level at every CpG for every cell type, mixed in the sample's own cell shares |
+| The Information Sphere, the Globe, the Locator | the law's expected state at every unit of the genome |
+| Per-cell maintenance and de novo readings by component separation | the law's levels at each found cell's own layout, fitted jointly with the shares |
+
+
+</details>
+
+
+<details><summary><b>What the atlas is used for on sequencing</b></summary>
+
+
+The atlas (Atlas_IAMCell v3, built from the purified-cell sequencing of Loyfer et al. 2023: 74 cell types at every one of the genome's 28,217,448 CpGs) still enters every sequenced reading, but never as the 1. It enters in five places:
+
+1. **Identity: the layout.** Which CpGs each cell type keeps methylated, which it keeps unmethylated, which it leaves loose, and how loose each domain is ($x$, read over 250 neighboring CpGs). The law needs this layout to compute its level: the same law gives a different expected error at a CpG in a tight domain than in a loose one, so the law cannot be applied until the layout is known. This is the atlas's main job.
+2. **Identification.** The Deconvolver names the cells in a sample, and their shares, by comparing the sample's molecules with each cell type's layout. Identification is by address (which sites), never by performance (how well they are kept), so a cancer cell that writes more is still recognized as the cell it came from.
+3. **The band around 1.** The atlas's noise maps and the person-to-person widths say how far a sample normally sits from 1 by chance and by who the person is. They set the width of the band, never the center.
+4. **Loose sites.** At CpGs a cell type leaves loose (neither kept methylated nor kept clear), the law gives no single level, so the expected value there is the atlas's measured level. This is the one place a measured level enters an expected value, and it is confined to loose sites; the readings on the gauge are read at held and unmethylated sites.
+5. **Two comparison readings.** The methylation-pattern distance from the depth-matched reference, and the angle to the reference atlas, are comparisons by design: they say how far a sample's pattern is from the atlas's purified cells. They are reported beside the gauge, never on it.
+
+
+</details>
+
+### Arrays are the exception
+
+On Illumina arrays (450K, EPIC v1, EPIC v2) a probe reports a fluorescence ratio for one CpG, not molecules. The law's levels are stated per molecule and per call, and an array's response to a given level depends on its chemistry, probe design and dye. So on arrays:
+
+- the methylation entropy reading of each found cell is read against the measured level of that cell type in IAM-Atlas v2.1 (a Bayesian fit of 702 purified-cell arrays, with each probe's posterior mean and 95 % interval), not against the law;
+- the law reaches arrays through the array-transfer readings, which carry the law's levels through each platform's own response;
+- every array's own calibration line (offset and gain, fitted on its fixed probes) is removed before any cell is named;
+- what an array cannot see (the CpGs it has no probe for, and so most of each cell's domains) is stated in the report.
+
+The array path is therefore a measured comparison anchored to the purified-cell reference with its full uncertainty, while the sequencing path is a measurement against the law. The report says which one it is.
+
+### Two numbers measured once, by role
+
+- **Each laboratory's term.** One number per laboratory that carries its chemistry, library preparation and counting; it scales the law's expectation and never touches the cell. The atlas laboratory's term on held calls is 1 (measured 0.992, 95 % 0.975 to 1.013, from one library of each of 73 cell types). See [Laboratories: one number, not a batch correction](../README.md#labterm_vs_batch).
+- **The person-to-person widths.** 0.040 in ln on the maintenance side and 0.080 on the unmethylated side, measured across the atlas's donors. The part a person carries in every one of their cells is one sixth of it, derived from the two strands of a CpG (a pair has three states, no tag, one, two, and a quantity spread evenly over three states has variance 1/6).
 
 ## Published data (Zenodo)
 
