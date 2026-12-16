@@ -119,7 +119,7 @@ Each part opens with a click.
 
 **IAMCell: Physics of Informational Fidelity & Metrology in the Methylome — a study sheet**
 
-*Every number below is computed from the chain's law module (generated from IAM-Web) on 2026-12-11; none is typed. The full derivations, with every step and argument, are in the long form (the long-form derivation; it is in final review and will be published complete, with a reproduction script anyone can run).*
+*Every number below is computed from the instrument's law module; none is typed. The full derivations, with every step and argument, are in the long form (the long-form derivation; it is in final review and will be published complete, with a reproduction script anyone can run).*
 
 ---
 
