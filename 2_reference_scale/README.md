@@ -67,7 +67,10 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 
 </details>
 
-## Contents
+## Its instruments
+
+2 instruments, in the Handbook's sections. Each section opens with a click; each instrument links to its row in the Handbook.
+
 
 **Inputs (measured, with their bands).** Boltzmann constant; Avogadro constant; Cell temperature (37 C); In-cell free energy of ATP hydrolysis; The atlas laboratory's calibration term; Pooled response of the unmethylated side; Person-to-person width on the unmethylated side; Person-to-person width, maintenance side.
 
@@ -75,23 +78,33 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 
 **Law functions.** Maintenance error rate on the law (control-free); Coins per restore from the push; Push lost per e-fold of looseness at a sample's L; Reference maintenance error at one CpG; Reference retention energy at one CpG; Retention energy from an observed error; Response of the unmethylated side; De novo selectivity at the reference looseness; De novo selectivity at one CpG; The law's de novo selectivity for a sample; Shift of selectivity with PMD fraction; Domain intercept from a sample's line; Unmethylated-side amount; Methylated-side amount; Maintenance odds from a push; Efficiency from observed odds; Restore balance of the unmethylated side; Reference de novo stray level at one CpG; Steady-state maintenance error as a laboratory reads it; Normal operating range; Half-width of a reading against the same person; Half-width of the mean of a sample's cells around 1.
 
-**Statistics and uncertainty** (2)
+<details>
+<summary><b>Statistics and uncertainty</b> (2 instruments) &#9654;</summary>
 
 - [Per-unit readings (per-unit system)](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t23) — in use
 - [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-h10) — in use
 
-## Methods from information geometry, engineering and this work
+</details>
 
-<details><summary><b>Show: Methods from information geometry, engineering and this work</b></summary>
+## Methods from other fields and from this work
+
+<details><summary><b>Show: Methods from other fields and from this work</b></summary>
 
 
-Methods that do not come from cosmology: where each comes from, what it does here, and whether DNA methylation has it.
+Methods that do not come from cosmology: the methods of this work first, then every other instrument of this release with the field its method comes from, as credited in its Handbook row.
 
-| Method | From | What it does here | In DNA methylation | Source |
+| Method of this work | From | What it does here | In DNA methylation | Source |
 |---|---|---|---|---|
 | **A reference scale for DNA methylation derived from physics** | this work (IAM's Law) | three fixed lines computed from the free energy of one ATP and the cell's temperature: the floor 1/(1+e^M), the reference point 1 (the steady-state maintenance error 0.04454 from M alone) and the ceiling (every identity site at a coin flip). A reading is a position between fixed marks, traceable to the SI's defining constants and stated with its uncertainty | every reading in the field is placed against reference or control samples; no physically derived scale with fixed points was found | derivation (long form) |
 | **One calibration term per laboratory, measured once by role** | metrology (calibration of an instrument to a reference standard) | each laboratory's readings are placed on the law's scale by one fixed, measured term, the same for every cell type it measures (atlas laboratory 0.911), instead of a batch correction against control samples | the field removes batch effects against control samples (e.g. ComBat); a single named calibration term against a physics reference is new in form | JCGM 200:2012 (VIM), calibration |
 | **Restore balance and its two fixed points (one third and two thirds)** | this work (the double helix: a CpG pair holds no, one or two methyl tags) | every restore is read as a balance of what is held and what is lost, (1 + lost/held)/3: it sits at one third when nothing is lost and at two thirds at a coin flip, one restore per loss. The same balance sets how strongly chromatin looseness lowers the hold, and the person's share 1/6 = 1/2 x 1/3 follows from it | new: derived here | derivation (long form 1e) |
+
+2 instruments:
+
+| Instrument | Where its method comes from | What it does here |
+|---|---|---|
+| [Per-unit readings (per-unit system)](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t23) | The per-unit system of power-system analysis: quantities expressed as fractions of a defined base; | Expresses every sequencing score as the reading divided by the law's derived reference, so 1 is the reference point and each score states directly how far left or right of it the cell sits. |
+| [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-h10) | JCGM 100:2008 (GUM), Type B evaluation |  |
 
 ---
 
@@ -228,7 +241,7 @@ $$M = \frac{\Delta G_{ATP}}{N_A\,k_B\,T} = 20.9405$$
 
 **How it works, step by step.** Take the free energy of one ATP in the cell, ΔG_ATP = 54 kJ/mol, and the cell's temperature, 310.15 K. One thermal kick at that temperature is worth N_A k_B T = 2578.7 J/mol. Divide: 54000 / 2578.7 = 20.9405. One ATP is about 21 thermal kicks. Nothing biological has been fitted: two exact SI constants and two measured physical inputs.
 
-**Where it sits in IAMCell** (19 instruments, found from the code through the law pieces M, COINS_OF_PUSH, ODDS_OF_PUSH, DG_ATP_BAND, DE_DC): *Fidelity Suite:* Read depth, Split-half reproducibility, Retention energy per methylated CpG, Thermodynamic efficiency of the methylation hold, ATP cost per restore, Push lost per e-fold of domain looseness, PMD fraction, Stray writing rate at unmethylated CpGs, Active demethylation share, Stray-traffic power, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Angle to the reference atlas; angle between law and atlas, Held-versus-lost methylation balance, Law Sphere readings per tissue family, Region families, Metering uncertainty of every whole-sample reading; *Reference Scale:* Gauge uncertainty from the ATP band.
+**Where it sits in IAMCell** (19 instruments, found from the code through the law pieces M, COINS_OF_PUSH, ODDS_OF_PUSH, DG_ATP_BAND, DE_DC): *Fidelity Suite:* Read depth, Split-half reproducibility, Retention energy per methylated CpG, Thermodynamic efficiency of the methylation hold, ATP cost per restore, Push lost per e-fold of domain looseness, PMD fraction, Stray writing rate at unmethylated CpGs, Active demethylation share, Stray-traffic power, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Angle to the reference atlas; angle between law and atlas, Held-versus-lost methylation balance, Information Sphere readings per tissue family, Region families, Metering uncertainty of every whole-sample reading; *Reference Scale:* Gauge uncertainty from the ATP band.
 
 
 </details>
@@ -245,7 +258,7 @@ $$\varepsilon_{floor} = \frac{1}{1 + e^{M}} = 8.0471e-10$$
 
 **How it works, step by step.** One coin can make a mark e^M = 1.243e+09 times more likely to stay than to go. The best error one coin can buy is therefore 1/(1 + e^M) = 8.047e-10. On the maintenance gauge the floor sits at 8.047e-10 / 0.04454 = 1.81e-08 of the reference point: in practice, zero.
 
-**Where it sits in IAMCell** (15 instruments, found from the code through the law pieces FLOOR): *Fidelity Suite:* Read depth, Split-half reproducibility, Retention energy per methylated CpG, Thermodynamic efficiency of the methylation hold, ATP cost per restore, Distance to maximum entropy, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Angle to the reference atlas; angle between law and atlas, Held-versus-lost methylation balance, Law Sphere readings per tissue family, Region families, Report safeguards: claim scan, scope, red flags; *Reference Scale:* Gauge uncertainty from the ATP band.
+**Where it sits in IAMCell** (15 instruments, found from the code through the law pieces FLOOR): *Fidelity Suite:* Read depth, Split-half reproducibility, Retention energy per methylated CpG, Thermodynamic efficiency of the methylation hold, ATP cost per restore, Distance to maximum entropy, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Angle to the reference atlas; angle between law and atlas, Held-versus-lost methylation balance, Information Sphere readings per tissue family, Region families, Report safeguards: claim scan, scope, red flags; *Reference Scale:* Gauge uncertainty from the ATP band.
 
 
 </details>
@@ -267,7 +280,7 @@ $$\varepsilon_{law} = \frac{1}{1 + g/f} = 0.0445379\quad\Rightarrow\quad \text{l
 
 **How it works, step by step.** A restore uses one SAM, paid with two ATP equivalents, so the push is W = 2M = 41.88 kT. A push of size x restores a lost mark (x/2) / (1 − (1 − e^(−x))/x) times for every time it fails (the slow-write rule): at x = 41.88 that is 20.941 / 0.97612 = 21.45. The steady-state maintenance error is the share of failures, 1/(1 + 21.45) = 0.04454, so the level is 95.55 %. A sample's maintenance reading is its observed error over this, after its laboratory's one measured term (1 for the atlas laboratory). Its operating range is 2√(SE² + W_p²) in ln, with W_p = 0.04 the measured person-to-person width: before counting error, 0.923 to 1.083.
 
-**Where it sits in IAMCell** (58 instruments, found from the code through the law pieces G_OVER_F, EPS_LAW, W, EPS_LAB, A_CONTROL_FREE, ATLAS_TERM_LAW, N_HELD, OPERATING_HALFWIDTH, SD_PERSON_LN_HELD, KAPPA_POOLED): *Fidelity Suite:* Read depth, Split-half reproducibility, Laboratory term, Reference integrity and provenance, Maintenance error rate at methylated CpGs, Maintenance error rate, Retention energy per methylated CpG, Thermodynamic efficiency of the methylation hold, ATP cost per restore, Hold alarm, Run lengths of consecutive losses, PMD fraction, Stray writing rate at unmethylated CpGs, Writer selectivity, Response of the unmethylated side to domain looseness, Active demethylation share, Stray-traffic power, Restore balance of the unmethylated record, Distance to maximum entropy, Island and PMD regions, Regions changed on the information sphere, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Angle to the reference atlas; angle between law and atlas, Held-versus-lost methylation balance, Law Sphere readings per tissue family, Differentially methylated blocks, Differentially methylated places, Per-CpG detection limit at sequencing depth, Region families, Windows of changed co-methylation and run lengths, Within-person change between two samples, Counter transfer, Metering uncertainty of every whole-sample reading, Normalized methylation entropy at identity CpGs, Array-transfer projection of the law, Derived physics in the array readings, Report safeguards: claim scan, scope, red flags; *Atlas:* Methylation state per CpG, Constitutively methylated background; *Deconvolution Suite:* Cell-type detection call with false-discovery control, Lineage-level fraction, Cell-type-specific matched filter, Deconvolution goodness of fit, Platform calibration line, Per-cell maintenance methylation fidelity in a mixture, Per-cell de novo methylation rate in a mixture, Sporadic de novo errors versus coordinated methylation blocks on one read, Stacked per-cell signal across marker CpGs, cfDNA fragment size profile, Nucleosome footprint at open chromatin, Nucleosome positioning sharpness by domain, Fragmentomics versus methylation discordance per cell, Unmethylated runs where every cell type is methylated, Each cell against the person's own other cells, Shared offset of all cells of one sample; *Reference Scale:* Gauge uncertainty from the ATP band.
+**Where it sits in IAMCell** (58 instruments, found from the code through the law pieces G_OVER_F, EPS_LAW, W, EPS_LAB, A_CONTROL_FREE, ATLAS_TERM_LAW, N_HELD, OPERATING_HALFWIDTH, SD_PERSON_LN_HELD, KAPPA_POOLED): *Fidelity Suite:* Read depth, Split-half reproducibility, Laboratory term, Reference integrity and provenance, Maintenance error rate at methylated CpGs, Maintenance error rate, Retention energy per methylated CpG, Thermodynamic efficiency of the methylation hold, ATP cost per restore, Hold alarm, Run lengths of consecutive losses, PMD fraction, Stray writing rate at unmethylated CpGs, Writer selectivity, Response of the unmethylated side to domain looseness, Active demethylation share, Stray-traffic power, Restore balance of the unmethylated record, Distance to maximum entropy, Island and PMD regions, Regions changed on the information sphere, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Angle to the reference atlas; angle between law and atlas, Held-versus-lost methylation balance, Information Sphere readings per tissue family, Differentially methylated blocks, Differentially methylated places, Per-CpG detection limit at sequencing depth, Region families, Windows of changed co-methylation and run lengths, Within-person change between two samples, Counter transfer, Metering uncertainty of every whole-sample reading, Normalized methylation entropy at identity CpGs, Array-transfer projection of the law, Derived physics in the array readings, Report safeguards: claim scan, scope, red flags; *Atlas:* Methylation state per CpG, Constitutively methylated background; *Deconvolution Suite:* Cell-type detection call with false-discovery control, Lineage-level fraction, Cell-type-specific matched filter, Deconvolution goodness of fit, Platform calibration line, Per-cell maintenance methylation fidelity in a mixture, Per-cell de novo methylation rate in a mixture, Sporadic de novo errors versus coordinated methylation blocks on one read, Stacked per-cell signal across marker CpGs, cfDNA fragment size profile, Nucleosome footprint at open chromatin, Nucleosome positioning sharpness by domain, Fragmentomics versus methylation discordance per cell, Unmethylated runs where every cell type is methylated, Each cell against the person's own other cells, Shared offset of all cells of one sample; *Reference Scale:* Gauge uncertainty from the ATP band.
 
 
 </details>
@@ -282,11 +295,11 @@ $$\varphi = \frac{E_{hold}}{M} = 0.1464$$
 **Measured.** φ = 0.1473 ± 0.0057 measured against 0.1464 predicted: inside two standard errors.
 **Tag.** DERIVED given I4.
 
-**What it lets you do.** Put an energy and an efficiency on keeping the record: 3.066 k_BT (7.91 kJ/mol) per mark, 14.6 % of each coin. Methylation becomes a cost that can be set against the cell's energy budget (ATP state, methyl-donor supply), and a measured efficiency (the Law Sphere's φ) can be compared with the law's.
+**What it lets you do.** Put an energy and an efficiency on keeping the record: 3.066 k_BT (7.91 kJ/mol) per mark, 14.6 % of each coin. Methylation becomes a cost that can be set against the cell's energy budget (ATP state, methyl-donor supply), and a measured efficiency (the Information Sphere's φ) can be compared with the law's.
 
 **How it works, step by step.** The energy that holds a mark is the log of its odds: ln 21.45 = 3.066 k_BT. As a share of the coin: 3.066 / 20.941 = 0.1464. The rest, 85.4 %, is dissipated as heat: the running cost of a record that is continuously paid. A paid pump can keep at most a third of what it pays, and 0.146 sits inside that bound. Measured: 0.1473 ± 0.0057.
 
-**Where it sits in IAMCell** (24 instruments, found from the code through the law pieces E_HOLD, PHI, PHI_OF_ODDS, E_OF_EPS, PUMP_CEILING): *Fidelity Suite:* Read depth, Split-half reproducibility, Laboratory term, Maintenance error rate, Retention energy per methylated CpG, Thermodynamic efficiency of the methylation hold, ATP cost per restore, PMD fraction, Retention energy per CpG, Stray writing rate at unmethylated CpGs, Writer selectivity, Response of the unmethylated side to domain looseness, Active demethylation share, Stray-traffic power, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Angle to the reference atlas; angle between law and atlas, Held-versus-lost methylation balance, Law Sphere readings per tissue family, Region families, Metering uncertainty of every whole-sample reading; *Atlas:* Reference methylation level per CpG; *Reference Scale:* Gauge uncertainty from the ATP band.
+**Where it sits in IAMCell** (24 instruments, found from the code through the law pieces E_HOLD, PHI, PHI_OF_ODDS, E_OF_EPS, PUMP_CEILING): *Fidelity Suite:* Read depth, Split-half reproducibility, Laboratory term, Maintenance error rate, Retention energy per methylated CpG, Thermodynamic efficiency of the methylation hold, ATP cost per restore, PMD fraction, Retention energy per CpG, Stray writing rate at unmethylated CpGs, Writer selectivity, Response of the unmethylated side to domain looseness, Active demethylation share, Stray-traffic power, Angle to the law's predicted state, and its alarm over the counting floor, State fidelity to the law, Overlap with the law's predicted state, Angle to the reference atlas; angle between law and atlas, Held-versus-lost methylation balance, Information Sphere readings per tissue family, Region families, Metering uncertainty of every whole-sample reading; *Atlas:* Reference methylation level per CpG; *Reference Scale:* Gauge uncertainty from the ATP band.
 
 
 </details>
@@ -390,7 +403,7 @@ $$Q_{cell} = \frac{1 + \text{lost}/\text{held}}{3} = \frac{1 + 1/(g/f)}{3} = 0.3
 
 **What it lets you do.** Read a cell's record the way an operator reads a grid: one number between ⅓ (every loss restored) and ⅔ (a coin flip) that says where the restore loop stands, the same balance at every scale of the law.
 
-**How it works, step by step.** Q = (1 + lost/held)/3 per restore. At the reference point lost/held = 1/21.45, so Q = (1 + 0.0466)/3 = 0.3489. At the floor it is ⅓ to nine decimals; at the coin flip it is ⅔. Q_cell also sets how strongly a site feels its neighborhood (equation 5). The Law Sphere places the sample's own Q against 0.3489.
+**How it works, step by step.** Q = (1 + lost/held)/3 per restore. At the reference point lost/held = 1/21.45, so Q = (1 + 0.0466)/3 = 0.3489. At the floor it is ⅓ to nine decimals; at the coin flip it is ⅔. Q_cell also sets how strongly a site feels its neighborhood (equation 5). The Information Sphere places the sample's own Q against 0.3489.
 
 **Where it sits in IAMCell** (14 instruments, found from the code through the law pieces Q_CELL, BALANCE_AT_FLOOR, N_TYPICAL): *Fidelity Suite:* Read depth, Maintenance error rate, Push lost per e-fold of domain looseness, PMD fraction, Retention energy per CpG, Active demethylation share, Stray-traffic power, Restore balance of the unmethylated record, Angle to the reference atlas; angle between law and atlas, Held-versus-lost methylation balance, Region families, Counter transfer; *Atlas:* Reference methylation level per CpG; *Reference Scale:* Gauge uncertainty from the ATP band.
 
@@ -578,7 +591,7 @@ The script, the long form and the equations above are generated from one source;
 
 </details>
 
-## Details
+## Reference files
 
 <details><summary><b>Reference files</b></summary>
 
@@ -860,7 +873,7 @@ The script, the long form and the equations above are generated from one source;
 
 </details>
 
-<details><summary>Seq_Atlas: the sequencing atlas v1.x: held, floor and input references, Methylation entropy reading reference, deconvolution reference, half and donor counts, Law Sphere and noise columns (66 files)</summary>
+<details><summary>Seq_Atlas: the sequencing atlas v1.x: held, floor and input references, Methylation entropy reading reference, deconvolution reference, half and donor counts, Information Sphere and noise columns (66 files)</summary>
 
 | File | Bytes | sha256 (first 16) | What is inside | Named in |
 |---|---|---|---|---|

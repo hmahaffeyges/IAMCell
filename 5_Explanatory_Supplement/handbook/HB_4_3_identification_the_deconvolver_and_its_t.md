@@ -107,7 +107,7 @@ Which cells are present and in what share. Two Deconvolvers share one order (mas
 **Equation.** `beta_i = sum f_g mu_g,i + e_i on IAM-Atlas v2.1 markers`  
 *Symbols:* {'beta_i': 'measured array methylation level (beta value) at marker CpG i', 'f_g': 'estimated fraction of cell type g in the mixed sample (solved for, non-negative)', 'mu_g,i': 'reference methylation level of cell type g at CpG i, from the IAM-Atlas v2.1 marker matrix', 'e_i': 'residual at CpG i not explained by the mixture fit', 'g': 'index over cell types/lineages in IAM-Atlas v2.1', 'i': "index over the atlas's chosen marker CpGs"}
 
-**What it does.** This step answers the address question, not the performance question: which blood or atlas cell types, and in what shares, make up the bulk array signal, read off marker CpGs where reference cell types are known to differ in methylation state. It has to run before any cell is scored on the law, per the rule that composition is identified by the atlas (Globe) first and performance is scored on the Law Sphere afterward. The fit is a non-negative least-squares regression of the bulk profile against a reference panel of cell-type-specific methylation profiles (Houseman method, implemented e.g. in EpiDISH), a technique borrowed from statistics rather than epigenetics itself.
+**What it does.** This step answers the address question, not the performance question: which blood or atlas cell types, and in what shares, make up the bulk array signal, read off marker CpGs where reference cell types are known to differ in methylation state. It has to run before any cell is scored on the law, per the rule that composition is identified by the atlas (Globe) first and performance is scored on the Information Sphere afterward. The fit is a non-negative least-squares regression of the bulk profile against a reference panel of cell-type-specific methylation profiles (Houseman method, implemented e.g. in EpiDISH), a technique borrowed from statistics rather than epigenetics itself.
 
 **IAM's Law used.** none: this is an atlas/identity (address) reading - cell-type fraction deconvolution against reference marker profiles - not a reading of the entropy law; the law is only applied afterward to score each identified cell type's methylation performance.
 
@@ -378,7 +378,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **What it does.** This measures the share of cfDNA assigned to a block of cell types whose methylation reference signatures are too alike for the deconvolution to split apart reliably. Rather than report individually unidentifiable per-type fractions, the correlated types are pooled into one lineage and their fractions summed, giving a share that is actually resolvable from the data. This matters because downstream law-scoring of each lineage's methylation performance depends on first having trustworthy, deconvolved fractions per address (atlas, Globe) before any cell is scored on the law.
 
-**IAM's Law used.** none: this is the deconvolve-first step (identify unresolved lineages from the reference's correlation structure), a statistics/identifiability check on the reference matrix, not a reading of the law. The law (Law Sphere) is only applied afterward, once each lineage's fraction has been resolved this way.
+**IAM's Law used.** none: this is the deconvolve-first step (identify unresolved lineages from the reference's correlation structure), a statistics/identifiability check on the reference matrix, not a reading of the law. The law (Information Sphere) is only applied afterward, once each lineage's fraction has been resolved this way.
 
 **How it works.** From the all-cell fit's model covariance of the shares, lineages_v3 forms the correlation between every pair of cells' share errors. Two cells are linked when that correlation is at or below -0.5: the reference lets them trade share at this sample's counts. Linked cells are joined into groups (a union of links); each group is a lineage. For each group the summed share and its error from the block-jackknife covariance (the sum over the group's block) are reported in lineages[] (members, share, se), and every cell carries lineage, lineage_share and lineage_se. Resolution: one sample, per group of cells. No law piece enters.
 
@@ -824,7 +824,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_percell_law.py)
 
-**What it produces.** [Each cell's maintenance error rate](HB_6_everything_iamcell_reports.md#res-each-cell-cells-held); [The Information Sphere (Law Sphere)](HB_6_everything_iamcell_reports.md#res-law-sphere); [Chromosomes read](HB_6_everything_iamcell_reports.md#res-law-sphere-chromosomes); [E_hold](HB_6_everything_iamcell_reports.md#res-law-sphere-law-e-hold); [Second per-cell score (extras)](HB_6_everything_iamcell_reports.md#res-percell-b).
+**What it produces.** [Each cell's maintenance error rate](HB_6_everything_iamcell_reports.md#res-each-cell-cells-held); [The Information Sphere](#res-Information Sphere); [Chromosomes read](#res-Information Sphere-chromosomes); [E_hold](#res-Information Sphere-law-e-hold); [Second per-cell score (extras)](HB_6_everything_iamcell_reports.md#res-percell-b).
 
 **Credit.** This work; methods as credited in the applicable sections.
 
@@ -869,7 +869,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_percell_law.py)
 
-**What it produces.** [Each cell's stray writing rate](HB_6_everything_iamcell_reports.md#res-each-cell-cells-bare); [The Information Sphere (Law Sphere)](HB_6_everything_iamcell_reports.md#res-law-sphere); [Second per-cell score (extras)](HB_6_everything_iamcell_reports.md#res-percell-b).
+**What it produces.** [Each cell's stray writing rate](HB_6_everything_iamcell_reports.md#res-each-cell-cells-bare); [The Information Sphere](#res-Information Sphere); [Second per-cell score (extras)](HB_6_everything_iamcell_reports.md#res-percell-b).
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
@@ -910,7 +910,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_percell_law.py)
 
-**What it produces.** [Sporadic versus coordinated writing](HB_6_everything_iamcell_reports.md#res-fragment-channel-blocks); [The Information Sphere (Law Sphere)](HB_6_everything_iamcell_reports.md#res-law-sphere); [Shape of losses on single molecules](HB_6_everything_iamcell_reports.md#res-where-shape); [Expected under the law](HB_6_everything_iamcell_reports.md#res-where-shape-expected); [Molecules read](HB_6_everything_iamcell_reports.md#res-where-shape-molecules); [Sites read](HB_6_everything_iamcell_reports.md#res-where-shape-sites); [Whole-sample shape reading](HB_6_everything_iamcell_reports.md#res-where-shape-whole); [By window size](HB_6_everything_iamcell_reports.md#res-where-shape-windows).
+**What it produces.** [Sporadic versus coordinated writing](HB_6_everything_iamcell_reports.md#res-fragment-channel-blocks); [The Information Sphere](#res-Information Sphere); [Shape of losses on single molecules](HB_6_everything_iamcell_reports.md#res-where-shape); [Expected under the law](HB_6_everything_iamcell_reports.md#res-where-shape-expected); [Molecules read](HB_6_everything_iamcell_reports.md#res-where-shape-molecules); [Sites read](HB_6_everything_iamcell_reports.md#res-where-shape-sites); [Whole-sample shape reading](HB_6_everything_iamcell_reports.md#res-where-shape-whole); [By window size](HB_6_everything_iamcell_reports.md#res-where-shape-windows).
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
@@ -952,7 +952,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Other inputs.** y_i (observed per-site methylated-read fraction from bisulfite sequencing), p_others,i (expected signal under the alternative cell-type model), var_i (per-site variance across unique runs), w_i/brilliance (a precision weight per marker site) — all drawn from the per-marker evidence table (unique-run entries), none from the law module
 
-**What it produces.** [Each called cell's own stacked evidence (z)](HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-z); [Per-cell tool readings](HB_6_everything_iamcell_reports.md#res-deconv-tools-cells); [The Information Sphere (Law Sphere)](HB_6_everything_iamcell_reports.md#res-law-sphere).
+**What it produces.** [Each called cell's own stacked evidence (z)](HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-z); [Per-cell tool readings](HB_6_everything_iamcell_reports.md#res-deconv-tools-cells); [The Information Sphere](#res-Information Sphere).
 
 **Credit.** Weighted-stacking detection practice from cosmology (e.g. Planck stacked maps)
 
@@ -1094,7 +1094,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **What it does.** This measures how deeply protected or dipped the cfDNA coverage is across each cell type's open-chromatin unmethylated runs, giving a nucleosome-footprint signature per cell type. Fitting plasma coverage as a mixture of these signatures (least squares) recovers the cell-of-origin shares before anything about methylation entropy or epipolymorphism is scored. It is the address-finding step: deconvolve first, then score each cell on the law, per the instrument's own ordering of identity before performance.
 
-**IAM's Law used.** none: this is an atlas/address (Globe) step, not a law-sphere score — identity is established from coverage-dip geometry at unmethylated runs, not from M, EPS_LAW, or any LND/E_DOMAIN function; law scoring is applied afterward, per cell, once shares are fixed
+**IAM's Law used.** none: this is an atlas/address (Globe) step, not a Information Sphere score — identity is established from coverage-dip geometry at unmethylated runs, not from M, EPS_LAW, or any LND/E_DOMAIN function; law scoring is applied afterward, per cell, once shares are fixed
 
 **How it works.** For each atlas cell, its unique unmethylated runs (open in that cell alone; the atlas's per-cell runs) give run centers. footprint counts fragment midpoints within +/-73 bp of a center (half a 147 bp nucleosome core) against midpoints in flanks 1,000-3,000 bp away on both sides, per bp: footprint = 1 - center density / flank density, with an error from the two Poisson counts. Because each cell's runs are open in that cell only, the least-squares design is the identity, so each cell's share is its non-negative footprint over the sum of footprints. Needs an hg19 paired-end BAM. Output fragment_channel.F2 per cell: runs, center and flank fragments, footprint and error, share. Resolution: fragment midpoints at run centers, per cell.
 
@@ -1601,7 +1601,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 **Equation.** `on pixels with >= 10 calls holding none of the call's markers: T(w) = sum 4 n theta^2(b, E w), theta the Fisher-Rao (Bhattacharyya) angle; delta_k = T(w without k, renormalized) - T(w); z = delta_k / SE_jackknife over 40 genome blocks; supports when z >= 2`  
 *Symbols:* b: the sample's level at a pixel; n: its calls; E: each cell's expected level at that pixel from the law (expect_v3, e_cell); w: the cells' shares; theta: the angle on the Information Sphere
 
-**What it does.** The Law Sphere places the sample and the law's expected state on the same sphere. If a cell is really in the sample, removing it from the expected state moves the expected point away from the sample at pixels across the whole genome; if it is not, removing it changes nothing or brings the point closer. The test reads the rise of the angle, in chi-square form, outside the markers the call used, and judges it against its own spread across genome blocks.
+**What it does.** The Information Sphere places the sample and the law's expected state on the same sphere. If a cell is really in the sample, removing it from the expected state moves the expected point away from the sample at pixels across the whole genome; if it is not, removing it changes nothing or brings the point closer. The test reads the rise of the angle, in chi-square form, outside the markers the call used, and judges it against its own spread across genome blocks.
 
 **IAM's Law used.** The law's expected level at every pixel, cell by cell (expect_v3 per-cell columns), and the Sphere's angle.
 
@@ -1619,13 +1619,13 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Why cosmologists invented it.** Component separation can always add components; Planck asked whether each one was required by comparing the fit's chi-square with and without it, and kept a component only when the data demanded it. Cosmologists use this likelihood comparison because a better fit from an extra parameter is not by itself evidence of a real component.
 
-**How IAMCell adapts it.** The fit statistic is the Law Sphere's angle (Fisher-Rao) to the law's expected state, read outside the call's markers, with its error from a jackknife over genome blocks instead of a simulation set.
+**How IAMCell adapts it.** The fit statistic is the Information Sphere's angle (Fisher-Rao) to the law's expected state, read outside the call's markers, with its error from a jackknife over genome blocks instead of a simulation set.
 
 **In power-system terms.** *removing a unit from the state estimate* (analogy). Take a generator out of the model and see whether the measured voltages everywhere fit worse; a real unit's absence shows across the network.
 
-**Other inputs.** the sample's pixel counts (Law Sphere units); the law's expected point with each cell's own column (expect_v3, at most 40 cells); the call's marker list (excluded)
+**Other inputs.** the sample's pixel counts (Information Sphere units); the law's expected point with each cell's own column (expect_v3, at most 40 cells); the call's marker list (excluded)
 
-**Derivation.** The angle is the Law Sphere's Fisher-Rao angle (long form, the Information Sphere); for small departures 4 n theta^2 equals the chi-square of the level.
+**Derivation.** The angle is the Information Sphere's Fisher-Rao angle (long form, the Information Sphere); for small departures 4 n theta^2 equals the chi-square of the level.
 
 **What it produces.** [Confirmation across evidence families](HB_6_everything_iamcell_reports.md#res-candidate-witnesses); [Laboratory split witness](HB_6_everything_iamcell_reports.md#res-candidate-witnesses-laboratory-split); [Cells not confirmed](HB_6_everything_iamcell_reports.md#res-candidate-witnesses-not-confirmed); [Reliability by injection](HB_6_everything_iamcell_reports.md#res-candidate-witnesses-reliability-by-injection); [Restore-balance witness](HB_6_everything_iamcell_reports.md#res-candidate-witnesses-restore-balance); [Sphere with-and-without witness](HB_6_everything_iamcell_reports.md#res-candidate-witnesses-sphere); [Valley witness](HB_6_everything_iamcell_reports.md#res-candidate-witnesses-valleys).
 

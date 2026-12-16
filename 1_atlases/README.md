@@ -53,13 +53,20 @@ Current methods compare: a sample is read against control samples chosen for the
 
 </details>
 
-## Contents
+## Its instruments
 
-**Intake, meters and calibration** (1)
+40 instruments, in the Handbook's sections. Each section opens with a click; each instrument links to its row in the Handbook.
+
+
+<details>
+<summary><b>Intake, meters and calibration</b> (1 instruments) &#9654;</summary>
 
 - [Atlas column calibration flag](../5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k17) — in use
 
-**Atlas layers** (38)
+</details>
+
+<details>
+<summary><b>Atlas layers</b> (38 instruments) &#9654;</summary>
 
 - [Per-CpG methylation level, atlas layout (74 cell types)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at01) — in use
 - [Methylation state per CpG (methylated / unmethylated / intermediate)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at02) — in use
@@ -100,9 +107,14 @@ Current methods compare: a sample is read against control samples chosen for the
 - [IAM-Atlas v2.1: the reference band of the CpG-island and domain readings on sequencing](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av09) — in use
 - [IAM-Atlas v2.1: uncertainty maps (where the atlas is unsure)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av10) — in use
 
-**Methylation arrays** (1)
+</details>
+
+<details>
+<summary><b>Methylation arrays</b> (1 instruments) &#9654;</summary>
 
 - [Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it](../5_Explanatory_Supplement/handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r05) — in use
+
+</details>
 
 ## Published data (Zenodo)
 
@@ -146,7 +158,7 @@ Atlas_IAMCell v3 (28,217,448 CpGs, 74 cell types) is published on Zenodo ([10.52
 | `loose_domains` | tier 0 | 1 | 1.1 | the loose domains | stage_atlas_layers |
 | `percell_ref_v3` | tier 0 | 1 | 59.9 | each cell's unique runs with the other cells' law levels there (the per-cell score's reference) | the per-cell score (stage_percell_law), the Deconvolver's call |
 | `runs` | tier 0 | 1 | 77.7 | held and unmethylated runs with their context | stage_atlas_layers |
-| `units_part` | tier 0 | 3 | 415.4 | the Law Sphere's unit count tables | the Law Sphere |
+| `units_part` | tier 0 | 3 | 415.4 | the Information Sphere's unit count tables | the Information Sphere |
 | `brill10` | tier 1 | 25 | 4,000.5 | brilliance at 10 calls: how strongly the CpG names its cell (the stacking weight) | the Deconvolver's tools (stage_deconv_tools), stage_atlas_layers |
 | `c1` | tier 1 | 25 | 2,488.6 | noise map 1, its counting part | stage_iamcell_atlas |
 | `c2` | tier 1 | 25 | 3,193.0 | noise map 2, its exact counting part | stage_iamcell_atlas, stage_law_sphere |
@@ -169,28 +181,69 @@ Atlas_IAMCell v3 (28,217,448 CpGs, 74 cell types) is published on Zenodo ([10.52
 <details><summary><b>Show: Methods brought from cosmic-microwave-background analysis</b></summary>
 
 
-Each method is named as cosmologists name it, with what it does in a sky map and what it does here, in the field's terms. Where the field already has a counterpart it is credited; where a literature search found no use in DNA methylation, that is stated.
+15 instruments in this release take their method from CMB analysis. Each is named as cosmologists name it; where DNA methylation already has a counterpart it is credited in the instrument's Handbook row.
 
-| Method (CMB name) | In a CMB map it... | Here it... | In DNA methylation | Source |
-|---|---|---|---|---|
-| **half-mission difference maps and split-half null tests** | split the data into two halves; their difference contains no sky, only noise, so the noise is measured from the data themselves | each cell type's donors (and each library's reads) are split into two halves: the half-difference contains no biology and measures counting noise per CpG, and the rest is donor-to-donor variability. The field has split-sample reproducibility checks; separating counting noise from person-to-person variability at every CpG in a reference atlas is the CMB form | the field has split-sample reproducibility; the per-CpG noise maps are the CMB form | Planck Collaboration 2020 A&A 641:A3 |
-| **noise covariance** | describes how the noise of neighboring pixels is correlated, so that a fit does not treat correlated pixels as independent | describes how person-to-person differences are correlated between neighboring genomic windows, so that a reading does not count one correlated block as many independent sites | new to DNA methylation (no prior use found in a literature search, 2026-12-11) | Planck Collaboration 2020 A&A 641:A3 |
-| **foreground masks and templates** | remove the parts of the sky dominated by our own galaxy and model the remaining foreground with a template | mask the sex chromosomes and allele-linked CpGs so that a half-methylated allele is never read as the law's coin flip, and model the plasma background with a template | masking sex chromosomes and SNP-affected probes is standard practice; the template treatment of the plasma background is the CMB form | Planck Collaboration 2020 A&A 641:A4 |
-| **a reference published as a full posterior (CosmoMC / NUTS practice)** | cosmological parameters are released as posterior chains, not only best values, so anyone can propagate the uncertainty | the array atlas is released as a full posterior: the mean, interval and donor spread of every cell type at every site, and 100 posterior draws, so any downstream reading carries the reference's own uncertainty | Bayesian models are used in methylation; no reference atlas published as a posterior was found | Hoffman & Gelman 2014 JMLR 15:1593; Lewis & Bridle 2002 |
-| **signal-to-noise at a given depth (the observer's sensitivity at a given integration time)** | states how strongly a source stands above the noise for a given exposure, with the instrument noise and the sky's own variance in the denominator, so observers know what a given integration time can detect | scores every CpG for every cell type by the gap between that cell and all others, divided by the person-to-person and counting noise from the atlas's noise maps, at 10x and 30x sequencing depth; the brightest CpGs carry the identification, and they are the weights in stacking | the field selects markers by effect size (Loyfer et al. 2023, credited); dividing by noise separated into person and counting at a stated depth is the observer's form | Loyfer et al. 2023 Nature 613:355 (effect-size markers); Planck Collaboration 2020 A&A 641:A3 (noise maps) |
+| Instrument | The CMB method | What it does here | In DNA methylation |
+|---|---|---|---|
+| [Masks](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at16) | the Galactic and point-source masks | Sets aside CpGs that would mislead a reading: sex chromosomes, mitochondrial DNA, and sites near one half because of the two alleles (imprinting or allele-specific methylation), which the law would otherwise read as a coin flip. | Excluding sex chromosomes, blacklisted regions and imprinted or allele-specific sites is common practice (ENCODE blacklists; |
+| [Problematic regions set aside (ENCODE Blacklist v2)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at29) | The Galactic and point-source masks: regions of the sky where the foreground, not the cosmic microwave background, sets the signal, removed before any power spectrum is computed. | Short reads pile up, or cannot be placed uniquely, in a few hundred regions of the genome: around centromeres and telomeres, in satellite repeats and in recently duplicated blocks. | Nothing new in the list itself; |
+| [Simulation set (synthetic plasma)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at21) | the FFP10 end-to-end simulations | Builds synthetic plasma samples with known shares and scores from the atlas and its noise maps, and reads them through the whole chain to check that every share and score is recovered within its uncertainty. | In silico mixtures with known proportions are the field's standard validation of deconvolution (CelFiE, cfSort and others use simulated or spiked-in mixtures), and end-to-end injection and recovery is standard in cosmology pipelines, ... |
+| [Signal stacking with brilliance weights](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at27) | stacking a map on known positions to bring a faint signal above the noise | Adds the evidence for one cell type over all its markers, weighting each by its informativeness, so that a cell present at a small share in a cfDNA mixture becomes visible. | Signal stacking is established in astronomy and cosmic microwave background analysis (galaxy and CMB stacking), credited, and aggregating signal over many methylation markers to detect a small fraction is common in cell-free DNA work (for ... |
+| [Posterior reference for arrays (Markov chain Monte Carlo, No-U-Turn sampler)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-t01) | Markov chain Monte Carlo posterior sampling of parameters (CosmoMC); | Fits the array atlas as a Bayesian hierarchical model (Markov chain Monte Carlo, No-U-Turn sampler), giving each cell type at each array CpG a posterior level with its interval and each source study its own offset, so array deconvolution ... | Markov chain Monte Carlo (Metropolis et al. |
+| [IAM-Atlas v2.1: per-site level of 79 cell types (the array reference)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av01) | one sky map made from many detectors' scans, each scan's offset fitted beside the sky (destriping) |  | Purified-cell array references exist (published array atlases of blood and tissue cell types). |
+| [IAM-Atlas v2.1: the 95 % range of every reference value](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av02) | posterior parameter estimation with full uncertainty |  | Error bars on every reference value of a cell-type atlas, from the full posterior. |
+| [IAM-Atlas v2.1: donor spread per site (the next person, not only the average)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av03) | cosmic variance |  | Separating sample variance from the error on the mean, site by site, in a cell-type atlas. |
+| [IAM-Atlas v2.1: convergence certificate and observation count at every value](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av04) | the Gelman-Rubin convergence statistic of every cosmological chain; |  | A convergence certificate stored at every value of a reference atlas. |
+| [IAM-Atlas v2.1: the site table and its genome keys](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av05) | the pointing solution (which sky position each detector sample saw) |  |  |
+| [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av06) | HEALPix pixelization of the sky |  |  |
+| [IAM-Atlas v2.1: sex-chromosome sites](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av07) | the Galactic mask |  |  |
+| [IAM-Atlas v2.1: the measured line from array levels to sequencing levels](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av08) | cross-calibration of two instruments on the same sky (Planck against WMAP) |  |  |
+| [IAM-Atlas v2.1: the reference band of the CpG-island and domain readings on sequencing](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av09) | None |  |  |
+| [IAM-Atlas v2.1: uncertainty maps (where the atlas is unsure)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-av10) | noise maps released beside the sky maps |  | Per-site uncertainty maps of a cell-type atlas. |
 
 
 </details>
 
-## Methods from information geometry, engineering and this work
+## Methods from other fields and from this work
 
-Methods that do not come from cosmology: where each comes from, what it does here, and whether DNA methylation has it.
+<details><summary><b>Show: Methods from other fields and from this work</b></summary>
 
-| Method | From | What it does here | In DNA methylation | Source |
+
+Methods that do not come from cosmology: the methods of this work first, then every other instrument of this release with the field its method comes from, as credited in its Handbook row.
+
+| Method of this work | From | What it does here | In DNA methylation | Source |
 |---|---|---|---|---|
 | **Birth marks: each cell type's identifiers graded by how uniquely they name it** | this work, built on the field's cell-type-specific markers | for each of the 74 cell types, the CpGs that name it, each with its state on the law, its stability across persons, the likelihood ratio a single call carries, its brilliance at 10x and 30x and the nearest gene, graded against the cell's two nearest relatives so that a mark shared with a sibling type is not counted as proof. In a sample, the birth-mark test asks how many of a cell's marks were covered and how strongly they point to it | the field publishes cell-type-specific markers (one cell against all, Loyfer et al. 2023, credited); grading against the nearest relatives, with per-call likelihood ratios and stability across persons, is new | Loyfer et al. 2023 Nature 613:355 |
 
-## Details
+20 instruments:
+
+| Instrument | Where its method comes from | What it does here |
+|---|---|---|
+| [Per-CpG methylation level, atlas layout (74 cell types)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at01) | Loyfer et al. | This is the atlas itself: the per-CpG methylation level of each of 74 reference cell types after library-purity cleaning. |
+| [Laboratory-term calibration of the held-CpG methylation level](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at04) | Credited to this work; | Divides each laboratory's departure from full methylation at held CpGs by that laboratory's own named term, so that readings are placed against the law's reference rather than against an averaged set of control samples, and the offset ... |
+| [Biological variability per CpG (donor-to-donor)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at05) | Split-half noise-map differencing method credited to the Planck CMB mission; | Measures how much the methylation level at each CpG genuinely differs from donor to donor once read-sampling noise is subtracted, which sets the width of the operating range around the law's reference level so that a real exceedance is not ... |
+| [Read-half noise per CpG (counting)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at06) | Planck Collaboration (2020) Planck 2018 results III, A&A 641:A3 (half-mission, ring and detset null tests and difference maps) | Splits each library's reads into two random halves and compares the half-to-half difference at each CpG with the exact counting variance, so that finite-depth sampling scatter is not read as real heterogeneity, stray writing or ... |
+| [Covariance of person differences along the genome](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at08) | CMB noise covariance (credited) | Measures how far along the genome people's departures from the reference level stay correlated (from 1 to 100 CpGs apart), so that errors on summed or binned CpGs (domains, PMDs, deconvolution scores) use the real covariance instead of ... |
+| [Marker informativeness per CpG (brilliance)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at09) | marker selection by effect size (Loyfer; | Scores every CpG for every cell type by the gap between that cell and all others divided by person-to-person plus counting noise, so that the most informative CpGs carry the identification of each cell in a mixture. |
+| [Cell-type-specific markers (identifiers)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at10) | Loyfer et al. | Finds the CpGs where exactly one cell type is methylated, or exactly one is unmethylated; |
+| [PMDs and HMDs (loose and highly methylated domains)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at11) | PMD callers (Lister 2011, Zhou 2018; | Gives each CpG its domain looseness (the share of loose CpGs around it) and marks domains looser than the law's reference looseness 1/e as PMDs; |
+| [Unmethylated regions and DNA methylation valleys (unmethylated runs)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at12) | UMR/LMR callers (Burger 2013), DMVs (Xie 2013); | Maps each cell type's runs of unmethylated CpGs and the runs unique to one cell type; |
+| [Genomic region (CpG island context)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at13) | UCSC CpG island annotation | Places each CpG in its island, shore, shelf or open-sea region and marks the CpGs unmethylated in every classed cell, which form the reference set for the plasma background template. |
+| [Array probe coverage](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at14) | Illumina manifests (HM450K, EPIC) | Records which CpGs the HM450K and EPIC arrays actually probe, so that a law reading absent on an array is known to be outside the manifest rather than missing from the reference level. |
+| [Fragment-length windows](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at15) | nucleosome core 147 bp (physics) | Groups CpGs that one cfDNA fragment of nucleosome length can carry together, so that fragment-level readings (per-read patterns, cell of origin) know what a single molecule can show. |
+| [Plasma background](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at17) | none as a template | Models the fully methylated fragments plasma carries at CpGs every reference cell keeps unmethylated, so that this background is removed before any cell's unmethylated-side score is read in plasma. |
+| [Per-cell reference](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at19) | none | Supplies, at the CpGs where only one cell type is unmethylated or methylated, the law's levels for every other cell, so that this cell's own maintenance error and de novo rate can be read inside a mixture. |
+| [Laboratory-split map](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at20) | batch maps | Maps where a second laboratory's reading of the same cell type departs from the atlas beyond counting and person noise; |
+| [Packaging and deposit](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at23) | Zenodo v3 deposit; | Fixes how the atlas's per-CpG layers are chunked into Parquet files and deposited with per-file sha256 hashes, so that every downstream product can be rebuilt and verified rather than read from partial, unverifiable slices. |
+| [Constitutively methylated background](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at24) | constitutively methylated regions (field term) | Identifies the CpGs every cell type keeps methylated; |
+| [Atlas dictionary (one entry per cell type)](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at25) | cell-type-specific markers (Loyfer 2023), LMRs, valleys, PMDs (credited) | Holds one entry per cell type: its PMD fraction, its methylated, unmethylated and loose shares, and its two nearest relatives; |
+| [Law fingerprint per library](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at26) | none (performance readings per cell type are IAM's) | Reads each reference library on the law with the same chain that reads a sample, so that every atlas cell type has its own readings on the law's scale; |
+| [Fragment channel: size, footprint, fuzziness](../5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at28) | DELFI (Cristiano et al. | Reads cfDNA fragmentomics beside methylation (the short-to-long ratio, the nucleosome footprint at open chromatin and the sharpness of nucleosome positioning), split by PMD and HMD. |
+
+
+</details>
+
+## Reference files
 
 <details><summary><b>Reference files</b></summary>
 
@@ -472,7 +525,7 @@ Methods that do not come from cosmology: where each comes from, what it does her
 
 </details>
 
-<details><summary>Seq_Atlas: the sequencing atlas v1.x: held, floor and input references, Methylation entropy reading reference, deconvolution reference, half and donor counts, Law Sphere and noise columns (66 files)</summary>
+<details><summary>Seq_Atlas: the sequencing atlas v1.x: held, floor and input references, Methylation entropy reading reference, deconvolution reference, half and donor counts, Information Sphere and noise columns (66 files)</summary>
 
 | File | Bytes | sha256 (first 16) | What is inside | Named in |
 |---|---|---|---|---|
