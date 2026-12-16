@@ -2,7 +2,7 @@
 
 
 <a id="sec-sphere"></a>
-## 4.5 The Information Sphere (Law Sphere)
+## 4.5 The Information Sphere
 
 How far the sample's whole methylation state sits from the law's predicted state, and how much energy it holds: performance.
 
@@ -15,7 +15,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 | [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](#row-f05) | How much of the sample's methylation state overlaps the state IAM's Law predicts, on a 0 to 1 scale? | DERIVED |
 | [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](#row-f06) | How far, as an angle on the space of methylation-state probabilities, does a cell's measured CpG methylation state sit from the measured reference atlas, and separately, how far does the law's predicted reference state sit from that same measured atlas? | MEASURED |
 | [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](#row-f07) | What is the characteristic balance between the methylated (held) mass and the lost (unmethylated/demethylated) mass of the record, read at the single-CpG level, at the level of a tissue-specific job, and for the whole methylome? | DERIVED |
-| [Law Sphere readings per tissue family (Jobs)](#row-f08) | When every Law Sphere reading is recomputed on each tissue family's own layout, what does the full panel look like across all 14 tissue families? | DERIVED |
+| [Information Sphere readings per tissue family (Jobs)](#row-f08) | When every Information Sphere reading is recomputed on each tissue family's own layout, what does the full panel look like across all 14 tissue families? | DERIVED |
 | [Distance between methylation states (Fisher-Rao, Bhattacharyya)](#row-t12) | How far is the sample's methylation state from the law's predicted state? | DERIVED |
 | [Methylation entropy (Shannon entropy)](#row-t16) | How mixed are the methylation states at identity CpGs? | DERIVED |
 | [Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)](#row-v01) | What share of CpG pairs carry no, one or two methyl tags? | open |
@@ -53,7 +53,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **In the chain.** [run_sample.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_sample.py)
 
-**What it produces.** [The Globe: where on the genome the sample departs from the law](HB_6_everything_iamcell_reports.md#res-globe); [Angle to the atlas (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-atlas); [Angle to the atlas (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-atlas-rms); [Counting floor angle (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-floor-rms).
+**What it produces.** [The Globe: where on the genome the sample departs from the law](HB_6_everything_iamcell_reports.md#res-globe); [Angle to the atlas (per unit)](#res-Information Sphere-layers-angle-atlas); [Angle to the atlas (rms)](#res-Information Sphere-whole-angle-atlas-rms); [Counting floor angle (rms)](#res-Information Sphere-whole-floor-rms).
 
 **Credit.** Fisher-Rao / Rao distance, information geometry: C. R. Rao, 'Information and accuracy attainable in the estimation of statistical parameters,' Bulletin of the Calcutta Mathematical Society, 1945.
 
@@ -74,9 +74,9 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Equation.** `regions whose departure exceeds the counting floor`
 
-**What it does.** Counts the regions (groups of Law Sphere units) whose departure from the expected state is larger than counting alone would give. It says how many places moved, before each is scored on the law.
+**What it does.** Counts the regions (groups of Information Sphere units) whose departure from the expected state is larger than counting alone would give. It says how many places moved, before each is scored on the law.
 
-**IAM's Law used.** none: this is a statistical detection count (DMR calling against a false-discovery-controlled chance floor), not a reading of M, EPS_LAW, or any LND/E function; it only identifies which regions changed so they can be handed to the law sphere for scoring afterward
+**IAM's Law used.** none: this is a statistical detection count (DMR calling against a false-discovery-controlled chance floor), not a reading of M, EPS_LAW, or any LND/E function; it only identifies which regions changed so they can be handed to the Information Sphere for scoring afterward
 
 **Why it is built this way.** The law fixes the point each region should read: 1, the maintenance error rate at the law's steady-state maintenance error (EPS_LAW, derived from M through the slow-write rule). A region is therefore judged against physics, not against other samples. The half-width combines two terms because a region can move for two reasons that are not a change of the cell: counting noise at the sample's depth, and the ordinary spread between persons (SD_PERSON_LN_HELD, measured once over purified libraries). Reading in ln makes the range symmetric in ratio, so a doubling right and a halving left are judged alike. Counting the regions that moved, before scoring each, tells the reader whether a departure is confined to one tissue family or spread over many; without the person term, ordinary person-to-person variation would be called change.
 
@@ -117,7 +117,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What is new against the field.** The field compares beta values or M-values between groups and has no stated zero for one sample. The Fisher-Rao angle (Rao 1945) is standard information geometry and has been applied to single-cell gene expression, but no prior use in DNA methylation is known. New here: one sample's angle to the state the law predicts for its own cell mix, divided by the angle counting alone would give at its depth, so the reading has a physical zero and a counting scale.
 
-**In power-system terms.** *bad-data test: residual over measurement noise; bus angle against the reference* (analogy; no counterpart). Angle to the law divided by its counting floor; 1 = consistent with the model at this metering accuracy. The phase angle between the sample and the law's state: 0 means exactly in phase. The primer reads the cosine of this angle as the Law Sphere's power factor, as an analogy with the angle between voltage and current. No primer entry describes a stage-ran status flag. The Law Sphere as a whole is compared (in its instrument record) to a state estimator with bad-data detection.
+**In power-system terms.** *bad-data test: residual over measurement noise; bus angle against the reference* (analogy; no counterpart). Angle to the law divided by its counting floor; 1 = consistent with the model at this metering accuracy. The phase angle between the sample and the law's state: 0 means exactly in phase. The primer reads the cosine of this angle as the Information Sphere's power factor, as an analogy with the angle between voltage and current. No primer entry describes a stage-ran status flag. The Information Sphere as a whole is compared (in its instrument record) to a state estimator with bad-data detection.
 
 **Other inputs.** x, the domain looseness around each CpG (atlas v3 layer); L, the sample's PMD fraction (loose share); kappa = (1 - e) + t of the cell (atlas dictionary; the pooled value only for a cell without its own, flagged)
 
@@ -125,7 +125,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
 
-**What it produces.** [Alarm over the counting floor (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-alarm-law); [Angle to the law (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-law); [Alarm over the counting floor](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-alarm-law); [Angle to the law (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-law-rms); [Counting floor angle (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-floor-rms).
+**What it produces.** [Alarm over the counting floor (per unit)](#res-Information Sphere-layers-alarm-law); [Angle to the law (per unit)](#res-Information Sphere-layers-angle-law); [Alarm over the counting floor](#res-Information Sphere-whole-alarm-law); [Angle to the law (rms)](#res-Information Sphere-whole-angle-law-rms); [Counting floor angle (rms)](#res-Information Sphere-whole-floor-rms).
 
 **Credit.** Fisher-Rao angle (information-geometry distance between probability distributions): C. R. Rao, 1945, 'Information and accuracy attainable in the estimation of statistical parameters,' Bulletin of the Calcutta Mathematical Society.
 
@@ -164,7 +164,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
 
-**What it produces.** [Coins per restore (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-coins-per-restore); [State fidelity to the law (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-fidelity-law); [Kicks held (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-kicks-held); [Efficiency phi (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-phi); [State fidelity to the law](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-fidelity-law).
+**What it produces.** [Coins per restore (per unit)](#res-Information Sphere-layers-coins-per-restore); [State fidelity to the law (per unit)](#res-Information Sphere-layers-fidelity-law); [Kicks held (per unit)](#res-Information Sphere-layers-kicks-held); [Efficiency phi (per unit)](#res-Information Sphere-layers-phi); [State fidelity to the law](#res-Information Sphere-whole-fidelity-law).
 
 **Credit.** Quantum state fidelity (Jozsa, 1994); equivalent to the Bhattacharyya coefficient / Hellinger affinity (Bhattacharyya, 1943)
 
@@ -197,7 +197,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What is new against the field.** The Bhattacharyya coefficient (1943) is established statistics; the power factor is a grid-engineering term. No planted check yet covers use of either as a reading of a methylation sample against a predicted state. New: one sample's in-phase share with the law's predicted state for its own cell mix, on a scale whose 1 is set by the law, not by controls.
 
-**In power-system terms.** *phase angle; Power factor of a type* (analogy). The angle between the measured and the law's point; its cosine is the power factor. Cos of the angle between voltage and current. In the cell: the Law Sphere's power-factor reading, the cos of the angle between the sample's state and the law's state; reference ~1.
+**In power-system terms.** *phase angle; Power factor of a type* (analogy). The angle between the measured and the law's point; its cosine is the power factor. Cos of the angle between voltage and current. In the cell: the Information Sphere's power-factor reading, the cos of the angle between the sample's state and the law's state; reference ~1.
 
 **Other inputs.** x, the domain looseness around each CpG (atlas v3 layer); L, the sample's PMD fraction (loose share); kappa = (1 - e) + t of the cell (atlas dictionary; the pooled value only for a cell without its own, flagged)
 
@@ -205,7 +205,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
 
-**What it produces.** [Power factor (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-power-factor); [Power factor](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-power-factor).
+**What it produces.** [Power factor (per unit)](#res-Information Sphere-layers-power-factor); [Power factor](#res-Information Sphere-whole-power-factor).
 
 **Credit.** Bhattacharyya coefficient (A. Bhattacharyya, 1943); related to the Hellinger distance (E. Hellinger, 1909)
 
@@ -244,7 +244,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Why it is measured, not derived.** The atlas is measured data (the reference libraries' own levels), so an angle to it reads the sample against data, not against the law. It is context beside the angle to the law, never a score.
 
-**What it produces.** [Angle to the atlas (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-atlas); [Angle between law and atlas (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-law-atlas); [Angle to the atlas (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-atlas-rms); [Angle between law and atlas (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-law-atlas-rms).
+**What it produces.** [Angle to the atlas (per unit)](#res-Information Sphere-layers-angle-atlas); [Angle between law and atlas (per unit)](#res-Information Sphere-layers-angle-law-atlas); [Angle to the atlas (rms)](#res-Information Sphere-whole-angle-atlas-rms); [Angle between law and atlas (rms)](#res-Information Sphere-whole-angle-law-atlas-rms).
 
 **Credit.** Fisher–Rao angle / information metric on the probability simplex: C. R. Rao, 1945, "Information and accuracy attainable in the estimation of statistical parameters"; R. A. Fisher, 1922.
 
@@ -281,44 +281,44 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Derivation.** Derived in the long form: 1e.7 (the restore balance of one restore, and the pump's ceiling). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**What it produces.** [Readings by tissue family](HB_6_everything_iamcell_reports.md#res-law-sphere-jobs); [Per-unit layers](HB_6_everything_iamcell_reports.md#res-law-sphere-layers); [Held-versus-lost balance (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-held-lost-balance); [The law's balance (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-held-lost-balance-law); [Restore balance (held against lost)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance); [The law's restore balance](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance-law); [Its standard error](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance-se).
+**What it produces.** [Readings by tissue family](#res-Information Sphere-jobs); [Per-unit layers](#res-Information Sphere-layers); [Held-versus-lost balance (per unit)](#res-Information Sphere-layers-held-lost-balance); [The law's balance (per unit)](#res-Information Sphere-layers-held-lost-balance-law); [Restore balance (held against lost)](#res-Information Sphere-whole-held-lost-balance); [The law's restore balance](#res-Information Sphere-whole-held-lost-balance-law); [Its standard error](#res-Information Sphere-whole-held-lost-balance-se).
 
 **Beware.** Units with few held molecules give unstable ratios; incomplete conversion inflates the lost mass.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="row-f08"></a>
-### Law Sphere readings per tissue family (Jobs)
+### Information Sphere readings per tissue family (Jobs)
 
 **Basis:** DERIVED
 
 **Read against.** DERIVED: Statistic repeated across 14 layouts, referencing IAM's Law module pieces (EPS_LAW, FLOOR, etc.).
 
-**Question.** When every Law Sphere reading is recomputed on each tissue family's own layout, what does the full panel look like across all 14 tissue families?
+**Question.** When every Information Sphere reading is recomputed on each tissue family's own layout, what does the full panel look like across all 14 tissue families?
 
-**Purpose.** Repeats every Law Sphere reading on each of 14 tissue families' own layouts, so maintenance and de novo behavior can be seen family by family under one law.
+**Purpose.** Repeats every Information Sphere reading on each of 14 tissue families' own layouts, so maintenance and de novo behavior can be seen family by family under one law.
 
-**Equation.** `every Law Sphere reading repeated for 14 tissue families`
+**Equation.** `every Information Sphere reading repeated for 14 tissue families`
 
-**What it does.** Every Law Sphere reading repeated on each of 14 tissue families' own layouts, so maintenance and de novo behavior can be seen family by family. Cell types differ only by layout; the law is the same.
+**What it does.** Every Information Sphere reading repeated on each of 14 tissue families' own layouts, so maintenance and de novo behavior can be seen family by family. Cell types differ only by layout; the law is the same.
 
-**IAM's Law used.** none directly: this entry calls no law formula of its own. It is the repetition harness that, for each family j, feeds that family's loose share (L_j) and domain looseness (KAPPA_j) into each individual reading's own law functions (EPS_DOMAIN, LND_DOMAIN, STRAY_DOMAIN, N_HELD, and the other Law Sphere formulas), so the law_use for any one cell is whatever that underlying reading's row already states.
+**IAM's Law used.** none directly: this entry calls no law formula of its own. It is the repetition harness that, for each family j, feeds that family's loose share (L_j) and domain looseness (KAPPA_j) into each individual reading's own law functions (EPS_DOMAIN, LND_DOMAIN, STRAY_DOMAIN, N_HELD, and the other Information Sphere formulas), so the law_use for any one cell is whatever that underlying reading's row already states.
 
-**How it works.** Every Law Sphere summary is repeated on each region (job) of the atlas v3. expect_v3 assigns each pixel the region that most of its CpGs carry in the atlas v3 sites layer (up to 32 codes). reading_v3 then applies the same summary (summ) to the pixels of each region: rms angle to the law, its floor and alarm, fidelity and power factor; the pooled steady-state maintenance error with energy held per mark (ln of the odds), the share of each coin kept as hold (PHI_OF_ODDS) and the implied coins per restore (COINS_OF_PUSH, inverting ODDS_OF_PUSH); the maintenance error rate on the counter's exact expectation with its standard error; the halves agreement; and the angles to the atlas. Output: law_sphere.jobs.territory_<k>. A separate pair of tools (sweep and fit) varies one law-card input and finds the value that brings each region closest to the law, but only on the older reading.
+**How it works.** Every Information Sphere summary is repeated on each region (job) of the atlas v3. expect_v3 assigns each pixel the region that most of its CpGs carry in the atlas v3 sites layer (up to 32 codes). reading_v3 then applies the same summary (summ) to the pixels of each region: rms angle to the law, its floor and alarm, fidelity and power factor; the pooled steady-state maintenance error with energy held per mark (ln of the odds), the share of each coin kept as hold (PHI_OF_ODDS) and the implied coins per restore (COINS_OF_PUSH, inverting ODDS_OF_PUSH); the maintenance error rate on the counter's exact expectation with its standard error; the halves agreement; and the angles to the atlas. Output: law_sphere.jobs.territory_<k>. A separate pair of tools (sweep and fit) varies one law-card input and finds the value that brings each region closest to the law, but only on the older reading.
 
 **Why it is built this way.** The law is the same for every cell; cell types differ in their layout (which CpGs they hold, their domain looseness and loose share). Reading each region on its own shows whether a departure is general or confined to one tissue family, without any control group. The per-region summaries use exactly the whole-sample code so that the parts add up to the whole and can be compared with the law's values (E_HOLD = 3.066 kT per mark, PHI = 0.1464, 2 coins per restore, maintenance error rate 1).
 
 **The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F08](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-f08).
 
-**What is new against the field.** Tissue-specific methylation analyses in the field compare tissues or cell types with each other. New here: every Law Sphere reading of one sample is repeated per tissue family against the same physical law, so a family that departs is seen as a departure from the law itself, not from other families. No planted check yet covers per-tissue-family readings against a derived maintenance law.
+**What is new against the field.** Tissue-specific methylation analyses in the field compare tissues or cell types with each other. New here: every Information Sphere reading of one sample is repeated per tissue family against the same physical law, so a family that departs is seen as a departure from the law itself, not from other families. No planted check yet covers per-tissue-family readings against a derived maintenance law.
 
-**In power-system terms.** *the same readings repeated for each control area* (same job). Every reading is reported for each control area on its own model, under one set of rules. Every Law Sphere reading is repeated on each of the tissue families' own layouts under the one law.
+**In power-system terms.** *the same readings repeated for each control area* (same job). Every reading is reported for each control area on its own model, under one set of rules. Every Information Sphere reading is repeated on each of the tissue families' own layouts under the one law.
 
-**Other inputs.** The 34 Law Sphere reading definitions (each with its own inputs, from their respective rows); the 14 tissue families' loose share and domain looseness values, taken from the atlas/layout calibration, not generated here.
+**Other inputs.** The 34 Information Sphere reading definitions (each with its own inputs, from their respective rows); the 14 tissue families' loose share and domain looseness values, taken from the atlas/layout calibration, not generated here.
 
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
 
-**What it produces.** [Readings by tissue family](HB_6_everything_iamcell_reports.md#res-law-sphere-jobs); [Hold against the law (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-hold-vs-law); [Hold against the law, whole sample](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law).
+**What it produces.** [Readings by tissue family](#res-Information Sphere-jobs); [Hold against the law (per unit)](#res-Information Sphere-layers-hold-vs-law); [Hold against the law, whole sample](#res-Information Sphere-whole-hold-vs-law).
 
 **Beware.** A tissue family missing from the atlas, or with thin reference data for its layout, cannot be read on its own layout.
 
@@ -339,7 +339,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **IAM's Law used.** Calls **Reference maintenance error at one CpG** (`EPS_DOMAIN`); **Reference de novo stray level at one CpG** (`STRAY_DOMAIN`).
 
-**How it works.** The distance between two methylation states, as the sequencing chain reads it: at each Law Sphere pixel (a CpG island, or 50 consecutive CpGs outside islands) with at least 20 calls, the sample's methylated share b and the law's expected level e (stage_law_sphere.expect_v3, the atlas v3 law levels of the cells the Deconvolver found, at the sample's shares) are treated as two-outcome probability distributions. The Fisher-Rao angle theta = arccos(sqrt(b e) + sqrt((1 - b)(1 - e))) is their distance on the sphere of probability states; cos theta is the Bhattacharyya coefficient and cos^2 theta the fidelity (stage_law_sphere._theta, reading_v3). The angle is also divided by its counting floor (stage_info_sphere.counting_floor). Outputs: per-pixel layers and rms summaries per region and whole sample. This row is the method behind the angle, alarm, fidelity and power-factor readings.
+**How it works.** The distance between two methylation states, as the sequencing chain reads it: at each Information Sphere pixel (a CpG island, or 50 consecutive CpGs outside islands) with at least 20 calls, the sample's methylated share b and the law's expected level e (stage_law_sphere.expect_v3, the atlas v3 law levels of the cells the Deconvolver found, at the sample's shares) are treated as two-outcome probability distributions. The Fisher-Rao angle theta = arccos(sqrt(b e) + sqrt((1 - b)(1 - e))) is their distance on the sphere of probability states; cos theta is the Bhattacharyya coefficient and cos^2 theta the fidelity (stage_law_sphere._theta, reading_v3). The angle is also divided by its counting floor (stage_info_sphere.counting_floor). Outputs: per-pixel layers and rms summaries per region and whole sample. This row is the method behind the angle, alarm, fidelity and power-factor readings.
 
 **Why it is built this way.** A distance between probability distributions should not depend on where on the 0-to-1 scale the change happens once counting is allowed for; the Fisher-Rao metric is the unique metric with that property (Rao 1945, building on Fisher's information). It is computed between the sample and the state the law predicts, so the distance has a physical zero: the law's state, built from EPS_LAW, the stray level and the laboratory term EPS_LAB. The chord form on the sphere (Cavalli-Sforza and Edwards 1967) and the overlap form (Bhattacharyya 1943) are the same geometry, so one quantity serves the three readings.
 
@@ -455,7 +455,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What it does.** Late-copied DNA has less time to restore before the next round; this layer gives the expected extra loss by copy timing beside the law's steady-state maintenance error. The copy-timing region family in the Locator counts it; no planted check yet covers the expectation layer.
 
-**How it works.** Not built as a reading. The layer would give, at each Law Sphere pixel, the extra held loss expected from the lag between DNA copying and restoration: late-copied DNA has less time to restore before the next round. Using copy-timing tracks by cell family (Repli-seq thirds already shipped for the Locator's region families: default, blood, endothelial and epithelial) and the copier lag of the cell simulator (0.10 cycles, per the row; the simulator's maintenance calibration assumes 0.1 cycle), it would add the timing term to the law's steady-state maintenance error EPS_LAW at each pixel, giving an expected steady-state maintenance error by copy timing. The row's figure is about 0.4 % extra loss in resting blood. Today the Locator's copy-timing region family counts departures in late and early domains, but against the law's level without this layer.
+**How it works.** Not built as a reading. The layer would give, at each Information Sphere pixel, the extra held loss expected from the lag between DNA copying and restoration: late-copied DNA has less time to restore before the next round. Using copy-timing tracks by cell family (Repli-seq thirds already shipped for the Locator's region families: default, blood, endothelial and epithelial) and the copier lag of the cell simulator (0.10 cycles, per the row; the simulator's maintenance calibration assumes 0.1 cycle), it would add the timing term to the law's steady-state maintenance error EPS_LAW at each pixel, giving an expected steady-state maintenance error by copy timing. The row's figure is about 0.4 % extra loss in resting blood. Today the Locator's copy-timing region family counts departures in late and early domains, but against the law's level without this layer.
 
 **Why it is built this way.** Loss of methylation concentrates in late-replicating domains as cells divide. If that is a timing effect of the restore, it belongs in the expectation, not in the departure: otherwise every late domain of a dividing cell reads as more writing. Building it from the copier lag keeps it physical (a time budget for restoring), with copy timing as a measured input rather than a fitted correction.
 

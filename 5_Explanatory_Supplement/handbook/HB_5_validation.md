@@ -123,6 +123,8 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **What is new against the field.** Blind analysis (Klein and Roodman 2005) and pre-registration are established practice in physics and in clinical trials. Nothing new is claimed for the practice. The chain applies it to every validation test and every planted check: the bar is fixed before the result, and the verdict is computed only by the agreed-bar code at k = 2. A replicating laboratory can run the same code with the same bars.
 
+**In cosmology.** *blind analysis: the result hidden until the pipeline is frozen (cosmology and particle physics)*.
+
 **In power-system terms.** *settings fixed and approved before energization* (same job). Relay settings are calculated, reviewed and filed before the equipment is energized, not adjusted after an event. Every pass line is written before the result is seen, including validation on never-seen samples.
 
 **Credit.** Klein J.R. & Roodman A. (2005) Annu. Rev. Nucl. Part. Sci. 55:141-163, doi 10.1146/annurev.nucl.55.090704.151521
@@ -152,6 +154,8 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **What is new against the field.** Injection-and-recovery tests are established in astronomy (for example Kepler transit recovery, Christiansen et al. 2013) and in silico mixtures are used for deconvolution. New in use: every law reading of the chain is checked by planting on the law itself. The difference from common practice is that the truth is the law itself: samples are drawn at the law's levels in known shares, so every check also tests that the chain reads the law's own point as 1.
 
+**In cosmology.** *end-to-end simulations: a known sky injected, the whole pipeline run, the input recovered (Planck's full focal plane simulations)*.
+
 **In power-system terms.** *end-to-end protection testing* (same job). A known fault is injected at the instrument transformers and the whole scheme, through communications, must trip correctly. A known change is planted in real or synthetic data and read back through the whole chain.
 
 **In the chain.** [wire_checks_ident.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/wire_checks_ident.py)
@@ -177,7 +181,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **IAM's Law used.** none: a statistical or geometric method
 
-**How it works.** It runs as a standalone tool on paired readings (python3 stage_cross_calibration.py PAIRS.csv), not inside the one button. The intended use: read the maintenance error rate by two routes on the same samples (the whole-sample route through the Law Sphere, and the sorted-cell route through the per-cell stage), and study their differences against their means (Bland-Altman): the mean difference (a uniform offset between routes), its limits of agreement (mean plus or minus twice the spread of differences), and any trend of the difference with level. A uniform offset is a calibration difference between routes, not biology. The comparison belongs to the maintenance family, not identification.
+**How it works.** It runs as a standalone tool on paired readings (python3 stage_cross_calibration.py PAIRS.csv), not inside the one button. The intended use: read the maintenance error rate by two routes on the same samples (the whole-sample route through the Information Sphere, and the sorted-cell route through the per-cell stage), and study their differences against their means (Bland-Altman): the mean difference (a uniform offset between routes), its limits of agreement (mean plus or minus twice the spread of differences), and any trend of the difference with level. A uniform offset is a calibration difference between routes, not biology. The comparison belongs to the maintenance family, not identification.
 
 **Why it is built this way.** Correlation between two methods says nothing about agreement; Bland-Altman separates a constant offset, a level-dependent bias and random disagreement. On the law's gauge both routes should read 1 on reference samples, so any offset found is a calibration matter to be traced to its source, not absorbed into a correction. It is one of the few tools that can show a calibration problem between two law-based routes without a third instrument.
 
@@ -251,6 +255,8 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **What is new against the field.** Nothing new is claimed for the jackknife. Its use here is as an error-model-free cross-check on each share's interval in one sample, so that a cell's presence can be stated with an uncertainty that does not rest on one assumption. The search covered methylation place-calling, clustering and single-sample methods (); the claim concerns how the reading is constructed, not any result on data, which rests on the tests above.
 
+**In cosmology.** *jackknife errors from leaving out patches of the data*.
+
 **In power-system terms.** *none* (none). No grid counterpart: the grid takes a meter's uncertainty from its accuracy class, not from leave-one-block-out resampling of the data.
 
 **Credit.** Quenouille M.H. (1949) Approximate tests of correlation in time-series, J. R. Stat. Soc. B 11:68-84, doi 10.1111/j.2517-6161.1949.tb00023.x; Tukey J.W. (1958) Bias and confidence in not-quite large samples (abstract), Ann. Math. Stat. 29:614
@@ -278,7 +284,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **Why it is built this way.** Dividing by the law's own reference makes every score dimensionless and comparable across readings, cells and laboratories, and gives it a fixed zero and scale from physics: 1 means the cell writes as the law predicts, a value right of 1 means more writing, and how far right is read against the ceiling. Without a common base, scores in different units (error rates, ln D, per-million counts) could not be placed on one gauge. Power engineers use the same device: quantities as fractions of a defined base make equipment of different ratings comparable.
 
-**How it was tested.** The per-unit form is checked wherever a score is checked at the law: W_EXACT (molecules drawn whole on the law read 1 on the Law Sphere and on the control-free reading), W6 (the maintenance block and the unmethylated side read 1, and 1.3 times the law's error reads its known answer), W2 (per-cell held and unmethylated scores read 1), W_ATLAS_LAYERS (the constitutive background reads 1 and 1.3). No planted check yet covers every score in the bundle carrying its base and reading 1 on one planted sample.
+**How it was tested.** The per-unit form is checked wherever a score is checked at the law: W_EXACT (molecules drawn whole on the law read 1 on the Information Sphere and on the control-free reading), W6 (the maintenance block and the unmethylated side read 1, and 1.3 times the law's error reads its known answer), W2 (per-cell held and unmethylated scores read 1), W_ATLAS_LAYERS (the constitutive background reads 1 and 1.3). No planted check yet covers every score in the bundle carrying its base and reading 1 on one planted sample.
 
 **The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T23](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t23).
 
@@ -431,7 +437,7 @@ Each input tested as a source of each cell type's own maintenance level, with th
 | Open-chromatin held floor |  | Sets the level | the level follows the open-tile error +0.42 |
 | Delivery share (gentleness of restores) | counter by push | Sets part of the level | raw tracks the slope; self-referenced, no type above two coins, -0.86 vs A but largely by construction |
 | Processive crew (recruitment saving) | cell simulator | Sets part of the level | viable in the simulator, no between-type support |
-| Whole held record offset (Law Sphere, atlas side) | 237,850 units | Sets the level | one cell-wide offset; its coin span mixes the slope |
+| Whole held record offset (Information Sphere, atlas side) | 237,850 units | Sets the level | one cell-wide offset; its coin span mixes the slope |
 | 5hmC in neurons |  | Not assessable on these data | source unusable (11-19) |
 | Unused islands (written in no type) | island reference v0, 947 off-array | Does not set the level at the atlas's depth | no link, -0.15 (-0.36 to +0.09); strays 0.48x the writer's rate |
 
