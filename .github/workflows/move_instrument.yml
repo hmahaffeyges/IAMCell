@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      matrix: {part: [0, 1, 2, 3]}
+      matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7]}
     steps:
       - uses: actions/checkout@v4
         with: {ref: instrument}
@@ -39,10 +39,10 @@ jobs:
         with: {python-version: "3.11"}
       - name: Environment
         run: pip install -q -r IAMCell_Instrument/chain/requirements.txt || pip install -q numpy scipy pandas pyarrow
-      - name: Planted checks from the new layout, part ${{ matrix.part }} of 4
+      - name: Planted checks from the new layout, part ${{ matrix.part }} of 8
         working-directory: IAMCell_Instrument/chain
         run: |
-          NAMES=$(python3 -c "import sys; sys.path.insert(0,'.'); import wire_checks as W; k=list(W.CHECKS); print(' '.join(k[i] for i in range(len(k)) if i % 4 == ${{ matrix.part }}))")
+          NAMES=$(python3 -c "import sys; sys.path.insert(0,'.'); import wire_checks as W; k=list(W.CHECKS); print(' '.join(k[i] for i in range(len(k)) if i % 8 == ${{ matrix.part }}))")
           python3 wire_checks.py $NAMES 2>&1 | tee $RUNNER_TEMP/checks_${{ matrix.part }}.log | grep -E "^(PASS|FAIL|ERROR|wire_checks:)" | cut -c1-200
       - uses: actions/upload-artifact@v4
         if: always()
