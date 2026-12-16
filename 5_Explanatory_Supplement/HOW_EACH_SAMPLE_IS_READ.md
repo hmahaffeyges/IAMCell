@@ -116,7 +116,7 @@ Each confirmed cell is scored on IAM's Law at its own layout, through the same m
 
 - **B16** [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16): seen working
 - **B17** [Per-cell de novo methylation rate in a mixture (bare score per cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17): seen working
-- **B46** Per-cell maintenance and de novo readings by component separation: feeds other readings (no output of its own)
+- **B46** [Per-cell maintenance and de novo readings by component separation](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b46): feeds other readings (no output of its own)
 - **B29** [Each cell against the person's own other cells (organ-specific departure)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b29): seen working
 - **B30** [Shared offset of all cells of one sample (sample-level check)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b30): seen working
 
@@ -330,7 +330,7 @@ Each confirmed cell is scored on IAM's Law at its own layout, through the same m
 
 - **B16** [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16): seen working
 - **B17** [Per-cell de novo methylation rate in a mixture (bare score per cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17): seen working
-- **B46** Per-cell maintenance and de novo readings by component separation: feeds other readings (no output of its own)
+- **B46** [Per-cell maintenance and de novo readings by component separation](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b46): feeds other readings (no output of its own)
 - **B29** [Each cell against the person's own other cells (organ-specific departure)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b29): seen working
 - **B30** [Shared offset of all cells of one sample (sample-level check)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b30): seen working
 
@@ -556,7 +556,7 @@ Each confirmed cell is scored on IAM's Law at its own layout, through the same m
 
 - **B16** [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16): no real run of this path read yet
 - **B17** [Per-cell de novo methylation rate in a mixture (bare score per cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17): no real run of this path read yet
-- **B46** Per-cell maintenance and de novo readings by component separation: no real run of this path read yet
+- **B46** [Per-cell maintenance and de novo readings by component separation](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b46): no real run of this path read yet
 - **B29** [Each cell against the person's own other cells (organ-specific departure)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b29): no real run of this path read yet
 - **B30** [Shared offset of all cells of one sample (sample-level check)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b30): no real run of this path read yet
 
@@ -695,7 +695,7 @@ Each confirmed cell is scored on IAM's Law at its own layout, through the same m
 
 - **B16** [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16): no real run of this path read yet
 - **B17** [Per-cell de novo methylation rate in a mixture (bare score per cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17): no real run of this path read yet
-- **B46** Per-cell maintenance and de novo readings by component separation: no real run of this path read yet
+- **B46** [Per-cell maintenance and de novo readings by component separation](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b46): no real run of this path read yet
 - **B29** [Each cell against the person's own other cells (organ-specific departure)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b29): no real run of this path read yet
 - **B30** [Shared offset of all cells of one sample (sample-level check)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b30): no real run of this path read yet
 
