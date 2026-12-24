@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the project's single record (fingerprint e255fc50aad8ac9f; law module 289cd9ed3357e9a7). One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the project's single record (fingerprint 54387b07f02e706a; law module 289cd9ed3357e9a7). One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 <a id="contents"></a>
 ## Contents
@@ -872,7 +872,7 @@ It offers the field a physically derived reference scale for DNA methylation: an
 IAMCell reads DNA methylation from a single sample and places each cell type in it on a fixed scale. The scale comes from IAM's Law: every irreversible write of a record pays at least k_BT ln 2 per bit on the surface that holds it, at that surface's own temperature. For a cell the surface is chromatin at body temperature and the payment is one ATP. From those two outside numbers the law gives the expected value of every CpG, so a sample is measured against physics, not against other samples.
 
 The scale has three fixed marks:
-- **the floor** on the left: the least writing a cell can run on and still keep its identity;
+- **the floor** on the left: the least error one coin can buy, the most faithful record a cell's fuel allows;
 - **1, the reference point**: the law's expected state for that cell type;
 - **the ceiling** on the right: the full surface, every identity site at a coin flip.
 
@@ -977,7 +977,7 @@ The array path is therefore a measured comparison anchored to the purified-cell 
 
 A methylated CpG is not a stored bit sitting still. It is a record kept alive by payment: the cell pays in ATP, at its own temperature, to put back the marks it loses. Given what one payment is worth, the equations say what the kept record must look like. In order (each in full in [IAM's Law](#law)):
 1. **The coin.** M = ΔG_ATP / (N_A k_B T) = 20.94: one ATP counted in thermal kicks at body temperature. This number and the temperature drive everything that follows.
-2. **The floor.** 1/(1 + e^M) = 8.05e-10: the best fidelity one coin could buy, the physical limit. Below it a cell cannot hold its identity.
+2. **The floor.** 1/(1 + e^M) = 8.05e-10: the best fidelity one coin could buy, the physical limit: no reading falls below it.
 3. **The hold.** A methyl transfer costs one SAM, two coins. A push of that size restores a lost mark 21.45 times for every time it fails, so a maintained methylated CpG carries an error of 0.04454: a level of about 95.5 %, predicted from physics, not read off control samples.
 4. **The price of fidelity.** The energy holding each mark is ln 21.45 = 3.07 k_BT, 14.6 % of each coin (measured 14.7 %). The rest is dissipated as heat: the cost of keeping the record. A paid pump keeps at most a third of what it pays.
 5. **The neighborhood.** A site's hold weakens with how loose its surrounding domain is, and the turning point is exactly 1/e. The field draws partially methylated domains by segmentation; here their boundary is a constant of the law.
@@ -1074,7 +1074,7 @@ Every number in this section is computed from the law module or from the cited s
 ### What one coin buys
 
 - **The coin.** One ATP at body temperature is worth $M$ = 20.94 thermal kicks ($\Delta G_{\rm ATP}$ / $N_A k_B T$ at 310 K). Over the physiological range of ATP's free energy, 53.5 to 61.7 kJ/mol, $M$ runs from 20.75 to 23.93.
-- **The floor.** The best fidelity any single coin could buy is $1/(1+e^M)$ = 8.0e-10: about one error in 1.2 billion. No cell runs there; it is the physical limit below which a cell cannot hold its identity.
+- **The floor.** The best fidelity any single coin could buy is $1/(1+e^M)$ = 8.0e-10: about one error in 1.2 billion. No cell runs there; it is the physical limit, and no reading falls below it.
 - **The price of a restore.** Putting back one lost methyl mark costs one S-adenosylmethionine, which costs two ATP: 41.9 $k_BT$.
 - **The hold.** A push of that size restores a lost mark 21.45 times for every time it fails, so a maintained methylated CpG is methylated 95.55 % of the time, with a maintenance error of 0.04454. This is a prediction of the level from physics; nothing was fitted to methylation data.
 - **The energy holding each mark.** $\ln$ 21.45 = 3.066 $k_BT$ = 7.91 kJ/mol, or 4.42 Landauer units ($k_BT \ln 2$ each).
@@ -1152,7 +1152,7 @@ IAMCell uses the field's words wherever the field has one. Where the idea is new
 | **restore balance (g/f)** | restores per loss at a site: 21.45 for a maintained site. | none (new) |
 | **domain looseness (l)** | a measured number for each domain: the share of its CpGs that are not maintained. A site's hold turns over at l* = 1/e, a constant of the law, not a fitted cutoff. | PMD (partially methylated domain), which the field calls by segmentation as a yes/no; the domains past 1/e are the field's PMDs |
 | **loose share (L)** | the share of a sample's or cell type's CpGs that sit in loose domains (past 1/e). | PMD fraction (from segmentation) |
-| **floor** | the least error a single ATP can buy, 1/(1 + e^M) ≈ 8 × 10⁻¹⁰; below it a cell cannot keep its identity. | none (new) |
+| **floor** | the least error a single ATP can buy, 1/(1 + e^M) ≈ 8 × 10⁻¹⁰: the most faithful record one coin can buy; no reading falls below it. | none (new) |
 | **reference point** | the value 1 on the scale: the level a maintained record must read, computed from M, not taken from control samples. | none; the field compares with control samples |
 | **ceiling (full surface)** | every identity site at a coin flip: the most writing a cell's record can carry. Right of the reference point means more writing. | none (new) |
 | **right and left of 1** | Right of 1 is the direction of rising entropy on the cell's surface: maintained marks lost and stray marks written at sites the cell keeps unmethylated, toward the full surface. Left is a tighter record than the law, toward the floor. Gain and loss name which way a methylation level moved; left and right name where that places the cell. | none; the field reports gain and loss (hyper- and hypomethylation) |
@@ -1367,7 +1367,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Equation.** `FLOOR = 1 / (1 + exp(M))` = 8.04713e-10
 
-**What it means.** The left end of the gauge. If one whole coin of M kicks guarded a single mark, the chance of finding it lost at equilibrium is the Boltzmann factor 1/(1 + e^M) = 8.05e-10. No cell can keep a mark better than that with its fuel, so below the floor a cell cannot keep its identity and nothing reads there.
+**What it means.** The left end of the gauge. If one whole coin of M kicks guarded a single mark, the chance of finding it lost at equilibrium is the Boltzmann factor 1/(1 + e^M) = 8.05e-10. No cell can keep a mark better than that with its fuel, so no reading falls below the floor.
 
 **Instruments that use it.** [Run lengths of consecutive losses (processive vs distributive)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c12); [Epimutation load (stochastic epigenetic mutations, SEM load)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g02)
 

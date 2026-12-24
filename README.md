@@ -83,7 +83,7 @@ IAMCell uses the field's words wherever the field has one. Where the idea is new
 | **restore balance (g/f)** | restores per loss at a site: 21.45 for a maintained site. | none (new) |
 | **domain looseness (l)** | a measured number for each domain: the share of its CpGs that are not maintained. A site's hold turns over at l* = 1/e, a constant of the law, not a fitted cutoff. | PMD (partially methylated domain), which the field calls by segmentation as a yes/no; the domains past 1/e are the field's PMDs |
 | **loose share (L)** | the share of a sample's or cell type's CpGs that sit in loose domains (past 1/e). | PMD fraction (from segmentation) |
-| **floor** | the least error a single ATP can buy, 1/(1 + e^M) ≈ 8 × 10⁻¹⁰; below it a cell cannot keep its identity. | none (new) |
+| **floor** | the least error a single ATP can buy, 1/(1 + e^M) ≈ 8 × 10⁻¹⁰: the most faithful record one coin can buy; no reading falls below it. | none (new) |
 | **reference point** | the value 1 on the scale: the level a maintained record must read, computed from M, not taken from control samples. | none; the field compares with control samples |
 | **ceiling (full surface)** | every identity site at a coin flip: the most writing a cell's record can carry. Right of the reference point means more writing. | none (new) |
 | **right and left of 1** | Right of 1 is the direction of rising entropy on the cell's surface: maintained marks lost and stray marks written at sites the cell keeps unmethylated, toward the full surface. Left is a tighter record than the law, toward the floor. Gain and loss name which way a methylation level moved; left and right name where that places the cell. | none; the field reports gain and loss (hyper- and hypomethylation) |
@@ -425,7 +425,7 @@ Every number in this section is computed from the law module or from the cited s
 ### What one coin buys
 
 - **The coin.** One ATP at body temperature is worth $M$ = 20.94 thermal kicks ($\Delta G_{\rm ATP}$ / $N_A k_B T$ at 310 K). Over the physiological range of ATP's free energy, 53.5 to 61.7 kJ/mol, $M$ runs from 20.75 to 23.93.
-- **The floor.** The best fidelity any single coin could buy is $1/(1+e^M)$ = 8.0e-10: about one error in 1.2 billion. No cell runs there; it is the physical limit below which a cell cannot hold its identity.
+- **The floor.** The best fidelity any single coin could buy is $1/(1+e^M)$ = 8.0e-10: about one error in 1.2 billion. No cell runs there; it is the physical limit, and no reading falls below it.
 - **The price of a restore.** Putting back one lost methyl mark costs one S-adenosylmethionine, which costs two ATP: 41.9 $k_BT$.
 - **The hold.** A push of that size restores a lost mark 21.45 times for every time it fails, so a maintained methylated CpG is methylated 95.55 % of the time, with a maintenance error of 0.04454. This is a prediction of the level from physics; nothing was fitted to methylation data.
 - **The energy holding each mark.** $\ln$ 21.45 = 3.066 $k_BT$ = 7.91 kJ/mol, or 4.42 Landauer units ($k_BT \ln 2$ each).

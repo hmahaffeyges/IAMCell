@@ -807,7 +807,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Equation.** `EM per cell X over molecules at X's unique held runs: P(y) = pi_X prod Bern(y; 1 - eps_X) + (1 - pi_X) sum_o w_o prod Bern(y; level_o,i law); A_X = eps_X / mean_i T_lab eps(x_i, L_X)  (the laboratory's term inside the expectation, on held calls)`
 
-**What it does.** After the Deconvolver identifies the cells present, the molecules at each cell's unique runs are separated by a mixture fit, and the cell's own maintenance error is divided by the law's reference error at its own PMD fraction and domain looseness (after the laboratory's term). 1 is the reference point; above 1 is more writing; far left is the floor, where identity can no longer be held. This is IAMCell's answer in plasma: each cell scored on the law, with no reference samples.
+**What it does.** After the Deconvolver identifies the cells present, the molecules at each cell's unique runs are separated by a mixture fit, and the cell's own maintenance error is divided by the law's reference error at its own PMD fraction and domain looseness (after the laboratory's term). 1 is the reference point; above 1 is more writing; far left is the floor, the most faithful record one coin can buy (no reading falls below it). This is IAMCell's answer in plasma: each cell scored on the law, with no reference samples.
 
 **IAM's Law used.** Calls **Maintenance error rate on the law (control-free)** (`A_CONTROL_FREE`); **Reference maintenance error at one CpG** (`EPS_DOMAIN`).
 

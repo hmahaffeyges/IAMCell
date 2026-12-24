@@ -261,7 +261,7 @@ $$\varepsilon_{floor} = \frac{1}{1 + e^{M}} = 8.0471e-10$$
 **What it does.** It is the left end of the scale. No reading falls below it: one coin cannot buy a smaller error. On the restore balance (equation 9) the floor sits at (1 + ε_floor/(1 − ε_floor))/3 = (1 + e^{−M})/3 = 0.3333333336, a hair above ⅓ (exact; the shorter (1 + ε_floor)/3 differs only at the 19th decimal).
 **Tag.** DERIVED given I1 and I4 (the two-state odds of a free-energy gap of M).
 
-**What it lets you do.** Know the left end of every gauge before you read anything. A reading cannot fall below the floor; a cell whose record approached it could no longer keep its identity, so the floor marks where reading stops.
+**What it lets you do.** Know the left end of every gauge before you read anything. A reading cannot fall below the floor: one coin cannot buy a smaller error. Left of 1 is a tighter record than the law's, toward the floor; right of 1 is more writing, toward the coin flip.
 
 **How it works, step by step.** One coin can make a mark e^M = 1.243e+09 times more likely to stay than to go. The best error one coin can buy is therefore 1/(1 + e^M) = 8.047e-10. On the maintenance gauge the floor sits at 8.047e-10 / 0.04454 = 1.81e-08 of the reference point: in practice, zero.
 

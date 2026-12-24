@@ -98,7 +98,7 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 IAMCell reads DNA methylation from a single sample and places each cell type in it on a fixed scale. The scale comes from IAM's Law: every irreversible write of a record pays at least k_BT ln 2 per bit on the surface that holds it, at that surface's own temperature. For a cell the surface is chromatin at body temperature and the payment is one ATP. From those two outside numbers the law gives the expected value of every CpG, so a sample is measured against physics, not against other samples.
 
 The scale has three fixed marks:
-- **the floor** on the left: the least writing a cell can run on and still keep its identity;
+- **the floor** on the left: the least error one coin can buy, the most faithful record a cell's fuel allows;
 - **1, the reference point**: the law's expected state for that cell type;
 - **the ceiling** on the right: the full surface, every identity site at a coin flip.
 
