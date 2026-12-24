@@ -256,17 +256,18 @@ def kappa_form(e, t):
     """1e.12  link 3 (the law module's KAPPA_OF); read backwards e = 1 + t - kappa."""
     return KAPPA_OF(e, t)
 
-
 def H2(p):
-    """1e.24  binary entropy, bits."""
-    return -(p * math.log2(p) + (1 - p) * math.log2(1 - p))
+    """1e.24  binary entropy, bits; 0 at the endpoints p = 0 and p = 1."""
+    p = float(p)
+    if not 0.0 <= p <= 1.0: raise ValueError("p must lie in [0, 1]")
+    return 0.0 if p in (0.0, 1.0) else -(p * math.log2(p) + (1 - p) * math.log2(1 - p))
 
 def counting_se_ln_eps(n_opp, eps):
     """1e.15  metering uncertainty of ln eps from the sample's own opportunities (lower bound)."""
     return 1 / sqrt(n_opp * eps)
 
 def hemi_independent(eps):
-    """1e.17  half-marked pairs at held sites, strands restored independently (F605)."""
+    """1e.17  half-marked pairs at held sites, strands restored independently (1e.17)."""
     return 2 * eps * (1 - eps)
 
 def koide_Q(masses):
@@ -301,26 +302,42 @@ def koide_tau(me, mmu):
     return (lo + hi) / 2
 
 def dyad_triple_Q(p):
-    """F562: Koide's measure of a pair's three states (none, half, both) for independent strands at strand level p: 1/(sum sqrt f)^2."""
+    """4.8: Koide's measure of a pair's three states (none, half, both) for independent strands at strand level p: 1/(sum sqrt f)^2."""
     f = np.array([(1 - p) ** 2, 2 * p * (1 - p), p ** 2]); return float(1 / np.sqrt(f).sum() ** 2)
-
 def overdispersion_phi(ma, na, mb, nb):
-    """K24: the sample's own copy overdispersion from its two read halves (exact finite-population correction)."""
-    pa, pb = ma / na, mb / nb; p = (ma + mb) / (na + nb)
-    return float(np.sum((pa - pb) ** 2) / np.sum(p * (1 - p) * (1 / na + 1 / nb)))
-
+    """K24: the sample's own copy overdispersion from its two read halves. Under random division of a fixed pooled total N = na + nb,
+    E[(pa - pb)^2] = p(1 - p)(1/na + 1/nb) N/(N - 1), so phi = 1 when there is no overdispersion."""
+    ma, na, mb, nb = (np.asarray(v, float) for v in (ma, na, mb, nb)); N = na + nb
+    ok = (na > 0) & (nb > 0) & (N > 1); pa, pb = ma[ok] / na[ok], mb[ok] / nb[ok]; p = (ma[ok] + mb[ok]) / N[ok]
+    return float(np.sum((pa - pb) ** 2) / np.sum(p * (1 - p) * (1 / na[ok] + 1 / nb[ok]) * N[ok] / (N[ok] - 1)))
 def dilution_lambda(x, N):
-    """K14: regression-dilution factor of a fitted slope, lambda = 1 - mean(x(1-x)/N)/var(x)."""
-    return float(1 - np.mean(x * (1 - x) / N) / np.var(x))
-
-def law_angle(p, q):
-    """1e.26: the angle between a sample's state and the law's (Bhattacharyya coefficient = cos theta; fidelity cos^2; power factor cos)."""
-    p = np.asarray(p, float) / np.sum(p); q = np.asarray(q, float) / np.sum(q); bc = float(np.sum(np.sqrt(p * q)))
-    return math.acos(min(1.0, bc)), bc ** 2, bc
+    """K14: regression-dilution factor of a slope fitted on observed fractions x from N calls each,
+    lambda = 1 - mean(x(1 - x)/(N - 1))/var(x), the unbiased within-site term for N > 1 (linear scale)."""
+    x, N = np.asarray(x, float), np.asarray(N, float); ok = N > 1
+    return float(1 - np.mean(x[ok] * (1 - x[ok]) / (N[ok] - 1)) / np.var(x[ok]))
+def law_angle(b, e):
+    """1e.26: per unit, the sample's methylated share b and the law's expected level e as two-outcome distributions (b, 1 - b) and (e, 1 - e);
+    cos theta = sqrt(b e) + sqrt((1 - b)(1 - e)) (Bhattacharyya); returns the root-mean-square angle, the fidelity cos^2 and cos (a power factor
+    in grid language, an analogy). The Fisher-Rao distance is twice this angle."""
+    b, e = np.clip(np.asarray(b, float), 0, 1), np.clip(np.asarray(e, float), 0, 1)
+    th = np.arccos(np.clip(np.sqrt(b * e) + np.sqrt((1 - b) * (1 - e)), -1.0, 1.0)); t = float(np.sqrt(np.mean(th ** 2)))
+    return t, math.cos(t) ** 2, math.cos(t)
 # ---------------------------------------------------------------------------------------------------------------------------------
+EXAMPLES = dict(   # the example and observational values the printout uses beyond the inputs table, each with its source; printed at the start of a run
+    L_TYPICAL=(0.16, "the atlas's typical loose share, used as the example cell"),
+    KAPPA_EXAMPLE=(1.0, "kappa of the example cell (the pooled 0.806 applies only where a type's own is not measured)"),
+    D_ATLAS=(79.9, "measured: each sample's own D at l* over 55 atlas types (1e.10)"),
+    HELD_STRAND_LEVEL=(0.9406, "example strand level at maintained methylated sites (4.8)"),
+    LEPTON_MASSES_MEV=((0.51099895, 105.6583755, 1776.93), "PDG 2024 pole masses"),
+)
+
 def run(dg=None):
     T = {k: v[0] for k, v in TELEMETRY.items()}
-    L = law(DG_ATP=dg or T["DG_ATP"])
+    if dg is not None and dg <= 0: raise ValueError("DG_ATP must be positive (J/mol)")
+    dg_used = T["DG_ATP"] if dg is None else dg
+    print(f"  inputs in use: DG_ATP = {dg_used} J/mol, T_CELL = {T['T_CELL']} K" + ("" if dg is None else "  (DG_ATP overridden; checks against measurement still use the reference inputs)"))
+    for k, (v, src) in EXAMPLES.items(): print(f"  example value {k} = {v}  ({src})")
+    L = law(DG_ATP=dg_used)
     _given = {"Q_CELL": "DERIVED GIVEN the Koide identification", "DRIVE_COEF": "DERIVED GIVEN the Koide identification",
               "N_TYPICAL": "DERIVED GIVEN the two identifications of 1e.8", "L_STAR": "DERIVED GIVEN the two premises of 1e.8",
               "LND_LEVEL": "DERIVED GIVEN the identification of 1e.10", "PERSON_SHARE": "IAM IDENTIFICATION, fixed before reading (1e.16)"}
@@ -339,19 +356,19 @@ def run(dg=None):
     put("H at upper fixed point (bits)", H2(0.5), "DERIVED", "1e.24")
     put("Q excess over 1/3 at reference point", L["Q_CELL"] - 1 / 3, "DERIVED GIVEN", "1e.7, 1e.13")
     # domain law and bare side at the atlas's typical cell
-    Ls, kap = 0.16, 1.0
+    Ls, kap = EXAMPLES["L_TYPICAL"][0], EXAMPLES["KAPPA_EXAMPLE"][0]
     put("eps at l* (L 0.16)", float(eps_domain(L["L_STAR"], Ls, L)), "DERIVED", "1e.8: equals EPS_LAW at x = l*")
     put("n (domain amount) at L 0.16", L["Q_CELL"] * (1 - Ls), "DERIVED", "1e.8 step 3")
     put("drive coefficient at L 0.16 (coins per e-fold)", -L["DRIVE_COEF"] * (1 - Ls), "DERIVED", "1e.9")
     put("ln D at l*, typical cell (kappa 1, L 0.16)", float(lnD(L["L_STAR"], Ls, kap, L)), "DERIVED", "1e.10")
     D_typ = exp(float(lnD(L["L_STAR"], Ls, kap, L))); put("D at l*, typical cell", D_typ, "DERIVED", "1e.10")
     put("bare reference level 1/(1+D), typical cell", 1 / (1 + D_typ), "DERIVED", "1e.10")
-    put("Q_bare at the atlas's D 79.9", (1 + 1 / 79.9) / 3, "DERIVED GIVEN", "1e.13")
+    put("Q_bare at the atlas's measured D 79.9", (1 + 1 / EXAMPLES["D_ATLAS"][0]) / 3, "DERIVED GIVEN the Koide identification (D measured)", "1e.13")
     put("D's rise from L 0.16 to 0.30 (ln units)", log((1 - 0.16) / (1 - 0.30)), "DERIVED (coefficient 1)", "1e.11")
     # operating range
     put("metering se of ln eps at 55 M opportunities", counting_se_ln_eps(55e6, L["EPS_LAW"]), "DERIVED", "1e.15")
     put("metering se of ln eps at 100,000 opportunities", counting_se_ln_eps(1e5, L["EPS_LAW"]), "DERIVED", "1e.15")
-    put("person's share of within-type variance", 0.5 * (1 / 3), "DERIVED", "1e.15-1e.16")
+    put("person's share of within-type variance", 0.5 * (1 / 3), "IAM IDENTIFICATION, fixed before reading", "1e.15-1e.16")
     put("dyad three-state variance {0, 1/2, 1}", float(np.var([0, 0.5, 1])), "DERIVED (arithmetic)", "1e.16")
     put("hemimethylation, held sites, on the law", hemi_independent(L["EPS_LAW"]), "DERIVED", "1e.17")
     # the cosmic side of the same law
@@ -361,81 +378,103 @@ def run(dg=None):
     put("E(a=1)", float(E_record(1.0)), "DERIVED GIVEN the record constraint", "6.5")
     put("w_info(a=1)", float(w_info(1.0)), "DERIVED GIVEN", "6.5")
     put("cosmic ledger share 1/2 x 1/3", 1 / 6, "DERIVED", "long form 8.2")
-    put("Koide Q of the charged leptons (PDG masses)", koide_Q([0.51099895, 105.6583755, 1776.93]), "MEASURED, against 2/3", "4.5")
+    put("Koide Q of the charged leptons (PDG masses)", koide_Q(EXAMPLES["LEPTON_MASSES_MEV"][0]), "MEASURED, against 2/3", "4.5")
     put("Koide Q per held site at l* (L 0.16)", float(koide_site_Q(L["L_STAR"], 0.16, L)), "DERIVED GIVEN", "1e.25")
     put("Koide Q per held site at x = 0.6 (L 0.16)", float(koide_site_Q(0.6, 0.16, L)), "DERIVED GIVEN", "1e.25")
-    put("Koide two views (D_1/2, D_2, ln 3Q), leptons", koide_two_views([0.51099895, 105.6583755, 1776.93])[:2], "DERIVED (identity)", "1e.25, long form 4.5")
-    put("tau mass for Q = 2/3 exactly (MeV)", koide_tau(0.51099895, 105.6583755), "PREDICTION", "4.5")
-    put("dyad triple Q, independent strands at held strand level 0.9406", dyad_triple_Q(0.9406), "DERIVED", "4.8")
+    put("Koide two views (D_1/2, D_2, ln 3Q), leptons", koide_two_views(EXAMPLES["LEPTON_MASSES_MEV"][0])[:2], "DERIVED (identity)", "1e.25, long form 4.5")
+    put("tau mass for Q = 2/3 exactly (MeV), larger root", koide_tau(*EXAMPLES["LEPTON_MASSES_MEV"][0][:2]), "Koide's relation solved", "4.5")
+    put("dyad triple Q, independent strands at the example held strand level", dyad_triple_Q(EXAMPLES["HELD_STRAND_LEVEL"][0]), "DERIVED", "4.8")
     return L, T
 def checks(L, T):
-    """Telemetry: every measured point the long form cites, against its derived value, with the interval the record gives."""
+    """Three kinds of check, kept apart: (1) the law's arithmetic against the values the documents print; (2) every measured comparison the long
+    form cites, with its interval, including those that did not meet their bar (reported as NOTE lines, never turned into a pass); (3) implementation
+    checks of the helper functions on planted data with known answers. Tolerances are absolute and stated at each check."""
     near = lambda a, b, tol: abs(a - b) <= tol
     inside = lambda v, lo, hi: lo <= v <= hi
-    check("M = 20.94 (canon)", near(L["M"], 20.94, 0.005), f"{L['M']:.4f}")
-    check("E_hold 3.066 kT (framework)", near(L["E_HOLD"], 3.066, 0.0005), f"{L['E_HOLD']:.4f}")
-    check("restores per loss 21.45 (framework)", near(L["G_OVER_F"], 21.45, 0.005), f"{L['G_OVER_F']:.4f}")
-    check("eps_law 0.04454 (framework)", near(L["EPS_LAW"], 0.04454, 0.000005), f"{L['EPS_LAW']:.6f}")
-    check("phi 0.1464 (framework)", near(L["PHI"], 0.1464, 0.00005), f"{L['PHI']:.5f}")
-    check("measured held energy 3.08 +/- 0.12 kT (56 types, 153 libraries) contains E_hold", inside(L["E_HOLD"], 3.084 - 0.12, 3.084 + 0.12), "1e.6")
-    check("measured phi 0.1473 +/- 2 x 0.0057 contains phi", inside(L["PHI"], 0.1473 - 2 * 0.0057, 0.1473 + 2 * 0.0057), "1e.6")
+    note = lambda s: print("  NOTE  " + s)
+    print("  (1) the law's arithmetic against the printed values")
+    check("M = 20.94", near(L["M"], 20.94, 0.005), f"{L['M']:.4f}")
+    check("E_hold 3.066 kT", near(L["E_HOLD"], 3.066, 0.0005), f"{L['E_HOLD']:.4f}")
+    check("restores per loss 21.45", near(L["G_OVER_F"], 21.45, 0.005), f"{L['G_OVER_F']:.4f}")
+    check("eps_law 0.04454", near(L["EPS_LAW"], 0.04454, 0.000005), f"{L['EPS_LAW']:.6f}")
+    check("phi 0.1464", near(L["PHI"], 0.1464, 0.00005), f"{L['PHI']:.5f}")
+    check("phi_compact within 1 % of phi", abs(L["PHI_COMPACT"] / L["PHI"] - 1) < 0.01, f"{L['PHI_COMPACT']:.5f} vs {L['PHI']:.5f}")
+    check("Q_cell 0.3489", near(L["Q_CELL"], 0.3489, 0.00005), f"{L['Q_CELL']:.5f}")
+    check("Landauer floor at the cell 2.968e-21 J per bit", near(T["K_B"] * T["T_CELL"] * log(2), 2.9681136706905537e-21, 1e-30), "1e.1")
+    check("beta_m = Omega_m/2 = 0.15765", near(T["OMEGA_M"] / 2, 0.15765, 1e-9), "8.7")
+    check("matter-sector H0 72.26", near(T["H0_PHOTON"] * sqrt(1 + T["OMEGA_M"] / 2), 72.26, 0.005), f"{T['H0_PHOTON'] * sqrt(1 + T['OMEGA_M'] / 2):.3f}")
+    check("mu(1) 0.8638", near(1 / (1 + T["OMEGA_M"] / 2), 0.8638, 0.00005), "Section 10, link 13")
+    check("dyad three-state variance equals 1/2 x 1/3", near(float(np.var([0, 0.5, 1])), 0.5 / 3, 1e-15), "1e.16")
+    a = np.linspace(0.2, 5, 25)
+    check("record invariant a (1 - ln E(a)) = 1 at every a", np.allclose(a * (1 - np.log(E_record(a))), 1.0, atol=1e-12), "6.5")
+    check("E(a) obeys d ln E / d ln a = 1 - ln E", np.allclose((np.log(E_record(a * (1 + 1e-6))) - np.log(E_record(a * (1 - 1e-6)))) / (np.log(1 + 1e-6) - np.log(1 - 1e-6)), 1 - np.log(E_record(a)), atol=1e-6), "6.5")
+    check("eps_domain(l*) equals eps_law at every loose share", all(near(float(eps_domain(L["L_STAR"], s, L)), L["EPS_LAW"], 1e-15) for s in (0.05, 0.16, 0.3, 0.5)), "1e.8")
+    check("Koide per site at l* equals Q_cell", near(float(koide_site_Q(L["L_STAR"], 0.16, L)), L["Q_CELL"], 1e-12), "1e.25")
+    check("Koide per site rises with looseness", float(koide_site_Q(0.6, 0.16, L)) > float(koide_site_Q(0.2, 0.16, L)), "1e.25")
+    lep = EXAMPLES["LEPTON_MASSES_MEV"][0]
+    v = koide_two_views(lep); check("Koide two views: D_1/2(p||u) = D_2(q||u) = ln(3Q)", near(v[0], v[2], 1e-12) and near(v[1], v[2], 1e-12), f"{v}")
+    check("Koide's relation solved for the tau mass: larger root 1776.969 MeV", near(koide_tau(*lep[:2]), 1776.969, 0.001), f"{koide_tau(*lep[:2]):.3f} (4.5)")
+    check("kappa read backwards returns e", near(1 + 0.1 - kappa_form(0.14, 0.1), 0.14, 1e-15), "1e.12")
+    print("  (2) comparisons with measurement, each with the interval the long form gives")
+    check("measured held energy 3.08 +/- 0.12 kT (56 types, 153 libraries; spent data) contains E_hold", inside(L["E_HOLD"], 3.084 - 0.12, 3.084 + 0.12), "1e.6")
+    check("measured phi 0.1473 +/- 2 x 0.0057 contains phi (the same data rescaled by M, not independent of the line above)", inside(L["PHI"], 0.1473 - 2 * 0.0057, 0.1473 + 2 * 0.0057), "1e.6")
     check("pooled lone-loss intercept 0.04526 (0.04375-0.04657) contains eps_law", inside(L["EPS_LAW"], 0.04375, 0.04657), "1e.6")
     check("Repli-BS restore odds 2.92 (2.60-3.16) kT contains E_hold", inside(L["E_HOLD"], 2.60, 3.16), "Ming et al. 2020, Repli-BS")
-    check("phi_compact within 1 % of phi", abs(L["PHI_COMPACT"] / L["PHI"] - 1) < 0.01, f"{L['PHI_COMPACT']:.5f} vs {L['PHI']:.5f}")
-    check("Q_cell 0.3489 (framework, 4 places)", near(L["Q_CELL"], 0.3489, 0.00005), f"{L['Q_CELL']:.5f}")
-    check("domain amount 2 phi blind 0.291 (0.257-0.310) contains N_TYPICAL", inside(L["N_TYPICAL"], 0.257, 0.310), f"{L['N_TYPICAL']:.4f} (1e.8)")
-    check("n/(Q_cell(1-L)) blind median 0.970 (0.923-1.000) within bar 0.95-1.05", inside(0.970, 0.95, 1.05), "1e.8")
+    note("blind sorted blood, second laboratory: B cells pull -2.45, outside 2 and inside 3; CD4 T -0.45, CD8 T -1.72, monocytes -0.54 inside 2 (1e.6)")
+    check("domain amount, blind: 0.291 (0.257-0.310) contains N_TYPICAL", inside(L["N_TYPICAL"], 0.257, 0.310), f"{L['N_TYPICAL']:.4f} (1e.8)")
+    check("n/(Q_cell(1-L)) blind median 0.970 within the bar 0.95-1.05 (its interval 0.923-1.000 reaches below the bar)", inside(0.970, 0.95, 1.05), "1e.8")
     check("intercept residual at l* = 1/e: 0.000 (-0.020 to +0.013) contains 0", inside(0.0, -0.020, 0.013), "1e.8")
     check("injection slope -1.776 (-2.192 to -1.303) contains the real -1.51", inside(-1.51, -2.192, -1.303), "1e.8, the counter's transfer")
     check("link 2 at the atlas: -0.862 (-1.125 to -0.585) contains -DRIVE_COEF (1 - L) at L 0.16", inside(-L["DRIVE_COEF"] * 0.84, -1.125, -0.585), f"{-L['DRIVE_COEF'] * 0.84:.4f} (1e.11)")
     D_typ = exp(float(lnD(L["L_STAR"], 0.16, 1.0, L)))
-    check("bare D at l*: the derived value lies in the field's measured 47-80", inside(D_typ, 47, 80), f"{D_typ:.1f} (1e.10)")
-    check("D's slope coefficient for pure cells 0.93 (0.17-1.35) contains 1", inside(1.0, 0.17, 1.35), "1e.11")
+    check("D at l*, typical cell, inside the atlas's measured 79.9 (72.3-85.0)", inside(D_typ, 72.3, 85.0), f"{D_typ:.1f} (1e.10)")
+    check("D's slope coefficient extrapolated to pure cells 0.93 (0.17-1.35) contains 1 (too wide to separate 1 from nearby values)", inside(1.0, 0.17, 1.35), "1e.11")
+    note("D's slope coefficient as first measured 0.67, and 0.40 on all libraries with no purity cut (1e.11)")
     check("kappa at t = 0: 0.962 (0.851-1.057) contains 1 - e with e = 0 in this pooled read", inside(1.0, 0.851, 1.057), "1e.12")
+    note("kappa's slope on t 0.650 (0.390-0.867) excludes 1 and overlaps only part of the 0.81-0.93 that measurement error in t alone would give (1e.12)")
     check("kappa - t in mature blood 1.174 (0.829-1.437) contains 1", inside(1.0, 0.829, 1.437), "1e.12")
     check("person excess, atlas held +0.178 (+0.044 to +0.338) contains 1/6", inside(1 / 6, 0.044, 0.338), "1e.15")
     check("person excess, atlas bare +0.184 (+0.025 to +0.354) contains 1/6", inside(1 / 6, 0.025, 0.354), "1e.15")
     check("person excess, second laboratory held +0.280 (-0.021 to +0.403) contains 1/6", inside(1 / 6, -0.021, 0.403), "1e.15")
-    check("dyad three-state variance equals 1/2 x 1/3", near(float(np.var([0, 0.5, 1])), 0.5 / 3, 1e-15), "1e.16")
-    check("strands independent at uniformly held sites: k 0.45 within the split's independence range 0.64-0.75 or below", 0.45 <= 0.75, "1e.17")
-    check("Landauer floor at the cell 2.968e-21 J per bit (canon)", near(T["K_B"] * T["T_CELL"] * log(2), 2.9681136706905537e-21, 1e-30), "1e.1")
-    check("beta_m 0.15765 (canon)", near(T["OMEGA_M"] / 2, 0.15765, 1e-9), "8.7")
-    check("matter-sector H0 72.26 (register COS-001/007)", near(T["H0_PHOTON"] * sqrt(1 + T["OMEGA_M"] / 2), 72.26, 0.005), f"{T['H0_PHOTON'] * sqrt(1 + T['OMEGA_M'] / 2):.3f}")
-    check("mu(1) 0.8638 (canon)", near(1 / (1 + T["OMEGA_M"] / 2), 0.8638, 0.00005), "Section 10, link 13")
-    a = np.linspace(0.2, 5, 25)
-    check("record invariant a (1 - ln E(a)) = 1 at every a", np.allclose(a * (1 - np.log(E_record(a))), 1.0, atol=1e-12), "long form (record constraint)")
-    check("E(a) obeys d ln E / d ln a = 1 - ln E (balance law, no eraser)", np.allclose((np.log(E_record(a * (1 + 1e-6))) - np.log(E_record(a * (1 - 1e-6)))) / (np.log(1 + 1e-6) - np.log(1 - 1e-6)), 1 - np.log(E_record(a)), atol=1e-6), "d:one_budget_cosmo")
-    check("Koide Q of the leptons within 1e-5 of 2/3", abs(koide_Q([0.51099895, 105.6583755, 1776.93]) - 2 / 3) < 1e-5, f"{koide_Q([0.51099895, 105.6583755, 1776.93]):.7f} (canon 0.6666645)")
-    check("hemimethylation on the law 0.0851 against published single-copy loci 3.8-7 % and FMR1 6 %: same order", 0.03 < hemi_independent(L["EPS_LAW"]) < 0.12, f"{hemi_independent(L['EPS_LAW']):.4f} (1e.17, comparison, not a bar)")
-    check("eps_domain(l*) equals eps_law at every loose share", all(near(float(eps_domain(L["L_STAR"], s, L)), L["EPS_LAW"], 1e-15) for s in (0.05, 0.16, 0.3, 0.5)), "1e.8")
-    check("Koide per site at l* equals Q_cell", near(float(koide_site_Q(L["L_STAR"], 0.16, L)), L["Q_CELL"], 1e-12), "1e.25")
-    check("Koide per site rises with looseness (as measured 0.3435 -> 0.3516 + 1/3 scale)", float(koide_site_Q(0.6, 0.16, L)) > float(koide_site_Q(0.2, 0.16, L)), "1e.25")
-    v = koide_two_views([0.51099895, 105.6583755, 1776.93]); check("Koide two views: D_1/2(p||u) = D_2(q||u) = ln(3Q)", near(v[0], v[2], 1e-12) and near(v[1], v[2], 1e-12), f"{v}")
-    check("tau prediction 1776.969 MeV (canon)", near(koide_tau(0.51099895, 105.6583755), 1776.969, 0.001), f"{koide_tau(0.51099895, 105.6583755):.3f}")
+    note("person excess, second laboratory bare -0.088 (-0.166 to +0.001) EXCLUDES 1/6: the identification met three of its four tests and failed this one (1e.15)")
+    note("strand coupling at uniformly held sites 0.45 lies below the 0.64-0.75 that independent strands give: no excess coupling; the shortfall is unresolved (1e.17)")
+    note(f"hemimethylation on the law {hemi_independent(L['EPS_LAW']):.4f}; every published single-copy value (3.8-7 %, FMR1 6 %) lies below it; comparison in like strata OPEN (1e.17)")
+    check("Koide Q of the leptons within 1e-5 of 2/3", abs(koide_Q(lep) - 2 / 3) < 1e-5, f"{koide_Q(lep):.9f} (4.5)")
+    print("  (3) implementation checks of the helpers on planted data")
     rng = np.random.default_rng(1); n = 4000; pt = rng.uniform(0.05, 0.95, n); na = rng.integers(10, 40, n).astype(float); nb = rng.integers(10, 40, n).astype(float)
     ph = overdispersion_phi(rng.binomial(na.astype(int), pt), na, rng.binomial(nb.astype(int), pt), nb)
-    check("overdispersion phi recovers 1 on planted binomial halves (K24)", near(ph, 1.0, 0.08), f"{ph:.3f}")
-    x = rng.uniform(0.05, 0.6, n); Nn = 30.0; xo = rng.binomial(int(Nn), x, n) / Nn; y = 2 * x
+    check("overdispersion phi recovers 1 on planted binomial halves (K24), tolerance 0.08", near(ph, 1.0, 0.08), f"{ph:.3f}")
+    x = rng.uniform(0.05, 0.6, n); Nn = np.full(n, 30.0); xo = rng.binomial(30, x, n) / 30.0; y = 2 * x
     lam = dilution_lambda(xo, Nn); slope = float(np.polyfit(xo, y, 1)[0])
-    check("dilution lambda restores a planted slope of 2 (K14)", near(slope / lam, 2.0, 0.1), f"raw {slope:.3f}, corrected {slope / lam:.3f}")
-    th, F, pf = law_angle([1, 2, 3, 4], [1, 2, 3, 4]); check("law angle is 0 for a sample on the law (fidelity 1)", near(th, 0, 1e-6) and near(F, 1, 1e-12), "1e.26")
-    check("kappa read backwards returns e", near(1 + 0.1 - kappa_form(0.14, 0.1), 0.14, 1e-15), "1e.12")
+    check("dilution lambda restores a planted slope of 2 (K14), tolerance 0.1", near(slope / lam, 2.0, 0.1), f"raw {slope:.3f}, corrected {slope / lam:.3f}")
+    th, F, pf = law_angle([0.2, 0.9, 0.5], [0.2, 0.9, 0.5]); check("law angle is 0 for a sample on the law (fidelity 1)", near(th, 0, 1e-7) and near(F, 1, 1e-12), "1e.26")
+    th2, F2, _ = law_angle([0.2, 0.4], [0.4, 0.8]); check("law angle is positive for a sample off the law", th2 > 0.05 and F2 < 1, f"{th2:.4f} rad (1e.26)")
+    check("binary entropy is 0 at the endpoints and 1 bit at one half", H2(0.0) == 0.0 and H2(1.0) == 0.0 and near(H2(0.5), 1.0, 1e-15), "1e.24")
 
 def longform_check(path, L, T):
-    """Every number section 1e prints from the law module, recomputed here and found in the text."""
+    """Each number the long form prints from the law module, recomputed here and found in the text as a whole number token
+    (not as part of a longer number); a negative control confirms that a value absent from the text is reported missing."""
     s = open(path, encoding="utf-8").read()
     want = {"M": f"{L['M']:.4f}", "E_HOLD": f"{L['E_HOLD']:.4f}", "EPS_LAW": f"{L['EPS_LAW']:.5f}", "PHI": f"{L['PHI']:.4f}", "G_OVER_F": f"{L['G_OVER_F']:.3f}",
             "PHI_COMPACT": f"{L['PHI_COMPACT']:.4f}", "Q_CELL": f"{L['Q_CELL']:.5f}", "N_TYPICAL": f"{L['N_TYPICAL']:.4f}", "L_STAR": f"{L['L_STAR']:.5f}",
             "DEDW_2M": f"{L['DEDW_2M']:.5f}", "DE_DC": f"{L['DE_DC']:.4f}", "DRIVE_COEF": f"{L['DRIVE_COEF']:.4f}", "LND_LEVEL": f"{L['LND_LEVEL']:.4f}",
             "BALANCE_AT_FLOOR": f"{L['BALANCE_AT_FLOOR']:.10f}", "FLOOR": f"{L['FLOOR']:.3e}", "W": f"{L['W']:.3f}", "ONE_IN": f"{1 / L['EPS_LAW']:.1f}",
             "HEMI_LAW": f"{hemi_independent(L['EPS_LAW']):.4f}", "DYAD_VAR": "0.166667", "H_REF": f"{H2(L['EPS_LAW']):.4f}"}
-    for k, v in want.items(): check(f"long form prints {k} = {v}", v in s, path)
+    tok = lambda v: re.search(r"(?<![0-9.])" + re.escape(v) + r"(?![0-9])", s) is not None
+    for k, v in want.items(): check(f"long form prints {k} = {v}", tok(v), path)
+    check("negative control: a value the long form does not print is reported missing", not tok("123.45678"), path)
     bad = re.findall(r"@[A-Z_0-9]+@", s); check("long form has no unfilled value markers", not bad, str(bad[:3]))
 
 def chain_check(d, L):
+    """Agreement of this script with the chain's law module, value by value and function by function. This is agreement with the source module,
+    not independent validation; every name this script computes must exist there, and any missing name or function is counted and reported."""
     sys.path.insert(0, d); import stage_law_constants as LC
+    missing = [k for k in L if not hasattr(LC, k)]
+    check("every value this script computes exists in the chain's law module", not missing, f"missing: {missing}")
     for k, v in L.items():
         if hasattr(LC, k): check(f"chain law module {k} equals this script", abs(getattr(LC, k) - v) <= 1e-12 * max(1, abs(v)), f"{getattr(LC, k)!r} vs {v!r}")
+    fmiss = [f for f in ("EPS_DOMAIN", "LND_SHIFT", "NB_BARE", "LND_DOMAIN", "STRAY_DOMAIN", "LND_LAW", "DG_ATP_BAND") if not hasattr(LC, f)]
+    check("every law function compared here exists in the chain's law module", not fmiss, f"missing: {fmiss}")
     # the law module's two FUNCTIONS, compared point by point on a grid of looseness and loose share
     xs = np.array([0.02, 0.1, 1 / math.e, 0.6, 0.95]); Ls = np.array([0.0, 0.11, 0.16, 0.3, 0.6])
     if hasattr(LC, "EPS_DOMAIN"):
