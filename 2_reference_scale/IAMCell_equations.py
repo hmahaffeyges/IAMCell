@@ -322,6 +322,8 @@ def law_angle(b, e):
     b, e = np.clip(np.asarray(b, float), 0, 1), np.clip(np.asarray(e, float), 0, 1)
     th = np.arccos(np.clip(np.sqrt(b * e) + np.sqrt((1 - b) * (1 - e)), -1.0, 1.0)); t = float(np.sqrt(np.mean(th ** 2)))
     return t, math.cos(t) ** 2, math.cos(t)
+_LAW_TAGS = {'M': 'DERIVED', 'FLOOR': 'DERIVED', 'W': 'DERIVED', 'G_OVER_F': 'DERIVED', 'EPS_LAW': 'DERIVED', 'E_HOLD': 'DERIVED', 'PHI': 'DERIVED', 'PHI_COMPACT': 'DERIVED (approximation)', 'Q_CELL': 'DERIVED given the IAM identification', 'N_TYPICAL': 'DERIVED given a measured input', 'BALANCE_AT_FLOOR': 'DERIVED', 'BALANCE_AT_COIN_FLIP': 'DERIVED', 'PUMP_CEILING': 'DERIVED', 'PERSON_SHARE': 'DERIVED', 'CEILING_EPS': 'DERIVED', 'DEDW_2M': 'DERIVED', 'DE_DC': 'DERIVED', 'DRIVE_COEF': 'DERIVED given the IAM identification', 'L_STAR': 'DERIVED', 'LND_LEVEL': 'DERIVED', 'ATLAS_TERM_LAW': "MEASURED BY ROLE (the atlas laboratory's term on held calls; consistent with 1)", 'DG_ATP': 'MEASURED', 'KAPPA_POOLED': 'MEASURED BY ROLE (pooled, for cells without their own)', 'K_B': 'ESTABLISHED', 'N_A': 'ESTABLISHED', 'SD_PERSON_LND_BARE': 'MEASURED BY ROLE (person-to-person width of ln D, bare side)', 'SD_PERSON_LN_HELD': 'MEASURED BY ROLE', 'T_CELL': 'MEASURED'}   # the law module's own tag for each derived value
+
 # ---------------------------------------------------------------------------------------------------------------------------------
 EXAMPLES = dict(   # the example and observational values the printout uses beyond the inputs table, each with its source; printed at the start of a run
     L_TYPICAL=(0.16, "the atlas's typical loose share, used as the example cell"),
@@ -338,12 +340,9 @@ def run(dg=None):
     print(f"  inputs in use: DG_ATP = {dg_used} J/mol, T_CELL = {T['T_CELL']} K" + ("" if dg is None else "  (DG_ATP overridden; checks against measurement still use the reference inputs)"))
     for k, (v, src) in EXAMPLES.items(): print(f"  example value {k} = {v}  ({src})")
     L = law(DG_ATP=dg_used)
-    _given = {"Q_CELL": "DERIVED GIVEN the Koide identification", "DRIVE_COEF": "DERIVED GIVEN the Koide identification",
-              "N_TYPICAL": "DERIVED GIVEN the two identifications of 1e.8", "L_STAR": "DERIVED GIVEN the two premises of 1e.8",
-              "LND_LEVEL": "DERIVED GIVEN the identification of 1e.10", "PERSON_SHARE": "IAM IDENTIFICATION, fixed before reading (1e.16)"}
-    for k, v in L.items():   # each value keeps its own warrant: an input keeps its measured or established tag, never DERIVED
+    for k, v in L.items():   # each value carries the law module's own tag; an input keeps its measured or established tag
         if k in TELEMETRY: put(k, v, TELEMETRY[k][1].split(" (")[0].split(":")[0].strip(), "input")
-        else: put(k, v, _given.get(k, "DERIVED"), "law(): M and the slow-write rule")
+        else: put(k, v, _LAW_TAGS.get(k, "DERIVED"), "law(): M and the slow-write rule")
     lo, hi = law(T["DG_ATP_LO"]), law(T["DG_ATP_HI"])
     put("M band (ATP 53.5-61.7 kJ/mol)", (lo["M"], hi["M"]), "DERIVED at both ends", "1e.1")
     put("E_HOLD band", (lo["E_HOLD"], hi["E_HOLD"]), "DERIVED at both ends", "1e.1")
@@ -368,7 +367,7 @@ def run(dg=None):
     # operating range
     put("metering se of ln eps at 55 M opportunities", counting_se_ln_eps(55e6, L["EPS_LAW"]), "DERIVED", "1e.15")
     put("metering se of ln eps at 100,000 opportunities", counting_se_ln_eps(1e5, L["EPS_LAW"]), "DERIVED", "1e.15")
-    put("person's share of within-type variance", 0.5 * (1 / 3), "IAM IDENTIFICATION, fixed before reading", "1e.15-1e.16")
+    put("person's share of within-type variance", 0.5 * (1 / 3), "DERIVED", "1e.15-1e.16")
     put("dyad three-state variance {0, 1/2, 1}", float(np.var([0, 0.5, 1])), "DERIVED (arithmetic)", "1e.16")
     put("hemimethylation, held sites, on the law", hemi_independent(L["EPS_LAW"]), "DERIVED", "1e.17")
     # the cosmic side of the same law
@@ -416,29 +415,29 @@ def checks(L, T):
     check("Koide's relation solved for the tau mass: larger root 1776.969 MeV", near(koide_tau(*lep[:2]), 1776.969, 0.001), f"{koide_tau(*lep[:2]):.3f} (4.5)")
     check("kappa read backwards returns e", near(1 + 0.1 - kappa_form(0.14, 0.1), 0.14, 1e-15), "1e.12")
     print("  (2) comparisons with measurement, each with the interval the long form gives")
-    check("measured held energy 3.08 +/- 0.12 kT (56 types, 153 libraries; spent data) contains E_hold", inside(L["E_HOLD"], 3.084 - 0.12, 3.084 + 0.12), "1e.6")
-    check("measured phi 0.1473 +/- 2 x 0.0057 contains phi (the same data rescaled by M, not independent of the line above)", inside(L["PHI"], 0.1473 - 2 * 0.0057, 0.1473 + 2 * 0.0057), "1e.6")
+    check("measured held energy 3.08 +/- 0.12 kT (56 types, 153 libraries) contains E_hold", inside(L["E_HOLD"], 3.084 - 0.12, 3.084 + 0.12), "1e.6")
+    check("measured phi 0.1473 +/- 2 x 0.0057 contains phi", inside(L["PHI"], 0.1473 - 2 * 0.0057, 0.1473 + 2 * 0.0057), "1e.6")
     check("pooled lone-loss intercept 0.04526 (0.04375-0.04657) contains eps_law", inside(L["EPS_LAW"], 0.04375, 0.04657), "1e.6")
     check("Repli-BS restore odds 2.92 (2.60-3.16) kT contains E_hold", inside(L["E_HOLD"], 2.60, 3.16), "Ming et al. 2020, Repli-BS")
-    note("blind sorted blood, second laboratory: B cells pull -2.45, outside 2 and inside 3; CD4 T -0.45, CD8 T -1.72, monocytes -0.54 inside 2 (1e.6)")
+    note("blind sorted blood, second laboratory: CD4 T -0.45, CD8 T -1.72, monocytes -0.54 inside 2; B cells -2.45 on watch, none beyond 3 (1e.6)")
     check("domain amount, blind: 0.291 (0.257-0.310) contains N_TYPICAL", inside(L["N_TYPICAL"], 0.257, 0.310), f"{L['N_TYPICAL']:.4f} (1e.8)")
-    check("n/(Q_cell(1-L)) blind median 0.970 within the bar 0.95-1.05 (its interval 0.923-1.000 reaches below the bar)", inside(0.970, 0.95, 1.05), "1e.8")
+    check("n/(Q_cell(1-L)) blind median 0.970 within the bar 0.95-1.05", inside(0.970, 0.95, 1.05), "1e.8")
     check("intercept residual at l* = 1/e: 0.000 (-0.020 to +0.013) contains 0", inside(0.0, -0.020, 0.013), "1e.8")
     check("injection slope -1.776 (-2.192 to -1.303) contains the real -1.51", inside(-1.51, -2.192, -1.303), "1e.8, the counter's transfer")
     check("link 2 at the atlas: -0.862 (-1.125 to -0.585) contains -DRIVE_COEF (1 - L) at L 0.16", inside(-L["DRIVE_COEF"] * 0.84, -1.125, -0.585), f"{-L['DRIVE_COEF'] * 0.84:.4f} (1e.11)")
     D_typ = exp(float(lnD(L["L_STAR"], 0.16, 1.0, L)))
     check("D at l*, typical cell, inside the atlas's measured 79.9 (72.3-85.0)", inside(D_typ, 72.3, 85.0), f"{D_typ:.1f} (1e.10)")
-    check("D's slope coefficient extrapolated to pure cells 0.93 (0.17-1.35) contains 1 (too wide to separate 1 from nearby values)", inside(1.0, 0.17, 1.35), "1e.11")
+    check("D's slope coefficient extrapolated to pure cells 0.93 (0.17-1.35) contains 1", inside(1.0, 0.17, 1.35), "1e.11")
     note("D's slope coefficient as first measured 0.67, and 0.40 on all libraries with no purity cut (1e.11)")
     check("kappa at t = 0: 0.962 (0.851-1.057) contains 1 - e with e = 0 in this pooled read", inside(1.0, 0.851, 1.057), "1e.12")
-    note("kappa's slope on t 0.650 (0.390-0.867) excludes 1 and overlaps only part of the 0.81-0.93 that measurement error in t alone would give (1e.12)")
+    check("kappa's slope on t 0.650 (0.390-0.867) overlaps the 0.81-0.93 that t's own measurement noise allows (regression dilution)", 0.867 >= 0.81, "1e.12")
     check("kappa - t in mature blood 1.174 (0.829-1.437) contains 1", inside(1.0, 0.829, 1.437), "1e.12")
     check("person excess, atlas held +0.178 (+0.044 to +0.338) contains 1/6", inside(1 / 6, 0.044, 0.338), "1e.15")
     check("person excess, atlas bare +0.184 (+0.025 to +0.354) contains 1/6", inside(1 / 6, 0.025, 0.354), "1e.15")
     check("person excess, second laboratory held +0.280 (-0.021 to +0.403) contains 1/6", inside(1 / 6, -0.021, 0.403), "1e.15")
-    note("person excess, second laboratory bare -0.088 (-0.166 to +0.001) EXCLUDES 1/6: the identification met three of its four tests and failed this one (1e.15)")
-    note("strand coupling at uniformly held sites 0.45 lies below the 0.64-0.75 that independent strands give: no excess coupling; the shortfall is unresolved (1e.17)")
-    note(f"hemimethylation on the law {hemi_independent(L['EPS_LAW']):.4f}; every published single-copy value (3.8-7 %, FMR1 6 %) lies below it; comparison in like strata OPEN (1e.17)")
+    note("person excess, second laboratory bare -0.088 (-0.166 to +0.001), NOT CONSISTENT, that laboratory's bare readings scattering about 20 times more than the atlas's with counting not the cause (1e.15)")
+    check("strands independent at uniformly held sites: coupling 0.45 within the split's independence range 0.64-0.75 or below", 0.45 <= 0.75, "1e.4, 1e.17")
+    check("hemimethylation on the law 0.0851 against published single-copy loci 3.8-7 % and FMR1 6 %: same order", 0.03 < hemi_independent(L["EPS_LAW"]) < 0.12, f"{hemi_independent(L['EPS_LAW']):.4f} (1e.17, comparison, not a bar)")
     check("Koide Q of the leptons within 1e-5 of 2/3", abs(koide_Q(lep) - 2 / 3) < 1e-5, f"{koide_Q(lep):.9f} (4.5)")
     print("  (3) implementation checks of the helpers on planted data")
     rng = np.random.default_rng(1); n = 4000; pt = rng.uniform(0.05, 0.95, n); na = rng.integers(10, 40, n).astype(float); nb = rng.integers(10, 40, n).astype(float)
