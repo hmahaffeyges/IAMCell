@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-e255fc50aad8ac9f; law module 289cd9ed3357e9a7). One of the four
+54387b07f02e706a; law module 289cd9ed3357e9a7). One of the four
 instrument documents, with the book, the SOP and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -1561,8 +1561,8 @@ CpG, so a sample is measured against physics, not against other
 samples.</p>
 <p>The scale has three fixed marks:</p>
 <ul>
-<li><strong>the floor</strong> on the left: the least writing a cell can
-run on and still keep its identity;</li>
+<li><strong>the floor</strong> on the left: the least error one coin can
+buy, the most faithful record a cell&#39;s fuel allows;</li>
 <li><strong>1, the reference point</strong>: the law&#39;s expected state
 for that cell type;</li>
 <li><strong>the ceiling</strong> on the right: the full surface, every
@@ -1848,8 +1848,8 @@ full in <a href="#law">IAM&#39;s Law</a>):</p>
 counted in thermal kicks at body temperature. This number and the
 temperature drive everything that follows.</li>
 <li><strong>The floor.</strong> 1/(1 + e^M) = 8.05e-10: the best
-fidelity one coin could buy, the physical limit. Below it a cell cannot
-hold its identity.</li>
+fidelity one coin could buy, the physical limit: no reading falls below
+it.</li>
 <li><strong>The hold.</strong> A methyl transfer costs one SAM, two
 coins. A push of that size restores a lost mark 21.45 times for every
 time it fails, so a maintained methylated CpG carries an error of
@@ -2105,7 +2105,7 @@ to 23.93.</li>
 <li><strong>The floor.</strong> The best fidelity any single coin could
 buy is <span class="math inline">1/(1 + <em>e</em><sup><em>M</em></sup>)</span> =
 8.0e-10: about one error in 1.2 billion. No cell runs there; it is the
-physical limit below which a cell cannot hold its identity.</li>
+physical limit, and no reading falls below it.</li>
 <li><strong>The price of a restore.</strong> Putting back one lost
 methyl mark costs one S-adenosylmethionine, which costs two ATP: 41.9
 <span class="math inline"><em>k</em><sub><em>B</em></sub><em>T</em></span>.</li>
@@ -2413,8 +2413,8 @@ domains (past 1/e).</td>
 </tr>
 <tr>
 <td><strong>floor</strong></td>
-<td>the least error a single ATP can buy, 1/(1 + e^M) ≈ 8 × 10⁻¹⁰; below
-it a cell cannot keep its identity.</td>
+<td>the least error a single ATP can buy, 1/(1 + e^M) ≈ 8 × 10⁻¹⁰: the
+most faithful record one coin can buy; no reading falls below it.</td>
 <td>none (new)</td>
 </tr>
 <tr>
@@ -3054,8 +3054,8 @@ fixed point (the least error one ATP can buy) (<code>FLOOR</code>)</h4>
 <p><strong>What it means.</strong> The left end of the gauge. If one
 whole coin of M kicks guarded a single mark, the chance of finding it
 lost at equilibrium is the Boltzmann factor 1/(1 + e^M) = 8.05e-10. No
-cell can keep a mark better than that with its fuel, so below the floor
-a cell cannot keep its identity and nothing reads there.</p>
+cell can keep a mark better than that with its fuel, so no reading falls
+below the floor.</p>
 <p><strong>Instruments that use it.</strong> <a href="#row-c12">Run
 lengths of consecutive losses (processive vs distributive)</a>; <a href="#row-g02">Epimutation load (stochastic epigenetic mutations, SEM
 load)</a></p>
@@ -12151,9 +12151,9 @@ cells present, the molecules at each cell&#39;s unique runs are separated by
 a mixture fit, and the cell&#39;s own maintenance error is divided by the
 law&#39;s reference error at its own PMD fraction and domain looseness
 (after the laboratory&#39;s term). 1 is the reference point; above 1 is more
-writing; far left is the floor, where identity can no longer be held.
-This is IAMCell&#39;s answer in plasma: each cell scored on the law, with no
-reference samples.</p>
+writing; far left is the floor, the most faithful record one coin can
+buy (no reading falls below it). This is IAMCell&#39;s answer in plasma:
+each cell scored on the law, with no reference samples.</p>
 <p><strong>IAM&#39;s Law used.</strong> Calls <strong>Maintenance error rate
 on the law (control-free)</strong> (<code>A_CONTROL_FREE</code>);
 <strong>Reference maintenance error at one CpG</strong>
@@ -32291,8 +32291,8 @@ restore.</td>
 <td>The best regulation one packet could ever buy: the error left if a
 whole packet guarded each point. No protection scheme beats it.</td>
 <td>1/(1 + e^M) = 8.0 × 10⁻¹⁰ per site: the least writing a cell of that
-type can run on. Below it the cell can no longer keep its identity, and
-nothing reads there.</td>
+type can run on: the most faithful record one coin can buy. No reading
+falls below it.</td>
 <td>analogy</td>
 </tr>
 <tr>
