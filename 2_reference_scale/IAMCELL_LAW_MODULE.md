@@ -87,7 +87,7 @@ Every equation below is algebra once the identifications it names are granted. T
 | I2 | **The hold is a driven first passage.** A maintained mark is held against thermal kicks by a constant paid push. | First-passage times under a constant drift (drift–diffusion); the sudden limit gives odds 1. | That the restore is a passage driven by w = 2M to completion and the loss the undriven passage over the same coordinate, with each rate the inverse of its mean passage time, so the restore-to-loss odds are the slow-write rule's u_0/u_w at w = 2M. |
 | I3 | **The restore balance has Koide's form.** Q = (1 + lost/held)/3. | The form (1 + x)/3 with bounds 1/3 and 2/3 is Koide's relation for the charged-lepton masses (Y. Koide, Lett. Nuovo Cimento 34, 201 (1982); Phys. Lett. B 120, 161 (1983)), read geometrically by R. Foot (1994). | That the same form is the held-plus-lost balance of one restore, and that its value at the cell, Q_cell, is the strength of the domain term. |
 | I4 | **The held energy has Boltzmann's two-state form.** E = k_BT ln((1 − ε)/ε). | Boltzmann's two-state odds in equilibrium. | That the driven steady state's restore-to-loss odds play the role of the two-state odds, so that ln(odds) is the energy held per mark. |
-| I5 | **One coin per CpG pair.** Both strands of a CpG dyad are restored by one coin. | The CpG dyad and maintenance at hemimethylated sites (DNMT1 with UHRF1). | That the pair answers its domain at twice the kept share, n = 2φ (strand coupling measured on hairpin data). |
+| I5 | **Both strands of a CpG pair are held.** Each strand of a CpG dyad is restored by its own transfer, each holding φ of its coin. | The CpG dyad and maintenance at hemimethylated sites (DNMT1 with UHRF1). | That the pair answers its domain at twice one strand's kept share, n = 2φ (each strand restored independently, measured on single cells read on both strands). |
 | I6 | **Two removals on the unmethylated side.** A stray mark is removed by the paid restore and by active demethylation (TET), and stray writing follows the local losses. | TET-mediated active demethylation. | That the removal answers the domain at κ times the methylated side. |
 | I7 | **The nearest surface pays.** Every irreversible record is written on its nearest encoding surface at that surface's temperature, at least k_BT ln 2 per bit. | Landauer's bound (1961); the horizon thermodynamics of section 8. | That the chromatin is the cell's encoding surface, as the horizon is the universe's (section 8). |
 <a id="part-6"></a>
@@ -126,7 +126,7 @@ $$M = \frac{\Delta G_{ATP}}{N_A\,k_B\,T} = 20.9405$$
 ### 2. The floor — the best fidelity one coin can buy
 $$\varepsilon_{floor} = \frac{1}{1 + e^{M}} = 8.0471e-10$$
 **What it is.** The smallest error a two-state record can have against thermal kicks when its held and lost states differ in free energy by one coin (Boltzmann odds e^(−M)); a barrier between the states would set only how fast they exchange.
-**What it does.** It is the left end of the scale. Below it a cell can no longer hold its identity, so nothing reads there. On the restore balance (equation 9) the floor sits at (1 + ε_floor/(1 − ε_floor))/3 = (1 + e^{−M})/3 = 0.3333333336, a hair above ⅓ (exact; the shorter (1 + ε_floor)/3 differs only at the 19th decimal).
+**What it does.** It is the left end of the scale. No reading falls below it: one coin cannot buy a smaller error. On the restore balance (equation 9) the floor sits at (1 + ε_floor/(1 − ε_floor))/3 = (1 + e^{−M})/3 = 0.3333333336, a hair above ⅓ (exact; the shorter (1 + ε_floor)/3 differs only at the 19th decimal).
 **Tag.** DERIVED given I1 and I4 (the two-state odds of a free-energy gap of M).
 
 **What it lets you do.** Know the left end of every gauge before you read anything. A reading cannot fall below the floor; a cell whose record approached it could no longer keep its identity, so the floor marks where reading stops.
@@ -344,8 +344,6 @@ Each instrument reads one piece of the law at the sample's own quantities (its o
 | Domain amount at the typical cell, 2φ | 0.2928 | 0.291 (0.257–0.310), blind | inside |
 | A cell's amount over Q_cell (1 − L) | 1 | 0.970 (0.923–1.000), blind | inside the bar 0.95–1.05 |
 | The maintenance error rate at the reference point, planted copies | 1 | 1.0003 ± 0.0041 (10 seeds) | the instrument reads the law it was built on |
-
-Still to come: commissioning on data the work has never seen (the FDA-led EpiQC cell lines across six laboratories; NIST's 0–100 % methylated reference series), which tests the instrument and the laboratory term on materials the field itself built.
 
 <a id="part-11"></a>
 
