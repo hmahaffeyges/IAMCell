@@ -66,7 +66,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **What it produces.** [The Globe: where on the genome the sample departs from the law](HB_6_everything_iamcell_reports.md#res-globe); [Clustering of departures](HB_6_everything_iamcell_reports.md#res-globe-clustering).
 
-**Credit.** spatial autocorrelation test (statistics), applied here to genome-wide CpG methylation-entropy departures
+**Credit.** spatial autocorrelation test (statistics), applied here to genome-wide CpG methylation-entropy departures. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
 **Prior art.** Read-level methylation heterogeneity: methylation entropy (Xie et al. 2011), epipolymorphism (Landan et al. 2012), proportion of discordant reads (Landau et al. 2014); these measures are known to depend on the methylation level itself. [what this adds](HB_A_annexes.md#prior-entropy)
 
@@ -103,6 +103,8 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **What it produces.** [The Globe: where on the genome the sample departs from the law](HB_6_everything_iamcell_reports.md#res-globe); [Epimutation load](HB_6_everything_iamcell_reports.md#res-globe-epimutation-load).
 
+**Credit.** References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Gentilini et al., Aging 7, 568-578 (2015), doi:10.18632/aging.100792.
+
 **Beware.** The share depends on the per-site spread used for the z-scores, and low depth inflates extreme values at thinly covered sites.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -137,6 +139,8 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 **Derivation.** Derived in the long form: 1e.8 (The domain law: why each cell type sits where it does). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
 **What it produces.** [The Globe: where on the genome the sample departs from the law](HB_6_everything_iamcell_reports.md#res-globe); [Overdispersion between pixels](HB_6_everything_iamcell_reports.md#res-globe-overdispersion-between-pixels).
+
+**Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
 **Beware.** Regions with few held opportunities add noise to the sum; conversion artifacts concentrated in some regions can mimic clustering.
 
@@ -176,7 +180,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **What it produces.** [Angular spectrum of the array map](HB_6_everything_iamcell_reports.md#res-array-globe-spectrum); [Angular spectrum of the Globe](HB_6_everything_iamcell_reports.md#res-globe-spectrum); [Sky in the mixture](HB_6_everything_iamcell_reports.md#res-sky).
 
-**Credit.** pseudo-C_l / MASTER algorithm: Hivon, E., Gorski, K.M., Netterfield, C.B., Crill, B.P., Prunet, S., Hansen, F. 2002, ApJ, 567, 2, 'MASTER of the Cosmic Microwave Background Anisotropy Power Spectrum: A Fast Method for Statistical Analysis of Large and Complex Cosmic Microwave Background Data Sets'
+**Credit.** pseudo-C_l / MASTER algorithm: Hivon, E., Gorski, K.M., Netterfield, C.B., Crill, B.P., Prunet, S., Hansen, F. 2002, ApJ, 567, 2, 'MASTER of the Cosmic Microwave Background Anisotropy Power Spectrum: A Fast Method for Statistical Analysis of Large and Complex Cosmic Microwave Background Data Sets'. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
 **Beware.** The coverage mask (low-coverage and blacklisted regions) couples scales and must be corrected; sparse array coverage leaves large masked areas.
 
@@ -212,6 +216,8 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 **Other inputs.** x, the domain looseness around each CpG (atlas v3 layer); L, the sample's PMD fraction (loose share)
 
 **Derivation.** Derived in the long form: 1e.8 (The domain law: why each cell type sits where it does). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
+
+**Credit.** References: Benjamini et al., Journal of the Royal Statistical Society Series B: Statistical Methodology 57, 289-300 (1995), doi:10.1111/j.2517-6161.1995.tb02031.x; Benjamini et al., The Annals of Statistics 29, 1165-1188 (2001), doi:10.1214/aos/1013699998.
 
 **Beware.** X and Y must be read separately because of dosage and X inactivation, which differ between female and male samples; thin coverage leaves blocks unable to clear the line.
 
@@ -293,6 +299,8 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **What it produces.** [Every flagged place, side by side](HB_6_everything_iamcell_reports.md#res-where-compare-places).
 
+**Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
+
 **Beware.** Labels depend on the genome build and annotation set used, which must match the sample's alignment.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -331,7 +339,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **What it produces.** [CpGs this array can report](HB_6_everything_iamcell_reports.md#res-array-visibility-n-cpgs); [Places gaining marks](HB_6_everything_iamcell_reports.md#res-where-gain); [Places losing marks](HB_6_everything_iamcell_reports.md#res-where-loss).
 
-**Credit.** Illumina Infinium HumanMethylation450 (450K) and Infinium MethylationEPIC array platforms, per the manifest annotations named in the input
+**Credit.** Illumina Infinium HumanMethylation450 (450K) and Infinium MethylationEPIC array platforms, per the manifest annotations named in the input. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
 **Beware.** On array data these places are invisible; only bisulfite sequencing reads them.
 
@@ -368,6 +376,8 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 **In the chain.** [stage_where.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where.py)
 
 **What it produces.** [Places gaining marks](HB_6_everything_iamcell_reports.md#res-where-gain); [Places losing marks](HB_6_everything_iamcell_reports.md#res-where-loss); [Shape of losses on single molecules](HB_6_everything_iamcell_reports.md#res-where-shape); [By window size](HB_6_everything_iamcell_reports.md#res-where-shape-windows).
+
+**Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514. References: Benjamini et al., Journal of the Royal Statistical Society Series B: Statistical Methodology 57, 289-300 (1995), doi:10.1111/j.2517-6161.1995.tb02031.x; Benjamini et al., The Annals of Statistics 29, 1165-1188 (2001), doi:10.1214/aos/1013699998.
 
 **Beware.** At low depth few places can be called at all, and bisulfite non-conversion raises the background against which gains are called.
 
@@ -407,6 +417,8 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **What it produces.** [Departures by region family](HB_6_everything_iamcell_reports.md#res-where-regions); [Region families](HB_6_everything_iamcell_reports.md#res-where-regions-families).
 
+**Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514. References: Teschendorff et al., Genome Medicine 12, 56 (2020), doi:10.1186/s13073-020-00752-3. References: Benjamini et al., Journal of the Royal Statistical Society Series B: Statistical Methodology 57, 289-300 (1995), doi:10.1111/j.2517-6161.1995.tb02031.x; Benjamini et al., The Annals of Statistics 29, 1165-1188 (2001), doi:10.1214/aos/1013699998.
+
 **Beware.** Region-family calls depend on external annotation tracks and on PMD calling, which needs depth; a cell family missing from the atlas cannot be sorted.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -443,6 +455,8 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 **In the chain.** [stage_where_shape.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where_shape.py)
 
 **What it produces.** [Shape of losses on single molecules](HB_6_everything_iamcell_reports.md#res-where-shape); [By window size](HB_6_everything_iamcell_reports.md#res-where-shape-windows).
+
+**Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514. References: Benjamini et al., Journal of the Royal Statistical Society Series B: Statistical Methodology 57, 289-300 (1995), doi:10.1111/j.2517-6161.1995.tb02031.x; Benjamini et al., The Annals of Statistics 29, 1165-1188 (2001), doi:10.1214/aos/1013699998.
 
 **Beware.** Needs reads with several CpGs, so short cfDNA fragments and low depth thin the windows; partially converted reads create artificial runs.
 
@@ -485,6 +499,8 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **What it produces.** [Places judged per reader](HB_6_everything_iamcell_reports.md#res-where-judged); [Places judged per cell](HB_6_everything_iamcell_reports.md#res-where-judged-cell); [Places judged changed](HB_6_everything_iamcell_reports.md#res-where-judged-changed).
 
+**Credit.** References: Benjamini et al., Journal of the Royal Statistical Society Series B: Statistical Methodology 57, 289-300 (1995), doi:10.1111/j.2517-6161.1995.tb02031.x; Benjamini et al., The Annals of Statistics 29, 1165-1188 (2001), doi:10.1214/aos/1013699998.
+
 **Beware.** Low depth leaves many sites unable to clear the allowance.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -525,7 +541,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **What it produces.** [Shape of departing regions](HB_6_everything_iamcell_reports.md#res-globe-morphology).
 
-**Credit.** Minkowski functionals for excursion-set morphology, developed for CMB map analysis (Mecke, Buchert & Wagner 1994; Schmalzing & Gorski 1998), used in WMAP/Planck non-Gaussianity studies
+**Credit.** Minkowski functionals for excursion-set morphology, developed for CMB map analysis (Mecke, Buchert & Wagner 1994; Schmalzing & Gorski 1998), used in WMAP/Planck non-Gaussianity studies. References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
 **Beware.** The result depends on the excursion threshold and on masked low-coverage regions breaking patches apart.
 
@@ -563,6 +579,8 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 **Other inputs.** the departure map placed on globe coordinates (theta,phi) by the atlas decoder reference_globes.py (15 entries); chrX annotation taken from the genome assembly to interpret where the dipole axis falls
 
 **What it produces.** [Tilt of the map (monopole and dipole)](HB_6_everything_iamcell_reports.md#res-globe-tilt).
+
+**Credit.** References: Gorski et al., The Astrophysical Journal 622, 759-771 (2005), doi:10.1086/427976.
 
 **Beware.** The dipole follows chrX, so female and male samples differ by X inactivation alone; read sex-chromosome structure separately.
 
@@ -663,7 +681,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **In power-system terms.** *harmonic spectrum (power by order)* (same job (link weak: for review)). Harmonic analysis splits a waveform into components by order and gives the power in each, separating the fundamental from fine distortion. The angular power spectrum splits the departure map by scale, with the mask's coupling corrected, separating broad domain change from focal change.
 
-**Credit.** Hivon E. et al. (2002) ApJ 567:2, doi 10.1086/338126 (MASTER)
+**Credit.** Hivon E. et al. (2002) ApJ 567:2, doi 10.1086/338126 (MASTER). References: Gorski et al., The Astrophysical Journal 622, 759-771 (2005), doi:10.1086/427976.
 
 **Beware.** Sparse coverage leaves large masked areas that limit the scales that can be read.
 
@@ -731,7 +749,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **In power-system terms.** *system-wide component and area-wide gradient removed before local deviations are read* (same job). System-wide frequency and the broad gradient across an interconnection are taken out before local deviations are judged. The mean and largest-scale tilt of the departure map are removed before finer structure is read; sex shows as an X patch.
 
-**Credit.** Monopole and dipole of a full-sky map, measured and removed before the finer structure is read: Bennett C.L. et al. (2003) First-year WMAP observations: preliminary maps and basic results, ApJS 148:1-27, doi 10.1086/377253 (a standard reference; dipole and quadrupole reported, the dipole subtracted in processing)
+**Credit.** Monopole and dipole of a full-sky map, measured and removed before the finer structure is read: Bennett C.L. et al. (2003) First-year WMAP observations: preliminary maps and basic results, ApJS 148:1-27, doi 10.1086/377253 (a standard reference; dipole and quadrupole reported, the dipole subtracted in processing). References: Gorski et al., The Astrophysical Journal 622, 759-771 (2005), doi:10.1086/427976.
 
 **Beware.** Female and male samples differ on X through X inactivation; read X and Y separately.
 
@@ -791,7 +809,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **In power-system terms.** *operation counter on a breaker* (same job). A breaker's counter records how many times it has operated. The mitotic-clock CpGs record the strays surviving each division, giving how many divisions the tissue's DNA has recorded.
 
-**Credit.** Teschendorff A.E. (2020) Genome Medicine 12:56, doi 10.1186/s13073-020-00752-3
+**Credit.** Teschendorff A.E. (2020) Genome Medicine 12:56, doi 10.1186/s13073-020-00752-3. References: Benjamini et al., Journal of the Royal Statistical Society Series B: Statistical Methodology 57, 289-300 (1995), doi:10.1111/j.2517-6161.1995.tb02031.x; Benjamini et al., The Annals of Statistics 29, 1165-1188 (2001), doi:10.1214/aos/1013699998.
 
 **Beware.** Not every sample covers all clock CpGs after filtering, and array versions differ in which clock CpGs they carry.
 
@@ -822,7 +840,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **In power-system terms.** *restoration order (last energized, least time to settle)* (same job). Load picked up last in a restoration has the least time to settle before the next event. Replication timing splits loss into early and late copied DNA; late DNA has the least time to restore its marks.
 
-**Credit.** Hansen R.S. et al. (2010) PNAS 107:139-144, doi 10.1073/pnas.0912402107 (ENCODE, University of Washington)
+**Credit.** Hansen R.S. et al. (2010) PNAS 107:139-144, doi 10.1073/pnas.0912402107 (ENCODE, University of Washington). References: Berman et al., Nature Genetics 44, 40-46 (2011), doi:10.1038/ng.969; Zhou et al., Nature Genetics 50, 591-602 (2018), doi:10.1038/s41588-018-0073-4. References: Benjamini et al., Journal of the Royal Statistical Society Series B: Statistical Methodology 57, 289-300 (1995), doi:10.1111/j.2517-6161.1995.tb02031.x; Benjamini et al., The Annals of Statistics 29, 1165-1188 (2001), doi:10.1214/aos/1013699998.
 
 **Beware.** The timing domains come from reference cell lines and may not match every cell type read.
 
@@ -915,7 +933,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **In power-system terms.** *fingerprint comparison against the unit's own baseline trace* (same job). A transformer's frequency-response trace is compared with its own baseline, so its constant features cancel and only change remains. A matched earlier sample of the same person is subtracted at shared CpGs, so the person's own constant pattern cancels.
 
-**Credit.** Alard C. & Lupton R.H. (1998) A method for optimal image subtraction. ApJ 503:325-331, doi 10.1086/305984
+**Credit.** Alard C. & Lupton R.H. (1998) A method for optimal image subtraction. ApJ 503:325-331, doi 10.1086/305984. References: Benjamini et al., Journal of the Royal Statistical Society Series B: Statistical Methodology 57, 289-300 (1995), doi:10.1111/j.2517-6161.1995.tb02031.x; Benjamini et al., The Annals of Statistics 29, 1165-1188 (2001), doi:10.1214/aos/1013699998.
 
 **Beware.** Only CpGs covered in both samples can be compared, and differences in depth or bisulfite conversion between the two runs appear as change.
 

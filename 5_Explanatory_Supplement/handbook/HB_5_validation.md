@@ -55,6 +55,8 @@ How every number gets its uncertainty and every test its pass line.
 
 **What it produces.** [Each cell against the person's other cells](HB_6_everything_iamcell_reports.md#res-each-cell-within-person).
 
+**Credit.** References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
+
 **Beware.** Both samples must go through the same chain, laboratory and counting rules; a change smaller than the two counting bands combined is not a measured move, and low-depth cfDNA widens those bands.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -160,7 +162,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **In the chain.** [wire_checks_ident.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/wire_checks_ident.py)
 
-**Credit.** An established practice with no single originator; credited to its standard reference in astronomy: Christiansen J.L., Clarke B.D., Burke C.J. et al. (2013) Measuring transit signal recovery in the Kepler pipeline. I. Individual events, ApJS 207:35, doi 10.1088/0067-0049/207/2/35 (simulated signals injected into the real data and recovered through the full pipeline)
+**Credit.** An established practice with no single originator; credited to its standard reference in astronomy: Christiansen J.L., Clarke B.D., Burke C.J. et al. (2013) Measuring transit signal recovery in the Kepler pipeline. I. Individual events, ApJS 207:35, doi 10.1088/0067-0049/207/2/35 (simulated signals injected into the real data and recovered through the full pipeline). References: Kang et al., Genome Biology 18, 53 (2017), doi:10.1186/s13059-017-1191-5; Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6. References: Benjamini et al., Journal of the Royal Statistical Society Series B: Statistical Methodology 57, 289-300 (1995), doi:10.1111/j.2517-6161.1995.tb02031.x; Benjamini et al., The Annals of Statistics 29, 1165-1188 (2001), doi:10.1214/aos/1013699998.
 
 **Beware.** Synthetic data recover only what the simulation models; a recovery on a plant is a check of the chain, not of the biology of real samples.
 
@@ -193,7 +195,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **In power-system terms.** *main meter against check meter (a uniform offset is a meter error)* (same job). Two meters on the same circuit are compared; a steady offset between them is a calibration error, not a change in the circuit. Two routes to one reading on the same samples are compared, and a uniform offset is treated as a calibration error of the method.
 
-**Credit.** Two methods read on the same objects and their differences studied: Bland J.M. & Altman D.G. (1986) Statistical methods for assessing agreement between two methods of clinical measurement, Lancet 327(8476):307-310 (the standard method-comparison reference); in cosmology the same move is the cross-calibration of two distance ladders
+**Credit.** Two methods read on the same objects and their differences studied: Bland J.M. & Altman D.G. (1986) Statistical methods for assessing agreement between two methods of clinical measurement, Lancet 327(8476):307-310 (the standard method-comparison reference); in cosmology the same move is the cross-calibration of two distance ladders. References: Martin Bland et al., The Lancet 327, 307-310 (1986), doi:10.1016/S0140-6736(86)90837-8.
 
 **Beware.** The whole-sample route reads about 6-8% below the sorted-cell route on never-used libraries, a uniform method offset. The offset comes from the mix weights used on a sorted library and disappears when the library's own type is used, but a library-level scatter of about +-0.18 remains, and only 2 of 12 libraries met the written prediction.
 

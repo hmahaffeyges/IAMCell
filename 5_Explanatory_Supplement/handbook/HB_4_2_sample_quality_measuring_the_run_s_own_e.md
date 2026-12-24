@@ -65,7 +65,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **What it produces.** [Hard failures at intake](HB_6_everything_iamcell_reports.md#res-hard-failures); [Intake (arrays)](HB_6_everything_iamcell_reports.md#res-intake); [Array platform](HB_6_everything_iamcell_reports.md#res-intake-array-type); [Bead-count check](HB_6_everything_iamcell_reports.md#res-intake-bead-qc); [Call rate](HB_6_everything_iamcell_reports.md#res-intake-call-rate); [Call-rate status](HB_6_everything_iamcell_reports.md#res-intake-call-rate-status); [Control-probe check](HB_6_everything_iamcell_reports.md#res-intake-ctrl-qc); [Control-probe measurements](HB_6_everything_iamcell_reports.md#res-intake-ctrl-qc-metrics); [Detection-p check](HB_6_everything_iamcell_reports.md#res-intake-detection-qc); [EPIC identity-site coverage](HB_6_everything_iamcell_reports.md#res-intake-epic-identity-site-coverage); [450K coverage gate](HB_6_everything_iamcell_reports.md#res-intake-hm450-coverage-gate); [450K reference coverage](HB_6_everything_iamcell_reports.md#res-intake-hm450-reference-coverage); [File integrity](HB_6_everything_iamcell_reports.md#res-intake-integrity-status); [Probes with 3 or more beads](HB_6_everything_iamcell_reports.md#res-intake-pct-probes-bead-count-ge-3); [Probes detected](HB_6_everything_iamcell_reports.md#res-intake-pct-probes-detected-p-le-01); [Sex predicted from the array](HB_6_everything_iamcell_reports.md#res-intake-predicted-sex); [Sex check](HB_6_everything_iamcell_reports.md#res-intake-sex-check); [Borderline checks](HB_6_everything_iamcell_reports.md#res-intake-stage0-borderline); [Stopping checks](HB_6_everything_iamcell_reports.md#res-intake-stage0-hard-fail); [Intake verdict](HB_6_everything_iamcell_reports.md#res-intake-stage0-verdict); [Stage 1 record](HB_6_everything_iamcell_reports.md#res-intake-stage1-qc); [The reference used](HB_6_everything_iamcell_reports.md#res-reference); [Intake (sequencing)](HB_6_everything_iamcell_reports.md#res-sequencing-intake); [File checks failed](HB_6_everything_iamcell_reports.md#res-sequencing-intake-file-checks-failed).
 
-**Credit.** ENCODE WGBS standard; wgbstools; bwa-meth; Bismark
+**Credit.** ENCODE WGBS standard; wgbstools; bwa-meth; Bismark. References: Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6. References: Pedersen et al., arXiv:1401.1129 (2014) (bwa-meth). References: Krueger et al., Bioinformatics 27, 1571-1572 (2011), doi:10.1093/bioinformatics/btr167. References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
 
 **Beware.** Bisulfite conversion below 0.98 stops the sample; a file on another genome build or with an unknown specimen word is refused with the reason, not silently converted.
 
@@ -104,6 +104,8 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **What it produces.** [Genetic sex from the molecules](HB_6_everything_iamcell_reports.md#res-sample-sex); [Agreement with the record](HB_6_everything_iamcell_reports.md#res-sample-sex-agreement); [Sex read](HB_6_everything_iamcell_reports.md#res-sample-sex-read).
 
+**Credit.** References: Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6.
+
 **Beware.** Low depth leaves few chrY calls and can blur the sex bands; sex-chromosome sites carry dosage and X-inactivation effects, so this check stays separate from the methylation readings.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -141,6 +143,8 @@ Before any biology is read, the chain measures how this run distorts the numbers
 **In the chain.** [run_sample.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_sample.py)
 
 **What it produces.** [Depth and coverage of the run](HB_6_everything_iamcell_reports.md#res-sequencing-values); [Genome coverage](HB_6_everything_iamcell_reports.md#res-sequencing-values-genome-coverage); [The Locator: places that depart, at full resolution](HB_6_everything_iamcell_reports.md#res-where); [Pixels tested](HB_6_everything_iamcell_reports.md#res-where-pixels); [Variant check of each place](HB_6_everything_iamcell_reports.md#res-where-variant-check).
+
+**Credit.** References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
 
 **Beware.** Short chromosomes have few CpGs, so their coverage share is noisy; low-depth or low-input cfDNA libraries leave gaps that can bias entropy and epipolymorphism estimates.
 
@@ -254,6 +258,8 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **What it produces.** [Maintenance error rate (whole sample)](HB_6_everything_iamcell_reports.md#res-maintenance); [Non-conversion rate (CpH)](HB_6_everything_iamcell_reports.md#res-maintenance-count-conv-fail); [Non-conversion on the lambda spike-in](HB_6_everything_iamcell_reports.md#res-maintenance-count-conv-fail-lambda); [Steady-state maintenance error](HB_6_everything_iamcell_reports.md#res-maintenance-held-err); [Steady-state maintenance errors counted](HB_6_everything_iamcell_reports.md#res-maintenance-held-errors-counted); [The law's expected steady-state maintenance error](HB_6_everything_iamcell_reports.md#res-maintenance-law-expected-held-error); [Measured steady-state maintenance error](HB_6_everything_iamcell_reports.md#res-maintenance-measured-held-error); [Mixture check for maintenance](HB_6_everything_iamcell_reports.md#res-maintenance-mixture); [Operating range half-width](HB_6_everything_iamcell_reports.md#res-maintenance-operating-halfwidth-ln); [Per cell](HB_6_everything_iamcell_reports.md#res-maintenance-per-cell); [Error on the log scale](HB_6_everything_iamcell_reports.md#res-maintenance-se-ln); [Single-layout reading](HB_6_everything_iamcell_reports.md#res-maintenance-single-layout-reading).
 
+**Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
+
 **Beware.** CpH calls can be inflated by true non-CpG methylation in neurons and progenitor cells; the lambda spike-in is the cleaner reading when the library carries it.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -292,7 +298,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **What it produces.** [Maintenance error rate (whole sample)](HB_6_everything_iamcell_reports.md#res-maintenance); [Sequencer T>C miscall rate](HB_6_everything_iamcell_reports.md#res-maintenance-count-tc-err); [Steady-state maintenance error](HB_6_everything_iamcell_reports.md#res-maintenance-held-err); [Steady-state maintenance errors counted](HB_6_everything_iamcell_reports.md#res-maintenance-held-errors-counted); [The law's expected steady-state maintenance error](HB_6_everything_iamcell_reports.md#res-maintenance-law-expected-held-error); [Measured steady-state maintenance error](HB_6_everything_iamcell_reports.md#res-maintenance-measured-held-error); [Mixture check for maintenance](HB_6_everything_iamcell_reports.md#res-maintenance-mixture); [Operating range half-width](HB_6_everything_iamcell_reports.md#res-maintenance-operating-halfwidth-ln); [Per cell](HB_6_everything_iamcell_reports.md#res-maintenance-per-cell); [Error on the log scale](HB_6_everything_iamcell_reports.md#res-maintenance-se-ln); [Single-layout reading](HB_6_everything_iamcell_reports.md#res-maintenance-single-layout-reading); [The reference used](HB_6_everything_iamcell_reports.md#res-reference).
 
-**Credit.** PHY-091 amendment 2
+**Credit.** PHY-091 amendment 2. References: Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6.
 
 **Beware.** Must be known and subtracted before maintenance or de novo methylation signals are read; it is per run and per basecaller, so it does not carry over between runs.
 
@@ -436,6 +442,8 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **In the chain.** [stage_where.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where.py), [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py)
 
+**Credit.** References: Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6. References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
+
 **Beware.** No planted check yet covers a loss place caused by a donor's own homozygous C>T variant at a single CpG, which bisulfite reads as a lost mark. The mask covers common variants only. Check per-CpG counts when one CpG carries most of a place's errors.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -471,7 +479,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **What it produces.** [The Information Sphere](HB_6_everything_iamcell_reports.md#res-law-sphere); [Chromosomes read](HB_6_everything_iamcell_reports.md#res-law-sphere-chromosomes); [E_hold](HB_6_everything_iamcell_reports.md#res-law-sphere-law-e-hold); [Read halves (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-halves); [Read halves agreement](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-halves).
 
-**Credit.** Split-half / half-mission null test method, from CMB map validation (cosmology)
+**Credit.** Split-half / half-mission null test method, from CMB map validation (cosmology). References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
 
 **Beware.** At low depth the counting floor dominates and the test has little power; an excess over the floor flags real heterogeneity or a technical issue that needs a re-check, not a conclusion.
 
@@ -514,6 +522,8 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **What it produces.** [Laboratory false-call correction](HB_6_everything_iamcell_reports.md#res-lab-correction); [Atlas laboratory's floor](HB_6_everything_iamcell_reports.md#res-lab-correction-q-atlas); [This sample's floor](HB_6_everything_iamcell_reports.md#res-lab-correction-q-sample); [Its standard error](HB_6_everything_iamcell_reports.md#res-lab-correction-q-sample-se); [Shift applied](HB_6_everything_iamcell_reports.md#res-lab-correction-shift); [Hold against the law before the term](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law-raw); [The reference used](HB_6_everything_iamcell_reports.md#res-reference); [Atlas columns on the law](HB_6_everything_iamcell_reports.md#res-reference-law-calibration).
 
+**Credit.** References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
+
 **Beware.** A single reference library carries its laboratory's term to about 7% (median), so one stored reference library per batch should be checked against the law. After the atlas term is applied, 13 of 57 atlas cell types still fall outside +-10% of the law, attributable to low purity, 5hmC signal in neurons, and single-library types. A control-free reading based on the derived law places every atlas type at 0.96-1.19, and the known answers as originally written were not met.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -551,6 +561,8 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 **In the chain.** [stage_q0_intake.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q0_intake.py), `CANON/sex_chromosomes.py`
 
 **What it produces.** [Genetic sex from the molecules](HB_6_everything_iamcell_reports.md#res-sample-sex).
+
+**Credit.** References: Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6. References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
 **Beware.** Sex-chromosome CpGs (X inactivation in women, Y only in men) are scored separately and should not be compared with autosomal readings; hg38 files must be lifted or re-aligned, not passed through.
 
@@ -622,6 +634,8 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **What it produces.** [The reference used](HB_6_everything_iamcell_reports.md#res-reference); [Sequencing atlas used](HB_6_everything_iamcell_reports.md#res-reference-atlas-v3); [Calibration terms used](HB_6_everything_iamcell_reports.md#res-reference-calibrated-terms); [Reference files checked](HB_6_everything_iamcell_reports.md#res-reference-files-checked); [Atlas columns on the law](HB_6_everything_iamcell_reports.md#res-reference-law-calibration); [References refused](HB_6_everything_iamcell_reports.md#res-reference-refused).
 
+**Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
+
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="row-k15"></a>
@@ -654,6 +668,8 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 **Other inputs.** measured steady-state maintenance error eps_d per CpG-density class from the cfDNA/short-fragment sample; the fixed standard mixture w_d, set once from 55 atlas libraries; density-class edges 0, 2, 3, 4, 5, 6, 8, 10, 15 calls per 100 bp (DENSITY_EDGES)
 
 **Why it is measured, not derived.** The standard mixture w_d is a calibration drawn once from a specific reference atlas of 55 libraries describing how CpG density is distributed across the genome; it is a property of that atlas/annotation and of fragment-length composition in the sample, not a quantity IAM's Law (built from DG_ATP, N_A, K_B, T_CELL) can supply.
+
+**Credit.** References: Cristiano et al., Nature 570, 385-389 (2019), doi:10.1038/s41586-019-1272-6. References: Breslow and Day, Statistical Methods in Cancer Research, Vol. II, IARC Scientific Publications 82 (1987) (direct standardization).
 
 **Beware.** Fragment length alone under a uniform law moves the held-error counter by under 1%, while the observed cut-length shift is about -6%. Most of this shift traces to CpG-density composition. Readings on cfDNA without this standardization carry that composition shift.
 
@@ -691,6 +707,8 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 **Derivation.** Derived in the long form: 1e.1 (The two measured inputs and the cell's drive M); 1e.12 (Link 3: how the unwritten side answers its domain). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
 **Why it is measured, not derived.** Whether a given atlas reference column is pure, drawn from a donor in an atypical condition, or carries 5hmC rather than 5mC is a fact about that particular sample and how the atlas column was built -- a property of the sample itself and of the atlas's own annotation, not something the ATP-coin push (M) can predict from first principles.
+
+**Credit.** References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
 
 **Beware.** 13 of 57 atlas columns are flagged, among them erythrocyte progenitors (low purity), cortical neurons (5hmC and purity), naive CD8 and naive CD4 T cells (one library each) and lung macrophages; any plasma reading that names a flagged column inherits the flag.
 
@@ -765,6 +783,8 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Why it is measured, not derived.** This is a property of the plasma sample population itself: the count of fully-written fragments at unowned, all-bare atlas addresses, and its donor-to-donor spread across the 33 reference-control plasmas, is a fact of that sample set, not something IAM's Law supplies. The law gives the expected writer's stray range (6-22 per million) but not the empirical excess background actually present in real plasma, so it must be measured and modeled as a background term, not computed.
 
+**Credit.** References: Cristiano et al., Nature 570, 385-389 (2019), doi:10.1038/s41586-019-1272-6.
+
 **Prior art.** cfDNA fragmentation: the window protection score maps nucleosome footprints and informs tissue of origin (Snyder et al. 2016); genome-wide fragment-size profiles in 5 Mb windows detect cancer (DELFI, Cristiano et al. 2019); Griffin and related nucleosome-profiling tools. [what this adds](HB_A_annexes.md#prior-fragmentomics)
 
 **Beware.** The observed background (about 10,000 per million) is roughly 500x the law's writer-stray expectation of 6-22 per million, so it is not counted as cell stray writing. Masking the megakaryocyte column does not remove it. EM-seq libraries carry it too, so it is not bisulfite chemistry. No atlas cell type owns these fragments, which points to a cell type missing from the atlas.
@@ -804,7 +824,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **What it produces.** [EPIC v2 through SeSAMe](HB_6_everything_iamcell_reports.md#res-epic-v2).
 
-**Credit.** noob (normal-exponential out-of-band) background and dye-bias correction plus probe-type normalization, implemented via pinned methylprep 1.7.1 and pinned manifests
+**Credit.** noob (normal-exponential out-of-band) background and dye-bias correction plus probe-type normalization, implemented via pinned methylprep 1.7.1 and pinned manifests. References: Triche et al., Nucleic Acids Research 41, e90-e90 (2013), doi:10.1093/nar/gkt090.
 
 **Beware.** EPIC v2 is processed through its own route. Uncorrected arrays place the methylated peak near 0.85 rather than about 0.95, so confirm this stage has run before comparing levels.
 

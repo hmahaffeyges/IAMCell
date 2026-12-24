@@ -75,6 +75,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **What it produces.** [Coins per restore (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-coins-per-restore); [Hold against the law (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-hold-vs-law); [Hold against the law before the term (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-hold-vs-law-raw); [Efficiency phi (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-phi); [Held losses counted](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-losses-counted); [Held losses expected by the law](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-losses-expected); [Hold against the law, whole sample](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law); [Hold against the law, all molecules](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law-all-molecules); [Hold against the law before the term](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law-raw); [Its standard error](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law-se); [Maintenance error rate on IAM's Law](HB_6_everything_iamcell_reports.md#res-maintenance-maintenance-error-rate); [Its standard error](HB_6_everything_iamcell_reports.md#res-maintenance-maintenance-error-rate-se); [Operating range](HB_6_everything_iamcell_reports.md#res-maintenance-operating-range).
 
+**Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
+
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
 **Beware.** Low depth leaves few isolated-loss opportunities per firm unit and widens the band; incomplete bisulfite conversion adds false unmethylated calls that read as extra maintenance error; units missing the atlas's domain-looseness layer cannot be scored.
@@ -114,7 +116,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **What it produces.** [IAM's Law on the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side); [De novo selectivity D](HB_6_everything_iamcell_reports.md#res-bare-side-d); [Loose share used](HB_6_everything_iamcell_reports.md#res-bare-side-l); [Unmethylated-side bins](HB_6_everything_iamcell_reports.md#res-bare-side-bare-bins); [Unmethylated-side line](HB_6_everything_iamcell_reports.md#res-bare-side-bare-line); [Depth dilution of the counted looseness](HB_6_everything_iamcell_reports.md#res-bare-side-dilution); [The law's drive](HB_6_everything_iamcell_reports.md#res-bare-side-drive-law); [Drive slope](HB_6_everything_iamcell_reports.md#res-bare-side-drive-slope); [Eraser's share](HB_6_everything_iamcell_reports.md#res-bare-side-eraser-share); [Held-side amount on the law](HB_6_everything_iamcell_reports.md#res-bare-side-held-amount-on-law); [Held-side bins](HB_6_everything_iamcell_reports.md#res-bare-side-held-bins); [Response of the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side-kappa); [ln D](HB_6_everything_iamcell_reports.md#res-bare-side-lnd); [lnD counting se](HB_6_everything_iamcell_reports.md#res-bare-side-lnd-counting-se); [lnD less nb](HB_6_everything_iamcell_reports.md#res-bare-side-lnd-less-nb); [lnD less nb law](HB_6_everything_iamcell_reports.md#res-bare-side-lnd-less-nb-law); [Unmethylated-side amount n_b](HB_6_everything_iamcell_reports.md#res-bare-side-n-b); [Held-side amount n_h](HB_6_everything_iamcell_reports.md#res-bare-side-n-h); [De novo reading (unmethylated side)](HB_6_everything_iamcell_reports.md#res-bare-side-score); [Stray power t](HB_6_everything_iamcell_reports.md#res-bare-side-t); [The Information Sphere](HB_6_everything_iamcell_reports.md#res-law-sphere); [Sphere on the unmethylated side](HB_6_everything_iamcell_reports.md#res-law-sphere-bare-side); [Gains at unmethylated sites (measured)](HB_6_everything_iamcell_reports.md#res-maintenance-count-gain-err).
 
-**Credit.** de novo efficiency E_d (Riggs/Laird)
+**Credit.** de novo efficiency E_d (Riggs/Laird). References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
 
 **Prior art.** De novo methylation efficiency at unmethylated CpGs estimated from hairpin data (about 0.05 per site per generation in partially methylated islands, Riggs and colleagues as cited by Laird et al. 2004; daughter de novo rate about 0.07 after conversion correction, Fu et al. 2010). [what this adds](HB_A_annexes.md#prior-de_novo)
 
@@ -153,7 +155,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **What it produces.** [Methylation entropy against the atlas (extras)](HB_6_everything_iamcell_reports.md#res-atlas-e); [Methylation entropy against the atlas (arrays)](HB_6_everything_iamcell_reports.md#res-metaa-atlas); [Methylation entropy against the atlas](HB_6_everything_iamcell_reports.md#res-metaa-atlas-a); [H ref atlas](HB_6_everything_iamcell_reports.md#res-metaa-atlas-h-ref-atlas); [Levels at identity sites](HB_6_everything_iamcell_reports.md#res-metaa-atlas-levels-at-identity); [Sensitivity per 1 % loss](HB_6_everything_iamcell_reports.md#res-metaa-atlas-shift-per-1pct-loss); [Methylation entropy values](HB_6_everything_iamcell_reports.md#res-metaa-atlas-values); [Methylation entropy on the law](HB_6_everything_iamcell_reports.md#res-methylation-entropy); [Entropy readings beside](HB_6_everything_iamcell_reports.md#res-methylation-entropy-beside); [Entropy per cell](HB_6_everything_iamcell_reports.md#res-methylation-entropy-each-cell); [Headroom to the full surface](HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-headroom); [Level change at identity CpGs](HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-level-change); [Entropy ratio on the law](HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio); [Ratio at the floor](HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio-at-floor); [Ratio at the full surface (the ceiling)](HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio-at-full-surface); [Its standard error](HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-ratio-se); [Shift per 1 % loss](HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-sensitivity-per-1pct-loss).
 
-**Credit.** methylation entropy (Xie et al. 2011); NME (informME)
+**Credit.** methylation entropy (Xie et al. 2011); NME (informME). References: Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
 
 **Prior art.** Read-level methylation heterogeneity: methylation entropy (Xie et al. 2011), epipolymorphism (Landan et al. 2012), proportion of discordant reads (Landau et al. 2014); these measures are known to depend on the methylation level itself. [what this adds](HB_A_annexes.md#prior-entropy)
 
@@ -198,7 +200,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **What it produces.** [Steady-state maintenance error (Sphere)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-err); [Maintenance error rate (whole sample)](HB_6_everything_iamcell_reports.md#res-maintenance); [Steady-state maintenance error per call](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-e-call); [Steady-state maintenance error per site (measured)](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err).
 
-**Credit.** PDR (Landau 2014) nearest — read-level discordant-call counting style borrowed from the proportion-discordant-reads approach
+**Credit.** PDR (Landau 2014) nearest — read-level discordant-call counting style borrowed from the proportion-discordant-reads approach. References: Kang et al., Genome Biology 18, 53 (2017), doi:10.1186/s13059-017-1191-5; Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6.
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
@@ -279,6 +281,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **What it produces.** [Methylation entropy on the law](HB_6_everything_iamcell_reports.md#res-methylation-entropy); [Entropy readings beside](HB_6_everything_iamcell_reports.md#res-methylation-entropy-beside); [Entropy by compartment](HB_6_everything_iamcell_reports.md#res-methylation-entropy-by-compartment).
 
+**Credit.** References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
+
 **Prior art.** Read-level methylation heterogeneity: methylation entropy (Xie et al. 2011), epipolymorphism (Landan et al. 2012), proportion of discordant reads (Landau et al. 2014); these measures are known to depend on the methylation level itself. [what this adds](HB_A_annexes.md#prior-entropy)
 
 **Beware.** Compartment annotation comes from the atlas, so compartments with few covered CpGs at low depth give unstable ratios; array data cover islands far better than PMDs.
@@ -320,6 +324,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **What it produces.** [IAM's Law on the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side); [De novo reading (unmethylated side)](HB_6_everything_iamcell_reports.md#res-bare-side-score).
 
+**Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
+
 **Prior art.** De novo methylation efficiency at unmethylated CpGs estimated from hairpin data (about 0.05 per site per generation in partially methylated islands, Riggs and colleagues as cited by Laird et al. 2004; daughter de novo rate about 0.07 after conversion correction, Fu et al. 2010). [what this adds](HB_A_annexes.md#prior-de_novo)
 
 **Beware.** Counting noise from rare stray calls dominates at low depth; bisulfite non-conversion inflates stray writing and pushes the score positive.
@@ -356,6 +362,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 **Derivation.** Derived in the long form: 1e.8 (The domain law: why each cell type sits where it does); 1e.10 (The unwritten side: the writer's selection step D, from M). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
 **What it produces.** [Methylation entropy on the law](HB_6_everything_iamcell_reports.md#res-methylation-entropy); [Entropy readings beside](HB_6_everything_iamcell_reports.md#res-methylation-entropy-beside); [Headroom to the full surface](HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-headroom).
+
+**Credit.** References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
 
 **Prior art.** Read-level methylation heterogeneity: methylation entropy (Xie et al. 2011), epipolymorphism (Landan et al. 2012), proportion of discordant reads (Landau et al. 2014); these measures are known to depend on the methylation level itself. [what this adds](HB_A_annexes.md#prior-entropy)
 
@@ -479,6 +487,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 **Other inputs.** the 77-entry methylation-entropy-vs-%-loss table from stage_metaa_atlas.py (bundle key met_a_whole.shift_per_1pct_loss); no IAM law constants are used
 
 **What it produces.** [Methylation entropy against the atlas (arrays)](HB_6_everything_iamcell_reports.md#res-metaa-atlas); [Methylation entropy against the atlas](HB_6_everything_iamcell_reports.md#res-metaa-atlas-a); [H ref atlas](HB_6_everything_iamcell_reports.md#res-metaa-atlas-h-ref-atlas); [Levels at identity sites](HB_6_everything_iamcell_reports.md#res-metaa-atlas-levels-at-identity); [Sensitivity per 1 % loss](HB_6_everything_iamcell_reports.md#res-metaa-atlas-shift-per-1pct-loss); [Methylation entropy values](HB_6_everything_iamcell_reports.md#res-metaa-atlas-values); [Methylation entropy on the law](HB_6_everything_iamcell_reports.md#res-methylation-entropy); [Shift per 1 % loss](HB_6_everything_iamcell_reports.md#res-methylation-entropy-identity-sensitivity-per-1pct-loss).
+
+**Credit.** References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
 **Prior art.** Read-level methylation heterogeneity: methylation entropy (Xie et al. 2011), epipolymorphism (Landan et al. 2012), proportion of discordant reads (Landau et al. 2014); these measures are known to depend on the methylation level itself. [what this adds](HB_A_annexes.md#prior-entropy)
 
@@ -605,7 +615,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **What it produces.** [Methylation entropy on the law](HB_6_everything_iamcell_reports.md#res-methylation-entropy); [Entropy by compartment](HB_6_everything_iamcell_reports.md#res-methylation-entropy-by-compartment).
 
-**Credit.** eq:jensen (p6_03)
+**Credit.** eq:jensen (p6_03). References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
 **Prior art.** Partially methylated domains first described in IMR90 fibroblasts (Lister et al. 2009); PMD hypomethylation at solo-WCGW CpGs accumulates with cell division and age and is used as a mitotic clock (Zhou et al. 2018). [what this adds](HB_A_annexes.md#prior-pmd)
 
@@ -735,6 +745,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 **In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py)
 
 **What it produces.** [IAM's Law on the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side); [The law's drive](HB_6_everything_iamcell_reports.md#res-bare-side-drive-law); [Drive slope](HB_6_everything_iamcell_reports.md#res-bare-side-drive-slope); [Held slope n_h (tiles)](HB_6_everything_iamcell_reports.md#res-maintenance-count-tile-line-n).
+
+**Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
@@ -975,7 +987,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **What it produces.** [Coupling of neighboring losses](HB_6_everything_iamcell_reports.md#res-maintenance-count-coupling); [Coupled share of losses](HB_6_everything_iamcell_reports.md#res-maintenance-count-coupling-err-share); [Coupled pair share](HB_6_everything_iamcell_reports.md#res-maintenance-count-coupling-pair-share).
 
-**Credit.** Field reference given in the input: methylation linkage / MHL (methylation haplotype load); no specific publication is cited in the input itself.
+**Credit.** Field reference given in the input: methylation linkage / MHL (methylation haplotype load); no specific publication is cited in the input itself. References: Kang et al., Genome Biology 18, 53 (2017), doi:10.1186/s13059-017-1191-5; Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6.
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
@@ -1059,6 +1071,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **What it produces.** [Steady-state maintenance error by tile call](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err-by-tile-call); [Steady-state maintenance error, firm tiles](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err-firm-tiles); [Steady-state maintenance error, loose tiles](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err-loose-tiles); [Held slope n_h (tiles)](HB_6_everything_iamcell_reports.md#res-maintenance-count-tile-line-n); [Tile held-error 10th percentile](HB_6_everything_iamcell_reports.md#res-maintenance-count-tile-p10).
 
+**Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
+
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
 **Beware.** Loose tiles sit largely in PMDs, which arrays cover poorly and which need depth; tiles with few opportunities give unstable error rates.
@@ -1100,6 +1114,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **What it produces.** [The Information Sphere](HB_6_everything_iamcell_reports.md#res-law-sphere); [Loose share L (counted)](HB_6_everything_iamcell_reports.md#res-maintenance-count-loose-share); [Inputs to the Information Sphere](HB_6_everything_iamcell_reports.md#res-sphere-inputs); [Loose share L](HB_6_everything_iamcell_reports.md#res-sphere-inputs-loose-share).
 
+**Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
+
 **Prior art.** Partially methylated domains first described in IMR90 fibroblasts (Lister et al. 2009); PMD hypomethylation at solo-WCGW CpGs accumulates with cell division and age and is used as a mitotic clock (Zhou et al. 2018). [what this adds](HB_A_annexes.md#prior-pmd)
 
 **Beware.** PMD calls need enough depth across large domains to be read from the molecules.
@@ -1137,6 +1153,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 **Other inputs.** bisulfite-converted sequencing reads at the locus; per-read CpG count and per-CpG methylation calls; the U/X/M classification threshold on fraction of methylated CpGs per read; locus definition from the genome annotation; produced by decoder stage_q2_selfref.py (58 entries)
 
 **What it produces.** [U/X/M molecule fractions on the law](HB_6_everything_iamcell_reports.md#res-fragment-channel-uxm).
+
+**Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
@@ -1218,6 +1236,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 **In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py)
 
 **What it produces.** [Copy timing: early against late replicating](HB_6_everything_iamcell_reports.md#res-maintenance-sites-timing); [Copy timing by tissue family](HB_6_everything_iamcell_reports.md#res-maintenance-sites-timing-by-family).
+
+**Credit.** References: Berman et al., Nature Genetics 44, 40-46 (2011), doi:10.1038/ng.969; Zhou et al., Nature Genetics 50, 591-602 (2018), doi:10.1038/s41588-018-0073-4; Hansen et al., Proceedings of the National Academy of Sciences 107, 139-144 (2009), doi:10.1073/pnas.0912402107.
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 

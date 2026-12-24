@@ -55,7 +55,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What it produces.** [The Globe: where on the genome the sample departs from the law](HB_6_everything_iamcell_reports.md#res-globe); [Angle to the atlas (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-atlas); [Angle to the atlas (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-atlas-rms); [Counting floor angle (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-floor-rms).
 
-**Credit.** Fisher-Rao / Rao distance, information geometry: C. R. Rao, 'Information and accuracy attainable in the estimation of statistical parameters,' Bulletin of the Calcutta Mathematical Society, 1945.
+**Credit.** Fisher-Rao / Rao distance, information geometry: C. R. Rao, 'Information and accuracy attainable in the estimation of statistical parameters,' Bulletin of the Calcutta Mathematical Society, 1945. References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
 **Beware.** The expected angle depends on the depth model, so uneven coverage across units must be modeled correctly; the reference here is depth-matched, not the law (the law's angle is a separate reading).
 
@@ -89,6 +89,8 @@ How far the sample's whole methylation state sits from the law's predicted state
 **Other inputs.** decoder run_sample.py (24 entries); route = counts; platform = sequencing (bisulfite sequencing read counts feeding the caller); chain_key info_sphere.territories_changed
 
 **What it produces.** [The Globe: where on the genome the sample departs from the law](HB_6_everything_iamcell_reports.md#res-globe); [Maintenance by region](HB_6_everything_iamcell_reports.md#res-globe-territories); [Each region's angle over its floor](HB_6_everything_iamcell_reports.md#res-globe-territories-territories); [Regions changed](HB_6_everything_iamcell_reports.md#res-globe-territories-territories-changed).
+
+**Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
 **Beware.** At low depth the counting allowance is wide and few regions can clear it; array data leave PMD and off-array regions unread.
 
@@ -127,7 +129,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What it produces.** [Alarm over the counting floor (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-alarm-law); [Angle to the law (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-law); [Alarm over the counting floor](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-alarm-law); [Angle to the law (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-law-rms); [Counting floor angle (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-floor-rms).
 
-**Credit.** Fisher-Rao angle (information-geometry distance between probability distributions): C. R. Rao, 1945, 'Information and accuracy attainable in the estimation of statistical parameters,' Bulletin of the Calcutta Mathematical Society.
+**Credit.** Fisher-Rao angle (information-geometry distance between probability distributions): C. R. Rao, 1945, 'Information and accuracy attainable in the estimation of statistical parameters,' Bulletin of the Calcutta Mathematical Society. References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
 **Beware.** The counting angle grows at low depth, so shallow samples can only show large departures; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged); the predicted split uses the sample's own cell shares, so a cell type missing from the atlas biases it.
 
@@ -166,7 +168,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What it produces.** [Coins per restore (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-coins-per-restore); [State fidelity to the law (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-fidelity-law); [Kicks held (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-kicks-held); [Efficiency phi (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-phi); [State fidelity to the law](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-fidelity-law).
 
-**Credit.** Quantum state fidelity (Jozsa, 1994); equivalent to the Bhattacharyya coefficient / Hellinger affinity (Bhattacharyya, 1943)
+**Credit.** Quantum state fidelity (Jozsa, 1994); equivalent to the Bhattacharyya coefficient / Hellinger affinity (Bhattacharyya, 1943). References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
 **Beware.** Stray calls are rare, so depth and non-conversion drive the held-versus-stray split; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged).
 
@@ -207,7 +209,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What it produces.** [Power factor (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-power-factor); [Power factor](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-power-factor).
 
-**Credit.** Bhattacharyya coefficient (A. Bhattacharyya, 1943); related to the Hellinger distance (E. Hellinger, 1909)
+**Credit.** Bhattacharyya coefficient (A. Bhattacharyya, 1943); related to the Hellinger distance (E. Hellinger, 1909). References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
 **Beware.** Low depth lowers the overlap through counting noise alone, so read it beside the counting-floor alarm; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged).
 
@@ -246,7 +248,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What it produces.** [Angle to the atlas (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-atlas); [Angle between law and atlas (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-law-atlas); [Angle to the atlas (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-atlas-rms); [Angle between law and atlas (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-law-atlas-rms).
 
-**Credit.** Fisher–Rao angle / information metric on the probability simplex: C. R. Rao, 1945, "Information and accuracy attainable in the estimation of statistical parameters"; R. A. Fisher, 1922.
+**Credit.** Fisher–Rao angle / information metric on the probability simplex: C. R. Rao, 1945, "Information and accuracy attainable in the estimation of statistical parameters"; R. A. Fisher, 1922. References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
 **Beware.** These are context, never a score; a cell type missing from the atlas makes the angle to the atlas uninformative for that cell.
 
@@ -353,7 +355,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Derivation.** Derived in the long form: 1e.8 (The domain law: why each cell type sits where it does); 1e.10 (The unwritten side: the writer's selection step D, from M). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**Credit.** Rao C.R. (1945) Bull. Calcutta Math. Soc. 37:81-91 (Fisher-Rao distance); Bhattacharyya A. (1943) Bull. Calcutta Math. Soc. 35:99-109; Cavalli-Sforza L.L. & Edwards A.W.F. (1967) Phylogenetic analysis: models and estimation procedures, Evolution 21:550-570, doi 10.1111/j.1558-5646.1967.tb03411.x (the chord distance on the sphere)
+**Credit.** Rao C.R. (1945) Bull. Calcutta Math. Soc. 37:81-91 (Fisher-Rao distance); Bhattacharyya A. (1943) Bull. Calcutta Math. Soc. 35:99-109; Cavalli-Sforza L.L. & Edwards A.W.F. (1967) Phylogenetic analysis: models and estimation procedures, Evolution 21:550-570, doi 10.1111/j.1558-5646.1967.tb03411.x (the chord distance on the sphere). References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
 **Beware.** At low depth counting noise alone produces an angle, so read it against the counting floor; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged).
 
@@ -382,7 +384,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **In power-system terms.** *none* (none). No grid counterpart: the grid does not measure the entropy of its status points; the nearest picture is the primer's coin flip, a point that gives the estimator nothing.
 
-**Credit.** Shannon C.E. (1948) A Mathematical Theory of Communication, Bell System Technical Journal 27:379-423 and 623-656, doi 10.1002/j.1538-7305.1948.tb01338.x
+**Credit.** Shannon C.E. (1948) A Mathematical Theory of Communication, Bell System Technical Journal 27:379-423 and 623-656, doi 10.1002/j.1538-7305.1948.tb01338.x. References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017.
 
 **Prior art.** Read-level methylation heterogeneity: methylation entropy (Xie et al. 2011), epipolymorphism (Landan et al. 2012), proportion of discordant reads (Landau et al. 2014); these measures are known to depend on the methylation level itself. [what this adds](HB_A_annexes.md#prior-entropy)
 
@@ -470,6 +472,8 @@ How far the sample's whole methylation state sits from the law's predicted state
 **Other inputs.** Repli-seq tracks by family; copier lag (simulator)
 
 **What it produces.** [Copy-timing lag](HB_6_everything_iamcell_reports.md#res-sphere-inputs-copy-lag).
+
+**Credit.** References: Berman et al., Nature Genetics 44, 40-46 (2011), doi:10.1038/ng.969; Zhou et al., Nature Genetics 50, 591-602 (2018), doi:10.1038/s41588-018-0073-4; Hansen et al., Proceedings of the National Academy of Sciences 107, 139-144 (2009), doi:10.1073/pnas.0912402107.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 

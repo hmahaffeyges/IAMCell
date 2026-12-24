@@ -57,7 +57,7 @@ The same readings on methylation arrays.
 
 **What it produces.** [Probes with a value](HB_6_everything_iamcell_reports.md#res-array-visibility-probes-with-value); [EPIC v2 through SeSAMe](HB_6_everything_iamcell_reports.md#res-epic-v2); [Hard failures at intake](HB_6_everything_iamcell_reports.md#res-hard-failures); [Intake (arrays)](HB_6_everything_iamcell_reports.md#res-intake); [Array platform](HB_6_everything_iamcell_reports.md#res-intake-array-type); [Bead-count check](HB_6_everything_iamcell_reports.md#res-intake-bead-qc); [Call rate](HB_6_everything_iamcell_reports.md#res-intake-call-rate); [Call-rate status](HB_6_everything_iamcell_reports.md#res-intake-call-rate-status); [Control-probe check](HB_6_everything_iamcell_reports.md#res-intake-ctrl-qc); [Control-probe measurements](HB_6_everything_iamcell_reports.md#res-intake-ctrl-qc-metrics); [Detection-p check](HB_6_everything_iamcell_reports.md#res-intake-detection-qc); [EPIC identity-site coverage](HB_6_everything_iamcell_reports.md#res-intake-epic-identity-site-coverage); [450K coverage gate](HB_6_everything_iamcell_reports.md#res-intake-hm450-coverage-gate); [450K reference coverage](HB_6_everything_iamcell_reports.md#res-intake-hm450-reference-coverage); [File integrity](HB_6_everything_iamcell_reports.md#res-intake-integrity-status); [Probes with 3 or more beads](HB_6_everything_iamcell_reports.md#res-intake-pct-probes-bead-count-ge-3); [Probes detected](HB_6_everything_iamcell_reports.md#res-intake-pct-probes-detected-p-le-01); [Sex predicted from the array](HB_6_everything_iamcell_reports.md#res-intake-predicted-sex); [Sex check](HB_6_everything_iamcell_reports.md#res-intake-sex-check); [Borderline checks](HB_6_everything_iamcell_reports.md#res-intake-stage0-borderline); [Stopping checks](HB_6_everything_iamcell_reports.md#res-intake-stage0-hard-fail); [Intake verdict](HB_6_everything_iamcell_reports.md#res-intake-stage0-verdict); [Stage 1 record](HB_6_everything_iamcell_reports.md#res-intake-stage1-qc).
 
-**Credit.** Illumina/minfi QC
+**Credit.** Illumina/minfi QC. References: Zhou et al., Nucleic Acids Research 46, e123 (2018), doi:10.1093/nar/gky691. References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
 
 **Beware.** The EPIC v2 route through SeSAMe has no planted check yet. A declared platform that does not match the IDAT header is refused. Arrays near the 80% reference-CpG coverage threshold carry fewer atlas markers.
 
@@ -96,7 +96,7 @@ The same readings on methylation arrays.
 
 **What it produces.** [Probes detected (Stage 1)](HB_6_everything_iamcell_reports.md#res-stage1-detection); [Probes carried forward](HB_6_everything_iamcell_reports.md#res-stage1-n-cpgs).
 
-**Credit.** noob (methylprep)
+**Credit.** noob (methylprep). References: Triche et al., Nucleic Acids Research 41, e90-e90 (2013), doi:10.1093/nar/gkt090.
 
 **Beware.** SNP probes report genotype, not methylation, and are used only as a noise read; background parameters are fitted per array batch, so mixed batches need the correction run per batch.
 
@@ -212,6 +212,8 @@ The same readings on methylation arrays.
 
 **What it produces.** [Entropy on the array](HB_6_everything_iamcell_reports.md#res-array-entropy); [mean H expected bits](HB_6_everything_iamcell_reports.md#res-array-entropy-mean-h-expected-bits); [mean H sample bits](HB_6_everything_iamcell_reports.md#res-array-entropy-mean-h-sample-bits); [Entropy ratio on the array](HB_6_everything_iamcell_reports.md#res-array-entropy-ratio); [Entropy ratio's error](HB_6_everything_iamcell_reports.md#res-array-entropy-ratio-se).
 
+**Credit.** References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
+
 **Prior art.** Read-level methylation heterogeneity: methylation entropy (Xie et al. 2011), epipolymorphism (Landan et al. 2012), proportion of discordant reads (Landau et al. 2014); these measures are known to depend on the methylation level itself. [what this adds](HB_A_annexes.md#prior-entropy)
 
 **Beware.** Arrays read methylation fraction differently from bisulfite sequencing, so array and sequencing entropy ratios are not interchangeable; few identity CpGs on the array for a cell type widen the reading.
@@ -252,6 +254,8 @@ The same readings on methylation arrays.
 
 **What it produces.** [Clustering of departures on the array map](HB_6_everything_iamcell_reports.md#res-array-clustering); [Clustering ratio](HB_6_everything_iamcell_reports.md#res-array-clustering-c); [Clustering ratio, wide runs](HB_6_everything_iamcell_reports.md#res-array-clustering-c-wide); [Clustering limit](HB_6_everything_iamcell_reports.md#res-array-clustering-limit); [Clustering limit, wide runs](HB_6_everything_iamcell_reports.md#res-array-clustering-limit-wide); [Neighbor correlation](HB_6_everything_iamcell_reports.md#res-array-clustering-neighbor-corr); [Pixels read](HB_6_everything_iamcell_reports.md#res-array-clustering-pixels); [Run length](HB_6_everything_iamcell_reports.md#res-array-clustering-run); [Wide run length](HB_6_everything_iamcell_reports.md#res-array-clustering-run-wide); [Within the limit](HB_6_everything_iamcell_reports.md#res-array-clustering-within); [Within the wide limit](HB_6_everything_iamcell_reports.md#res-array-clustering-within-wide).
 
+**Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
+
 **Beware.** Array probes are sparse and unevenly spaced, so neighbor definitions and the power to see clustering vary across the genome.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -288,6 +292,8 @@ The same readings on methylation arrays.
 **Other inputs.** atlas reference level and reference width per site (from the atlas/Globe calibration), array platform beta values from methylation array measurement, block size of 10 CpGs (a display/engineering choice for this data format)
 
 **What it produces.** [The Globe: where on the genome the sample departs from the law](HB_6_everything_iamcell_reports.md#res-globe); [Blocks read](HB_6_everything_iamcell_reports.md#res-globe-blocks); [Blocks changed](HB_6_everything_iamcell_reports.md#res-globe-blocks-changed); [Blocks changed, by direction](HB_6_everything_iamcell_reports.md#res-globe-blocks-changed-by); [Blocks changed on X and Y](HB_6_everything_iamcell_reports.md#res-globe-blocks-changed-on-xy); [Blocks changed per cell](HB_6_everything_iamcell_reports.md#res-globe-cell-blocks-changed); [Clustering of departures](HB_6_everything_iamcell_reports.md#res-globe-clustering); [Entropy of the Globe against the law](HB_6_everything_iamcell_reports.md#res-globe-entropy); [Epimutation load](HB_6_everything_iamcell_reports.md#res-globe-epimutation-load); [Shape of departing regions](HB_6_everything_iamcell_reports.md#res-globe-morphology); [Overdispersion between pixels](HB_6_everything_iamcell_reports.md#res-globe-overdispersion-between-pixels); [Places called, with genes](HB_6_everything_iamcell_reports.md#res-globe-places); [Angular spectrum of the Globe](HB_6_everything_iamcell_reports.md#res-globe-spectrum); [Maintenance by region](HB_6_everything_iamcell_reports.md#res-globe-territories); [Each region's angle over its floor](HB_6_everything_iamcell_reports.md#res-globe-territories-territories); [Regions changed](HB_6_everything_iamcell_reports.md#res-globe-territories-territories-changed); [Tilt of the map (monopole and dipole)](HB_6_everything_iamcell_reports.md#res-globe-tilt).
+
+**Credit.** References: Gorski et al., The Astrophysical Journal 622, 759-771 (2005), doi:10.1086/427976.
 
 **Beware.** Blocks of ten array probes can span very different genomic distances; a bulk sample's departures mix all its cells, so the display is not a per-cell reading.
 
@@ -327,7 +333,7 @@ The same readings on methylation arrays.
 
 **What it produces.** [Distance from the expected state (arrays)](HB_6_everything_iamcell_reports.md#res-array-distance); [Angle to the expected state](HB_6_everything_iamcell_reports.md#res-array-distance-angle); [Angle, methylated side](HB_6_everything_iamcell_reports.md#res-array-distance-held-side); [Reference angle](HB_6_everything_iamcell_reports.md#res-array-distance-reference-angle); [Site groups past their limit](HB_6_everything_iamcell_reports.md#res-array-distance-site-groups); [Angle, unmethylated side](HB_6_everything_iamcell_reports.md#res-array-distance-unmethylated-side); [Angle over its reference, whole sample](HB_6_everything_iamcell_reports.md#res-array-distance-whole).
 
-**Credit.** Fisher-Rao distance in information geometry: C. R. Rao (1945), building on R. A. Fisher's information metric
+**Credit.** Fisher-Rao distance in information geometry: C. R. Rao (1945), building on R. A. Fisher's information metric. References: Kang et al., Genome Biology 18, 53 (2017), doi:10.1186/s13059-017-1191-5; Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6. References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
 **Beware.** Arrays report an averaged beta per probe with no read-level information, so the distance cannot separate within-molecule structure; site groups with few probes give unstable distances.
 
@@ -368,6 +374,8 @@ The same readings on methylation arrays.
 
 **What it produces.** [Angle to the law's predicted state (arrays)](HB_6_everything_iamcell_reports.md#res-array-law-projection).
 
+**Credit.** References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
+
 **Beware.** The array transfer must be measured per platform and batch; a large angle to the law is a reason to re-check the run, not a reading about the cells.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -406,6 +414,8 @@ The same readings on methylation arrays.
 **Derivation.** Derived in the long form: 1e.8 (The domain law: why each cell type sits where it does); 1e.10 (The unwritten side: the writer's selection step D, from M); 1e.12 (Link 3: how the unwritten side answers its domain). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
 **What it produces.** [Derived physics in the array readings](HB_6_everything_iamcell_reports.md#res-array-derived).
+
+**Credit.** References: Kang et al., Genome Biology 18, 53 (2017), doi:10.1186/s13059-017-1191-5; Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6.
 
 **Beware.** Arrays have few probes per island for many islands and no read-level information, so pooled island levels are coarser than sequencing.
 
@@ -483,6 +493,8 @@ The same readings on methylation arrays.
 **Other inputs.** array beta, template
 
 **What it produces.** [Foreign DNA template fit (extras)](HB_6_everything_iamcell_reports.md#res-foreign); [Foreign DNA called](HB_6_everything_iamcell_reports.md#res-foreign-called); [Foreign DNA share](HB_6_everything_iamcell_reports.md#res-foreign-f); [Its standard error](HB_6_everything_iamcell_reports.md#res-foreign-se).
+
+**Credit.** References: Caggiano et al., Nature Communications 12, 2717 (2021), doi:10.1038/s41467-021-22901-x; Moss et al., Nature Communications 9, 5068 (2018), doi:10.1038/s41467-018-07466-6; Sun et al., Proceedings of the National Academy of Sciences 112,  (2015), doi:10.1073/pnas.1508736112.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 

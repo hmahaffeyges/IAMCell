@@ -266,7 +266,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **In the chain.** the atlas build code (published with the atlas)
 
-**Credit.** Split-half noise-map differencing method credited to the Planck CMB mission; field analog is inter-individual (donor-to-donor) variability tables used in methylation studies
+**Credit.** Split-half noise-map differencing method credited to the Planck CMB mission; field analog is inter-individual (donor-to-donor) variability tables used in methylation studies. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
 **Beware.** Each half needs at least 10 reads and each segment at least 3 CpGs, so low-depth regions carry no width. Donors were reconstructed from donor traits because no donor identifier exists in the source data, so the donor assignment carries that uncertainty.
 
@@ -308,7 +308,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **In the chain.** the atlas build code (published with the atlas)
 
-**Credit.** Planck Collaboration (2020) Planck 2018 results III, A&A 641:A3 (half-mission, ring and detset null tests and difference maps)
+**Credit.** Planck Collaboration (2020) Planck 2018 results III, A&A 641:A3 (half-mission, ring and detset null tests and difference maps). References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
 
 **Beware.** At low read depth the counting term dominates, and little signal remains to read beyond it.
 
@@ -351,6 +351,8 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **What it produces.** [Atlas layers applied to this sample](HB_6_everything_iamcell_reports.md#res-atlas-layers); [Unmethylated runs of the present cells](HB_6_everything_iamcell_reports.md#res-atlas-layers-bare-runs); [Loose and highly methylated domains](HB_6_everything_iamcell_reports.md#res-atlas-layers-loose-firm-domains); [Library purity rule](HB_6_everything_iamcell_reports.md#res-atlas-layers-purity-rule).
 
+**Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
+
 **Beware.** A thin cell type's width is borrowed from its matched neighbors, not measured on the cell itself; where its own noise departs from theirs, its score will carry that difference.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -391,7 +393,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **What it produces.** [Atlas layers applied to this sample](HB_6_everything_iamcell_reports.md#res-atlas-layers); [Unmethylated runs of the present cells](HB_6_everything_iamcell_reports.md#res-atlas-layers-bare-runs); [Loose and highly methylated domains](HB_6_everything_iamcell_reports.md#res-atlas-layers-loose-firm-domains); [Library purity rule](HB_6_everything_iamcell_reports.md#res-atlas-layers-purity-rule).
 
-**Credit.** CMB noise covariance (credited)
+**Credit.** CMB noise covariance (credited). References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
 **Beware.** Summing correlated neighboring CpGs does not shrink the error as independent averaging would; scores that bin CpGs must use this covariance.
 
@@ -669,7 +671,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **What it produces.** [The fragment channel](HB_6_everything_iamcell_reports.md#res-fragment-channel); [All-bare-site background](HB_6_everything_iamcell_reports.md#res-fragment-channel-background); [Fragment-length windows](HB_6_everything_iamcell_reports.md#res-fragment-channel-windows).
 
-**Credit.** nucleosome core 147 bp (physics)
+**Credit.** nucleosome core 147 bp (physics). References: Cristiano et al., Nature 570, 385-389 (2019), doi:10.1038/s41586-019-1272-6.
 
 **Prior art.** cfDNA fragmentation: the window protection score maps nucleosome footprints and informs tissue of origin (Snyder et al. 2016); genome-wide fragment-size profiles in 5 Mb windows detect cancer (DELFI, Cristiano et al. 2019); Griffin and related nucleosome-profiling tools. [what this adds](HB_A_annexes.md#prior-fragmentomics)
 
@@ -799,7 +801,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **What it produces.** [The fragment channel](HB_6_everything_iamcell_reports.md#res-fragment-channel); [All-bare-site background](HB_6_everything_iamcell_reports.md#res-fragment-channel-background); [Fragment-length windows](HB_6_everything_iamcell_reports.md#res-fragment-channel-windows).
 
-**Credit.** none as a template
+**Credit.** none as a template. References: Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6.
 
 **Beware.** The background must be modeled in each plasma sample before any unmethylated-side score; reading those scores without it places the background on the cells.
 
@@ -1048,7 +1050,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **In the chain.** the atlas build code (published with the atlas)
 
-**Credit.** cell-type-specific markers (Loyfer 2023), LMRs, valleys, PMDs (credited)
+**Credit.** cell-type-specific markers (Loyfer 2023), LMRs, valleys, PMDs (credited). References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
 **Beware.** No planted check yet covers unique scoring sets for five cell types, including adipocytes and CD4 and CD8 T cells; four cell types rely on marks shared with their nearest relative and one on marks shared with two.
 
@@ -1165,7 +1167,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **What it produces.** [The fragment channel](HB_6_everything_iamcell_reports.md#res-fragment-channel); [All-bare-site background](HB_6_everything_iamcell_reports.md#res-fragment-channel-background); [Fragment-length windows](HB_6_everything_iamcell_reports.md#res-fragment-channel-windows).
 
-**Credit.** DELFI (Cristiano et al. 2019); Griffin (Doebley et al. 2022)
+**Credit.** DELFI (Cristiano et al. 2019); Griffin (Doebley et al. 2022). References: Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
 **Prior art.** cfDNA fragmentation: the window protection score maps nucleosome footprints and informs tissue of origin (Snyder et al. 2016); genome-wide fragment-size profiles in 5 Mb windows detect cancer (DELFI, Cristiano et al. 2019); Griffin and related nucleosome-profiling tools. [what this adds](HB_A_annexes.md#prior-fragmentomics)
 
