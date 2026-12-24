@@ -13,7 +13,7 @@ DNA methylation is not a static record. It is a **continuously paid operation**:
 
 The **equations of state** say what a record kept this way must look like, given what one payment is worth: the level a maintained site holds, the energy holding it, how that hold changes with the neighborhood, how strongly unmethylated sites are kept clear, and the two ends (floor and ceiling) between which a cell's record can run. Because they are computed from physical constants and not from control samples, they fix a **scale**: a reference point, a floor and a ceiling, on which one sample can be measured, cell by cell, with its uncertainty. That is the physical metrology of the methylome.
 
-One word on the term: in textbook physics, "equation of state" usually describes equilibrium (a gas at rest). These are the equations of state of a **driven steady state**, a record the cell keeps paying for. Stop paying and the record decays toward the floor.
+One word on the term: in textbook physics, "equation of state" usually describes equilibrium (a gas at rest). These are the equations of state of a **driven steady state**, a record the cell keeps paying for. Stop paying and the record decays away from the floor, toward the ceiling.
 
 ---
 
