@@ -171,8 +171,9 @@ BH_low, BH_high = BH_acc, BH_acc + BH_merge_upper
 # Soltan consistency: integrate BHAR back to z=1 ; Merloni 2004: about half of local rho_BH accumulated at z<1
 t_of = lambda z1, z2: quad(lambda z: 1/((1+z)*Hz(z)), z1, z2)[0]
 acc_z1 = quad(lambda z: BHAR(z)/yr/((1+z)*Hz(z)), 0, 1)[0]
-check("D4", "MD14 BHAR integrated over z<1 is 25-60% of rho_BH0 (Merloni 2004: ~half)",
-      0.25 < acc_z1/rho_BH0 < 0.6, f"{acc_z1/rho_BH0:.3f}")
+# Merloni's 'about half since z=1' is stated against Merloni's own local density (2.6e5 Msun/Mpc^3), so the comparison uses it
+check("D4", "MD14 BHAR integrated over z<1 is 25-60% of Merloni's local rho_BH0 2.6e5 (Merloni 2004: ~half)",
+      0.25 < acc_z1/2.6e5 < 0.6, f"{acc_z1/2.6e5:.3f}")
 
 
 for rb, lab in ((2.6e5, "Merloni 2004"), (4.2e5, "Shankar 2004"), (rho_G07, "Graham 2007 fit")):
