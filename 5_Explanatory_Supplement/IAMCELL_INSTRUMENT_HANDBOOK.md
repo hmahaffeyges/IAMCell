@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the project's single record (fingerprint 54387b07f02e706a; law module 289cd9ed3357e9a7). One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the project's single record (fingerprint f3362e5b7943f6ea; law module 289cd9ed3357e9a7). One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 <a id="contents"></a>
 ## Contents
@@ -232,7 +232,7 @@
 - [Stray writing rate at unmethylated CpGs (1/(1+D))](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01)
 - [Normalized methylation entropy at cell-identity CpGs](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01)
 - [Maintenance error rate (raw), interior lone losses on held reads](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c02)
-- [Writer selectivity (odds against writing a unmethylated site)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02)
+- [Writer selectivity (odds against writing an unmethylated site)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02)
 - [Methylation entropy ratio by genomic compartment](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e02)
 - [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03)
 - [Distance to maximum entropy (headroom)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e03)
@@ -1652,7 +1652,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **What it means.** ln D at l* = 1/e for a sample with unmethylated-side amount n_b.
 
-**Instruments that use it.** [Writer selectivity (odds against writing a unmethylated site)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02)
+**Instruments that use it.** [Writer selectivity (odds against writing an unmethylated site)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02)
 
 **Readings that use it.** [Writer selectivity (odds against writing a unmethylated site)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02)
 

@@ -1337,7 +1337,7 @@ The entropy reading of the array route read against IAM-Atlas v2.1 rather than t
 
 The writer's selection at unmethylated CpGs read on the law: the de novo selectivity D, its drive with looseness, active demethylation (TET)'s share and the held-side amount (D01-D06).
 
-**Computed by.** [Push lost per e-fold of domain looseness (drive slope)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07); [Stray writing rate at unmethylated CpGs (1/(1+D))](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01); [Writer selectivity (odds against writing a unmethylated site)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02); [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03); [Response of the unmethylated side to domain looseness (kappa)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d04); [Active demethylation share (TET share of losses, e)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05).
+**Computed by.** [Push lost per e-fold of domain looseness (drive slope)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07); [Stray writing rate at unmethylated CpGs (1/(1+D))](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01); [Writer selectivity (odds against writing an unmethylated site)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02); [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03); [Response of the unmethylated side to domain looseness (kappa)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d04); [Active demethylation share (TET share of losses, e)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05).
 
 **Equation (Drive slope against domain looseness).** `d(coins per restore)/d ln l_dom = -Q_cell / (M dE/dw at w = 2M) = -0.715`
 
@@ -1359,7 +1359,7 @@ The writer's selection at unmethylated CpGs read on the law: the de novo selecti
 
 The sample's selectivity of the writer, measured at unmethylated CpGs, against the law's value.
 
-**Computed by.** [Stray writing rate at unmethylated CpGs (1/(1+D))](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01); [Writer selectivity (odds against writing a unmethylated site)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02).
+**Computed by.** [Stray writing rate at unmethylated CpGs (1/(1+D))](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01); [Writer selectivity (odds against writing an unmethylated site)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02).
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
@@ -3237,7 +3237,7 @@ The sample's entropy over the law's at identity CpGs; 1 on the law, the full sur
 
 Written calls at CpG islands no atlas cell marks, over the law's stray level, with the islands meter beside (D07).
 
-**Computed by.** [Islands meter (library false-call floor)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07); [Writer selectivity (odds against writing a unmethylated site)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02); [Stray hypermethylation at never-marked CpG islands (array and off-array)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07).
+**Computed by.** [Islands meter (library false-call floor)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07); [Writer selectivity (odds against writing an unmethylated site)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02); [Stray hypermethylation at never-marked CpG islands (array and off-array)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07).
 
 **Also records.** `reading`, `set`.
 
@@ -3261,7 +3261,7 @@ Written calls at CpG islands no atlas cell ever marks, over the law's stray leve
 
 The library false-call floor counted on the same islands, reported beside.
 
-**Computed by.** [Islands meter (library false-call floor)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07); [Writer selectivity (odds against writing a unmethylated site)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02); [Stray hypermethylation at never-marked CpG islands (array and off-array)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07).
+**Computed by.** [Islands meter (library false-call floor)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07); [Writer selectivity (odds against writing an unmethylated site)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02); [Stray hypermethylation at never-marked CpG islands (array and off-array)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07).
 
 
 <a id="res-never-marked-islands-off-array"></a>

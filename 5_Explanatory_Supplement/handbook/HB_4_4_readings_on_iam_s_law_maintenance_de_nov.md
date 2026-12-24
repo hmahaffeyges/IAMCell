@@ -12,7 +12,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 | [Stray writing rate at unmethylated CpGs (1/(1+D))](#row-d01) | At CpGs the cell keeps bare, what fraction nonetheless carry a de novo methylation mark, and how does that stray rate sit against the writer's one-step selection curve predicted at this sample's domain looseness? | DERIVED |
 | [Normalized methylation entropy at cell-identity CpGs](#row-e01) | At the CpGs that mark a cell's identity, how much does the measured methylation entropy exceed or fall short of the entropy expected at the reference level, given the sample's deconvolved cell-type mixture? | DERIVED |
 | [Maintenance error rate (raw), interior lone losses on held reads](#row-c02) | On reads that are predominantly methylated (maintenance-methylated, held reads), what fraction of interior CpGs flanked by two methylated calls are themselves unmethylated — i.e., what is the observed rate of isolated lost-methylation calls? | MEASURED |
-| [Writer selectivity (odds against writing a unmethylated site)](#row-d02) | Read at the law's reference held share l* = 1/e, what are the odds D that the methylation writer selects against placing a mark on a bare, unmethylated CpG rather than a held one? | DERIVED |
+| [Writer selectivity (odds against writing an unmethylated site)](#row-d02) | Read at the law's reference held share l* = 1/e, what are the odds D that the methylation writer selects against placing a mark on a bare, unmethylated CpG rather than a held one? | DERIVED |
 | [Methylation entropy ratio by genomic compartment](#row-e02) | How does the methylation entropy ratio compare to its own reference level separately within identity-defining CpGs, CpG islands, domains (PMDs), and the rest of the genome? | DERIVED |
 | [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](#row-d03) | How far is a sample's de novo (stray) methylation from the level IAM's Law gives for its cell type's loose share, as a ratio with its operating range? | DERIVED |
 | [Distance to maximum entropy (headroom)](#row-e03) | How much of the distance to the maximum possible methylation entropy — every CpG site at a coin flip — still separates a site's (or domain's, or deconvolved cell type's) measured entropy from the law-given reference level? | DERIVED |
@@ -209,7 +209,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="row-d02"></a>
-### Writer selectivity (odds against writing a unmethylated site)
+### Writer selectivity (odds against writing an unmethylated site)
 
 **Basis:** DERIVED
 

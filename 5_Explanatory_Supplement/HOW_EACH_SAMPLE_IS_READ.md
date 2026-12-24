@@ -215,7 +215,7 @@ The whole sample is then read on IAM's Law as a summary line: the maintenance an
 - **C18** [Whole-sample maintenance error in a mixture](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c18): seen working
 - **C20** [Retention energy per CpG (map, kT)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c20): seen working
 - **D01** [Stray writing rate at unmethylated CpGs (1/(1+D))](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01): seen working
-- **D02** [Writer selectivity (odds against writing a unmethylated site)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02): seen working
+- **D02** [Writer selectivity (odds against writing an unmethylated site)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02): seen working
 - **D03** [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03): seen working
 - **D05** [Active demethylation share (TET share of losses, e)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05): seen working
 - **D06** [Stray-traffic power (t)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d06): seen working
@@ -467,7 +467,7 @@ The whole sample is then read on IAM's Law as a summary line: the maintenance an
 - **C18** [Whole-sample maintenance error in a mixture](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c18): seen working
 - **C20** [Retention energy per CpG (map, kT)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c20): seen working
 - **D01** [Stray writing rate at unmethylated CpGs (1/(1+D))](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01): seen working
-- **D02** [Writer selectivity (odds against writing a unmethylated site)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02): seen working
+- **D02** [Writer selectivity (odds against writing an unmethylated site)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02): seen working
 - **D03** [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03): seen working
 - **D05** [Active demethylation share (TET share of losses, e)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05): seen working
 - **D06** [Stray-traffic power (t)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d06): seen working
@@ -692,7 +692,7 @@ Each confirmed cell is scored on IAM's Law at its own layout, through the same m
 - **C18** [Whole-sample maintenance error in a mixture](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c18)
 - **C20** [Retention energy per CpG (map, kT)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c20)
 - **D01** [Stray writing rate at unmethylated CpGs (1/(1+D))](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01)
-- **D02** [Writer selectivity (odds against writing a unmethylated site)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02)
+- **D02** [Writer selectivity (odds against writing an unmethylated site)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02)
 - **D03** [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03)
 - **D05** [Active demethylation share (TET share of losses, e)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05)
 - **D06** [Stray-traffic power (t)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d06)

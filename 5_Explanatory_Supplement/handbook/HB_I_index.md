@@ -122,7 +122,7 @@ Everything IAMCell offers, one line each, in the order it appears in this Handbo
 110. [Stray writing rate at unmethylated CpGs (1/(1+D))](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01)
 111. [Normalized methylation entropy at cell-identity CpGs](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01)
 112. [Maintenance error rate (raw), interior lone losses on held reads](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c02)
-113. [Writer selectivity (odds against writing a unmethylated site)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02)
+113. [Writer selectivity (odds against writing an unmethylated site)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02)
 114. [Methylation entropy ratio by genomic compartment](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e02)
 115. [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03)
 116. [Distance to maximum entropy (headroom)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e03)

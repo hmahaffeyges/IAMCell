@@ -800,7 +800,7 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 110. [Stray writing rate at unmethylated CpGs (1/(1+D))](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01)
 111. [Normalized methylation entropy at cell-identity CpGs](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01)
 112. [Maintenance error rate (raw), interior lone losses on held reads](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c02)
-113. [Writer selectivity (odds against writing a unmethylated site)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02)
+113. [Writer selectivity (odds against writing an unmethylated site)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02)
 114. [Methylation entropy ratio by genomic compartment](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e02)
 115. [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03)
 116. [Distance to maximum entropy (headroom)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e03)
