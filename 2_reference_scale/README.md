@@ -184,7 +184,7 @@ Each mark is held about 82 mV above a 27 mV noise floor, paid from a 0.56 V supp
 | Boltzmann constant k_B | 1.380649e-23 J/K | ESTABLISHED (exact SI) | 2019 SI redefinition |
 | Avogadro constant N_A | 6.02214076e+23 /mol | ESTABLISHED (exact SI) | 2019 SI redefinition |
 | Cell temperature T | 310.15 K (37 °C) | MEASURED (nominal reference value) | mammalian core body temperature; a tissue or cohort with its own measured temperature moves M |
-| Free energy of one ATP in the cell, ΔG_ATP | 54 kJ/mol | MEASURED (nominal reference value) | Lehninger (2017); the chain prints every law value at both ends of the tissue band 53.5–61.7 kJ/mol |
+| Free energy of one ATP in the cell, ΔG_ATP | 54 kJ/mol | MEASURED (nominal reference value) | Lehninger (2017); the tissue band 53.5–61.7 kJ/mol from Iotti et al., Biochim. Biophys. Acta 1708, 164 (2005), doi:10.1016/j.bbabio.2005.01.008, and Wilson, Front. Physiol. 12, 658997 (2021), doi:10.3389/fphys.2021.658997; the chain prints every law value at both ends of the band |
 
 k_BT at 310.15 K = 4.2821e-21 J = 2.5787 kJ/mol.
 
@@ -270,7 +270,7 @@ $$\varepsilon_{floor} = \frac{1}{1 + e^{M}} = 8.0471e-10$$
 ### 3. The hold — restores per loss, and the steady-state maintenance error
 The work of one restore is one methyl transfer, one SAM, which costs two ATP equivalents:
 $$W = 2M = 41.8811$$
-The restore drives a lost mark to completion with work W; a loss is the same thermal passage with no work done. With each rate the inverse of its mean first-passage time (identification I2), the restores per loss are the undriven passage time over the driven one (the slow-write rule):
+The restore drives a lost mark to completion with work W; a loss is the same thermal passage with no work done. With each rate the inverse of its mean first-passage time (identification I2), the restores per loss are the undriven passage time over the driven one (the slow-write rule; the first-passage problem, its coordinate, boundaries and drift are solved step by step in the long form, 1e.5):
 $$\frac{g}{f} = \frac{W/2}{1 - (1 - e^{-W})/W} = 21.4528$$
 So a maintained methylated CpG carries the steady-state maintenance error
 $$\varepsilon_{law} = \frac{1}{1 + g/f} = 0.0445379\quad\Rightarrow\quad \text{level} = 1-\varepsilon_{law} = 95.55\,\%$$
@@ -342,7 +342,7 @@ At the turning point x = l* the log vanishes and ln D(l*, L) = ln D_0 + n_b. For
 ### 7. The ceiling — the full surface
 $$\varepsilon_{ceiling} = \tfrac12$$
 **What it is.** Every identity site at a coin flip: the cell's record written as fully as it can be. On the restore balance it is ⅔.
-**What it does.** It is the right end of the scale. Right of the reference point means **more** writing, filling toward the full surface; cancer sits there and has not lost its identity. Beyond the ceiling is system collapse.
+**What it does.** It is the right end of the scale. Right of the reference point means **more** writing, filling toward the full surface; cancer sits there and has not lost its identity, and beyond the ceiling is system collapse (both IAM identifications, to be tested on tumor data; long form 1e.24).
 **Tag.** DERIVED: the sudden limit of the slow-write rule (odds 1).
 
 **What it lets you do.** Know the right end of every gauge: how far a cell can go toward more writing. A reading's distance to the ceiling says how much of its identity surface is still held; cancer sits right of 1 and keeps its identity.
