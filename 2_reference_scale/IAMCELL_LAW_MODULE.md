@@ -71,7 +71,7 @@ k_BT at 310.15 K = 4.2821e-21 J = 2.5787 kJ/mol.
 | Person-to-person width, unmethylated side | 0.08028 (in ln D) | the same, for the unmethylated side |
 | Pooled κ | 0.806 | used only for a cell type with no reading of its own, and then flagged |
 
-Everything in Sections 2–4 is **derived** from the four inputs in the first table.
+Everything in Sections 2–4 is **derived** from the four inputs in the first table together with the identifications I1 to I7 listed with them; each section names the identification it uses at its tag, and the long form derives each step in full (1e.2 to 1e.16).
 
 ---
 
@@ -142,7 +142,7 @@ The restore drives a lost mark to completion with work W; a loss is the same the
 $$\frac{g}{f} = \frac{W/2}{1 - (1 - e^{-W})/W} = 21.4528$$
 So a maintained methylated CpG carries the steady-state maintenance error
 $$\varepsilon_{law} = \frac{1}{1 + g/f} = 0.0445379\quad\Rightarrow\quad \text{level} = 1-\varepsilon_{law} = 95.55\,\%$$
-**What it is.** The reference point of the scale: the level a maintained site must hold, predicted from physics, not read from control samples.
+**What it is.** The reference point of the scale: the level a maintained site must hold, predicted from physics, not read from control samples (95.55 % at the nominal coin; 95.5 to 96.1 % across the ATP band 53.5–61.7 kJ/mol).
 **What it does.** It is the "1" of every maintenance reading. A sample's maintenance error rate is read as its measured error over this one (through its laboratory term): 1 = as the law predicts; above 1 = more writing toward the ceiling; below 1 = less writing toward the floor.
 **Tag.** DERIVED given I1 and I2; the first-passage algebra itself is exact.
 
@@ -155,9 +155,9 @@ $$\varepsilon_{law} = \frac{1}{1 + g/f} = 0.0445379\quad\Rightarrow\quad \text{l
 ### 4. The price of fidelity — the energy that holds a mark, and the share of each coin
 $$\frac{E_{hold}}{k_BT} = \ln(g/f) = 3.06585,\qquad E_{hold} = 3.06585\,k_BT \;=\; 7.91\ \text{kJ/mol}$$
 $$\varphi = \frac{E_{hold}}{M} = 0.1464$$
-**What it is.** The energy that keeps each methylated mark in place, and the share of each ATP coin that ends up as that hold. The rest of the coin, 85.4 %, is dissipated as heat: that is the running cost of keeping the record.
-**What it does.** E_hold is the hold at the reference point; φ is the cell's maintenance efficiency. A paid pump can keep at most a third of what it pays (PUMP_CEILING = 1/3), and the cell keeps 0.146, well inside that bound.
-**Measured.** φ = 0.1473 ± 0.0057 measured against 0.1464 predicted: inside two standard errors.
+**What it is.** The energy that keeps each methylated mark in place, and the share of each ATP coin that ends up as that hold. The rest of the coin, 85.4 %, is the spent part of each restore (held and spent as link 1 defines them), dissipated as heat: that is the running cost of keeping the record.
+**What it does.** E_hold is the hold at the reference point; φ is the cell's maintenance efficiency. A paid pump can keep at most a third of what it pays (PUMP_CEILING = 1/3; proved in the long form, 1e.7), and the cell keeps 0.146, well inside that bound.
+**Measured.** φ = 0.1473 ± 0.0057 measured against 0.1464 predicted: 0.16 standard errors apart.
 **Tag.** DERIVED given I4.
 
 **What it lets you do.** Put an energy and an efficiency on keeping the record: 3.066 k_BT (7.91 kJ/mol) per mark, 14.6 % of each coin. Methylation becomes a cost that can be set against the cell's energy budget (ATP state, methyl-donor supply), and a measured efficiency (the Information Sphere's φ) can be compared with the law's.
@@ -194,7 +194,7 @@ How the steady-state maintenance error moves with looseness (a cell with L = 0):
 ### 6. The unmethylated side — keeping sites clear
 At CpGs the cell keeps unmethylated, the writer makes one selection step whose strength comes from the same coin. At the turning point l* it is
 $$\ln D_0 = E_{hold} + 1 = 4.06585\qquad(D_0 = 58.31)$$
-(the + 1 is the gradient of the looseness term, d(x ln x)/dx = 1, at a fully loose domain). D_0 is the selection strength before the cell's own unmethylated amount n_b = κ Q_cell (1 − L). At a site's own neighborhood:
+(the + 1 is the gradient of the looseness term, d(x ln x)/dx = 1, contributed by a fully loose domain and read at the intercept l*; derived in the long form, 1e.10). D_0 is the selection strength before the cell's own unmethylated amount n_b = κ Q_cell (1 − L). At a site's own neighborhood:
 $$\ln D(x, L) = \ln D_0 + \kappa\,Q_{cell}\,(1-L)\,\big(1 - \ln(x/l^*)\big),\qquad \text{stray mark rate} = \frac{1}{1 + D}$$
 At the turning point x = l* the log vanishes and ln D(l*, L) = ln D_0 + n_b. For the typical cell (Q_cell (1 − L) = 2φ, κ = 0.806 pooled): n_b = 0.2360, ln D(l*) = 4.3019, D = 73.8.
 **What it is.** How strongly an unmethylated site is kept clear: the odds against a stray mark appearing. At l* in the typical cell, a stray mark appears at about 1 call in 75 (rate 0.0134); with no unmethylated amount of its own (n_b = 0) it would be 1 in 59.
@@ -222,11 +222,11 @@ $$\varepsilon_{ceiling} = \tfrac12$$
 ### 8. The person — one sixth, from the double helix
 A CpG is a pair of sites, one on each strand, so the record at one CpG has three states: no tag (0), one tag (½), two tags (1). Their variance is
 $$\tfrac13\big(0 + \tfrac14 + 1\big) - \big(\tfrac12\big)^2 = \tfrac16,\qquad\text{and}\qquad \tfrac12\times\tfrac13 = \tfrac16$$
-(half a settled record times the third a paid pump keeps).
+(half a settled record, link 3 of the long form, times the third a paid pump keeps at most, 1e.7; the dyad reading is derived in 1e.16).
 **What it is.** The share of person-to-person variance that a person carries across all their cell types: their own genome, carried on the dyad. It carries no energy.
 **What it does.** When a person is compared with themself (one organ against their own other cells, or two samples a year apart), the sixth cancels and the comparison narrows:
 $$\text{half-width within a person} = 2\sqrt{SE^2 + \tfrac56 W_p^2 (1 + 1/K)}$$
-A single reading against 1 keeps the full person width.
+Here W_p = 0.040 is the measured person-to-person width (long form 1e.15), SE the sample's metering uncertainty and K the number of the person's other cells it is compared with. A single reading against 1 keeps the full person width.
 **Tag.** IAM IDENTIFICATION for the equal weight on the three dyad states; with the binomial weights (¼, ½, ¼) of two independent strands the variance is ⅛, so the ⅙ rests on that premise and on the person-to-person measurement in section 6.
 
 **What it lets you do.** Follow one person over time, or compare one organ with the same person's other cells, with a narrower band than between two different people: the person's own share cancels (for two samples, five thirds of W² instead of two W²; with six or more of the person's own cells, narrower than one sample against the law).
@@ -359,7 +359,7 @@ Still to come: commissioning on data the work has never seen (the FDA-led EpiQC 
 
 ## 8. How these equations of state meet Einstein's
 
-Jacobson showed in 1995 that Einstein's field equations follow from one thermodynamic statement, the first law δQ = T dS, applied at every local horizon, with the horizon's entropy proportional to its area: η = 1/(4ℓ_P²) nats per unit area, the Bekenstein-Hawking value. In his words, the Einstein equation is "an equation of state" (*Phys. Rev. Lett.* 75, 1260). **ESTABLISHED.** Cai and Kim applied the same first law to the apparent horizon of an expanding universe and obtained the Friedmann equations (*JHEP* 0502:050, 2005). **ESTABLISHED.** Eling, Guedens and Jacobson extended it to the non-equilibrium balance dS = δQ/T + d_iS, where d_iS is entropy produced inside (*Phys. Rev. Lett.* 96, 121301, 2006). **ESTABLISHED.**
+Jacobson showed in 1995 that Einstein's field equations follow from one thermodynamic statement, the reversible Clausius relation δQ = T dS, applied at every local Rindler horizon at its Unruh temperature, with the horizon's entropy proportional to its area: η = 1/(4ℓ_P²) nats per unit area, the Bekenstein-Hawking value. In his words, the Einstein equation is "an equation of state" (*Phys. Rev. Lett.* 75, 1260). **ESTABLISHED.** Cai and Kim applied the same first law to the apparent horizon of an expanding universe and obtained the Friedmann equations (*JHEP* 0502:050, 2005). **ESTABLISHED.** Eling, Guedens and Jacobson extended it to the non-equilibrium balance dS = δQ/T + d_iS, where d_iS is entropy produced inside (*Phys. Rev. Lett.* 96, 121301, 2006). **ESTABLISHED.**
 
 IAM's Law makes the same first-law statement for every surface that holds a record, and the methylome's equations of state are that statement at the chromatin.
 
@@ -370,16 +370,16 @@ IAM's Law makes the same first-law statement for every surface that holds a reco
 | Surface | every local horizon | the apparent horizon | the DNA's surface, where the tags sit |
 | Temperature | Unruh, set by acceleration | Gibbons-Hawking, T_GH = ħH/2πk_B = 2.6459×10⁻³⁰ K today | the cell's own, 310.15 K |
 | Entropy per unit of surface | 1/(4ℓ_P²) nats per area | the same; one bit is 4 ln2 ℓ_P² = 7.2428×10⁻⁷⁰ m² | one bit per CpG site (marked or not) |
-| The first law | δQ = T dS, at equilibrium | −dE = T_GH d(S_geo + S_info) | each restore pays at least k_BT ln 2 at 310.15 K, from a coin of M = 20.9405 thermal units per ATP |
-| What it yields | Einstein's equations | Friedmann's equations, unchanged, plus the record's entry | the hold 3.066 k_BT, the maintenance error 0.04454, 21.45 restores per loss |
+| The first law | δQ = T dS, at equilibrium | −dE = T_GH d(S_geo + S_info) | each restore pays at least k_BT ln 2 at 310.15 K, from a coin of M = 20.9405 thermal units per ATP (nominal; 20.75 to 23.93 across the ATP band) |
+| What it yields | Einstein's equations | Friedmann's equations: the background unchanged, the record's entry added in matter's sector (long form, Section 10) | the hold 3.066 k_BT, the maintenance error 0.04454, 21.45 restores per loss |
 | The produced share | d_iS (Eling, Guedens and Jacobson) | d_iS = −dS_info, the records written | 85.4 % of each coin leaves as heat; 14.6 % holds the mark |
-| Full | — | the Hubble sphere is a saturated Bekenstein region (GM/Rc² = 1/2) | the ceiling: every identity site at a coin flip |
+| Full | — | the Hubble sphere is a saturated Bekenstein region (GM/Rc² = 1/2: at that radius Bekenstein's bound 2πER/ħc equals the area entropy A/4ℓ_P²) | the ceiling: every identity site at a coin flip |
 
 ### Where they overlap exactly
 
-1. **One bit at a horizon is one Planck tile.** Put heat k_BT ln 2 into any horizon at its own temperature, and its area grows by exactly 4 ln2 ℓ_P², whatever its surface gravity. Landauer's floor, which is a bound on a warm surface, becomes an equality at a horizon. This is Jacobson's η read in bits. **DERIVED** (from Bekenstein 1973 and Hawking 1975, ESTABLISHED).
-2. **The cosmic coupling comes from Einstein's equations.** Einstein's equations give the Tolman-Komar mass, and Smarr's relation (Euler's theorem for a horizon's mass) books half of the enclosed rest energy at the horizon's temperature. Priced at T_GH, that half is the record's entry per e-fold if and only if β_m = Ω_m/2 = 0.15765, which gives matter's expansion rate 67.16 √(1 + β_m) = 72.26 against light's 67.16. **DERIVED** top-down from general relativity; one identification remains: that rest mass is the writing capacity.
-3. **The record keeps two of three.** When a record is written, a three-part state is kept as two (scale and balance), and the phase, which is time, is dropped. A volume's worth of state is held as a surface. This is the same 3D-to-2D form the area law expresses for horizons. **DERIVED** (the identity); **IAM IDENTIFICATION** (that each surface writes this way).
+1. **One bit at a horizon is one Planck tile.** Put heat k_BT ln 2 into any horizon at its own temperature, and its area grows by exactly 4 ln2 ℓ_P², whatever its surface gravity. Landauer's floor, which is a bound on a warm surface, becomes an equality at a horizon, where heat enters reversibly under the horizon first law. This is Jacobson's η read in bits. **DERIVED** (from Bekenstein 1973 and Hawking 1975, ESTABLISHED).
+2. **The cosmic coupling comes from Einstein's equations.** Einstein's equations give the Tolman-Komar mass (Tolman 1930; Komar 1959), and Smarr's relation (Smarr 1973; Euler's theorem for a horizon's mass; its use at the cosmological apparent horizon is argued in the long form, Section 8) books half of the enclosed rest energy at the horizon's temperature. Priced at T_GH, that half is the record's entry per e-fold if and only if β_m = Ω_m/2 = 0.15765, which gives matter's expansion rate 67.16 √(1 + β_m) = 72.26 against light's 67.16 (67.16 ± 0.47 km/s/Mpc is IAM's own MCMC fit to the Planck CMB data, a measured input; Ω_m = 0.3153 is from the Planck 2018 table). **DERIVED** top-down from general relativity; one identification remains: that rest mass is the writing capacity.
+3. **The record keeps two of three.** When a record is written, a three-part state is kept as two (scale and balance), and the phase, which is time, is dropped. A volume's worth of state is held as a surface. This is the same 3D-to-2D form the area law expresses for horizons. **DERIVED** (the identity of Step 4 of the long form: the record keeps scale and action and drops the phase); **IAM IDENTIFICATION** (that each surface writes this way).
 
 ### What IAM's Law adds
 
@@ -390,7 +390,7 @@ IAM's Law makes the same first-law statement for every surface that holds a reco
 
 ### What the cell's equations rest on
 
-The cell's equations of state use only the first law at the cell's own surface, with the free energy of ATP and the cell's temperature. The record constraint behind the cosmic history E(a) = e^(1−1/a) is an **IAM IDENTIFICATION** (a premise), stated as such in the long-form derivation; the cell's equations do not use it.
+The cell's equations of state use only the first law at the cell's own surface, with the free energy of ATP and the cell's temperature, together with the identifications named at each section's tag (I1 to I7: the coin; the hold as a driven first passage; the Koide form of the balance; Boltzmann's two-state form of the held energy; one coin per CpG pair; two removals on the unmethylated side; the nearest surface pays) and the cell's measured layout. The record constraint behind the cosmic history E(a) = e^(1−1/a) is an **IAM IDENTIFICATION** (a premise), stated as such in the long-form derivation; the cell's equations do not use it.
 
 
 *Generated from the instrument's law module (fingerprint 70f1a458b057ccfe); every number is computed, none typed.*
