@@ -103,8 +103,8 @@ Methods that do not come from cosmology: the methods of this work first, then ev
 
 | Instrument | Where its method comes from | What it does here |
 |---|---|---|
-| [Per-unit readings (per-unit system)](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t23) | The per-unit system of power-system analysis: quantities expressed as fractions of a defined base; | Expresses every sequencing score as the reading divided by the law's derived reference, so 1 is the reference point and each score states directly how far left or right of it the cell sits. |
-| [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-h10) | JCGM 100:2008 (GUM), Type B evaluation |  |
+| [Per-unit readings (per-unit system)](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t23) | The per-unit system of power-system analysis: quantities expressed as fractions of a defined base; standard textbook treatment, e.g. Grainger J.J. & Stevenson W.D. | Expresses every sequencing score as the reading divided by the law's derived reference, so 1 is the reference point and each score states directly how far left or right of it the cell sits. |
+| [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-h10) | JCGM 100:2008 (GUM), Type B evaluation | The coin's size is a measured input with a published range. |
 
 ---
 

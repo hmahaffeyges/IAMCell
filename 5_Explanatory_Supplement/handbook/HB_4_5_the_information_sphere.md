@@ -53,7 +53,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **In the chain.** [run_sample.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_sample.py)
 
-**What it produces.** [The Globe: where on the genome the sample departs from the law](HB_6_everything_iamcell_reports.md#res-globe); [Angle to the atlas (per unit)](#res-Information Sphere-layers-angle-atlas); [Angle to the atlas (rms)](#res-Information Sphere-whole-angle-atlas-rms); [Counting floor angle (rms)](#res-Information Sphere-whole-floor-rms).
+**What it produces.** [The Globe: where on the genome the sample departs from the law](HB_6_everything_iamcell_reports.md#res-globe); [Angle to the atlas (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-atlas); [Angle to the atlas (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-atlas-rms); [Counting floor angle (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-floor-rms).
 
 **Credit.** Fisher-Rao / Rao distance, information geometry: C. R. Rao, 'Information and accuracy attainable in the estimation of statistical parameters,' Bulletin of the Calcutta Mathematical Society, 1945.
 
@@ -88,7 +88,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Other inputs.** decoder run_sample.py (24 entries); route = counts; platform = sequencing (bisulfite sequencing read counts feeding the caller); chain_key info_sphere.territories_changed
 
-**What it produces.** [The Globe: where on the genome the sample departs from the law](HB_6_everything_iamcell_reports.md#res-globe); [Maintenance by region](HB_6_everything_iamcell_reports.md#res-globe-regions); [Each region's angle over its floor](HB_6_everything_iamcell_reports.md#res-globe-regions-regions); [Regions changed](HB_6_everything_iamcell_reports.md#res-globe-regions-regions-changed).
+**What it produces.** [The Globe: where on the genome the sample departs from the law](HB_6_everything_iamcell_reports.md#res-globe); [Maintenance by region](HB_6_everything_iamcell_reports.md#res-globe-territories); [Each region's angle over its floor](HB_6_everything_iamcell_reports.md#res-globe-territories-territories); [Regions changed](HB_6_everything_iamcell_reports.md#res-globe-territories-territories-changed).
 
 **Beware.** At low depth the counting allowance is wide and few regions can clear it; array data leave PMD and off-array regions unread.
 
@@ -125,7 +125,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
 
-**What it produces.** [Alarm over the counting floor (per unit)](#res-Information Sphere-layers-alarm-law); [Angle to the law (per unit)](#res-Information Sphere-layers-angle-law); [Alarm over the counting floor](#res-Information Sphere-whole-alarm-law); [Angle to the law (rms)](#res-Information Sphere-whole-angle-law-rms); [Counting floor angle (rms)](#res-Information Sphere-whole-floor-rms).
+**What it produces.** [Alarm over the counting floor (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-alarm-law); [Angle to the law (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-law); [Alarm over the counting floor](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-alarm-law); [Angle to the law (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-law-rms); [Counting floor angle (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-floor-rms).
 
 **Credit.** Fisher-Rao angle (information-geometry distance between probability distributions): C. R. Rao, 1945, 'Information and accuracy attainable in the estimation of statistical parameters,' Bulletin of the Calcutta Mathematical Society.
 
@@ -164,7 +164,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
 
-**What it produces.** [Coins per restore (per unit)](#res-Information Sphere-layers-coins-per-restore); [State fidelity to the law (per unit)](#res-Information Sphere-layers-fidelity-law); [Kicks held (per unit)](#res-Information Sphere-layers-kicks-held); [Efficiency phi (per unit)](#res-Information Sphere-layers-phi); [State fidelity to the law](#res-Information Sphere-whole-fidelity-law).
+**What it produces.** [Coins per restore (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-coins-per-restore); [State fidelity to the law (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-fidelity-law); [Kicks held (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-kicks-held); [Efficiency phi (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-phi); [State fidelity to the law](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-fidelity-law).
 
 **Credit.** Quantum state fidelity (Jozsa, 1994); equivalent to the Bhattacharyya coefficient / Hellinger affinity (Bhattacharyya, 1943)
 
@@ -205,7 +205,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
 
-**What it produces.** [Power factor (per unit)](#res-Information Sphere-layers-power-factor); [Power factor](#res-Information Sphere-whole-power-factor).
+**What it produces.** [Power factor (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-power-factor); [Power factor](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-power-factor).
 
 **Credit.** Bhattacharyya coefficient (A. Bhattacharyya, 1943); related to the Hellinger distance (E. Hellinger, 1909)
 
@@ -244,7 +244,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Why it is measured, not derived.** The atlas is measured data (the reference libraries' own levels), so an angle to it reads the sample against data, not against the law. It is context beside the angle to the law, never a score.
 
-**What it produces.** [Angle to the atlas (per unit)](#res-Information Sphere-layers-angle-atlas); [Angle between law and atlas (per unit)](#res-Information Sphere-layers-angle-law-atlas); [Angle to the atlas (rms)](#res-Information Sphere-whole-angle-atlas-rms); [Angle between law and atlas (rms)](#res-Information Sphere-whole-angle-law-atlas-rms).
+**What it produces.** [Angle to the atlas (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-atlas); [Angle between law and atlas (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-law-atlas); [Angle to the atlas (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-atlas-rms); [Angle between law and atlas (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-law-atlas-rms).
 
 **Credit.** Fisher–Rao angle / information metric on the probability simplex: C. R. Rao, 1945, "Information and accuracy attainable in the estimation of statistical parameters"; R. A. Fisher, 1922.
 
@@ -281,7 +281,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Derivation.** Derived in the long form: 1e.7 (the restore balance of one restore, and the pump's ceiling). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**What it produces.** [Readings by tissue family](#res-Information Sphere-jobs); [Per-unit layers](#res-Information Sphere-layers); [Held-versus-lost balance (per unit)](#res-Information Sphere-layers-held-lost-balance); [The law's balance (per unit)](#res-Information Sphere-layers-held-lost-balance-law); [Restore balance (held against lost)](#res-Information Sphere-whole-held-lost-balance); [The law's restore balance](#res-Information Sphere-whole-held-lost-balance-law); [Its standard error](#res-Information Sphere-whole-held-lost-balance-se).
+**What it produces.** [Readings by tissue family](HB_6_everything_iamcell_reports.md#res-law-sphere-jobs); [Per-unit layers](HB_6_everything_iamcell_reports.md#res-law-sphere-layers); [Held-versus-lost balance (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-held-lost-balance); [The law's balance (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-held-lost-balance-law); [Restore balance (held against lost)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance); [The law's restore balance](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance-law); [Its standard error](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance-se).
 
 **Beware.** Units with few held molecules give unstable ratios; incomplete conversion inflates the lost mass.
 
@@ -318,7 +318,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
 
-**What it produces.** [Readings by tissue family](#res-Information Sphere-jobs); [Hold against the law (per unit)](#res-Information Sphere-layers-hold-vs-law); [Hold against the law, whole sample](#res-Information Sphere-whole-hold-vs-law).
+**What it produces.** [Readings by tissue family](HB_6_everything_iamcell_reports.md#res-law-sphere-jobs); [Hold against the law (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-hold-vs-law); [Hold against the law, whole sample](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law).
 
 **Beware.** A tissue family missing from the atlas, or with thin reference data for its layout, cannot be read on its own layout.
 

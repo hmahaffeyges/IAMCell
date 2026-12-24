@@ -764,7 +764,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Equation.** `stage 1: molecules whose steady-state maintenance error or strays depart from the law beyond the counting band; stage 2: their tissue of origin by layout`
 
-**What it does.** This is a score-first, identify-after read on cell-free DNA: it first finds fragments whose block of methylation states, read as steady-state maintenance error to the right of the operating range or extra stray writing to the left, departs from what the law predicts at bare and held CpGs, counting whole runs on a single fragment rather than single sites. Only a flagged fragment is then handed to tissue-of-origin assignment, matched to the atlas cell type whose layout its remaining CpG pattern fits. Doing the scoring before the deconvolution matters in plasma, because a rare clone's departing fragments can be washed out if cell-type assignment is forced first.
+**What it does.** This is a score-first, identify-after read on cell-free DNA: it first finds fragments whose block of methylation states departs from what the law predicts beyond its counting band, as lost marks at held CpGs (steady-state maintenance error) or gained marks at bare CpGs (stray writing). Both are more writing on the cell's surface and read right of the reference point. It counts whole runs on a single fragment rather than single sites. Only a flagged fragment is then handed to tissue-of-origin assignment, matched to the atlas cell type whose layout its remaining CpG pattern fits. Doing the scoring before the deconvolution matters in plasma, because a rare clone's departing fragments can be washed out if cell-type assignment is forced first.
 
 **IAM's Law used.** Calls **Reference maintenance error at one CpG** (`EPS_DOMAIN`); **Shift of selectivity with PMD fraction** (`LND_SHIFT`).
 
@@ -825,7 +825,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_percell_law.py)
 
-**What it produces.** [Each cell's maintenance error rate](HB_6_everything_iamcell_reports.md#res-each-cell-cells-held); [The Information Sphere](#res-Information Sphere); [Chromosomes read](#res-Information Sphere-chromosomes); [E_hold](#res-Information Sphere-law-e-hold); [Second per-cell score (extras)](HB_6_everything_iamcell_reports.md#res-percell-b).
+**What it produces.** [Each cell's maintenance error rate](HB_6_everything_iamcell_reports.md#res-each-cell-cells-held); [The Information Sphere](HB_6_everything_iamcell_reports.md#res-law-sphere); [Chromosomes read](HB_6_everything_iamcell_reports.md#res-law-sphere-chromosomes); [E_hold](HB_6_everything_iamcell_reports.md#res-law-sphere-law-e-hold); [Second per-cell score (extras)](HB_6_everything_iamcell_reports.md#res-percell-b).
 
 **Credit.** This work; methods as credited in the applicable sections.
 
@@ -900,7 +900,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Equation.** `same mixture likelihood at X's unique unmethylated runs with X's rate q_X; B_X = q_X / mean_i 1/(1 + D_i), ln D_i = LND_LEVEL + n_b - n_b ln(x_i / l*)`
 
-**What it does.** This bare score takes each cell type already identified by address in a plasma mixture (deconvolution) and asks whether its de novo methylation at its own private CpG sites sits on the curve IAM's Law predicts for a cell of that domain looseness, or whether it is writing more or less than the law expects. A value near 1 means the called cell's stray methylation matches the reference performance for its layout; departures flag cells pushed toward more writing (right of the reference point) or toward lost identity (the floor). It is the performance half of the identify-by-address, score-by-performance workflow for mixtures.
+**What it does.** This bare score takes each cell type already identified by address in a plasma mixture (deconvolution) and asks whether its de novo methylation at its own private CpG sites sits on the curve IAM's Law predicts for a cell of that domain looseness, or whether it is writing more or less than the law expects. A value near 1 means the called cell's stray methylation matches the reference performance for its layout; departures flag cells writing more strays than the law (right of the reference point, toward the full surface) or fewer (left, toward the floor). It is the performance half of the identify-by-address, score-by-performance workflow for mixtures.
 
 **IAM's Law used.** Calls **Reference de novo stray level at one CpG** (`STRAY_DOMAIN`).
 
@@ -918,7 +918,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_percell_law.py)
 
-**What it produces.** [Each cell's stray writing rate](HB_6_everything_iamcell_reports.md#res-each-cell-cells-bare); [The Information Sphere](#res-Information Sphere); [Second per-cell score (extras)](HB_6_everything_iamcell_reports.md#res-percell-b).
+**What it produces.** [Each cell's stray writing rate](HB_6_everything_iamcell_reports.md#res-each-cell-cells-bare); [The Information Sphere](HB_6_everything_iamcell_reports.md#res-law-sphere); [Second per-cell score (extras)](HB_6_everything_iamcell_reports.md#res-percell-b).
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
@@ -959,7 +959,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_percell_law.py)
 
-**What it produces.** [Sporadic versus coordinated writing](HB_6_everything_iamcell_reports.md#res-fragment-channel-blocks); [The Information Sphere](#res-Information Sphere); [Shape of losses on single molecules](HB_6_everything_iamcell_reports.md#res-where-shape); [Expected under the law](HB_6_everything_iamcell_reports.md#res-where-shape-expected); [Molecules read](HB_6_everything_iamcell_reports.md#res-where-shape-molecules); [Sites read](HB_6_everything_iamcell_reports.md#res-where-shape-sites); [Whole-sample shape reading](HB_6_everything_iamcell_reports.md#res-where-shape-whole); [By window size](HB_6_everything_iamcell_reports.md#res-where-shape-windows).
+**What it produces.** [Sporadic versus coordinated writing](HB_6_everything_iamcell_reports.md#res-fragment-channel-blocks); [The Information Sphere](HB_6_everything_iamcell_reports.md#res-law-sphere); [Shape of losses on single molecules](HB_6_everything_iamcell_reports.md#res-where-shape); [Expected under the law](HB_6_everything_iamcell_reports.md#res-where-shape-expected); [Molecules read](HB_6_everything_iamcell_reports.md#res-where-shape-molecules); [Sites read](HB_6_everything_iamcell_reports.md#res-where-shape-sites); [Whole-sample shape reading](HB_6_everything_iamcell_reports.md#res-where-shape-whole); [By window size](HB_6_everything_iamcell_reports.md#res-where-shape-windows).
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
@@ -1001,7 +1001,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Other inputs.** y_i (observed per-site methylated-read fraction from bisulfite sequencing), p_others,i (expected signal under the alternative cell-type model), var_i (per-site variance across unique runs), w_i/brilliance (a precision weight per marker site) — all drawn from the per-marker evidence table (unique-run entries), none from the law module
 
-**What it produces.** [Each called cell's own stacked evidence (z)](HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-z); [Per-cell tool readings](HB_6_everything_iamcell_reports.md#res-deconv-tools-cells); [The Information Sphere](#res-Information Sphere).
+**What it produces.** [Each called cell's own stacked evidence (z)](HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-z); [Per-cell tool readings](HB_6_everything_iamcell_reports.md#res-deconv-tools-cells); [The Information Sphere](HB_6_everything_iamcell_reports.md#res-law-sphere).
 
 **Credit.** Weighted-stacking detection practice from cosmology (e.g. Planck stacked maps)
 
@@ -1342,7 +1342,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Equation.** `per fragment at CpGs every atlas cell holds: runs of >= 3 consecutive unwritten calls; per million fragments, beside the law's expectation from eps_law (each call unwritten with probability T eps)`
 
-**What it does.** This is the loss side of scoring: at CpGs the atlas calls methylated in every cell type, a run of unwritten calls on one fragment is a departure toward more writing, not toward identity loss, so it sits left of the reference point in the score-first ordering. Counting these runs per million fragments and placing the law's eps_law-based expectation beside them lets a reviewer see whether a fragment's stray unmethylated runs at constitutively-maintained methylated sites exceed what the writer's baseline selection error alone would produce, which is the first flag for epipolymorphism or entropy above the operating range at these loci.
+**What it does.** This is the loss side of scoring: at CpGs the atlas calls methylated in every cell type, a run of unwritten calls on one fragment is a run of lost marks. Lost marks at maintained sites are more writing on the cell's surface, toward the full surface, not a loss of identity, so they read right of the reference point. Counting these runs per million fragments and placing the law's eps_law-based expectation beside them lets a reviewer see whether a fragment's runs of lost marks at constitutively maintained methylated sites exceed what the law's steady-state maintenance error alone would produce, which is the first flag for epipolymorphism or entropy above the operating range at these loci.
 
 **IAM's Law used.** Calls **The coin in thermal kicks** (`M`); **Work per maintenance restore** (`W`); **Restores per loss (maintenance odds)** (`G_OVER_F`); **Reference maintenance error per methylated CpG** (`EPS_LAW`); **Reference maintenance error at one CpG** (`EPS_DOMAIN`).
 

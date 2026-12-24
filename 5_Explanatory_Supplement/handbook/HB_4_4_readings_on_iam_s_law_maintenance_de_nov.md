@@ -73,7 +73,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **In the chain.** [stage_law_expect.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_expect.py)
 
-**What it produces.** [Coins per restore (per unit)](#res-Information Sphere-layers-coins-per-restore); [Hold against the law (per unit)](#res-Information Sphere-layers-hold-vs-law); [Hold against the law before the term (per unit)](#res-Information Sphere-layers-hold-vs-law-raw); [Efficiency phi (per unit)](#res-Information Sphere-layers-phi); [Held losses counted](#res-Information Sphere-whole-held-losses-counted); [Held losses expected by the law](#res-Information Sphere-whole-held-losses-expected); [Hold against the law, whole sample](#res-Information Sphere-whole-hold-vs-law); [Hold against the law, all molecules](#res-Information Sphere-whole-hold-vs-law-all-molecules); [Hold against the law before the term](#res-Information Sphere-whole-hold-vs-law-raw); [Its standard error](#res-Information Sphere-whole-hold-vs-law-se); [Maintenance error rate on IAM's Law](HB_6_everything_iamcell_reports.md#res-maintenance-maintenance-error-rate); [Its standard error](HB_6_everything_iamcell_reports.md#res-maintenance-maintenance-error-rate-se); [Operating range](HB_6_everything_iamcell_reports.md#res-maintenance-operating-range).
+**What it produces.** [Coins per restore (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-coins-per-restore); [Hold against the law (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-hold-vs-law); [Hold against the law before the term (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-hold-vs-law-raw); [Efficiency phi (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-phi); [Held losses counted](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-losses-counted); [Held losses expected by the law](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-losses-expected); [Hold against the law, whole sample](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law); [Hold against the law, all molecules](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law-all-molecules); [Hold against the law before the term](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law-raw); [Its standard error](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law-se); [Maintenance error rate on IAM's Law](HB_6_everything_iamcell_reports.md#res-maintenance-maintenance-error-rate); [Its standard error](HB_6_everything_iamcell_reports.md#res-maintenance-maintenance-error-rate-se); [Operating range](HB_6_everything_iamcell_reports.md#res-maintenance-operating-range).
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
@@ -112,7 +112,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py)
 
-**What it produces.** [IAM's Law on the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side); [De novo selectivity D](HB_6_everything_iamcell_reports.md#res-bare-side-d); [Loose share used](HB_6_everything_iamcell_reports.md#res-bare-side-l); [Unmethylated-side bins](HB_6_everything_iamcell_reports.md#res-bare-side-bare-bins); [Unmethylated-side line](HB_6_everything_iamcell_reports.md#res-bare-side-bare-line); [Depth dilution of the counted looseness](HB_6_everything_iamcell_reports.md#res-bare-side-dilution); [The law's drive](HB_6_everything_iamcell_reports.md#res-bare-side-drive-law); [Drive slope](HB_6_everything_iamcell_reports.md#res-bare-side-drive-slope); [Eraser's share](HB_6_everything_iamcell_reports.md#res-bare-side-eraser-share); [Held-side amount on the law](HB_6_everything_iamcell_reports.md#res-bare-side-held-amount-on-law); [Held-side bins](HB_6_everything_iamcell_reports.md#res-bare-side-held-bins); [Response of the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side-kappa); [ln D](HB_6_everything_iamcell_reports.md#res-bare-side-lnd); [lnD counting se](HB_6_everything_iamcell_reports.md#res-bare-side-lnd-counting-se); [lnD less nb](HB_6_everything_iamcell_reports.md#res-bare-side-lnd-less-nb); [lnD less nb law](HB_6_everything_iamcell_reports.md#res-bare-side-lnd-less-nb-law); [Unmethylated-side amount n_b](HB_6_everything_iamcell_reports.md#res-bare-side-n-b); [Held-side amount n_h](HB_6_everything_iamcell_reports.md#res-bare-side-n-h); [De novo reading (unmethylated side)](HB_6_everything_iamcell_reports.md#res-bare-side-score); [Stray power t](HB_6_everything_iamcell_reports.md#res-bare-side-t); [The Information Sphere](#res-Information Sphere); [Sphere on the unmethylated side](#res-Information Sphere-bare-side); [Gains at unmethylated sites (measured)](HB_6_everything_iamcell_reports.md#res-maintenance-count-gain-err).
+**What it produces.** [IAM's Law on the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side); [De novo selectivity D](HB_6_everything_iamcell_reports.md#res-bare-side-d); [Loose share used](HB_6_everything_iamcell_reports.md#res-bare-side-l); [Unmethylated-side bins](HB_6_everything_iamcell_reports.md#res-bare-side-bare-bins); [Unmethylated-side line](HB_6_everything_iamcell_reports.md#res-bare-side-bare-line); [Depth dilution of the counted looseness](HB_6_everything_iamcell_reports.md#res-bare-side-dilution); [The law's drive](HB_6_everything_iamcell_reports.md#res-bare-side-drive-law); [Drive slope](HB_6_everything_iamcell_reports.md#res-bare-side-drive-slope); [Eraser's share](HB_6_everything_iamcell_reports.md#res-bare-side-eraser-share); [Held-side amount on the law](HB_6_everything_iamcell_reports.md#res-bare-side-held-amount-on-law); [Held-side bins](HB_6_everything_iamcell_reports.md#res-bare-side-held-bins); [Response of the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side-kappa); [ln D](HB_6_everything_iamcell_reports.md#res-bare-side-lnd); [lnD counting se](HB_6_everything_iamcell_reports.md#res-bare-side-lnd-counting-se); [lnD less nb](HB_6_everything_iamcell_reports.md#res-bare-side-lnd-less-nb); [lnD less nb law](HB_6_everything_iamcell_reports.md#res-bare-side-lnd-less-nb-law); [Unmethylated-side amount n_b](HB_6_everything_iamcell_reports.md#res-bare-side-n-b); [Held-side amount n_h](HB_6_everything_iamcell_reports.md#res-bare-side-n-h); [De novo reading (unmethylated side)](HB_6_everything_iamcell_reports.md#res-bare-side-score); [Stray power t](HB_6_everything_iamcell_reports.md#res-bare-side-t); [The Information Sphere](HB_6_everything_iamcell_reports.md#res-law-sphere); [Sphere on the unmethylated side](HB_6_everything_iamcell_reports.md#res-law-sphere-bare-side); [Gains at unmethylated sites (measured)](HB_6_everything_iamcell_reports.md#res-maintenance-count-gain-err).
 
 **Credit.** de novo efficiency E_d (Riggs/Laird)
 
@@ -157,7 +157,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Prior art.** Read-level methylation heterogeneity: methylation entropy (Xie et al. 2011), epipolymorphism (Landan et al. 2012), proportion of discordant reads (Landau et al. 2014); these measures are known to depend on the methylation level itself. [what this adds](HB_A_annexes.md#prior-entropy)
 
-**Beware.** The expected entropy depends on the deconvolution shares, so a cell type missing from the atlas distorts it; low depth inflates per-CpG entropy; few identity markers for a cell type make its contribution noisy.
+**Beware.** The expected entropy depends on the deconvolution shares, so a cell type missing from the atlas distorts it; low depth inflates per-CpG entropy; few identity markers for a cell type make its contribution noisy. Per-site entropy is largest at the coin flip, so a site that has flipped all the way (a maintained site fully lost, or an unmethylated site fully written) returns toward zero entropy and lowers this ratio; such a site is a departure from the law that this reading alone does not show, and it is read by the readings that count departures from the law's state (runs of lost marks at sites every cell holds; stray writing at CpG islands no cell marks).
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -196,7 +196,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py)
 
-**What it produces.** [Steady-state maintenance error (Sphere)](#res-Information Sphere-whole-held-err); [Maintenance error rate (whole sample)](HB_6_everything_iamcell_reports.md#res-maintenance); [Steady-state maintenance error per call](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-e-call); [Steady-state maintenance error per site (measured)](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err).
+**What it produces.** [Steady-state maintenance error (Sphere)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-err); [Maintenance error rate (whole sample)](HB_6_everything_iamcell_reports.md#res-maintenance); [Steady-state maintenance error per call](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-e-call); [Steady-state maintenance error per site (measured)](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err).
 
 **Credit.** PDR (Landau 2014) nearest — read-level discordant-call counting style borrowed from the proportion-discordant-reads approach
 
@@ -396,7 +396,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
 
-**What it produces.** [The Globe: where on the genome the sample departs from the law](HB_6_everything_iamcell_reports.md#res-globe); [Each region's angle over its floor](HB_6_everything_iamcell_reports.md#res-globe-regions-regions); [Retention energy (kicks held), kT](#res-Information Sphere-whole-kicks-held); [Maintenance error rate (whole sample)](HB_6_everything_iamcell_reports.md#res-maintenance); [The Locator: places that depart, at full resolution](HB_6_everything_iamcell_reports.md#res-where).
+**What it produces.** [The Globe: where on the genome the sample departs from the law](HB_6_everything_iamcell_reports.md#res-globe); [Each region's angle over its floor](HB_6_everything_iamcell_reports.md#res-globe-territories-territories); [Retention energy (kicks held), kT](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-kicks-held); [Maintenance error rate (whole sample)](HB_6_everything_iamcell_reports.md#res-maintenance); [The Locator: places that depart, at full resolution](HB_6_everything_iamcell_reports.md#res-where).
 
 **Credit.** Landauer's bound (energy per bit), Landauer 1961
 
@@ -521,7 +521,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
 
-**What it produces.** [Efficiency phi](#res-Information Sphere-whole-phi); [The Locator: places that depart, at full resolution](HB_6_everything_iamcell_reports.md#res-where).
+**What it produces.** [Efficiency phi](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-phi); [The Locator: places that depart, at full resolution](HB_6_everything_iamcell_reports.md#res-where).
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
@@ -648,7 +648,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
 
-**What it produces.** [Coins per restore](#res-Information Sphere-whole-coins-per-restore).
+**What it produces.** [Coins per restore](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-coins-per-restore).
 
 **Credit.** Landauer (1961) for the price of an irreversible record, k_BT ln 2 per bit; the in-cell free energy of ATP (measured input)
 
@@ -816,7 +816,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
 
-**What it produces.** [Per-unit layers](#res-Information Sphere-layers); [Alarm over the counting floor (per unit)](#res-Information Sphere-layers-alarm-law); [Alarm over the counting floor](#res-Information Sphere-whole-alarm-law).
+**What it produces.** [Per-unit layers](HB_6_everything_iamcell_reports.md#res-law-sphere-layers); [Alarm over the counting floor (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-alarm-law); [Alarm over the counting floor](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-alarm-law).
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
@@ -1098,7 +1098,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py)
 
-**What it produces.** [The Information Sphere](#res-Information Sphere); [Loose share L (counted)](HB_6_everything_iamcell_reports.md#res-maintenance-count-loose-share); [Inputs to the Information Sphere](HB_6_everything_iamcell_reports.md#res-sphere-inputs); [Loose share L](HB_6_everything_iamcell_reports.md#res-sphere-inputs-loose-share).
+**What it produces.** [The Information Sphere](HB_6_everything_iamcell_reports.md#res-law-sphere); [Loose share L (counted)](HB_6_everything_iamcell_reports.md#res-maintenance-count-loose-share); [Inputs to the Information Sphere](HB_6_everything_iamcell_reports.md#res-sphere-inputs); [Loose share L](HB_6_everything_iamcell_reports.md#res-sphere-inputs-loose-share).
 
 **Prior art.** Partially methylated domains first described in IMR90 fibroblasts (Lister et al. 2009); PMD hypomethylation at solo-WCGW CpGs accumulates with cell division and age and is used as a mitotic clock (Zhou et al. 2018). [what this adds](HB_A_annexes.md#prior-pmd)
 
@@ -1290,7 +1290,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Derivation.** Derived in the long form: 1e.6 (The reference point: the maintained hold, from M alone); 1e.7 (the restore balance of one restore, and the pump's ceiling); 1e.8 (The domain law: why each cell type sits where it does). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**What it produces.** [Retention energy per pixel](#res-Information Sphere-retention-energy).
+**What it produces.** [Retention energy per pixel](HB_6_everything_iamcell_reports.md#res-law-sphere-retention-energy).
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 

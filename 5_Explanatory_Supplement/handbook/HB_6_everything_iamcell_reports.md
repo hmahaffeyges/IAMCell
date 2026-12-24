@@ -50,7 +50,7 @@ For every reading on IAM's Law the chain then computes what the law expects for 
 - one cell against K of the person's own other cells, or a later sample against an earlier one (K = 1): the sixth is shared and cancels, 2 √(u² + (5/6) W² (1 + 1/K)). For two samples (K = 1) this band is wider than against the law, because both samples carry their own five sixths; it is narrower only when one cell is compared with six or more of the person's own cells;
 - all cells of one sample moving together: 2 √(u² + W²/6 + (5/6) W² / K); beyond it the cause is the laboratory, the handling or the whole person rather than one organ.
 
-A reading outside its band is an exceedance: re-checked and monitored, never a diagnosis. Right of 1 is more writing (toward the full surface); left is less (toward the floor).
+A reading outside its band is an exceedance: re-checked and monitored, never a diagnosis. **Which way is right.** Right of 1 is the direction of rising entropy on the cell's surface: maintained marks lost and stray marks written at sites the cell keeps unmethylated each move a site toward the coin flip, and the surface toward the full surface, where every identity site carries one full bit. Left of 1 is a tighter record than the law, toward the floor. Gain and loss say which way a methylation level moved; left and right say where that places the cell, so lost marks and gained marks both read right. Per-site entropy is largest at the coin flip, so a site that has flipped all the way (a maintained site fully lost, or an unmethylated site fully written) is a departure that per-site entropy does not show; it is read by the readings that count departures from the law's state, among them runs of lost marks at sites every cell holds and stray writing at CpG islands no cell marks. A cell to the right keeps its identity: it is still recognized by its address.
 
 
 **Terms** (long form 1h.112, 1h.114): the 1 is the reference point; the floor 1/(1 + e^M) is the lower fixed point and the full surface (a coin flip at every identity CpG) the upper fixed point; the law's expected value at a CpG is its reference level; around 1, the normal operating range with its operating limits; a reading beyond a limit is an exceedance. The derivation in full: long form 1e.6 (the reference point), 1e.15 (the operating range), 1e.16 (the person's sixth), 1e.19 (the law at every CpG).
@@ -1826,7 +1826,7 @@ Readings the run could not produce, with the reason.
 **Computed by.** [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](HB_5_validation.md#row-h10).
 
 
-<a id="res-Information Sphere"></a>
+<a id="res-law-sphere"></a>
 #### The Information Sphere
 
 `law_sphere` · sequencing
@@ -1846,7 +1846,7 @@ The sample read on IAM's Law at every unit of the genome: angle to the law, fide
 **Also records.** `atlas`, `conversion_used`, `counts_file`, `each_cell_status`, `exact_cells`, `html`, `layers_file`, `shares_source`, `shares_used`, `unmatched_cells`, `whole.lab_term`, `writes_conversion`.
 
 
-<a id="res-Information Sphere-bare-side"></a>
+<a id="res-law-sphere-bare-side"></a>
 ##### Sphere on the unmethylated side
 
 `law_sphere.bare_side` · sequencing
@@ -1860,7 +1860,7 @@ The Sphere's readings at unmethylated units.
 **IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
-<a id="res-Information Sphere-chromosomes"></a>
+<a id="res-law-sphere-chromosomes"></a>
 ##### Chromosomes read
 
 `law_sphere.chromosomes` · sequencing
@@ -1870,7 +1870,7 @@ Chromosomes the Sphere read.
 **Computed by.** [Read depth (calls per CpG, per unit)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a04); [Split-half reproducibility (noise-corrected)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a10); [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16).
 
 
-<a id="res-Information Sphere-control-free"></a>
+<a id="res-law-sphere-control-free"></a>
 ##### Maintenance error rate on the law (control-free)
 
 `law_sphere.control_free` · sequencing
@@ -1886,7 +1886,7 @@ Counted held losses over the law's expected losses in the sample's shares, the l
 **IAM's Law used.** [E_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-domain), [N_HELD](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-held), [L_STAR](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-l-star). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
-<a id="res-Information Sphere-jobs"></a>
+<a id="res-law-sphere-jobs"></a>
 ##### Readings by tissue family
 
 `law_sphere.jobs` · sequencing
@@ -1902,7 +1902,7 @@ The Sphere's readings for each family of units (regions, domains), as for the wh
 **Equation (All Information Sphere readings per tissue family (jobs)).** `every Information Sphere reading repeated for 14 tissue families`
 
 
-<a id="res-Information Sphere-law"></a>
+<a id="res-law-sphere-law"></a>
 ##### The law's values used
 
 `law_sphere.law` · sequencing
@@ -1920,7 +1920,7 @@ M, the law's steady-state maintenance error, E_hold and the floor this run read 
 **IAM's Law used.** [FLOOR](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-floor). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
-<a id="res-Information Sphere-law-e-hold"></a>
+<a id="res-law-sphere-law-e-hold"></a>
 ##### E_hold
 
 `law_sphere.law.E_hold` · sequencing
@@ -1930,7 +1930,7 @@ M, the law's steady-state maintenance error, E_hold and the floor this run read 
 **Computed by.** [Read depth (calls per CpG, per unit)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a04); [Split-half reproducibility (noise-corrected)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a10); [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16).
 
 
-<a id="res-Information Sphere-law-m"></a>
+<a id="res-law-sphere-law-m"></a>
 ##### M, the coin in kT
 
 `law_sphere.law.M` · sequencing
@@ -1940,7 +1940,7 @@ M, the law's steady-state maintenance error, E_hold and the floor this run read 
 **Equation (Energy budget per write (ATP free energy in kT)).** `M = DG_ATP / (N_A k_B T) = 54,000 / (8.3145 x 310.15)`
 
 
-<a id="res-Information Sphere-law-eps-law"></a>
+<a id="res-law-sphere-law-eps-law"></a>
 ##### The law's steady-state maintenance error
 
 `law_sphere.law.eps_law` · sequencing
@@ -1952,7 +1952,7 @@ M, the law's steady-state maintenance error, E_hold and the floor this run read 
 **IAM's Law used.** [EPS_LAW](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-law). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
-<a id="res-Information Sphere-law-floor"></a>
+<a id="res-law-sphere-law-floor"></a>
 ##### The floor
 
 `law_sphere.law.floor` · sequencing
@@ -1964,7 +1964,7 @@ M, the law's steady-state maintenance error, E_hold and the floor this run read 
 **IAM's Law used.** [FLOOR](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-floor). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
-<a id="res-Information Sphere-layers"></a>
+<a id="res-law-sphere-layers"></a>
 ##### Per-unit layers
 
 `law_sphere.layers` · sequencing
@@ -1980,7 +1980,7 @@ The Sphere's per-unit layers, stored in the run's sphere file.
 **IAM's Law used.** [Q_CELL](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-cell). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
-<a id="res-Information Sphere-layers-alarm-law"></a>
+<a id="res-law-sphere-layers-alarm-law"></a>
 ##### Alarm over the counting floor (per unit)
 
 `law_sphere.layers.alarm_law` · sequencing
@@ -1992,7 +1992,7 @@ The angle to the law over the angle counting noise alone gives; about 1 on the l
 **Equation (Hold alarm (steady-state maintenance error vs reference, in sigma)).** `z = (ln eps_read - ln eps_ref) / its jackknife se`
 
 
-<a id="res-Information Sphere-layers-angle-atlas"></a>
+<a id="res-law-sphere-layers-angle-atlas"></a>
 ##### Angle to the atlas (per unit)
 
 `law_sphere.layers.angle_atlas` · sequencing
@@ -2002,7 +2002,7 @@ Fisher-Rao angle from the sample to the atlas's level (F06).
 **Computed by.** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](HB_4_5_the_information_sphere.md#row-f06); [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](HB_4_5_the_information_sphere.md#row-f01).
 
 
-<a id="res-Information Sphere-layers-angle-law"></a>
+<a id="res-law-sphere-layers-angle-law"></a>
 ##### Angle to the law (per unit)
 
 `law_sphere.layers.angle_law` · sequencing
@@ -2012,7 +2012,7 @@ Fisher-Rao angle from the sample to the law's predicted level (F03).
 **Computed by.** [Angle to the law's predicted state, and its alarm over the counting floor](HB_4_5_the_information_sphere.md#row-f03).
 
 
-<a id="res-Information Sphere-layers-angle-law-atlas"></a>
+<a id="res-law-sphere-layers-angle-law-atlas"></a>
 ##### Angle between law and atlas (per unit)
 
 `law_sphere.layers.angle_law_atlas` · sequencing
@@ -2022,7 +2022,7 @@ How far the atlas's level sits from the law's (F06).
 **Computed by.** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](HB_4_5_the_information_sphere.md#row-f06).
 
 
-<a id="res-Information Sphere-layers-coins-per-restore"></a>
+<a id="res-law-sphere-layers-coins-per-restore"></a>
 ##### Coins per restore (per unit)
 
 `law_sphere.layers.coins_per_restore` · sequencing
@@ -2032,7 +2032,7 @@ ATP coins the sample's hold implies per restore.
 **Computed by.** [State fidelity to the law (cos^2)](HB_4_5_the_information_sphere.md#row-f04); [Maintenance error rate at methylated CpGs (observed over the law)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01).
 
 
-<a id="res-Information Sphere-layers-fidelity-law"></a>
+<a id="res-law-sphere-layers-fidelity-law"></a>
 ##### State fidelity to the law (per unit)
 
 `law_sphere.layers.fidelity_law` · sequencing
@@ -2042,7 +2042,7 @@ cos^2 of the angle: 1 on the law (F04).
 **Computed by.** [State fidelity to the law (cos^2)](HB_4_5_the_information_sphere.md#row-f04).
 
 
-<a id="res-Information Sphere-layers-held-lost-balance"></a>
+<a id="res-law-sphere-layers-held-lost-balance"></a>
 ##### Held-versus-lost balance (per unit)
 
 `law_sphere.layers.held_lost_balance` · sequencing
@@ -2056,7 +2056,7 @@ The restore balance (1 + lost/held)/3 the sample shows (F07).
 **IAM's Law used.** [Q_CELL](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-cell). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
-<a id="res-Information Sphere-layers-held-lost-balance-law"></a>
+<a id="res-law-sphere-layers-held-lost-balance-law"></a>
 ##### The law's balance (per unit)
 
 `law_sphere.layers.held_lost_balance_law` · sequencing
@@ -2066,7 +2066,7 @@ The balance the law expects at that unit (F07).
 **Computed by.** [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](HB_4_5_the_information_sphere.md#row-f07).
 
 
-<a id="res-Information Sphere-layers-hold-vs-law"></a>
+<a id="res-law-sphere-layers-hold-vs-law"></a>
 ##### Hold against the law (per unit)
 
 `law_sphere.layers.hold_vs_law` · sequencing
@@ -2076,7 +2076,7 @@ The unit's maintenance error over the law's expectation, the laboratory's term i
 **Computed by.** [Maintenance error rate at methylated CpGs (observed over the law)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01); [Information Sphere readings per tissue family (Jobs)](HB_4_5_the_information_sphere.md#row-f08).
 
 
-<a id="res-Information Sphere-layers-hold-vs-law-raw"></a>
+<a id="res-law-sphere-layers-hold-vs-law-raw"></a>
 ##### Hold against the law before the term (per unit)
 
 `law_sphere.layers.hold_vs_law_raw` · sequencing
@@ -2086,7 +2086,7 @@ The same ratio without the laboratory's term.
 **Computed by.** [Maintenance error rate at methylated CpGs (observed over the law)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01).
 
 
-<a id="res-Information Sphere-layers-kicks-held"></a>
+<a id="res-law-sphere-layers-kicks-held"></a>
 ##### Kicks held (per unit)
 
 `law_sphere.layers.kicks_held` · sequencing
@@ -2096,7 +2096,7 @@ Retention energy the sample's steady-state maintenance error implies, in k_BT (E
 **Computed by.** [State fidelity to the law (cos^2)](HB_4_5_the_information_sphere.md#row-f04).
 
 
-<a id="res-Information Sphere-layers-phi"></a>
+<a id="res-law-sphere-layers-phi"></a>
 ##### Efficiency phi (per unit)
 
 `law_sphere.layers.phi` · sequencing
@@ -2106,7 +2106,7 @@ The share of each coin kept as hold, E/M (0.146 on the law).
 **Computed by.** [State fidelity to the law (cos^2)](HB_4_5_the_information_sphere.md#row-f04); [Maintenance error rate at methylated CpGs (observed over the law)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01).
 
 
-<a id="res-Information Sphere-layers-power-factor"></a>
+<a id="res-law-sphere-layers-power-factor"></a>
 ##### Power factor (per unit)
 
 `law_sphere.layers.power_factor` · sequencing
@@ -2116,7 +2116,7 @@ Overlap with the law's predicted state, the Bhattacharyya coefficient; 1 on the 
 **Computed by.** [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](HB_4_5_the_information_sphere.md#row-f05).
 
 
-<a id="res-Information Sphere-retention-energy"></a>
+<a id="res-law-sphere-retention-energy"></a>
 ##### Retention energy per pixel
 
 `law_sphere.retention_energy` · sequencing
@@ -2128,7 +2128,7 @@ Retention energy per methylated CpG, pixel by pixel, in k_BT (E_hold on the law)
 **Equation (Retention energy per CpG (map, kT)).** `E_u = kT ln((1 - eps_u)/eps_u) at every unit u, with its counting band`
 
 
-<a id="res-Information Sphere-whole"></a>
+<a id="res-law-sphere-whole"></a>
 ##### Whole-sample Sphere readings
 
 `law_sphere.whole` · sequencing
@@ -2146,7 +2146,7 @@ Every Sphere reading over all units together.
 **IAM's Law used.** [E_OF_EPS](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-of-eps). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
-<a id="res-Information Sphere-whole-alarm-law"></a>
+<a id="res-law-sphere-whole-alarm-law"></a>
 ##### Alarm over the counting floor
 
 `law_sphere.whole.alarm_law` · sequencing
@@ -2158,7 +2158,7 @@ The angle to the law over the counting floor's angle; the hold alarm.
 **Equation (Hold alarm (steady-state maintenance error vs reference, in sigma)).** `z = (ln eps_read - ln eps_ref) / its jackknife se`
 
 
-<a id="res-Information Sphere-whole-angle-atlas-rms"></a>
+<a id="res-law-sphere-whole-angle-atlas-rms"></a>
 ##### Angle to the atlas (rms)
 
 `law_sphere.whole.angle_atlas_rms` · sequencing
@@ -2172,7 +2172,7 @@ The angle to the law over the counting floor's angle; the hold alarm.
 **Equation (Angle to the reference atlas; angle between law and atlas).** `theta to the reference atlas; theta between the law's state and the atlas's`
 
 
-<a id="res-Information Sphere-whole-angle-law-atlas-rms"></a>
+<a id="res-law-sphere-whole-angle-law-atlas-rms"></a>
 ##### Angle between law and atlas (rms)
 
 `law_sphere.whole.angle_law_atlas_rms` · sequencing
@@ -2184,7 +2184,7 @@ The angle to the law over the counting floor's angle; the hold alarm.
 **Equation (Angle to the reference atlas; angle between law and atlas).** `theta to the reference atlas; theta between the law's state and the atlas's`
 
 
-<a id="res-Information Sphere-whole-angle-law-rms"></a>
+<a id="res-law-sphere-whole-angle-law-rms"></a>
 ##### Angle to the law (rms)
 
 `law_sphere.whole.angle_law_rms` · sequencing
@@ -2194,7 +2194,7 @@ The angle to the law over the counting floor's angle; the hold alarm.
 **Computed by.** [Angle to the law's predicted state, and its alarm over the counting floor](HB_4_5_the_information_sphere.md#row-f03); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25).
 
 
-<a id="res-Information Sphere-whole-coins-per-restore"></a>
+<a id="res-law-sphere-whole-coins-per-restore"></a>
 ##### Coins per restore
 
 `law_sphere.whole.coins_per_restore` · sequencing
@@ -2208,7 +2208,7 @@ The angle to the law over the counting floor's angle; the hold alarm.
 **IAM's Law used.** [COINS_OF_PUSH](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-coins-of-push), [ODDS_OF_PUSH](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-odds-of-push). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
-<a id="res-Information Sphere-whole-fidelity-law"></a>
+<a id="res-law-sphere-whole-fidelity-law"></a>
 ##### State fidelity to the law
 
 `law_sphere.whole.fidelity_law` · sequencing
@@ -2222,7 +2222,7 @@ The angle to the law over the counting floor's angle; the hold alarm.
 **IAM's Law used.** [EPS_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain), [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
-<a id="res-Information Sphere-whole-floor-rms"></a>
+<a id="res-law-sphere-whole-floor-rms"></a>
 ##### Counting floor angle (rms)
 
 `law_sphere.whole.floor_rms` · sequencing
@@ -2234,7 +2234,7 @@ The angle to the law over the counting floor's angle; the hold alarm.
 **Equation (Fisher-Rao distance from the expected reference state (vs depth-matched expectation)).** `theta = arccos sum_i sqrt(p_i q_i) (Fisher-Rao), rms over units, over its expected value at this depth`
 
 
-<a id="res-Information Sphere-whole-halves"></a>
+<a id="res-law-sphere-whole-halves"></a>
 ##### Read halves agreement
 
 `law_sphere.whole.halves` · sequencing
@@ -2244,7 +2244,7 @@ Overdispersion from the two random read halves.
 **Computed by.** [Split-half reproducibility (noise-corrected)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a10); [Copy overdispersion (read-half phi)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25).
 
 
-<a id="res-Information Sphere-whole-held-err"></a>
+<a id="res-law-sphere-whole-held-err"></a>
 ##### Steady-state maintenance error (Sphere)
 
 `law_sphere.whole.held_err` · sequencing
@@ -2254,7 +2254,7 @@ Overdispersion from the two random read halves.
 **Computed by.** [Maintenance error rate (raw), interior lone losses on held reads](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c02); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25).
 
 
-<a id="res-Information Sphere-whole-held-losses-counted"></a>
+<a id="res-law-sphere-whole-held-losses-counted"></a>
 ##### Held losses counted
 
 `law_sphere.whole.held_losses_counted` · sequencing
@@ -2264,7 +2264,7 @@ Overdispersion from the two random read halves.
 **Computed by.** [Maintenance error rate at methylated CpGs (observed over the law)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01).
 
 
-<a id="res-Information Sphere-whole-held-losses-expected"></a>
+<a id="res-law-sphere-whole-held-losses-expected"></a>
 ##### Held losses expected by the law
 
 `law_sphere.whole.held_losses_expected` · sequencing
@@ -2274,7 +2274,7 @@ Overdispersion from the two random read halves.
 **Computed by.** [Maintenance error rate at methylated CpGs (observed over the law)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01).
 
 
-<a id="res-Information Sphere-whole-held-lost-balance"></a>
+<a id="res-law-sphere-whole-held-lost-balance"></a>
 ##### Restore balance (held against lost)
 
 `law_sphere.whole.held_lost_balance` · sequencing
@@ -2288,7 +2288,7 @@ The sample's balance (1 + lost/held)/3, whole sample.
 **IAM's Law used.** [Q_CELL](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-cell). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
-<a id="res-Information Sphere-whole-held-lost-balance-law"></a>
+<a id="res-law-sphere-whole-held-lost-balance-law"></a>
 ##### The law's restore balance
 
 `law_sphere.whole.held_lost_balance_law` · sequencing
@@ -2306,7 +2306,7 @@ The sample's balance (1 + lost/held)/3, whole sample.
 **IAM's Law used.** [Q_CELL](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-cell). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
-<a id="res-Information Sphere-whole-held-lost-balance-se"></a>
+<a id="res-law-sphere-whole-held-lost-balance-se"></a>
 ##### Its standard error
 
 `law_sphere.whole.held_lost_balance_se` · sequencing
@@ -2316,7 +2316,7 @@ The sample's balance (1 + lost/held)/3, whole sample.
 **Computed by.** [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](HB_4_5_the_information_sphere.md#row-f07).
 
 
-<a id="res-Information Sphere-whole-hold-vs-law"></a>
+<a id="res-law-sphere-whole-hold-vs-law"></a>
 ##### Hold against the law, whole sample
 
 `law_sphere.whole.hold_vs_law` · sequencing
@@ -2326,7 +2326,7 @@ Counted over expected held losses, laboratory term on held calls: the source of 
 **Computed by.** [Maintenance error rate at methylated CpGs (observed over the law)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01); [Information Sphere readings per tissue family (Jobs)](HB_4_5_the_information_sphere.md#row-f08).
 
 
-<a id="res-Information Sphere-whole-hold-vs-law-all-molecules"></a>
+<a id="res-law-sphere-whole-hold-vs-law-all-molecules"></a>
 ##### Hold against the law, all molecules
 
 `law_sphere.whole.hold_vs_law_all_molecules` · sequencing
@@ -2336,7 +2336,7 @@ The same on every molecule, beside the held-only reading.
 **Computed by.** [Maintenance error rate at methylated CpGs (observed over the law)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01).
 
 
-<a id="res-Information Sphere-whole-hold-vs-law-raw"></a>
+<a id="res-law-sphere-whole-hold-vs-law-raw"></a>
 ##### Hold against the law before the term
 
 `law_sphere.whole.hold_vs_law_raw` · sequencing
@@ -2346,7 +2346,7 @@ The same on every molecule, beside the held-only reading.
 **Computed by.** [Maintenance error rate at methylated CpGs (observed over the law)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01); [Laboratory term (instrument calibration to the law)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a11).
 
 
-<a id="res-Information Sphere-whole-hold-vs-law-se"></a>
+<a id="res-law-sphere-whole-hold-vs-law-se"></a>
 ##### Its standard error
 
 `law_sphere.whole.hold_vs_law_se` · sequencing
@@ -2356,7 +2356,7 @@ The same on every molecule, beside the held-only reading.
 **Computed by.** [Maintenance error rate at methylated CpGs (observed over the law)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01).
 
 
-<a id="res-Information Sphere-whole-kicks-held"></a>
+<a id="res-law-sphere-whole-kicks-held"></a>
 ##### Retention energy (kicks held), kT
 
 `law_sphere.whole.kicks_held` · sequencing
@@ -2374,7 +2374,7 @@ The same on every molecule, beside the held-only reading.
 **IAM's Law used.** [E_HOLD](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-hold). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
-<a id="res-Information Sphere-whole-phi"></a>
+<a id="res-law-sphere-whole-phi"></a>
 ##### Efficiency phi
 
 `law_sphere.whole.phi` · sequencing
@@ -2388,7 +2388,7 @@ The share of each coin kept as hold.
 **IAM's Law used.** [PHI_OF_ODDS](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-phi-of-odds). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
-<a id="res-Information Sphere-whole-power-factor"></a>
+<a id="res-law-sphere-whole-power-factor"></a>
 ##### Power factor
 
 `law_sphere.whole.power_factor` · sequencing
@@ -3672,7 +3672,7 @@ The departure map's power at each angular scale (pseudo-C_l on the cut sky) over
 **Equation (Where the array departs (genome globe of differences)).** `array globe of differences`
 
 
-<a id="res-globe-regions"></a>
+<a id="res-globe-territories"></a>
 ##### Maintenance by region
 
 `globe.territories` · sequencing
@@ -3686,7 +3686,7 @@ Maintenance error on the law per region, flagged when beyond the operating limit
 **Equation (Where the array departs (genome globe of differences)).** `array globe of differences`
 
 
-<a id="res-globe-regions-regions"></a>
+<a id="res-globe-territories-territories"></a>
 ##### Each region's angle over its floor
 
 `globe.territories.territories` · sequencing
@@ -3698,7 +3698,7 @@ Maintenance error on the law per region, flagged when beyond the operating limit
 **Equation (Where the array departs (genome globe of differences)).** `array globe of differences`
 
 
-<a id="res-globe-regions-regions-changed"></a>
+<a id="res-globe-territories-territories-changed"></a>
 ##### Regions changed
 
 `globe.territories.territories_changed` · sequencing
@@ -4672,7 +4672,7 @@ The shift of the levels from the sample's floor to the atlas's.
 **Equation (Laboratory term (instrument calibration to the law)).** `T_lab = median reference reading of a laboratory on the law's scale; atlas: 1 through the counter's exact expectation with the per-site error (earlier 1.109, 1.128 and 1.046 were read against the per-CpG form)`
 
 
-<a id="res-Information Sphere-layers-depth"></a>
+<a id="res-law-sphere-layers-depth"></a>
 #### Depth (per unit)
 
 `law_sphere.layers.depth` · sequencing
@@ -4682,7 +4682,7 @@ Calls at each unit.
 **Computed by.** [Read depth (calls per CpG, per unit)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a04).
 
 
-<a id="res-Information Sphere-layers-halves"></a>
+<a id="res-law-sphere-layers-halves"></a>
 #### Read halves (per unit)
 
 `law_sphere.layers.halves` · sequencing
