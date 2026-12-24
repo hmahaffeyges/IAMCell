@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-f3362e5b7943f6ea; law module 289cd9ed3357e9a7). One of the four
+31aa3ab72a975a1e; law module 289cd9ed3357e9a7). One of the four
 instrument documents, with the book, the SOP and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -2173,10 +2173,10 @@ molecule by molecule.</p>
 <p><a id="numbers"></a></p>
 <h3 id="iamcell-by-the-numbers">IAMCell by the numbers</h3>
 <p>Counted from the chain&#39;s code and records each time this Handbook is
-built. <strong>The code:</strong> 116 modules; 1,493 functions (1,049
+built. <strong>The code:</strong> 117 modules; 1,494 functions (1,050
 public, the rest internal helpers of their module), plus 167 small
-helpers defined inside other functions; 23,473 lines of code, 4,353
-lines of documentation inside the code and 906 comment lines (blank
+helpers defined inside other functions; 23,500 lines of code, 4,360
+lines of documentation inside the code and 907 comment lines (blank
 lines not counted). <strong>The checks:</strong> 126 planted checks:
 each builds a sample whose right answer is known (cells at set shares, a
 steady-state maintenance error set on the law, a planted departure),
@@ -2184,7 +2184,7 @@ runs the chain&#39;s own functions on it and passes only if the chain
 recovers the answer within its stated error; the chain is not released
 while any fails. <strong>What is described:</strong> 202 instruments and
 tools; 50 pieces of IAM&#39;s Law. <strong>What goes in:</strong> 90 options
-of the one button and 5 routes into it (listed in <a href="#sec-accepts">What IAMCell accepts</a>); 215 reference files, each
+of the one button and 5 routes into it (listed in <a href="#sec-accepts">What IAMCell accepts</a>); 216 reference files, each
 with the instruments that read it. <strong>What comes out:</strong> 404
 reportable results in all: 312 on the sequencing route and 152 on the
 array route (some on both); by kind 76 identification, 191 readings on
@@ -2239,13 +2239,13 @@ settings and run details beside them.</p>
 </tr>
 <tr>
 <td>the chain&#39;s tools</td>
-<td>8</td>
-<td>29</td>
-<td>12</td>
+<td>9</td>
+<td>30</td>
+<td>13</td>
 <td>3</td>
-<td>343</td>
-<td>50</td>
-<td>8</td>
+<td>370</td>
+<td>57</td>
+<td>9</td>
 </tr>
 <tr>
 <td>other chain modules</td>
@@ -2259,18 +2259,18 @@ settings and run details beside them.</p>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td><strong>116</strong></td>
-<td><strong>1,493</strong></td>
-<td><strong>1,049</strong></td>
+<td><strong>117</strong></td>
+<td><strong>1,494</strong></td>
+<td><strong>1,050</strong></td>
 <td><strong>167</strong></td>
-<td><strong>23,473</strong></td>
-<td><strong>4,353</strong></td>
-<td><strong>906</strong></td>
+<td><strong>23,500</strong></td>
+<td><strong>4,360</strong></td>
+<td><strong>907</strong></td>
 </tr>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit 4f3092784
+<p>Counted from the instrument&#39;s code and outputs at commit cac95d567
 each time the documents are built.</p>
 <table>
 <thead>
@@ -2338,7 +2338,7 @@ each time the documents are built.</p>
 </tr>
 <tr>
 <td>Reference files</td>
-<td style="text-align: right;">215</td>
+<td style="text-align: right;">216</td>
 </tr>
 <tr>
 <td>Settings and run details</td>
@@ -2346,15 +2346,15 @@ each time the documents are built.</p>
 </tr>
 <tr>
 <td>Modules</td>
-<td style="text-align: right;">116</td>
+<td style="text-align: right;">117</td>
 </tr>
 <tr>
 <td>Public functions</td>
-<td style="text-align: right;">1,049</td>
+<td style="text-align: right;">1,050</td>
 </tr>
 <tr>
 <td>Lines of code</td>
-<td style="text-align: right;">23,473</td>
+<td style="text-align: right;">23,500</td>
 </tr>
 </tbody>
 </table>
@@ -9237,7 +9237,7 @@ law&#39;s reference level for a stated reason (purity, donor condition, 5hmC
 content) and carries that tag into every deconvolution result or
 per-cell score that names that atlas cell type.</p>
 <p><strong>Equation.</strong>
-<code>r_col = median over the column&#39;s libraries of (observed isolated-loss rate / the counter&#39;s exact expectation) / ATLAS_TERM_LAW; u = standard uncertainty of ln r_col from its number of libraries and SD_PERSON_LN_HELD; flag_col = off the law when |ln r_col| &gt; 2u (k = 2)</code></p>
+<code>r_col = median over the column&#39;s libraries of (counted isolated losses / the counter&#39;s exact expectation, on held-only molecules) / ATLAS_TERM_LAW; u = standard uncertainty of ln r_col from its number of libraries and SD_PERSON_LN_HELD; flag_col = off the law when |ln r_col| &gt; 2u (k = 2)</code></p>
 <p><strong>What it does.</strong> The atlas&#39;s reference columns stand in
 for each cell type&#39;s loose share and domain looseness, but some of those
 columns were built from samples that are impure, from donors in an
@@ -9253,21 +9253,24 @@ silently unless it is carried forward explicitly.</p>
 <p><strong>IAM&#39;s Law used.</strong> Calls <strong>The coin in thermal
 kicks</strong> (<code>M</code>); <strong>Response of the unmethylated
 side</strong> (<code>KAPPA_OF</code>).</p>
-<p><strong>How it works.</strong> After a sample is read, the
-one-command run walks every record in the bundle that names an atlas
-cell type (the Deconvolver&#39;s shares, the per-cell scores on the law, the
-Information Sphere&#39;s per-cell records) and attaches that column&#39;s
-calibration record from the atlas-to-law calibration table (Runtime
-Matrices/Atlas_Law_Calibration/atlas_law_calibration_v1.json, 58
-columns). For each column the table holds two residuals, each the
-column&#39;s median reading over the atlas laboratory&#39;s term on one side:
-the steady-state maintenance error (term 1.128) and the level at held
-places (term 1.046). A column is flagged when a residual falls outside
-0.90-1.10 or it fails a written rule, and the table lists candidate
-causes (purity, donor condition, 5-hydroxymethylcytosine). The bundle&#39;s
-reference section then lists every column read in the sample and which
-of them are flagged. Resolution: one atlas column (cell type); nothing
-is recomputed per sample.</p>
+<p><strong>How it works.</strong> The calibration table (Runtime
+Matrices/Atlas_Law_Calibration/atlas_law_calibration_v3.json, 73
+columns) is built once from the atlas laboratory&#39;s own libraries: 173
+libraries, each read as its own cell type on Atlas_IAMCell v3 through
+the counter&#39;s exact expectation, counting only molecules whose every
+call is at a CpG the cell holds, where the law applies site by site. For
+each column the table holds the median of its libraries&#39; readings over
+the law module&#39;s laboratory term (ATLAS_TERM_LAW, 1 on held calls), its
+standard uncertainty u on the ln scale from the number of libraries and
+the measured person width SD_PERSON_LN_HELD, and the flag: off the law
+when the median lies more than 2u from 1 on the ln scale. Across the 73
+columns the medians center on 0.992 (95 % of columns between 0.77 and
+1.08). After a sample is read, the one-command run walks every record in
+the bundle that names an atlas cell type (the Deconvolver&#39;s shares, the
+per-cell scores on the law, the Information Sphere&#39;s per-cell records)
+and attaches that column&#39;s record. The bundle&#39;s reference section lists
+every column read in the sample and which are flagged. Resolution: one
+atlas column (cell type); nothing is recomputed per sample.</p>
 <p><strong>Why it is built this way.</strong> An atlas column is the
 reference for identifying its cell and for the laboratory term that
 every held reading is divided by. If a column was built from impure
@@ -9280,6 +9283,12 @@ is a tag, not a correction: the law&#39;s reference point stays derived from
 the coin M, and the column&#39;s offset is reported beside it as a measured
 fact about that column, so a researcher can see whether a reading right
 of 1 could come from the column rather than the cell.</p>
+<p><strong>How it was tested.</strong> Planted check W_OWED_K17: columns
+built from simulated libraries at the measured person width, some on the
+law and some planted off it; the rule flags 0.0447 of on-law columns
+(0.0455 expected at k = 2) and detects 0.984 of planted offsets (0.983
+expected). The table&#39;s laboratory term is checked against the law
+module&#39;s when a bundle is reported.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k17">the
 Decoder, K17</a>.</p>
@@ -9298,8 +9307,9 @@ through it carries the tag with the reason. An atlas column that sits
 off the law&#39;s reference for a stated reason (purity, donor condition,
 5hmC) carries its calibration record into every result that names that
 cell type.</p>
-<p><strong>Other inputs.</strong> e, the TET share of losses (read in
-the sample); t, the strays&#39; traffic (read in the sample)</p>
+<p><strong>Other inputs.</strong> each atlas library&#39;s maintenance
+reading on held-only molecules (read as its own cell type on
+Atlas_IAMCell v3); ATLAS_TERM_LAW (1); SD_PERSON_LN_HELD (0.04)</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.1 (The two
 measured inputs and the cell&#39;s drive M); 1e.12 (Link 3: how the
 unwritten side answers its domain). Every number from M = ΔG_ATP/(N_A
@@ -9314,11 +9324,18 @@ ATP-coin push (M) can predict from first principles.</p>
 Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al.,
 Bell System Technical Journal 27, 379-423 (1948),
 doi:10.1002/j.1538-7305.1948.tb01338.x.</p>
-<p><strong>Beware.</strong> 13 of 57 atlas columns are flagged, among
-them erythrocyte progenitors (low purity), cortical neurons (5hmC and
-purity), naive CD8 and naive CD4 T cells (one library each) and lung
-macrophages; any plasma reading that names a flagged column inherits the
-flag.</p>
+<p><strong>Beware.</strong> 20 of 73 atlas columns are off the law: B
+cells, breast basal and luminal epithelium, cardiomyocytes, cortical
+neurons, effector memory CD8 T cells, endometrium epithelium,
+granulocytes, kidney tubular endothelium, lung bronchus smooth muscle,
+monocytes, ovary epithelium, pancreatic alpha, beta, delta and duct,
+pharynx epithelium, prostate smooth muscle, central memory CD4 T cells
+and thyroid epithelium. Five of them rest on a single library (effector
+memory CD8, lung bronchus smooth muscle, ovary epithelium, pharynx
+epithelium, prostate smooth muscle), so their flag carries a wide u. A
+flag records that a column sits off the law; its cause (purity, donor
+condition, 5hmC) is a separate reading of the column&#39;s own
+libraries.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-k20"></a></p>
 <h3 id="calibrated-uncertainty-of-each-share">Calibrated uncertainty of
@@ -29663,6 +29680,16 @@ markers by cut-offs, and their reference is a cohort mean. These carry a
 reference level from physics at every CpG, separate the person from the
 counting at every CpG, and grade each marker by uniqueness, so any
 single sample is read against the law rather than against controls.</p>
+<p><strong>The atlas is calibrated, not adjusted.</strong> The
+instrument carries a calibration of each atlas column against IAM&#39;s Law
+(<code>IAMCell_Instrument/chain/Runtime Matrices/Atlas_Law_Calibration</code>).
+It flags columns whose own libraries read off the law, for example from
+impure libraries or 5-hydroxymethylcytosine, and attaches that flag to
+every result that names the cell. It never changes a reading, and it
+cannot move the reference point, which is derived from the drive of one
+ATP, not fitted to any group of samples. The atlas files on Zenodo are
+not altered by it. The folder&#39;s README gives the rule, the 173 library
+readings it is built from, and a short recipe that rebuilds it.</p>
 <p><strong>In this database (40 rows):</strong> <a href="#row-k17">K17</a>, <a href="#row-at01">AT01</a>, <a href="#row-at02">AT02</a>, <a href="#row-at03">AT03</a>, <a href="#row-at04">AT04</a>, <a href="#row-at05">AT05</a>, <a href="#row-at06">AT06</a>, <a href="#row-at07">AT07</a>, <a href="#row-at08">AT08</a>, <a href="#row-at09">AT09</a>, <a href="#row-at10">AT10</a>, <a href="#row-at11">AT11</a>, <a href="#row-at12">AT12</a>, <a href="#row-at13">AT13</a>, <a href="#row-at14">AT14</a>, <a href="#row-at15">AT15</a>, <a href="#row-at16">AT16</a>, <a href="#row-at29">AT29</a>, <a href="#row-at17">AT17</a>, <a href="#row-at19">AT19</a>, <a href="#row-at20">AT20</a>, <a href="#row-at21">AT21</a>, <a href="#row-at23">AT23</a>, <a href="#row-at24">AT24</a>, <a href="#row-at25">AT25</a>, <a href="#row-at26">AT26</a>, <a href="#row-at27">AT27</a>, <a href="#row-at28">AT28</a>, <a href="#row-t01">T01</a>, <a href="#row-av01">AV01</a>, <a href="#row-av02">AV02</a>, <a href="#row-av03">AV03</a>, <a href="#row-av04">AV04</a>, <a href="#row-av05">AV05</a>, <a href="#row-av06">AV06</a>, <a href="#row-av07">AV07</a>, <a href="#row-av08">AV08</a>, <a href="#row-av09">AV09</a>, <a href="#row-av10">AV10</a>, <a href="#row-r05">R05</a>.</p>
 <p><strong>Methods and data credited.</strong> Data: Loyfer N. et al.
 (2023) Nature 613:355 (GSE186458); the array atlas&#39;s 21 source studies
