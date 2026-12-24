@@ -19,6 +19,8 @@ For comparison, the array references the field uses give a single average level 
 
 **What is new.** Other atlases measure levels and call markers by cut-offs, and their reference is a cohort mean. These carry a reference level from physics at every CpG, separate the person from the counting at every CpG, and grade each marker by uniqueness, so any single sample is read against the law rather than against controls.
 
+**The atlas is calibrated, not adjusted.** The instrument carries a calibration of each atlas column against IAM's Law (`IAMCell_Instrument/chain/Runtime Matrices/Atlas_Law_Calibration`). It flags columns whose own libraries read off the law, for example from impure libraries or 5-hydroxymethylcytosine, and attaches that flag to every result that names the cell. It never changes a reading, and it cannot move the reference point, which is derived from the drive of one ATP, not fitted to any group of samples. The atlas files on Zenodo are not altered by it. The folder's README gives the rule, the 173 library readings it is built from, and a short recipe that rebuilds it.
+
 *Terms used here are defined in the glossary on the main README.*
 
 ## IAMCell beside current practice
@@ -347,13 +349,14 @@ Methods that do not come from cosmology: the methods of this work first, then ev
 
 **In the repository** (each folder opens to its files)
 
-<details><summary>Atlas_Law_Calibration: each library's law calibration (laboratory terms) (3 files)</summary>
+<details><summary>Atlas_Law_Calibration: each library's law calibration (laboratory terms) (4 files)</summary>
 
 | File | Bytes | sha256 (first 16) | What is inside | Named in |
 |---|---|---|---|---|
-| README.md | 401 | `b88a220b3a7f3def` | - | stage_atlas_layers.py, stage_iamcell_atlas.py, wire_checks.py |
+| README.md | 3,831 | `14ce519981f09674` | - | stage_atlas_layers.py, stage_iamcell_atlas.py, wire_checks.py |
 | atlas_law_calibration_v1.json | 18,471 | `19e4ba91351a5333` | JSON, keys: laboratory_terms, columns, version | build_atlas_calibration.py, stage_atlas_layers.py |
 | atlas_law_calibration_v3.json | 12,653 | `166200cfe84f70ff` | JSON, keys: version, laboratory_terms, columns | build_atlas_calibration.py, stage_atlas_layers.py |
+| atlas_law_calibration_v3_libraries.csv | 12,784 | `3e1b744945c9df0c` | CSV: gsm, atlas_column, reading, reading_se, isolated_losses_counted, isolated_losses_expected, held_only_molecules | README.md (the rebuild recipe) |
 
 </details>
 
@@ -653,7 +656,7 @@ Methods that do not come from cosmology: the methods of this work first, then ev
 | README.md | 1,548 | `157c632282e6ca83` | - | stage_iamcell_atlas.py, wire_checks.py |
 | metaa_inner_reference_t3.json | 447 | `99437d38429270ac` | JSON, keys: trimmed_rows, rows_left_out, rows, cells, output, command, label | stage_metaa_atlas.py, stage_seq_atlas.py |
 | metaa_inner_reference_t3.parquet | 5,538,290 | `d07f46168f37facc` | table: 326,553 rows x 8 columns (cell, probe, cpg, meth_inner, reads_inner, meth_end, reads_end, donors) | stage_metaa_atlas.py, stage_seq_atlas.py |
-| metaa_inner_reference_v1.json | 670 | `de96764c6e347231` | JSON, keys: trimmed_rows, rows_left_out, rows, cells, output, command, label | stage_metaa_atlas.py, stage_seq_atlas.py |
+| metaa_inner_reference_v1.json | 539 | `e1a733ff09b464bc` | JSON, keys: trimmed_rows, rows_left_out, rows, cells, output, command, label | stage_metaa_atlas.py, stage_seq_atlas.py |
 | metaa_inner_reference_v1.parquet | 5,609,489 | `88d3cd49cc7e8492` | table: 326,417 rows x 8 columns (cell, probe, cpg, meth_inner, reads_inner, meth_end, reads_end, donors) | stage_metaa_atlas.py, stage_seq_atlas.py |
 | metaa_seq_reference_v1.json | 2,207 | `30666e57c383fc92` | JSON, keys: cells, rows, per_cell, skipped_not_in_v21, output, command, label | stage_metaa_atlas.py, stage_seq_atlas.py |
 | metaa_seq_reference_v1.parquet | 8,345,056 | `85b1ed6ce0f3b7aa` | table: 326,633 rows x 13 columns (cpg, cell, probe, donors, reads, meth, level, spread ...) | stage_metaa_atlas.py, stage_seq_atlas.py |

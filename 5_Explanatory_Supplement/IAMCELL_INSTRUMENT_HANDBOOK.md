@@ -1103,16 +1103,16 @@ IAM's Law prices every irreversible record at $k_BT \ln 2$ per bit, written on t
 <a id="numbers"></a>
 ### IAMCell by the numbers
 
-Counted from the chain's code and records each time this Handbook is built. **The code:** 116 modules; 1,493 functions (1,049 public, the rest internal helpers of their module), plus 167 small helpers defined inside other functions; 23,473 lines of code, 4,353 lines of documentation inside the code and 906 comment lines (blank lines not counted). **The checks:** 126 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 202 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)); 215 reference files, each with the instruments that read it. **What comes out:** 404 reportable results in all: 312 on the sequencing route and 152 on the array route (some on both); by kind 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
+Counted from the chain's code and records each time this Handbook is built. **The code:** 117 modules; 1,494 functions (1,050 public, the rest internal helpers of their module), plus 167 small helpers defined inside other functions; 23,500 lines of code, 4,360 lines of documentation inside the code and 907 comment lines (blank lines not counted). **The checks:** 126 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 202 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)); 216 reference files, each with the instruments that read it. **What comes out:** 404 reportable results in all: 312 on the sequencing route and 152 on the array route (some on both); by kind 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
 
 | Part of the chain | Modules | Functions | Public | Inner helpers | Lines of code | Lines of documentation | Comment lines |
 |---|---|---|---|---|---|---|---|
 | the instruments (stage modules) | 63 | 891 | 687 | 61 | 11,981 | 2,812 | 492 |
 | the one button and the report | 14 | 220 | 117 | 35 | 5,216 | 405 | 223 |
 | the planted checks | 14 | 229 | 144 | 57 | 4,088 | 705 | 116 |
-| the chain's tools | 8 | 29 | 12 | 3 | 343 | 50 | 8 |
+| the chain's tools | 9 | 30 | 13 | 3 | 370 | 57 | 9 |
 | other chain modules | 17 | 124 | 89 | 11 | 1,845 | 381 | 67 |
-| **Total** | **116** | **1,493** | **1,049** | **167** | **23,473** | **4,353** | **906** |
+| **Total** | **117** | **1,494** | **1,050** | **167** | **23,500** | **4,360** | **907** |
 
 ### IAMCell in numbers
 
@@ -1134,11 +1134,11 @@ Counted from the instrument's code and outputs at commit cac95d567 each time the
 | Planted checks | 126 |
 | Options of the one button | 90 |
 | Routes into it | 5 |
-| Reference files | 215 |
+| Reference files | 216 |
 | Settings and run details | 263 |
-| Modules | 116 |
-| Public functions | 1,049 |
-| Lines of code | 23,473 |
+| Modules | 117 |
+| Public functions | 1,050 |
+| Lines of code | 23,500 |
 
 ### Terms used here
 
