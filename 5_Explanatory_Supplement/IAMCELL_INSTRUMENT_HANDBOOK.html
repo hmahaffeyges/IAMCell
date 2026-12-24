@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-d7596a734af23a06; law module 289cd9ed3357e9a7). One of the four
+e255fc50aad8ac9f; law module 289cd9ed3357e9a7). One of the four
 instrument documents, with the book, the SOP and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -4326,11 +4326,12 @@ maintenance-methylated sites that should sit at the reference level; any
 laboratory&#39;s raw reading of them carries that lab&#39;s own instrument/batch
 term. This row divides the lab&#39;s departure from full methylation by its
 named term instead of running a standard batch correction against a
-chosen set of control samples, so the laboratory&#39;s offset (0.911) stays
-visible as a named quantity rather than being averaged away. That keeps
-every laboratory&#39;s held-CpG readings comparable as instances measured
-against the law&#39;s own reference, not as deviations from an arbitrary
-control cohort.</p>
+chosen set of control samples, so the laboratory&#39;s term stays visible as
+a named quantity (the atlas laboratory&#39;s is 1: measured 0.992, 95 %
+0.975 to 1.013) rather than being averaged away. That keeps every
+laboratory&#39;s held-CpG readings comparable as instances measured against
+the law&#39;s own reference, not as deviations from an arbitrary control
+cohort.</p>
 <p><strong>IAM&#39;s Law used.</strong> Calls <strong>Reference maintenance
 error at one CpG</strong> (<code>EPS_DOMAIN</code>); <strong>The law&#39;s
 de novo selectivity for a sample</strong> (<code>LND_LAW</code>).</p>
@@ -30262,9 +30263,9 @@ role</strong></td>
 <td>metrology (calibration of an instrument to a reference
 standard)</td>
 <td>each laboratory&#39;s readings are placed on the law&#39;s scale by one
-fixed, measured term, the same for every cell type it measures (atlas
-laboratory 0.911), instead of a batch correction against control
-samples</td>
+fixed, measured term, the same for every cell type it measures (the
+atlas laboratory&#39;s is 1: measured 0.992, 95 % 0.975 to 1.013), instead
+of a batch correction against control samples</td>
 <td>the field removes batch effects against control samples (e.g.
 ComBat); a single named calibration term against a physics reference is
 new in form</td>
