@@ -31024,16 +31024,16 @@ with its false-discovery bound and detection limit.</p>
 <p><strong>Calibration.</strong> The law&#39;s maintenance error is per
 site: a maintained CpG reads 1 − ε (95.55 %). The counter of isolated
 losses also needs both neighbors held, and that factor, (1 − ε)², is in
-its expectation as counting geometry. With it, the atlas laboratory&#39;s
-term is 0.919 (95 % 0.909 to 0.936 by cell type, 174 libraries), one
-number for the laboratory. Every other laboratory carries one measured
-term relative to it, the same for every cell type and site, measured
-once on its own libraries. Batch correction as the field does it (ComBat
-and its methylation forms) instead fits two parameters per CpG per batch
-from each study&#39;s own samples and pulls batches toward their average;
-one number per laboratory against a fixed scale cannot absorb a
-cell-specific change, so a laboratory that needed one would fail its
-calibration visibly.</p>
+its expectation as counting geometry. With it, read on held calls, the
+atlas laboratory&#39;s term is 1 (measured 0.992, 95 % 0.975 to 1.013; one
+library of each of 73 cell types), one number for the laboratory. Every
+other laboratory carries one measured term relative to it, the same for
+every cell type and site, measured once on its own libraries. Batch
+correction as the field does it (ComBat and its methylation forms)
+instead fits two parameters per CpG per batch from each study&#39;s own
+samples and pulls batches toward their average; one number per
+laboratory against a fixed scale cannot absorb a cell-specific change,
+so a laboratory that needed one would fail its calibration visibly.</p>
 <p><strong>The fragment channel, from the same press.</strong> With an
 aligned paired-end BAM of the library (<code>--fragment-bam</code>
 beside <code>--pat</code>, or <code>--bam</code> alone), the one button
