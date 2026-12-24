@@ -32,17 +32,17 @@ COSMIC_TELEMETRY = dict(   # the cosmic numbers the script prints beside the cel
 )
 
 # ---------------------------------------------------------------------------------------------------------------------------------
-# 0. TELEMETRY (GENERATED from the chain's law module, fingerprint 70f1a458b057ccfe, itself generated from the IAM-Web law nodes):
+# 0. TELEMETRY (GENERATED from the chain's law module, fingerprint 289cd9ed3357e9a7, itself generated from the IAM-Web law nodes):
 #    the measured inputs from outside, with their sources. These are the ONLY numbers the cell's derivation takes from outside.
 # ---------------------------------------------------------------------------------------------------------------------------------
 TELEMETRY = dict(
     ATLAS_TERM_LAW=(1.0, "MEASURED BY ROLE (the atlas laboratory's term on held calls; consistent with 1)", "Measured on the atlas laboratory's own libraries, one per cell type (73), each read as its own type on Atlas_IAMCell v3 through the counter's exact expectation on held-only molecules (every call at a CpG the cell holds): counted over expected isolated losses, median 0.9916, 95 % 0.9746 to 1.0132 by bootstrap over types. Consistent with 1, so the law's value 1 is used; this measurement is its check. Other laboratories carry their own measured term on held calls."),
     DG_ATP=(54000.0, 'MEASURED', 'in-cell free energy of ATP hydrolysis: Nelson and Cox, Lehninger Principles of Biochemistry (2017); band measured in tissue (Front Physiol 2021, 10.3389/fphys.2021.658997; Iotti et al. 2005 BBA); CANON dG_ATP'),
-    KAPPA_POOLED=(0.806, 'MEASURED BY ROLE (pooled, for cells without their own)', "F598: kappa by the chain's recipe, pooled over the atlas cell types with their own bare-side reading (0.693-0.943); used only for a cell absent from the Bare_Side reference, and then flagged"),
+    KAPPA_POOLED=(0.806, 'MEASURED BY ROLE (pooled, for cells without their own)', "kappa by the chain's recipe, pooled over the atlas cell types with their own bare-side reading (0.693-0.943); used only for a cell absent from the Bare_Side reference, and then flagged"),
     K_B=(1.380649e-23, 'ESTABLISHED', 'exact SI constant (2019 redefinition); defines the kelvin'),
     N_A=(6.02214076e+23, 'ESTABLISHED', 'exact SI constant (2019 redefinition)'),
-    SD_PERSON_LND_BARE=(0.08028, 'MEASURED BY ROLE (person-to-person width of ln D, bare side)', "within-type sd of ln D over the atlas's purified libraries (purity >= 0.85, cord blood excluded; healthy_bare_side_v1.json, edit 364, F596): the bare side's part 2 of the operating range, measured once"),
-    SD_PERSON_LN_HELD=(0.04, 'MEASURED BY ROLE', 'F649: within-type width of ln(law reading) over 49 purity-cleaned libraries in 14 types, one number for every type (per-type 0.013-0.079); person-to-person operating variation, measured once (long form 1e.15)'),
+    SD_PERSON_LND_BARE=(0.08028, 'MEASURED BY ROLE (person-to-person width of ln D, bare side)', "within-type sd of ln D over the atlas's purified libraries (purity >= 0.85, cord blood excluded; healthy_bare_side_v1.json): the bare side's part 2 of the operating range, measured once"),
+    SD_PERSON_LN_HELD=(0.04, 'MEASURED BY ROLE', 'within-type width of ln(law reading) over 49 purity-cleaned libraries in 14 types, one number for every type (per-type 0.013-0.079); person-to-person operating variation, measured once (long form 1e.15)'),
     T_CELL=(310.15, 'MEASURED', '37 C, mammalian body temperature; CANON T_cell'),
     DG_ATP_LO=(53500.0, 'MEASURED', 'lower end of the measured in-cell band (law module DG_ATP_BAND)'),
     DG_ATP_HI=(61700.0, 'MEASURED', 'upper end of the measured in-cell band (law module DG_ATP_BAND)'),
@@ -62,11 +62,11 @@ def law(DG_ATP=TELEMETRY["DG_ATP"][0], T=TELEMETRY["T_CELL"][0]):
     L['PHI'] = L['E_HOLD'] / L['M']   # [DERIVED] the share of each coin delivered as hold (book p6_08 sec:middle_candidate)
     L['PHI_COMPACT'] = math.log(L['M']) / L['M']   # [DERIVED (approximation)] the strong-push compact form of PHI, within 1 %; printed beside PHI, never instead (book p
     L['Q_CELL'] = (1 + 1 / L['G_OVER_F']) / 3   # [DERIVED given the IAM identification] the restore balance for one restore, (1 + lost/held)/3 (book p4_15a)
-    L['N_TYPICAL'] = 2 * L['PHI']   # [DERIVED given a measured input] the domain law's amount at the typical cell: one coin restores both strands of a CpG pair 
-    L['BALANCE_AT_FLOOR'] = (1 + L['FLOOR']) / 3   # [DERIVED] the floor in balance units (Q - 1/3 = e^(-E/kT)/3) (book p4_15a)
+    L['N_TYPICAL'] = 2 * L['PHI']   # [DERIVED given a measured input] the domain law's amount at the typical cell: both strands of a CpG pair are restored, each
+    L['BALANCE_AT_FLOOR'] = (1 + math.exp(-L['M'])) / 3   # [DERIVED] the floor in balance units (Q - 1/3 = e^(-E/kT)/3) (book p4_15a)
     L['BALANCE_AT_COIN_FLIP'] = 2 / 3   # [DERIVED] a sudden write: one restore per loss, the coin flip (book p4_15a)
     L['PUMP_CEILING'] = 1 / 3   # [DERIVED] a paid pump keeps at most 1/3 of what it pays (book p6_02)
-    L['PERSON_SHARE'] = L['PUMP_CEILING'] / 2   # [DERIVED (F699)] the share of the person-to-person variance that a person carries across all their cell typ
+    L['PERSON_SHARE'] = L['PUMP_CEILING'] / 2   # [DERIVED] the share of the person-to-person variance that a person carries across all their cell typ
     L['CEILING_EPS'] = 1 / 2   # [DERIVED] the full surface: every identity site at a coin flip (book p6_06_gauge)
     L['DEDW_2M'] = 1 / L['W'] - (1 - math.exp(-L['W']) - L['W'] * math.exp(-L['W'])) / L['W'] ** 2 / (1 - (1 - math.exp(-L['W'])) / L['W'])   # [DERIVED] how much held energy one more kick of drive buys at the maintained hold (slope of the slow
     L['DE_DC'] = L['M'] * L['DEDW_2M']   # [DERIVED] held energy per coin of drive at the maintained hold (0.488 kT per coin) (book p6_08 sec:i

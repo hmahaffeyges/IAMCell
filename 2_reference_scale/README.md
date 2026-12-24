@@ -422,15 +422,15 @@ $$Q_{cell} = \frac{1 + \text{lost}/\text{held}}{3} = \frac{1 + 1/(g/f)}{3} = 0.3
 | PHI | `E_HOLD / M` | 0.146408 | the share of each coin delivered as hold |
 | PHI_COMPACT | `log(M) / M` | 0.145254 | the strong-push compact form of PHI, within 1 %; printed beside PHI, never instead |
 | Q_CELL | `(1 + 1 / G_OVER_F) / 3` | 0.348871 | the restore balance for one restore, (1 + lost/held)/3 |
-| N_TYPICAL | `2 * PHI` | 0.292815 | the domain law's amount at the typical cell: one coin restores both strands of a CpG pair (measured) times PHI |
-| BALANCE_AT_FLOOR | `(1 + FLOOR) / 3` | 0.333333 | the floor in balance units (Q - 1/3 = e^(-E/kT)/3) |
+| N_TYPICAL | `2 * PHI` | 0.292815 | the domain law's amount at the typical cell: both strands of a CpG pair are restored, each by its own transfer, and each holds PHI of its coin, so the pair holds 2 PHI |
+| BALANCE_AT_FLOOR | `(1 + exp(-M)) / 3` | 0.333333 | the floor in balance units (Q - 1/3 = e^(-E/kT)/3) |
 | BALANCE_AT_COIN_FLIP | `2 / 3` | 0.666667 | a sudden write: one restore per loss, the coin flip |
 | PUMP_CEILING | `1 / 3` | 0.333333 | a paid pump keeps at most 1/3 of what it pays |
 | PERSON_SHARE | `PUMP_CEILING / 2` | 0.166667 | the share of the person-to-person variance that a person carries across all their cell types (the dyad: half a settled record times the pump's third) |
 | CEILING_EPS | `1 / 2` | 0.5 | the full surface: every identity site at a coin flip |
 | DEDW_2M | `1 / W - ((1 - exp(-W) - W * exp(-W)) / W ** 2) / (1 - (1 - exp(-W)) / W)` | 0.0232931 | how much held energy one more kick of drive buys at the maintained hold (slope of the slow-write rule) |
 | DE_DC | `M * DEDW_2M` | 0.487769 | held energy per coin of drive at the maintained hold (0.488 kT per coin) |
-| DRIVE_COEF | `Q_CELL / DE_DC` | 0.715238 | link 2, coins per restore lost per e-fold of domain looseness, per unit of (1 - L); a sample's slope is -DRIVE_COEF (1 - L) |
+| DRIVE_COEF | `Q_CELL / DE_DC` | 0.715238 | link 2, coins per restore lost per e-fold of domain looseness, per unit of (1 - L); a sample's slope is -DRIVE_COEF (1 - L). The slope of the slow-write rule is taken at the cell's drive w = 2M, so this is the local slope there; a reading far from 2M needs the slope at its own drive |
 | L_STAR | `exp(-1)` | 0.367879 | the domain law's intercept, the stationary point of the looseness term n kT l ln l (E_hold = E_law - n ln(e l_dom)) |
 | LND_LEVEL | `log(G_OVER_F) + 1` | 4.06585 | the bare level at l* = 1/e less the sample's own bare amount, ln D(l*) - n_b; E_law from M plus the looseness term's gradient d(l ln l)/dl = 1 at a fully loose domain |
 
@@ -453,10 +453,10 @@ Each instrument reads one piece of the law at the sample's own quantities (its o
 | EPS_LAB(EPS) | `ATLAS_TERM_LAW * EPS` | T x eps: the law's steady-state maintenance error multiplied by the laboratory's term, the rate a sample from that laboratory shows at the reference point. The term is measured once, on held molecules, so it enters only there; the expected methylation level at a held CpG uses it |
 | E_DOMAIN(X, LS) | `E_HOLD - Q_CELL * (1 - LS) * log(X / L_STAR)` | E_hold - Q_cell (1 - L) ln(x / l*): the hold at a site of domain looseness x in a cell of PMD fraction L |
 | E_OF_EPS(EPS) | `log((1 - EPS) / EPS)` | Ln((1 - eps)/eps): reads an observed maintenance error as energy held, in kT |
-| GAUGE_HIGH_HELD(T, EPS) | `CEILING_EPS / (T * EPS)` | A maintenance reading's ceiling mark: a coin flip read through the reading's own formula |
+| GAUGE_HIGH_HELD(T, EPS) | `CEILING_EPS / (T * EPS)` | A maintenance reading's ceiling mark: a coin flip read through the reading's own formula (the coin flip taken as read, with the laboratory term only in the denominator; with the atlas laboratory's term of 1 the two scales coincide, and another laboratory states its term beside the mark) |
 | GAUGE_HIGH_ODDS(D) | `D * CEILING_EPS / (1 - CEILING_EPS)` | An odds reading's ceiling mark (reading = D_law / D) |
 | GAUGE_HIGH_RATE(Q) | `CEILING_EPS / Q` | A rate reading's ceiling mark (reading = rate / the law's rate Q) |
-| GAUGE_LOW_HELD(T, EPS) | `FLOOR / (T * EPS)` | A maintenance reading's floor mark: the law's floor read through the reading's own formula (rate over laboratory term x the law's steady-state maintenance error) |
+| GAUGE_LOW_HELD(T, EPS) | `FLOOR / (T * EPS)` | A maintenance reading's floor mark: the law's floor read through the reading's own formula (rate over laboratory term x the law's steady-state maintenance error; the floor taken as read, as for the ceiling mark) |
 | GAUGE_LOW_ODDS(D) | `D * FLOOR / (1 - FLOOR)` | An odds reading's floor mark (reading = D_law / D, D = (1 - q)/q) |
 | GAUGE_LOW_RATE(Q) | `FLOOR / Q` | A rate reading's floor mark (reading = rate / the law's rate Q) |
 | KAPPA_OF(E, T) | `(1 - E) + T` | (1 - e) + t, from the TET share of losses e and the strays' traffic t |
@@ -543,7 +543,7 @@ IAM's Law makes the same first-law statement for every surface that holds a reco
 The cell's equations of state use only the first law at the cell's own surface, with the free energy of ATP and the cell's temperature, together with the identifications named at each section's tag (I1 to I7: the coin; the hold as a driven first passage; the Koide form of the balance; Boltzmann's two-state form of the held energy; one coin per CpG pair; two removals on the unmethylated side; the nearest surface pays) and the cell's measured layout. The record constraint behind the cosmic history E(a) = e^(1−1/a) is an **IAM IDENTIFICATION** (a premise), stated as such in the long-form derivation; the cell's equations do not use it.
 
 
-*Generated from the instrument's law module (fingerprint 70f1a458b057ccfe); every number is computed, none typed.*
+*Generated from the instrument's law module (fingerprint 289cd9ed3357e9a7); every number is computed, none typed.*
 
 [This part in the printed law module](IAMCELL_LAW_MODULE.md#part-12)
 

@@ -201,7 +201,7 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 
 ## IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit 38865e3 each time the documents are built.
+Counted from the instrument's code and outputs at commit 38865e3e5 each time the documents are built.
 
 | | Count |
 |---|---:|
@@ -832,7 +832,7 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 142. [Angle to the law's predicted state, and its alarm over the counting floor](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f03)
 143. [State fidelity to the law (cos^2)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f04)
 144. [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f05)
-145. [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f06)
+145. [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle; Bhattacharyya 1943, Rao 1945)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f06)
 146. [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f07)
 147. [Information Sphere readings per tissue family (Jobs)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f08)
 148. [Distance between methylation states (Fisher-Rao, Bhattacharyya)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-t12)
