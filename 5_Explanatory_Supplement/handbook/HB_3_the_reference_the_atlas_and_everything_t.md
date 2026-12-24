@@ -966,7 +966,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Other inputs.** Tier thresholds (tier 0 under about 1 GB), row-group size of 250,000 CpG, one-column-per-cell convention, sha256 checksum per file, the atlas build code (published with the atlas), Zenodo deposit target, and documentation references (book chapter ch:atlasv3, SOP, Decoder section 21b).
 
-**Credit.** Zenodo v3 deposit; sha256 checksums listed; the atlas build code (published with the atlas); book chapter ch:atlasv3 (p6_14d_atlas_v3.tex); SOP "The IAMCell atlas (v3)"; Decoder "21b. The IAMCell atlas (v3): how to rebuild every product".
+**Credit.** Zenodo v3 deposit; sha256 checksums listed; the atlas build code (published with the atlas); book chapter ch:atlasv3; SOP "The IAMCell atlas (v3)"; Decoder "21b. The IAMCell atlas (v3): how to rebuild every product".
 
 **Beware.** Check each file's sha256 before reading.
 
@@ -1194,7 +1194,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **How it was tested.** Convergence diagnostics are stored per site and cell (0.42% of values at R-hat of 1.01 or above, and 13 divergent transitions in 700 blocks, per the atlas documentation). F2 in release_check_v4.py checks the compact copy's hashes. No planted check in wire_checks.py refits synthetic data with known levels and offsets; no recovery test of the sampler setup yet exists.
 
-**How to change or replicate it.** The fit's environment and records are under Biological_Physics/MethylPhys/atlas/v2 (environment requirements, inputs, records) and the fit record named in the atlas documentation; the outputs are exported to the compact copy in atlas/v2.1. Any change to the model, priors or inputs requires a full refit, re-export, new manifests and the release check. The compact copy carries only the posterior summaries and the donor spread; R-hat and effective sample size are in the full atlas file in the deposit.
+**How to change or replicate it.** The fit's environment and records are in [the atlas fit package](https://github.com/hmahaffeyges/IAM-Validation/tree/information-sphere/Biological_Physics/MethylPhys/atlas/v2) (environment requirements, inputs, records) and the fit record named in the atlas documentation; the outputs are exported to the compact copy in atlas/v2.1. Any change to the model, priors or inputs requires a full refit, re-export, new manifests and the release check. The compact copy carries only the posterior summaries and the donor spread; R-hat and effective sample size are in the full atlas file in the deposit.
 
 **What is new against the field.** Markov chain Monte Carlo (Metropolis et al. 1953), the No-U-Turn sampler (Hoffman and Gelman 2014) and NumPyro (Phan et al. 2019) are established, as is MCMC parameter estimation in cosmology (CosmoMC, Lewis and Bridle 2002), all credited. Bayesian hierarchical models with MCMC are used in methylation analysis. This row claims only the application: a cross-source array reference with source offsets and per-site convergence records.
 

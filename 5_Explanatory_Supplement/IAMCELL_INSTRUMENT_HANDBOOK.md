@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the project's single record (fingerprint 96e1b2dca238f562; law module 289cd9ed3357e9a7). One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the project's single record (fingerprint d7596a734af23a06; law module 289cd9ed3357e9a7). One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 <a id="contents"></a>
 ## Contents

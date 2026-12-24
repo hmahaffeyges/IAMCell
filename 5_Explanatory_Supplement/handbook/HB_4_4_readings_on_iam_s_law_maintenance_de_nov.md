@@ -277,7 +277,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **In power-system terms.** *a per-unit reading broken out by zone* (same job). One per-unit reading is reported separately for each zone of the system, so the operator sees where the departure is concentrated. The entropy ratio is reported for identity CpGs, islands, domains and the rest of the genome, showing where writing toward the coin flip sits.
 
-**Other inputs.** genomic compartment annotation (identity sites, CpG islands, domains/PMDs, rest) from the atlas; read-level bisulfite sequencing CpG calls; entropy formula eq:meanH (p6_03)
+**Other inputs.** genomic compartment annotation (identity sites, CpG islands, domains/PMDs, rest) from the atlas; read-level bisulfite sequencing CpG calls; entropy formula eq:meanH
 
 **What it produces.** [Methylation entropy on the law](HB_6_everything_iamcell_reports.md#res-methylation-entropy); [Entropy readings beside](HB_6_everything_iamcell_reports.md#res-methylation-entropy-beside); [Entropy by compartment](HB_6_everything_iamcell_reports.md#res-methylation-entropy-by-compartment).
 
@@ -613,11 +613,11 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **In power-system terms.** *One observed normal operating range (the historical PI range).* (no counterpart; analogy). Outside is flagged 'outside our observed normal operating range (limited reference controls)'; it is not a rating from an engineering study.
 
-**Other inputs.** bisulfite sequencing read counts (platform: sequencing, route: counts); run_sample.py decoder, 24 entries; chain key regions.sets.islands, domains; entropy formula from book eq:jensen (p6_03)
+**Other inputs.** bisulfite sequencing read counts (platform: sequencing, route: counts); run_sample.py decoder, 24 entries; chain key regions.sets.islands, domains; entropy formula from book eq:jensen
 
 **What it produces.** [Methylation entropy on the law](HB_6_everything_iamcell_reports.md#res-methylation-entropy); [Entropy by compartment](HB_6_everything_iamcell_reports.md#res-methylation-entropy-by-compartment).
 
-**Credit.** eq:jensen (p6_03). References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
+**Credit.** eq:jensen. References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
 **Prior art.** Partially methylated domains first described in IMR90 fibroblasts (Lister et al. 2009); PMD hypomethylation at solo-WCGW CpGs accumulates with cell division and age and is used as a mitotic clock (Zhou et al. 2018). [what this adds](HB_A_annexes.md#prior-pmd)
 
