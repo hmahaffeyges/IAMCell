@@ -4088,7 +4088,7 @@ completion builder&#39;s per-cell known answer (held and unmethylated median
 ratios against the law) is a check on the layer&#39;s use, not on its
 construction.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at01">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at01">the
 Decoder, AT01</a>.</p>
 <p><strong>What is new against the field.</strong> The per-CpG levels
 come from the published human methylation atlas of Loyfer et al. (Nature
@@ -4184,7 +4184,7 @@ not met). The run summary reports per cell the count of held,
 unmethylated, loose and unclassed CpGs per block, which is a record, not
 a known-answer test.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at02">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at02">the
 Decoder, AT02</a>.</p>
 <p><strong>What is new against the field.</strong> Calling a CpG&#39;s
 methylation status from its read counts with a binomial model is
@@ -4261,7 +4261,7 @@ does not set where a cell keeps its loose sites; that is layout. The
 result lets one read be placed against its own reference with no
 panel.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at03">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at03">the
 Decoder, AT03</a>.</p>
 <p><strong>What is new against the field.</strong> The reference level
 at a CpG is the mean of purified reference samples (Loyfer et al. 2023;
@@ -4355,7 +4355,7 @@ and recovers 1 and 1.3. The completion builder&#39;s per-cell known answer
 reports the median of (1 - measured level) / term over held CpGs against
 the law&#39;s steady-state maintenance error for every atlas cell.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at04">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at04">the
 Decoder, AT04</a>.</p>
 <p><strong>What is new against the field.</strong> No planted check yet
 covers a laboratory-term correction measured against the law&#39;s reference
@@ -4473,7 +4473,7 @@ the covariance sum factor that consume this layer. No planted check yet
 covers the sigma2 estimator itself (synthetic donors with a known person
 variance recovered within its standard error).</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at05">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at05">the
 Decoder, AT05</a>.</p>
 <p><strong>What is new against the field.</strong> Separating biological
 from technical variance is established: BSmooth models biological
@@ -4692,7 +4692,7 @@ as if the cell were thin and reports the median ratio of borrowed to own
 sigma2 per cell. No planted check yet covers whether the borrowed value
 equals the stratum median exactly.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at07">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at07">the
 Decoder, AT07</a>.</p>
 <p><strong>What is new against the field.</strong> Borrowing variance
 from similar features is established statistics: empirical Bayes
@@ -4720,7 +4720,7 @@ atlas&#39;s cell-type composition, not of the underlying physics - so the
 value is assigned by borrowing the measured split-half variance of
 better-sampled cell types matched on class, level decile, and
 region.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_atlas_layers.py">stage_atlas_layers.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py">stage_atlas_layers.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-atlas-layers">Atlas
 layers applied to this sample</a>; <a href="#res-atlas-layers-bare-runs">Unmethylated runs of the present
 cells</a>; <a href="#res-atlas-layers-loose-firm-domains">Loose and
@@ -4797,7 +4797,7 @@ states how much larger the error of a sum must be. The lags are spaced
 roughly logarithmically so that both the short-range and the
 domain-scale correlation are seen.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at08">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at08">the
 Decoder, AT08</a>.</p>
 <p><strong>What is new against the field.</strong> That methylation at
 neighboring CpGs is correlated across individuals, and that the
@@ -4825,7 +4825,7 @@ the reference co-vary) compounded with a fact of genome organization
 single-cell reference and the spread around it, not how deviations from
 that reference correlate between individuals at different genomic
 positions</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_atlas_layers.py">stage_atlas_layers.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py">stage_atlas_layers.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-atlas-layers">Atlas
 layers applied to this sample</a>; <a href="#res-atlas-layers-bare-runs">Unmethylated runs of the present
 cells</a>; <a href="#res-atlas-layers-loose-firm-domains">Loose and
@@ -4876,7 +4876,7 @@ formula itself (synthetic levels and variances, brute-force comparison).
 The layout check covers reading only: it does not test that the stored
 value equals the formula applied to the stored levels and sigma2.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at09">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at09">the
 Decoder, AT09</a>.</p>
 <p><strong>What is new against the field.</strong> Selecting cell-type
 markers by effect size is established (Loyfer et al. 2023; Moss et al.
@@ -4895,7 +4895,7 @@ the most informative CpGs carry the identification.</p>
 <p><strong>Other inputs.</strong> atlas levels (<a href="#row-at01">Per-CpG methylation level, atlas layout (74 cell
 types)</a>), person noise (<a href="#row-at05">Biological variability
 per CpG (donor-to-donor)</a>), counting noise (<a href="#row-at06">Read-half noise per CpG (counting)</a>)</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_atlas_layers.py">stage_atlas_layers.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py">stage_atlas_layers.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-atlas-layers">Atlas
 layers applied to this sample</a>; <a href="#res-atlas-layers-bare-runs">Unmethylated runs of the present
 cells</a>; <a href="#res-atlas-layers-loose-firm-domains">Loose and
@@ -4961,7 +4961,7 @@ CpGs). Constants used for this law live in stage_law_constants.py,
 computed from the law&#39;s measured inputs; changes are made there and the
 chain&#39;s checks are rerun.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at10">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at10">the
 Decoder, AT10</a>.</p>
 <p><strong>What is new against the field.</strong> Cell-type-specific
 markers, especially CpGs unmethylated in one cell type only, are the
@@ -5034,7 +5034,7 @@ crossed. The 125 kb half-window and the 100 kb minimum are measurement
 choices matched to the scale of partially methylated domains; the 20-CpG
 minimum avoids an x set by a handful of CpGs.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at11">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at11">the
 Decoder, AT11</a>.</p>
 <p><strong>What is new against the field.</strong> Partially methylated
 domains and highly methylated domains are established (Lister et al.
@@ -5112,7 +5112,7 @@ keeps the run&#39;s state clean. The 80 % rule tolerates a few cells that
 share part of a run, which otherwise would erase most runs of closely
 related cells.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at12">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at12">the
 Decoder, AT12</a>.</p>
 <p><strong>What is new against the field.</strong> Unmethylated and
 low-methylated regions (Burger et al. 2013) and DNA methylation valleys
@@ -5202,7 +5202,7 @@ The law&#39;s constants live in stage_law_constants.py, computed from the
 law&#39;s measured inputs; changes are made there and the chain&#39;s checks are
 rerun.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at13">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at13">the
 Decoder, AT13</a>.</p>
 <p><strong>What is new against the field.</strong> CpG island, shore,
 shelf and open-sea annotation is the field&#39;s standard (UCSC annotation;
@@ -5296,7 +5296,7 @@ rests on the array atlas&#39;s sequencing key, whose files are hash-checked
 by the release check (F2 in release_check_v4.py checks the array atlas
 compact copy). No check of the mapping exists yet.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at14">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at14">the
 Decoder, AT14</a>.</p>
 <p><strong>What is new against the field.</strong> Array manifests and
 their coverage are the manufacturer&#39;s (Illumina HM450K, EPIC), and
@@ -5364,7 +5364,7 @@ two markers are effectively one observation. Publishing the window with
 the atlas and recomputing it as a check makes the reading reproducible
 and catches a mismatch in coordinates.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at15">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at15">the
 Decoder, AT15</a>.</p>
 <p><strong>What is new against the field.</strong> The nucleosome core
 of 147 bp and the cell-free fragment mode near 167 bp are established
@@ -5443,7 +5443,7 @@ nothing changes. W_ATLAS_LAYERS plants every opportunity as an error at
 allelic CpGs and all calls written at chrX identifiers and checks both
 are left out.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at16">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at16">the
 Decoder, AT16</a>.</p>
 <p><strong>What is new against the field.</strong> Excluding sex
 chromosomes, blacklisted regions and imprinted or allele-specific sites
@@ -5466,7 +5466,7 @@ the estimator does not misread them. Sex chromosomes, mitochondrial DNA
 and allelic sites, which read near one half by their two alleles, are
 set aside so the law does not read them as a coin flip.</p>
 <p><strong>Other inputs.</strong> genome annotation; atlas levels</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_atlas_layers.py">stage_atlas_layers.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py">stage_atlas_layers.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-atlas-layers">Atlas
 layers applied to this sample</a>; <a href="#res-set-aside">CpGs set
 aside before any reading</a>; <a href="#res-set-aside--aside">Set-aside
@@ -5603,7 +5603,7 @@ the sample&#39;s own term and removed before any cell&#39;s unmethylated-side
 score, so a right-of-1 score on that side must come from the cell, not
 from the background.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at17">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at17">the
 Decoder, AT17</a>.</p>
 <p><strong>What is new against the field.</strong> The field knows that
 plasma from people without disease carries background methylation and
@@ -5680,7 +5680,7 @@ level, and checks that the held and unmethylated scores read 1 (10-seed
 means within 2 standard errors). W_LAWPRINT reads a planted cell through
 stage_percell_law and checks its position against its type&#39;s point.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at19">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at19">the
 Decoder, AT19</a>.</p>
 <p><strong>What is new against the field.</strong> Read-level
 deconvolution at cell-type-specific markers is established (the UXM
@@ -5703,7 +5703,7 @@ cell without its own, flagged)</p>
 domain law: why each cell type sits where it does); 1e.10 (The unwritten
 side: the writer&#39;s selection step D, from M). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_percell_law.py">stage_percell_law.py</a>,
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_percell_law.py">stage_percell_law.py</a>,
 the atlas build code (published with the atlas)</p>
 <p><strong>Credit.</strong> none</p>
 <p><strong>Beware.</strong> Cell types without their own kappa use the
@@ -5784,7 +5784,7 @@ noise.</p>
 laboratories&#39; libraries</p>
 <p><strong>Why it is measured, not derived.</strong> a property of two
 laboratories&#39; protocols, a calibration, not of the cell</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_atlas_layers.py">stage_atlas_layers.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py">stage_atlas_layers.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-atlas-layers">Atlas
 layers applied to this sample</a>.</p>
 <p><strong>Credit.</strong> batch maps</p>
@@ -5935,7 +5935,7 @@ synthetic atlas folder through its manifest, returns a planted slice,
 and refuses a file with one bit changed. W_IDENT_LAYOUT reads markers
 across chromosomes and small row groups through the same reader.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at23">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at23">the
 Decoder, AT23</a>.</p>
 <p><strong>What is new against the field.</strong> Chunked columnar
 storage with checksums and public deposit is established data practice.
@@ -5999,7 +5999,7 @@ above in every seed, and that allelic-candidate CpGs planted as all
 errors are left out (10-seed means within 2 standard errors of the
 mean).</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at24">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at24">the
 Decoder, AT24</a>.</p>
 <p><strong>What is new against the field.</strong> Maintenance failure
 rates have been estimated from hairpin-bisulfite data (Genereux et al.
@@ -6020,7 +6020,7 @@ DNA is present is read without knowing its cell.</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.6 (The
 reference point: the maintained hold, from M alone). Every number from M
 = ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_atlas_layers.py">stage_atlas_layers.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py">stage_atlas_layers.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-atlas-layers">Atlas
 layers applied to this sample</a>.</p>
 <p><strong>Credit.</strong> constitutively methylated regions (field
@@ -6160,7 +6160,7 @@ module&#39;s E_HOLD, PHI and L_STAR exactly, so the type points are on the
 law&#39;s own scale. Positive departures are right of the type&#39;s point, more
 writing.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at26">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at26">the
 Decoder, AT26</a>.</p>
 <p><strong>What is new against the field.</strong> The field compares a
 sample with reference cell types by correlation or deconvolution. This
@@ -6234,7 +6234,7 @@ matched filter is unbiased for planted cells and that the stacked signal
 of absent cells has mean 0. Both checks judge the mean over seeds
 against its standard error of the mean, k = 2, the agreed bar.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at27">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at27">the
 Decoder, AT27</a>.</p>
 <p><strong>What is new against the field.</strong> Signal stacking is
 established in astronomy and cosmic microwave background analysis
@@ -6255,7 +6255,7 @@ informativeness, so a cell present at a small share becomes visible.</p>
 <p><strong>Other inputs.</strong> markers (<a href="#row-at10">Cell-type-specific markers (identifiers)</a>),
 brilliance (<a href="#row-at09">Marker informativeness per CpG
 (brilliance)</a>)</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_atlas_layers.py">stage_atlas_layers.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py">stage_atlas_layers.py</a></p>
 <p><strong>Credit.</strong> signal stacking (galaxy and CMB
 stacking)</p>
 <p><strong>Beware.</strong> Cell types with few markers gain little from
@@ -6315,7 +6315,7 @@ split at l* is exercised. The candidate relation between fuzziness and
 looseness is reported as loose minus firm with its error, not
 judged.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at28">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at28">the
 Decoder, AT28</a>.</p>
 <p><strong>What is new against the field.</strong> Fragment size ratios
 (DELFI, Cristiano et al. 2019), nucleosome footprints at open sites
@@ -7599,7 +7599,7 @@ protects every downstream reading (entropy, deconvolution, the Locator)
 from being computed on an unreadable, mis-built, or under-converted file
 with no way to detect the error afterward.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-a01">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-a01">the
 Decoder, A01</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 runs every check this row performs: ENCODE&#39;s WGBS conversion-rate
@@ -7632,7 +7632,7 @@ with the reason before any reading is made.</p>
 format; bwa-meth and Bismark alignment conventions; erase_gh.sh
 fixed-batch-size raw-read path; GEO GSM accession lookup for fetched
 files</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q0_intake.py">stage_q0_intake.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q0_intake.py">stage_q0_intake.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-hard-failures">Hard
 failures at intake</a>; <a href="#res-intake">Intake (arrays)</a>; <a href="#res-intake-array-type">Array platform</a>; <a href="#res-intake-bead-qc">Bead-count check</a>; <a href="#res-intake-call-rate">Call rate</a>; <a href="#res-intake-call-rate-status">Call-rate status</a>; <a href="#res-intake-ctrl-qc">Control-probe check</a>; <a href="#res-intake-ctrl-qc-metrics">Control-probe measurements</a>; <a href="#res-intake-detection-qc">Detection-p check</a>; <a href="#res-intake-epic-identity-site-coverage">EPIC identity-site
 coverage</a>; <a href="#res-intake-hm450-coverage-gate">450K coverage
@@ -7702,7 +7702,7 @@ before deconvolution. It is recorded as a flag rather than a stop so one
 suspect label does not discard an otherwise usable specimen, leaving the
 decision to whoever reads the report.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-a02">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-a02">the
 Decoder, A02</a>.</p>
 <p><strong>What is new against the field.</strong> Inferring genetic sex
 from the chrX/chrY share of methylation signal against the autosomal
@@ -7730,7 +7730,7 @@ before any cell is identified or scored.</p>
 autosomes from the aligned bisulfite reads; declared sex from sample
 metadata; band thresholds and the 24-entry decoder table (run_sample.py)
 that assign a ratio pair to a sex class</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_sample.py">run_sample.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/run_sample.py">run_sample.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-sample-sex">Genetic
 sex from the molecules</a>; <a href="#res-sample-sex-agreement">Agreement with the record</a>; <a href="#res-sample-sex-read">Sex read</a>.</p>
 <p><strong>Credit.</strong> References: Loyfer et al., Nature 613,
@@ -7791,7 +7791,7 @@ instrument, library prep and mappability, which the law&#39;s equations do
 not compute, so the whole check is a measured QC rule, not a derived
 quantity.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-a03">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-a03">the
 Decoder, A03</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 runs intake coverage and depth QC as a matter of course — ENCODE&#39;s WGBS
@@ -7823,7 +7823,7 @@ chromosome is a property of the sequencing instrument and run (read
 depth, mappability, library prep) combined with the genome annotation
 (how many CpGs are annotated on that chromosome); it is a fact of the
 platform and reference assembly, not a quantity IAM&#39;s Law computes.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_sample.py">run_sample.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/run_sample.py">run_sample.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-sequencing-values">Depth and coverage of the run</a>; <a href="#res-sequencing-values-genome-coverage">Genome coverage</a>; <a href="#res-where">The Locator: places that depart, at full
 resolution</a>; <a href="#res-where-pixels">Pixels tested</a>; <a href="#res-where-variant-check">Variant check of each place</a>.</p>
 <p><strong>Credit.</strong> References: Xie et al., Nucleic Acids
@@ -7883,7 +7883,7 @@ minimum-call and pile-up rules are applied inside W3, W6, and W_EXACT.
 No planted check yet covers an under-depth or pile-up unit to confirm
 its exclusion.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-a04">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-a04">the
 Decoder, A04</a>.</p>
 <p><strong>What is new against the field.</strong> Reporting read depth
 per CpG and per region is standard practice in every bisulfite pipeline
@@ -7906,7 +7906,7 @@ fact of the particular sequencing run and instrument (library prep, read
 length, lane yield) - IAM&#39;s Law has no term that predicts how many calls
 a sequencer produced at a site; it is a property of the data
 format/platform, not of the methylation process</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-law-sphere">The
 Information Sphere</a>; <a href="#res-law-sphere-chromosomes">Chromosomes read</a>; <a href="#res-law-sphere-law-e-hold">E_hold</a>; <a href="#res-law-sphere-layers-depth">Depth (per unit)</a>; <a href="#res-reference">The reference used</a>; <a href="#res-sequencing-values">Depth and coverage of the run</a>; <a href="#res-sequencing-values-atlas-sites">Atlas CpGs</a>; <a href="#res-sequencing-values-calls-per-site-median">Median calls per
 CpG</a>; <a href="#res-sequencing-values-calls-per-site-p10">10th
@@ -7971,7 +7971,7 @@ because those already cancel most of a shared background and were
 measured to move under 3% for 1% planted non-conversion — correcting
 them too would add noise without removing bias.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-k04">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k04">the
 Decoder, K04</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 corrects bisulfite non-conversion this way: Lister et al. (2009) and
@@ -8007,7 +8007,7 @@ of a particular laboratory&#39;s bisulfite conversion chemistry
 (non-conversion background), which varies protocol to protocol and
 cannot be produced from M = DG_ATP/(N_A k_B T) or the cell&#39;s layout; it
 must be read off the sample and the atlas&#39;s own libraries</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_conv_corr.py">stage_conv_corr.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_conv_corr.py">stage_conv_corr.py</a></p>
 <p><strong>Beware.</strong> With 1 % planted non-conversion and no
 correction, the islands region, the clock&#39;s gain, unused-island strays
 and the Information Sphere&#39;s writes moved by x1.6 to x2.8, while
@@ -8066,7 +8066,7 @@ step itself), not a prediction DG_ATP, M or domain looseness could
 supply; conflating the two would let a bad run&#39;s chemistry masquerade as
 a biological finding.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-a05">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-a05">the
 Decoder, A05</a>.</p>
 <p><strong>What is new against the field.</strong> Reading
 non-conversion from genome-wide CpH calls or from an unmethylated lambda
@@ -8102,7 +8102,7 @@ unmethylated cytosines, which is a calibration of the laboratory/run and
 a property of that sample&#39;s reads (or its spike-in control), not a
 quantity IAM&#39;s Law (built from DG_ATP, M, and domain looseness) can
 supply.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-maintenance">Maintenance error rate (whole sample)</a>; <a href="#res-maintenance-count-conv-fail">Non-conversion rate (CpH)</a>;
 <a href="#res-maintenance-count-conv-fail-lambda">Non-conversion on the
 lambda spike-in</a>; <a href="#res-maintenance-held-err">Steady-state
@@ -8171,7 +8171,7 @@ generic noise. Skipping this isolation would let a platform&#39;s intrinsic
 T&gt;C bias be folded into the steady-state maintenance error and
 misread as a methylation signal.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-a06">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-a06">the
 Decoder, A06</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 reads sequencing substitution error from bisulfite-invariant or
@@ -8206,7 +8206,7 @@ property of a particular sequencing run&#39;s instrument and basecaller (its
 intrinsic substitution error at non-bisulfite-convertible positions),
 not a quantity the law can predict; it must be measured directly from
 each run&#39;s reads and treated as a per-platform/per-run calibration.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-maintenance">Maintenance error rate (whole sample)</a>; <a href="#res-maintenance-count-tc-err">Sequencer T&gt;C miscall rate</a>;
 <a href="#res-maintenance-held-err">Steady-state maintenance error</a>;
 <a href="#res-maintenance-held-errors-counted">Steady-state maintenance
@@ -8274,7 +8274,7 @@ be inseparable from true hypermethylation at normally silent CpGs, over-
 or under-correcting the levels compared with the law&#39;s reference
 point.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-a07">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-a07">the
 Decoder, A07</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 reads a library&#39;s own non-conversion/mapping-error floor from an
@@ -8376,7 +8376,7 @@ a single-locus measurement if such units stayed in the metering set.
 Without the mask, these mixed-locus units would bias the maintenance
 error rate and the law comparisons with no readable flag.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-k07">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k07">the
 Decoder, K07</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 masks mapping and signal artifacts: the ENCODE blacklist (Amemiya et al.
@@ -8402,7 +8402,7 @@ metering.</p>
 <p><strong>Other inputs.</strong> PILEUP_X = 10 (c11, fixed rule
 threshold); the sample&#39;s own median calls-per-unit (computed per
 sequencing sample, not a law constant)</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
 <p><strong>Beware.</strong> Repeat-rich and collapsed regions are
 masked, so CpGs there are not read; in very low-depth cfDNA libraries
 the median depth is small and the mask threshold sits low.</p>
@@ -8463,7 +8463,7 @@ demethylation. The law&#39;s constants are computed from its measured inputs
 and live in stage_law_constants.py; changes to them are made there,
 after which the chain&#39;s checks are rerun.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-a08">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-a08">the
 Decoder, A08</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 performs this diagnostic: M-bias plots and trimming (Hansen et al. 2012,
@@ -8495,7 +8495,7 @@ statistics for CpGs, but it has no term for where a library&#39;s own
 chemistry corrupts calls near a molecule&#39;s physical end. This is a
 property of the sample/library preparation, flagged by a fixed rule
 threshold, not something M or EPS_LAW can supply.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-maintenance">Maintenance error rate (whole sample)</a>; <a href="#res-maintenance-count-end-damage">Molecule-end damage</a>.</p>
 <p><strong>Beware.</strong> No planted check yet covers read-end damage
 directly: short cfDNA fragments put a large share of calls near molecule
@@ -8561,7 +8561,7 @@ would be scored and reported as a methylation event, inflating
 false-discovery-controlled calls with changes that are genetics, not
 writing.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-k09">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k09">the
 Decoder, K09</a>.</p>
 <p><strong>What is new against the field.</strong> The common-variant
 CpG guard applies a pre-built list of common-variant CpGs as a mask
@@ -8590,8 +8590,8 @@ as a change in writing.</p>
 <p><strong>Other inputs.</strong> common-variant CpG catalog packaged as
 Runtime Matrices/Variant_Mask/variant_cpg_mask_v1.npz; locator place
 coordinates from the atlas; no law constants are used in this check.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where.py">stage_where.py</a>,
-<a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_where.py">stage_where.py</a>,
+<a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
 <p><strong>Credit.</strong> References: Loyfer et al., Nature 613,
 355-364 (2023), doi:10.1038/s41586-022-05580-6. References: Xie et al.,
 Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017;
@@ -8650,7 +8650,7 @@ noise and overcall an excess. Subtracting the floor in quadrature for
 halves_excess keeps only the part of the squared spread a counting-noise
 model cannot explain, rather than conflating the two.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-a10">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-a10">the
 Decoder, A10</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 runs split-sample reproducibility checks on sequencing read-outs (ENCODE
@@ -8679,7 +8679,7 @@ read halves (computed from the file&#39;s own CpG read-outs, cal:<a href="#row-k
 (counting, and genome-block resampling)</a>); counting floor from
 expected shot noise at the file&#39;s read depth (in:NOISE_MAP_2); no law
 constants used</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-law-sphere">The
 Information Sphere</a>; <a href="#res-law-sphere-chromosomes">Chromosomes read</a>; <a href="#res-law-sphere-law-e-hold">E_hold</a>; <a href="#res-law-sphere-layers-halves">Read halves (per unit)</a>; <a href="#res-law-sphere-whole-halves">Read halves agreement</a>.</p>
 <p><strong>Credit.</strong> Split-half / half-mission null test method,
@@ -8743,7 +8743,7 @@ systematic offset in conversion, depth or calling pass for biology, so
 every held-side reading would track the laboratory rather than the cell,
 and no two laboratories&#39; readings could be placed on one scale.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-a11">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-a11">the
 Decoder, A11</a>.</p>
 <p><strong>What is new against the field.</strong> The field corrects
 each library for known assay artifacts, for example the non-conversion
@@ -8795,7 +8795,7 @@ caller), like a meter&#39;s calibration certificate. The law fixes the scale
 every laboratory is read on; it cannot know how a given laboratory
 prepares its libraries, so each laboratory carries one measured term,
 the same for every cell type it measures.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_constants.py">stage_law_constants.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_constants.py">stage_law_constants.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-lab-correction">Laboratory false-call correction</a>; <a href="#res-lab-correction-q-atlas">Atlas laboratory&#39;s floor</a>; <a href="#res-lab-correction-q-sample">This sample&#39;s floor</a>; <a href="#res-lab-correction-q-sample-se">Its standard error</a>; <a href="#res-lab-correction-shift">Shift applied</a>; <a href="#res-law-sphere-whole-hold-vs-law-raw">Hold against the law before
 the term</a>; <a href="#res-reference">The reference used</a>; <a href="#res-reference-law-calibration">Atlas columns on the law</a>.</p>
 <p><strong>Credit.</strong> References: Xie et al., Nucleic Acids
@@ -8881,7 +8881,7 @@ rather than molecule counts, on tracks kept apart from the autosomes and
 from each other; the code shown performs no such scoring step, so that
 part of the row&#39;s equation is not tested.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-k11">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k11">the
 Decoder, K11</a>.</p>
 <p><strong>What is new against the field.</strong> Calling sex from
 chrX/chrY read share against an autosome baseline is already routine in
@@ -8912,7 +8912,7 @@ sex, are scored on their own tracks.</p>
 chromosome read or probe call ratios from the sequencing output (a fact
 of the sample&#39;s file); CANON/sex_chromosomes.py calibration logic that
 turns those ratios into a sex call and a separate X/Y scoring path</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q0_intake.py">stage_q0_intake.py</a>,
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q0_intake.py">stage_q0_intake.py</a>,
 <code>CANON/sex_chromosomes.py</code></p>
 <p><strong>What it produces.</strong> <a href="#res-sample-sex">Genetic
 sex from the molecules</a>.</p>
@@ -8984,7 +8984,7 @@ forward into OPERATING_HALFWIDTH, combined in quadrature with the
 measured person-to-person spread, keeps a thin-coverage reading from
 being judged by the same tight band as a deeply covered one.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-k12">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k12">the
 Decoder, K12</a>.</p>
 <p><strong>What is new against the field.</strong> Counting-statistics
 (Poisson) error bands on count-based assays are standard practice in the
@@ -9013,7 +9013,7 @@ one.</p>
 fitted D_held and D_bare values from the sample&#39;s own held- and
 bare-side fits; no DG_ATP, M, or other law constants enter this band
 directly</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py">stage_bare_side.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py">stage_bare_side.py</a></p>
 <p><strong>Beware.</strong> The counting band is 0.0006 at full atlas
 depth but 0.015 at the intake floor, up to 13% of the person-to-person
 variance. This is a lower bound because losses on the same molecule are
@@ -9077,7 +9077,7 @@ downstream would reveal the discrepancy; refusing outright, rather than
 flagging and continuing, keeps a bad reference from quietly becoming a
 reported reading.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-a13">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-a13">the
 Decoder, A13</a>.</p>
 <p><strong>What is new against the field.</strong> The field notes name
 no published method for SHA-256 manifest gating of reference files;
@@ -9107,7 +9107,7 @@ ratio error first, and never widen the alarm band to hide a bad CT.</p>
 manifest file(s) on disk; checksums recorded in the run manifest under
 the reference / versions.inputs chain key; node cal:K10; read by
 run_sample.py</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_sample.py">run_sample.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/run_sample.py">run_sample.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-reference">The
 reference used</a>; <a href="#res-reference-atlas-v3">Sequencing atlas
 used</a>; <a href="#res-reference-calibrated-terms">Calibration terms
@@ -9176,7 +9176,7 @@ steady-state maintenance error is CpG-density composition moving under a
 shortened fragment, while fragment length alone under a uniform law
 moves the counter well under 1%.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-k15">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k15">the
 Decoder, K15</a>.</p>
 <p><strong>What is new against the field.</strong> Direct
 standardization onto a fixed reference mixture is an established method
@@ -9279,7 +9279,7 @@ the coin M, and the column&#39;s offset is reported beside it as a measured
 fact about that column, so a researcher can see whether a reading right
 of 1 could come from the column rather than the cell.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-k17">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k17">the
 Decoder, K17</a>.</p>
 <p><strong>What is new against the field.</strong> This row records
 per-sample and per-library quality metrics, including purity estimates
@@ -9377,7 +9377,7 @@ lies inside its interval_05 to interval_95, widened by 2u. No planted
 check yet covers whether the called-cell interval_05 to interval_95
 covers the truth at its stated 90% rate.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-k20">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k20">the
 Decoder, K20</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 attaches uncertainty to cell shares: nonparametric bootstrap intervals
@@ -9398,7 +9398,7 @@ own covariance and a resampling over blocks of marker CpGs.</p>
 blocks; posterior sampler draws from the called-cell refit;
 known-mixture ground truth used to check interval coverage; code change
 at restricting the refit to called cells</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_deconv_tools.py">stage_deconv_tools.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_deconv_tools.py">stage_deconv_tools.py</a></p>
 <p><strong>Beware.</strong> On the ten-cell plasma known mixture, the
 headline shares are within about 0.005-0.007 mean absolute error down to
 7.3 M molecules, but granulocytes read 0.015-0.021 low and hepatocytes
@@ -9465,7 +9465,7 @@ that signature from being inflated by low-coverage molecules that would
 otherwise read as trivially &#39;fully written&#39; on only one or two
 calls.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-k21">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k21">the
 Decoder, K21</a>.</p>
 <p><strong>What is new against the field.</strong> Masking sites no
 instrument can safely call — sex chromosomes, allele-linked CpGs — is
@@ -9588,7 +9588,7 @@ that the stage executes. A check must actually exercise a row&#39;s function
 or output to count here. No planted check yet covers this stage&#39;s own
 calibration arithmetic.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-k22">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k22">the
 Decoder, K22</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 does exactly this: noob (normal-exponential out-of-band) background and
@@ -9619,7 +9619,7 @@ version; pinned manifest files for HM450K and EPIC v1 (EPIC v2 handled
 via SeSAMe; no planted check yet covers this). Uses the sample&#39;s own
 control probes and out-of-band probes internally via noob to estimate
 background and dye bias.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_1_idat_calibration.py">stage_1_idat_calibration.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_1_idat_calibration.py">stage_1_idat_calibration.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-epic-v2">EPIC v2
 through SeSAMe</a>.</p>
 <p><strong>Credit.</strong> noob (normal-exponential out-of-band)
@@ -9711,7 +9711,7 @@ this check reads. E1 exercises the overall Stage 0 decision gate (Step
 runs and advances a passing sample, but it does not plant a failure on
 any individual sub-check.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-k23">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k23">the
 Decoder, K23</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 does every piece of this: ENCODE WGBS-style file and conversion QC,
@@ -9738,7 +9738,7 @@ their thresholds.</p>
 bisulfite conversion, hybridization, and extension; per-probe detection
 p-values; per-probe bead counts; an 80% HM450 reference-CpG coverage
 threshold; all read by stage_0_intake.py.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_0_intake.py">stage_0_intake.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_0_intake.py">stage_0_intake.py</a></p>
 <p><strong>Beware.</strong> Arrays cover a fixed subset of CpGs, so
 samples near the 80% reference-CpG coverage threshold leave gaps in the
 atlas markers used for deconvolution; probes failing detection p or bead
@@ -9794,7 +9794,7 @@ would understate every downstream variance (the Deconvolver&#39;s fit and
 jackknife, the Locator&#39;s and Globe&#39;s nulls), narrowing intervals and
 inflating false discoveries.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-k24">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k24">the
 Decoder, K24</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 estimates overdispersion beyond simple binomial or Poisson variance
@@ -9829,7 +9829,7 @@ gives the thermodynamic push and the reference entropy behavior, not the
 finite-sampling/copy-number scatter of a given sequencing run, so a
 fixed assumed dispersion value can never stand in for measuring it
 directly each time.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_deconv_tools.py">stage_deconv_tools.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_deconv_tools.py">stage_deconv_tools.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-law-sphere-layers-halves">Read halves (per unit)</a>; <a href="#res-law-sphere-whole-halves">Read halves agreement</a>.</p>
 <p><strong>Credit.</strong> Plain-words: read-half overdispersion
 statistic for methylation call counts. Borrowed method: quasi-likelihood
@@ -9961,7 +9961,7 @@ chances, times the run&#39;s overdispersion; first-order propagation through
 the law&#39;s functions. Resampling: the reading is a ratio of genome sums,
 so resampling blocks of those sums and recomputing gives its sampling
 spread with the genome&#39;s own correlation kept inside the blocks.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-law-sphere-whole-alarm-law">Alarm over the counting
 floor</a>; <a href="#res-law-sphere-whole-angle-atlas-rms">Angle to the
 atlas (rms)</a>; <a href="#res-law-sphere-whole-angle-law-atlas-rms">Angle between law and
@@ -10421,7 +10421,7 @@ each cell&#39;s own layout, so the reference carries no one laboratory&#39;s
 counting noise; loose levels stay measured because the layout classes
 them loose (measured by role).</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b01">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b01">the
 Decoder, B01</a>.</p>
 <p><strong>What is new against the field.</strong> Reference-based
 methylation deconvolution is established: MethAtlas (Moss et al. 2018,
@@ -10449,7 +10449,7 @@ here.</p>
 upstream of this step); block-jackknife partition structure for error
 propagation; the sample&#39;s measured beta_i values from bisulfite
 sequencing</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_deconv_tools.py">stage_deconv_tools.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_deconv_tools.py">stage_deconv_tools.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-cell-shares">Cell-type composition (the Deconvolver&#39;s
 shares)</a>; <a href="#res-cell-shares-all-cell-fit">Fit with every
 atlas cell</a>; <a href="#res-cell-shares-array-identification">Array
@@ -10570,7 +10570,7 @@ and 0.04, so the expected answer is exact; the error bars are
 informational, not calibrated. The report must also include the shares
 section.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-r04">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r04">the
 Decoder, R04</a>.</p>
 <p><strong>What is new against the field.</strong> Array composition by
 weighted non-negative least squares is the Houseman and EpiDISH
@@ -10659,7 +10659,7 @@ called with every share inside its interval (0.6002, 0.3005, 0.0993
 against 0.6, 0.3, 0.1), each shows in both halves, all three are
 confirmed and a false cell is not.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b41">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b41">the
 Decoder, B41</a>.</p>
 <p><strong>What is new against the field.</strong> Published array
 deconvolution reports shares from one fit; presence confirmed across
@@ -10751,7 +10751,7 @@ replicates and inside its own 2-sigma interval in at least 0.90 of
 cell-replicates. Observed coverage was 0.958 against a target of 0.954
 for k = 2.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t33">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t33">the
 Decoder, T33</a>.</p>
 <p><strong>What is new against the field.</strong> The needlet internal
 linear combination is a cosmic microwave background method (Delabrouille
@@ -10767,7 +10767,7 @@ stage_toolkit.py::nilc_e (bundle section nilc), is a constrained linear
 combination in site space that passes one cell type and suppresses the
 others. It runs on every array sample. No planted check yet covers
 sequencing samples.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_toolkit.py">stage_toolkit.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_toolkit.py">stage_toolkit.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-cell-shares-blood6">Composition on arrays (the array
 Deconvolver)</a>; <a href="#res-nilc">Array composition by matched
 combination (extras)</a>.</p>
@@ -10942,7 +10942,7 @@ positive share is evidence of presence. Without the correction, close
 blood relatives of the background (T-cell subsets, macrophages,
 erythroid cells) are called present in a steady fraction of fits.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b02">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b02">the
 Decoder, B02</a>.</p>
 <p><strong>What is new against the field.</strong> Benjamini-Hochberg
 control (Benjamini and Hochberg 1995) is standard in methylation work
@@ -11060,7 +11060,7 @@ determined on the unclipped fit with false-discovery control, so the
 boundary can never manufacture presence. This is a measurement choice;
 no law piece enters.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b03">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b03">the
 Decoder, B03</a>.</p>
 <p><strong>What is new against the field.</strong> Posterior intervals
 for cell fractions exist: decemedip reports MCMC credible intervals for
@@ -11179,7 +11179,7 @@ builds a synthetic input with a known answer and judges it by its own
 counting uncertainty at k = 2; it runs alone with python3 wire_checks.py
 NAME, and the file exits 0 only when every check passes.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b04">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b04">the
 Decoder, B04</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 pools cell types that a reference cannot separate, usually by fixed
@@ -11289,7 +11289,7 @@ its own counting uncertainty at k = 2; it runs alone with python3
 wire_checks.py NAME, and the file exits 0 only when every check
 passes.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b05">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b05">the
 Decoder, B05</a>.</p>
 <p><strong>What is new against the field.</strong> The constrained
 internal linear combination is a cosmic microwave background
@@ -11390,7 +11390,7 @@ variance within 2 Monte Carlo standard errors; the null widens when
 correlated pairs exist. W_IDENT_READ: the law-level reference fits its
 own data at least as well as the measured one.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b06">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b06">the
 Decoder, B06</a>.</p>
 <p><strong>What is new against the field.</strong> Fit checks exist:
 MethylResolver reports goodness of fit, and residual factorization
@@ -11490,7 +11490,7 @@ the fit and, metered beside it, reads a = 0 and b = 1; without the
 correction the meter sees the offset. W_IDENT_SHARES: planted offset and
 gain read back.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b07">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b07">the
 Decoder, B07</a>.</p>
 <p><strong>What is new against the field.</strong> Normalizing
 methylation levels across platforms and laboratories is established;
@@ -11600,7 +11600,7 @@ history (a CD4 label read as mostly monocytes) is the case such a check
 must reproduce. Until it exists, the rule is enforced by the chain&#39;s
 gate that refuses a stage reading a cell from the specimen&#39;s words.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b09">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b09">the
 Decoder, B09</a>.</p>
 <p><strong>What is new against the field.</strong> The field verifies
 the identity and purity of sorted cells by deconvolving the sorted
@@ -11620,7 +11620,7 @@ answer, but the estimator, not the reported point, decides.</p>
 sheet/LIMS metadata, as submitted with the sample); Deconvolver top type
 and top family (output of the atlas-based deconvolution step, decoder
 run_sample.py, 24 entries); no IAM law constants are called</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_sample.py">run_sample.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/run_sample.py">run_sample.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-atlas-cell">Atlas
 cell named for the sample</a>; <a href="#res-cells-found">Cells found,
 each read on its own reference</a>; <a href="#res-cells-found-cells">Cells found and their instruments</a>; <a href="#res-label-check">Label check</a>; <a href="#res-label-check-agrees">Label agrees with the cells found</a>; <a href="#res-label-check-claimed-cell">Cell named in the label</a>; <a href="#res-label-check-found">Cells found against the label</a>.</p>
@@ -11699,7 +11699,7 @@ hidden column in many synthetic plasmas and require its profile and
 share to be recovered within their errors, and its share to read zero
 within error when nothing is hidden.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b10">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b10">the
 Decoder, B10</a>.</p>
 <p><strong>What is new against the field.</strong> Learning unknown
 components jointly across samples is published: CelFiE estimates the
@@ -11730,7 +11730,7 @@ weaker recovery at a 5% hidden share with only 12 samples; runs
 performed with and without the megakaryocyte column in the atlas; on the
 33 reference plasmas the solved unknown share is about 3% and its
 profile is blood-like (no missing cell type signal).</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_series.py">run_series.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/run_series.py">run_series.py</a></p>
 <p><strong>Credit.</strong> IAM (this work); blind component separation
 across maps (CMB practice). References: Caggiano et al., Nature
 Communications 12, 2717 (2021), doi:10.1038/s41467-021-22901-x; Moss et
@@ -11797,7 +11797,7 @@ one by one. The comparison with the coin flip uses the law&#39;s ceiling
 (CEILING_EPS = 1/2): a molecule unlike every atlas cell and nearer the
 full surface is counted, never assigned to a cell.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b12">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b12">the
 Decoder, B12</a>.</p>
 <p><strong>What is new against the field.</strong> Read-level cell of
 origin is established: Lehmann-Werman et al. 2016 identified
@@ -11887,7 +11887,7 @@ comparison showed the law-level reference identifies at least as well as
 the measured one, it became the main identification reference; the
 measured reference is read beside it on every sample.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b13">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b13">the
 Decoder, B13</a>.</p>
 <p><strong>What is new against the field.</strong> Every published
 deconvolution reference (MethAtlas, UXM, CelFiE, cfSort, MetDecode) is
@@ -11976,7 +11976,7 @@ the Deconvolver&#39;s. Weighting by pair membership keeps other cells&#39;
 molecules out of the count. Fifty markers matches the Deconvolver
 reference&#39;s marker count per class.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b14">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b14">the
 Decoder, B14</a>.</p>
 <p><strong>What is new against the field.</strong> Molecule-level
 classification against reference patterns is established (Lehmann-Werman
@@ -12082,7 +12082,7 @@ and would require the flagged set to recover the planted departures at
 its stated false-flag rate, with the all-bare background planted
 separately.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b15">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b15">the
 Decoder, B15</a>.</p>
 <p><strong>What is new against the field.</strong> Read-level summaries
 of disorder are established: the proportion of discordant reads (Landau
@@ -12163,7 +12163,7 @@ fitted rate and the law&#39;s rate are both per call, so like is compared
 with like. 1 is the law&#39;s reference point; above 1 reads right of it,
 more writing toward the full surface. No control samples enter.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b16">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b16">the
 Decoder, B16</a>.</p>
 <p><strong>What is new against the field.</strong> Cell-type-specific
 methylation in bulk samples is estimated by TCA (Rahmani et al. 2019)
@@ -12187,7 +12187,7 @@ term (measured by role)</p>
 domain law: why each cell type sits where it does); 1e.14 (Each
 laboratory&#39;s term: measured by role, always). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_percell_law.py">stage_percell_law.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_percell_law.py">stage_percell_law.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-each-cell-cells-held">Each cell&#39;s maintenance error rate</a>;
 <a href="#res-law-sphere">The Information Sphere</a>; <a href="#res-law-sphere-chromosomes">Chromosomes read</a>; <a href="#res-law-sphere-law-e-hold">E_hold</a>; <a href="#res-percell-b">Second per-cell score (extras)</a>.</p>
 <p><strong>Credit.</strong> This work; methods as credited in the
@@ -12289,7 +12289,7 @@ W_COMPSEP_TEMPLATE: real cells scattering around the law&#39;s level site by
 site (mean zero, siblings correlated): the planted readings recovered on
 the law&#39;s template within 2 SE.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b46">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b46">the
 Decoder, B46</a>.</p>
 <p><strong>What is new against the field.</strong> Cell-type-specific
 methylation in bulk samples is estimated by learning levels across many
@@ -12316,7 +12316,7 @@ layers</p>
 <p><strong>Derivation.</strong> The levels it reads against are derived
 in the long form (the domain law; the unmethylated side&#39;s stray level).
 The fit itself is the instrument&#39;s measurement model.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_percell_law.py">stage_percell_law.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_percell_law.py">stage_percell_law.py</a></p>
 <p><strong>Credit.</strong> Component separation: Planck&#39;s Commander
 (Eriksen et al. 2008, ApJ 676, 10), the joint fit of amplitudes and
 spectral parameters; the bounded share posterior as in the Deconvolver&#39;s
@@ -12374,7 +12374,7 @@ removes the laboratory&#39;s false marks (incomplete conversion) without
 removing the law&#39;s own strays, so the score reads the cell and not the
 chemistry. 1 is the law&#39;s reference point; above 1 is more writing.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b17">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b17">the
 Decoder, B17</a>.</p>
 <p><strong>What is new against the field.</strong> Gains of methylation
 at unmethylated regions are studied in the field as differences between
@@ -12397,7 +12397,7 @@ cell without its own, flagged)</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.10 (The
 unwritten side: the writer&#39;s selection step D, from M). Every number
 from M = ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_percell_law.py">stage_percell_law.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_percell_law.py">stage_percell_law.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-each-cell-cells-bare">Each cell&#39;s stray writing rate</a>; <a href="#res-law-sphere">The Information Sphere</a>; <a href="#res-percell-b">Second per-cell score (extras)</a>.</p>
 <p><strong>Prior art.</strong> Reference-atlas deconvolution of plasma
 cfDNA: the plasma methylation profile is modeled as a linear combination
@@ -12460,7 +12460,7 @@ block. Comparing with the law&#39;s expectation, not a control, gives the
 zero. The coin-flip state is the full surface (CEILING_EPS = 1/2), so X
 counts molecules at the ceiling.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b18">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b18">the
 Decoder, B18</a>.</p>
 <p><strong>What is new against the field.</strong> Coordinated
 methylation on single reads is summarized in the field by methylation
@@ -12485,7 +12485,7 @@ produced by the law module elsewhere, not recomputed here</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.10 (The
 unwritten side: the writer&#39;s selection step D, from M). Every number
 from M = ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_percell_law.py">stage_percell_law.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_percell_law.py">stage_percell_law.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-fragment-channel-blocks">Sporadic versus coordinated
 writing</a>; <a href="#res-law-sphere">The Information Sphere</a>; <a href="#res-where-shape">Shape of losses on single molecules</a>; <a href="#res-where-shape-expected">Expected under the law</a>; <a href="#res-where-shape-molecules">Molecules read</a>; <a href="#res-where-shape-sites">Sites read</a>; <a href="#res-where-shape-whole">Whole-sample shape reading</a>; <a href="#res-where-shape-windows">By window size</a>.</p>
 <p><strong>Credit.</strong> References: Loyfer et al., Nature 613,
@@ -12551,7 +12551,7 @@ from the data correlates with the residual it multiplies and biases z.
 Refitting without k is the conservative choice: only signal the other
 cells cannot take counts for k.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b19">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b19">the
 Decoder, B19</a>.</p>
 <p><strong>What is new against the field.</strong> Stacking many faint
 signals with fixed weights is a cosmology practice (stacked maps, as in
@@ -12639,7 +12639,7 @@ module, not a per-type spread from a cohort, keeps the gauge free of
 control samples. E_hold, phi and l* are one held number shown three
 ways, so the check uses only two axes: held and bare.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b20">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b20">the
 Decoder, B20</a>.</p>
 <p><strong>What is new against the field.</strong> The field checks a
 sample&#39;s identity by comparing its methylation profile with reference
@@ -12666,7 +12666,7 @@ looseness are supplied, but the spread (sigma) around that point is an
 empirical property of the atlas reference cohort for that cell type -- a
 calibration of the reference measurement, not a universal output of the
 law formula.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_sample.py">run_sample.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/run_sample.py">run_sample.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-each-cell">Each cell
 scored on IAM&#39;s Law</a>; <a href="#res-each-cell-cells-law-fingerprint">Each cell&#39;s law
 fingerprint</a>; <a href="#res-each-cell-island-excess">Island excess
@@ -12720,7 +12720,7 @@ share. That gives a column with nothing learned, from one sample. kappa
 is pooled because an unknown cell has no dictionary value of its
 own.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b21">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b21">the
 Decoder, B21</a>.</p>
 <p><strong>What is new against the field.</strong> Unknown components in
 cfDNA deconvolution are published: CelFiE learns the patterns and
@@ -12813,7 +12813,7 @@ with its error, without a control cohort. Paired ends are needed because
 a .pat file carries no fragment ends. Bins of 5 Mb and mapping quality
 30 follow the published method so the ratio is comparable with it.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b22">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b22">the
 Decoder, B22</a>.</p>
 <p><strong>What is new against the field.</strong> The short-to-long
 fragment ratio in 5 Mb bins is DELFI (Cristiano et al. 2019), used here
@@ -12894,7 +12894,7 @@ the same atlas keeps the two instruments on the same cells. The flanks
 of 1-3 kb give each run its own local baseline, so coverage differences
 along the genome cancel.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b23">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b23">the
 Decoder, B23</a>.</p>
 <p><strong>What is new against the field.</strong> Coverage dips at open
 sites in cfDNA are established: window protection (Snyder et al. 2016)
@@ -12988,7 +12988,7 @@ fragments are used because their two ends lie on one nucleosome&#39;s
 surface, where the helical phase is defined. A block jackknife gives the
 error without assuming a distribution.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b24">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b24">the
 Decoder, B24</a>.</p>
 <p><strong>What is new against the field.</strong> Nucleosome
 positioning and its fuzziness from fragments are established
@@ -13074,7 +13074,7 @@ reference, which is not a bias of either. Both shares are renormalized
 over the cells both instruments read, so a cell one reference lacks does
 not distort the others.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b25">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b25">the
 Decoder, B25</a>.</p>
 <p><strong>What is new against the field.</strong> Comparing
 fragmentation-based and methylation-based tissue of origin on the same
@@ -13171,7 +13171,7 @@ mixed), a second lineage above 0.12 (mixed), and one just below (not
 mixed). The limit itself was measured on the 154 sorted atlas
 libraries.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b26">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b26">the
 Decoder, B26</a>.</p>
 <p><strong>What is new against the field.</strong> The field checks the
 purity of sorted samples by deconvolving them (DNA methylation purity,
@@ -13252,7 +13252,7 @@ match the plant. Until then, the top cell is checked only through the
 shares it is taken from, which the checks named above cover on planted
 mixtures.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b27">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b27">the
 Decoder, B27</a>.</p>
 <p><strong>What is new against the field.</strong> Every deconvolution
 method yields a largest fraction; nothing is new in that. The chain&#39;s
@@ -13276,7 +13276,7 @@ proportion, is a fact about that particular sample&#39;s cellular origins
 (and the reference atlas used to decompose it) - IAM&#39;s Law scores
 methylation performance once a cell&#39;s identity is known, it does not
 predict or supply cell-of-origin fractions</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_deconv_tools.py">stage_deconv_tools.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_deconv_tools.py">stage_deconv_tools.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-cell-shares">Cell-type composition (the Deconvolver&#39;s
 shares)</a>; <a href="#res-cell-shares-cells">Each cell&#39;s share</a>; <a href="#res-cells-found">Cells found, each read on its own reference</a>;
 <a href="#res-cells-found-cells">Cells found and their
@@ -13352,7 +13352,7 @@ exceedance is a re-check, not a call. The expectation is exact, computed
 molecule by molecule from the calls each molecule actually carries, so
 short fragments with few calls are handled without approximation.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b28">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b28">the
 Decoder, B28</a>.</p>
 <p><strong>What is new against the field.</strong> Read-level summaries
 such as methylation haplotype load and the proportion of discordant
@@ -13432,7 +13432,7 @@ is read against the same person&#39;s other cells with a narrower and
 correct range, without a cohort. A departure above is more writing than
 the person&#39;s own cells.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b29">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b29">the
 Decoder, B29</a>.</p>
 <p><strong>What is new against the field.</strong> This field tracks
 cfDNA cell shares within a person over time (fold change from baseline;
@@ -13491,7 +13491,7 @@ reference point; beyond it the shift is more than a person&#39;s normal
 offset. This keeps a laboratory shift from being read as an organ, and
 the within-person comparison keeps a shift from hiding one.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b30">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b30">the
 Decoder, B30</a>.</p>
 <p><strong>What is new against the field.</strong> Batch and handling
 effects are usually removed in the field by normalization against
@@ -13811,7 +13811,7 @@ information.</p>
 planted sky the three planted cells (0.667, 0.222, 0.111) show in both
 halves and the halves agree.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b35">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b35">the
 Decoder, B35</a>.</p>
 <p><strong>What is new against the field.</strong> Published cfDNA
 deconvolution reports one fit on one marker set; a split-marker
@@ -13899,7 +13899,7 @@ with-and-without comparison.</p>
 planted pixels, removing each of three present cells raises the angle (z
 125, 111, 36) and removing a false cell does not (z -13).</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b36">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b36">the
 Decoder, B36</a>.</p>
 <p><strong>What is new against the field.</strong> No published
 deconvolution checks a called cell against the whole genome outside its
@@ -14157,7 +14157,7 @@ kept. On the full-mix known answer the two absent cells (0.0052 and
 0.0033 at their runs) pass against zero and fail against a null of
 0.004.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b44">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b44">the
 Decoder, B44</a>.</p>
 <p><strong>What is new against the field.</strong> A decisive per-cell
 test of necessity at the genome&#39;s cell-exclusive unmethylated runs,
@@ -14287,7 +14287,7 @@ source on a planted record, the run caller on planted runs, and the real
 gene library naming chr17:42295862-42296000 as the UBTF promoter
 island.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b40">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b40">the
 Decoder, B40</a>.</p>
 <p><strong>What is new against the field.</strong> A single list of
 places flagged by many independent law-referenced readings, named with
@@ -14368,7 +14368,7 @@ size selection from the comparison.</p>
 called at 0.2 reads 16.6 SE below its prediction and is no longer
 confirmed.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b42">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b42">the
 Decoder, B42</a>.</p>
 <p><strong>What is new against the field.</strong> Published
 fragmentomics estimates tissue shares from coverage; using the footprint
@@ -14444,7 +14444,7 @@ at about 30x all 54 of A&#39;s blocks and 49 of B&#39;s are called and none of
 the absent cell&#39;s; exactly the three planted size bins are called; both
 sources appear in the where table.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b43">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b43">the
 Decoder, B43</a>.</p>
 <p><strong>What is new against the field.</strong> Footprint and size
 places sorted beside methylation places in one gene-named table is
@@ -14793,7 +14793,7 @@ reading within two standard errors of 1, the old per-CpG form at least
 three standard errors above 1 on the same molecules, and the laboratory
 term to act as a pure divisor.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c01">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c01">the
 Decoder, C01</a>.</p>
 <p><strong>What is new against the field.</strong> The field measures
 maintenance fidelity from hairpin-bisulfite data: about 0.96 per site
@@ -14840,7 +14840,7 @@ term (measured by role)</p>
 domain law: why each cell type sits where it does); 1e.14 (Each
 laboratory&#39;s term: measured by role, always). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_expect.py">stage_law_expect.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_expect.py">stage_law_expect.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-law-sphere-layers-coins-per-restore">Coins per restore (per
 unit)</a>; <a href="#res-law-sphere-layers-hold-vs-law">Hold against the
 law (per unit)</a>; <a href="#res-law-sphere-layers-hold-vs-law-raw">Hold against the law
@@ -14915,7 +14915,7 @@ noise alone, and that width is measured once across donors because no
 physical law fixes how people differ from one another. The reading is
 against the law, never against control samples.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-d01">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-d01">the
 Decoder, D01</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 estimates maintenance and de novo rates directly from hairpin-bisulfite
@@ -14941,7 +14941,7 @@ cell without its own, flagged)</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.10 (The
 unwritten side: the writer&#39;s selection step D, from M). Every number
 from M = ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py">stage_bare_side.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py">stage_bare_side.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-bare-side">IAM&#39;s Law
 on the unmethylated side</a>; <a href="#res-bare-side-d">De novo
 selectivity D</a>; <a href="#res-bare-side-l">Loose share used</a>; <a href="#res-bare-side-bare-bins">Unmethylated-side bins</a>; <a href="#res-bare-side-bare-line">Unmethylated-side line</a>; <a href="#res-bare-side-dilution">Depth dilution of the counted
@@ -15008,7 +15008,7 @@ toward the full surface (every identity CpG at a coin flip, printed as
 ratio_at_full_surface), and the lower fixed point printed as
 ratio_at_floor.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-e01">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-e01">the
 Decoder, E01</a>.</p>
 <p><strong>What is new against the field.</strong> Read-level disorder
 is established: methylation entropy (Xie et al. 2011), epipolymorphism
@@ -15155,7 +15155,7 @@ call patterns with a known isolated-loss count. No planted check yet
 covers running that counting code directly on planted molecule lines and
 checking the recovered raw rate.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c02">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c02">the
 Decoder, C02</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 counts exactly this kind of event: hairpin-bisulfite studies (Laird et
@@ -15190,7 +15190,7 @@ iam_a.count.held_err</p>
 <p><strong>Why it is measured, not derived.</strong> This is the
 sample&#39;s own count, the measurement itself; its reference comes from the
 law (the maintenance error rate row).</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-law-sphere-whole-held-err">Steady-state maintenance error
 (Sphere)</a>; <a href="#res-maintenance">Maintenance error rate (whole
 sample)</a>; <a href="#res-maintenance-count-held-e-call">Steady-state
@@ -15249,7 +15249,7 @@ false-call floor (non-conversion and sequencing error) from being read
 as writing. Depth dilution correction stops thin units from flattening
 the slope n_b, which would bias ln D through the a_b + n_b form.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-d02">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-d02">the
 Decoder, D02</a>.</p>
 <p><strong>What is new against the field.</strong> The field estimates
 de novo methylation rates at unmethylated CpGs from hairpin-bisulfite
@@ -15274,7 +15274,7 @@ the unmethylated-side amount</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.10 (The
 unwritten side: the writer&#39;s selection step D, from M). Every number
 from M = ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py">stage_bare_side.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py">stage_bare_side.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-bare-side">IAM&#39;s Law
 on the unmethylated side</a>; <a href="#res-bare-side-d">De novo
 selectivity D</a>; <a href="#res-never-marked-islands">Stray writing at
@@ -15366,7 +15366,7 @@ residuals by pixel rather than by CpG is required because CpGs on one
 pixel share molecules, so their counting errors are correlated and an
 ungrouped standard error would understate the true uncertainty.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-e02">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-e02">the
 Decoder, E02</a>.</p>
 <p><strong>What is new against the field.</strong> Methylation entropy
 and read-level epipolymorphism by locus are established (Xie et al.
@@ -15466,7 +15466,7 @@ D_law / D to read 1 within two standard errors with the cell&#39;s own
 kappa, and a cell without kappa to take the pooled value with its
 flag.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-d03">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-d03">the
 Decoder, D03</a>.</p>
 <p><strong>What is new against the field.</strong> The field measures de
 novo methylation rates from hairpin data (Laird et al. 2004, citing
@@ -15492,7 +15492,7 @@ layout PMD fraction (atlas dictionary)</p>
 unwritten side: the writer&#39;s selection step D, from M); 1e.11 (D rises
 with the cell&#39;s loose share: one coin budget). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py">stage_bare_side.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py">stage_bare_side.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-bare-side">IAM&#39;s Law
 on the unmethylated side</a>; <a href="#res-bare-side-score">De novo
 reading (unmethylated side)</a>.</p>
@@ -15560,7 +15560,7 @@ level, not an empirical cohort mean; without that anchor the same
 entropy value could not be told apart from ordinary person-to-person
 spread.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-e03">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-e03">the
 Decoder, E03</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 reports methylation entropy per CpG (Xie et al. 2011) and read-level
@@ -15665,7 +15665,7 @@ masquerade as an energy loss. The law&#39;s constants live in
 stage_law_constants.py, computed from the law&#39;s measured inputs; changes
 are made there and the chain&#39;s checks are rerun.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c04">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c04">the
 Decoder, C04</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 reads methylation in energetic terms: Landauer&#39;s bound (Landauer 1961)
@@ -15693,7 +15693,7 @@ error</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.6 (The
 reference point: the maintained hold, from M alone). Every number from M
 = ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-globe">The Globe:
 where on the genome the sample departs from the law</a>; <a href="#res-globe-territories-territories">Each region&#39;s angle over its
 floor</a>; <a href="#res-law-sphere-whole-kicks-held">Retention energy
@@ -15757,7 +15757,7 @@ measured person-to-person width, rather than a fixed tolerance, keeps
 the exceedance call tied to a measured range of between-person
 variation.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-d04">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-d04">the
 Decoder, D04</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 estimates per-site maintenance and de novo methylation rates from data -
@@ -15788,7 +15788,7 @@ pooled value only for a cell without its own, flagged)</p>
 how the unwritten side answers its domain); 1e.10 (The unwritten side:
 the writer&#39;s selection step D, from M). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py">stage_bare_side.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py">stage_bare_side.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-bare-side">IAM&#39;s Law
 on the unmethylated side</a>; <a href="#res-bare-side-kappa">Response of
 the unmethylated side</a>.</p>
@@ -15865,7 +15865,7 @@ move by the printed sensitivity on real depth. No planted check yet
 covers this; it would plant a 1% loss at held CpGs and read the shift at
 k = 2.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-e04">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-e04">the
 Decoder, E04</a>.</p>
 <p><strong>What is new against the field.</strong> The field&#39;s disorder
 measures (Xie et al. 2011; Landan et al. 2012; Landau et al. 2014) are
@@ -15960,7 +15960,7 @@ maintenance error and at a known multiple, through the counter, and
 require the efficiency to read PHI_OF_ODDS of the planted odds within
 its counting band at k = 2, with the bar written before the run.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c05">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c05">the
 Decoder, C05</a>.</p>
 <p><strong>What is new against the field.</strong> The field measures
 maintenance fidelity as a per-site probability (Laird et al. 2004; Fu et
@@ -15980,7 +15980,7 @@ odds</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.6 (The
 reference point: the maintained hold, from M alone). Every number from M
 = ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-law-sphere-whole-phi">Efficiency phi</a>; <a href="#res-where">The Locator: places that depart, at full
 resolution</a>.</p>
 <p><strong>Prior art.</strong> Maintenance (DNMT1) fidelity measured by
@@ -16027,7 +16027,7 @@ the law; reading it backwards from two measured slopes avoids a separate
 oxidative bisulfite or TET-specific assay. Without t, the traffic of
 strays toward losses would be read as extra erasure.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-d05">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-d05">the
 Decoder, D05</a>.</p>
 <p><strong>What is new against the field.</strong> The field measures
 TET activity directly, with 5-hydroxymethylcytosine assays (oxidative
@@ -16062,7 +16062,7 @@ embryonic stem cells and neurons and scarce in most mature blood cells;
 Tahiliani et al. 2009; Ito et al. 2010). IAMCell gives no fixed value
 per type: each sample&#39;s e is reported beside its kappa and t, and it is
 read only when both are finite.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py">stage_bare_side.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py">stage_bare_side.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-bare-side">IAM&#39;s Law
 on the unmethylated side</a>; <a href="#res-bare-side-eraser-share">Eraser&#39;s share</a>.</p>
 <p><strong>Credit.</strong> References: Tahiliani M. et al. (2009)
@@ -16145,7 +16145,7 @@ command uses, pooled over independent plants with the agreed bar (pooled
 mean z within 2/sqrt(count) of 0, coverage of |z| at most 2 at the
 stated rate).</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-e05">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-e05">the
 Decoder, E05</a>.</p>
 <p><strong>What is new against the field.</strong> PMDs were described
 by Lister et al. (2009) and their hypomethylation used as a mitotic
@@ -16233,7 +16233,7 @@ of 2M kicks and a push of one coin), read them through reading_v3, and
 require coins_per_restore to recover the planted coins within the
 counting band at k = 2.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c06">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c06">the
 Decoder, C06</a>.</p>
 <p><strong>What is new against the field.</strong> The field measures
 maintenance fidelity as probabilities (Laird et al. 2004; Fu et al.
@@ -16255,7 +16255,7 @@ CpG (atlas v3 layer)</p>
 reference point: the maintained hold, from M alone); 1e.5 (The
 slow-write rule: how much a paid restore holds). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-law-sphere-whole-coins-per-restore">Coins per
 restore</a>.</p>
 <p><strong>Credit.</strong> Landauer (1961) for the price of an
@@ -16324,7 +16324,7 @@ plus units without traffic, read them through stage_bare_side.read, and
 require t to recover the planted power within its standard error at k =
 2, and 0 where none was planted.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-d06">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-d06">the
 Decoder, D06</a>.</p>
 <p><strong>What is new against the field.</strong> The field documents
 that neighboring CpG states are correlated and that the correlation
@@ -16349,7 +16349,7 @@ how the unwritten side answers its domain). Every number from M =
 <p><strong>Why it is measured, not derived.</strong> A property of each
 cell&#39;s de novo enzymes and chromatin, read in the sample: the law gives
 the form through which t acts (kappa), not its size in a given cell.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py">stage_bare_side.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py">stage_bare_side.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-bare-side-t">Stray
 power t</a>.</p>
 <p><strong>Prior art.</strong> De novo methylation efficiency at
@@ -16400,7 +16400,7 @@ one ATP at 310.15 K). The factor (1 - L) is used because a cell with a
 larger loose share feels the domain term less. A within-sample fit
 avoids comparing across samples, where person and laboratory differ.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c07">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c07">the
 Decoder, C07</a>.</p>
 <p><strong>What is new against the field.</strong> The field reports
 that partially methylated domains lose methylation (Lister et al. 2009)
@@ -16424,7 +16424,7 @@ measured inputs and the cell&#39;s drive M); 1e.7 (the restore balance of
 one restore, and the pump&#39;s ceiling); 1e.9 (Link 2: the drive the domain
 costs). Every number from M = ΔG_ATP/(N_A k_B T) and the cell&#39;s own
 layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py">stage_bare_side.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py">stage_bare_side.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-bare-side">IAM&#39;s Law
 on the unmethylated side</a>; <a href="#res-bare-side-drive-law">The
 law&#39;s drive</a>; <a href="#res-bare-side-drive-slope">Drive slope</a>;
@@ -16495,7 +16495,7 @@ level to read 1 times the law when planted on the law and 2 when planted
 at twice the law, and the off-array subset to read the CpGs whose array
 flag is 0.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-d07">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-d07">the
 Decoder, D07</a>.</p>
 <p><strong>What is new against the field.</strong> Island
 hypermethylation in cancer is established (CpG island methylator
@@ -16602,7 +16602,7 @@ blocks, and require the block jackknife to give z within two of 0 for
 the first and the expected z for the second, at the agreed bar, with the
 bar written before the run.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c08">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c08">the
 Decoder, C08</a>.</p>
 <p><strong>What is new against the field.</strong> The field flags
 samples by comparison with control distributions (z-scores against
@@ -16621,7 +16621,7 @@ the physics model, each reading judged against its own noise.</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.6 (The
 reference point: the maintained hold, from M alone). Every number from M
 = ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-law-sphere-layers">Per-unit layers</a>; <a href="#res-law-sphere-layers-alarm-law">Alarm over the counting floor
 (per unit)</a>; <a href="#res-law-sphere-whole-alarm-law">Alarm over the
 counting floor</a>.</p>
@@ -16671,7 +16671,7 @@ is 1/(3D). The law&#39;s value is computed at the sample&#39;s own loose share
 and the cell&#39;s own kappa, so the comparison is the sample against the
 law at its own layout; it follows from D and adds no new input.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-d08">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-d08">the
 Decoder, D08</a>.</p>
 <p><strong>What is new against the field.</strong> The field has de novo
 rates and island hypermethylation measures (Laird et al. 2004; Fu et al.
@@ -16749,7 +16749,7 @@ at ends (end repair, over-conversion) from losses in the chromatin,
 which have no reason to depend on the end. Both tallies are recorded
 beside the maintenance error rate and change no reading.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c09">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c09">the
 Decoder, C09</a>.</p>
 <p><strong>What is new against the field.</strong> M-bias by read
 position is established (Hansen et al. 2012; Bismark&#39;s M-bias report)
@@ -16772,7 +16772,7 @@ molecule-length distribution and CpG-to-read-end / CpG-to-CpG distance
 bins, drawn from stage_q2_selfref.py (58 entries); M-bias correction is
 the standard bisulfite-sequencing positional-bias trim; chain key
 iam_a.count.held_by_length, held_by_distance</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-maintenance-count-held-by-distance">Steady-state maintenance
 error by CpG distance</a>; <a href="#res-maintenance-count-held-by-length">Steady-state maintenance
 error by molecule length</a>; <a href="#res-maintenance-count-held-err-length">Steady-state maintenance
@@ -16869,7 +16869,7 @@ across all of them.</p>
 <p><strong>Other inputs.</strong> Per-molecule loss counts from
 bisulfite sequencing reads, aggregated along the &#39;molecules&#39; route on
 the sequencing platform; no law-module constants are used.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-maintenance-count-loss-dispersion">Loss overdispersion across
 molecules</a>.</p>
 <p><strong>Credit.</strong> Index-of-dispersion / Fano-factor style
@@ -16986,7 +16986,7 @@ predict (common-mode or dependent outages).</p>
 P(single_CpG_lost) are tallied directly from held-molecule sequencing
 reads by stage_q2_selfref.py (58 entries); chain key
 iam_a.count.coupling, coupling-A. No law-module inputs are used.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-maintenance-count-coupling">Coupling of neighboring
 losses</a>; <a href="#res-maintenance-count-coupling-err-share">Coupled
 share of losses</a>; <a href="#res-maintenance-count-coupling-pair-share">Coupled pair
@@ -17096,7 +17096,7 @@ counts N_obs(k) from calling consecutive lost CpGs along reads or sites;
 expected run-length counts N_exp(k) from a standard independence-null
 runs-test calculation (not a law constant); decoder stage_q2_selfref.py
 (58 entries)</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-maintenance-count-loss-run-excess-2">Excess of runs of 2</a>;
 <a href="#res-maintenance-count-loss-run-excess-3">Excess of runs of 3
 or more</a>; <a href="#res-maintenance-count-loss-run-ratio">Loss-run
@@ -17173,7 +17173,7 @@ maintenance errors to recover the planted values within their standard
 errors at k = 2, with tiles judged on one half and counted on the
 other.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c13">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c13">the
 Decoder, C13</a>.</p>
 <p><strong>What is new against the field.</strong> Lower methylation and
 higher disorder in partially methylated domains are established (Lister
@@ -17194,7 +17194,7 @@ held_err_loose_tiles, tile_line_n (opportunities) from decoder
 stage_q2_selfref.py (58 entries); domain looseness LS per tile class and
 tile size/position X used only on the law side (EPS_DOMAIN) for
 comparison, not in computing this reading</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-maintenance-count-held-err-by-tile-call">Steady-state
 maintenance error by tile call</a>; <a href="#res-maintenance-count-held-err-firm-tiles">Steady-state
 maintenance error, firm tiles</a>; <a href="#res-maintenance-count-held-err-loose-tiles">Steady-state
@@ -17258,7 +17258,7 @@ share sits below the 0.70 cut, through Q2Counter, and require the loose
 share to recover the planted share within its binomial standard error at
 k = 2, at plasma-like and tissue-like depths.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c14">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c14">the
 Decoder, C14</a>.</p>
 <p><strong>What is new against the field.</strong> PMDs were described
 by Lister et al. (2009), detected by segmentation tools such as
@@ -17288,7 +17288,7 @@ unwritten side: the writer&#39;s selection step D, from M); 1e.12 (Link 3:
 how the unwritten side answers its domain); 1e.8 (The domain law: why
 each cell type sits where it does). Every number from M = ΔG_ATP/(N_A
 k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-law-sphere">The
 Information Sphere</a>; <a href="#res-maintenance-count-loose-share">Loose share L (counted)</a>;
 <a href="#res-sphere-inputs">Inputs to the Information Sphere</a>; <a href="#res-sphere-inputs-loose-share">Loose share L</a>.</p>
@@ -17354,7 +17354,7 @@ uses, so the check confirms the assignment and the bookkeeping; a plant
 with a known share of coin-flip molecules among short molecules would
 further show how the shares behave at plasma lengths.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c15">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c15">the
 Decoder, C15</a>.</p>
 <p><strong>What is new against the field.</strong> U/X/M fragment
 classes were introduced with the human methylation atlas (Loyfer et al.
@@ -17435,7 +17435,7 @@ gain rate is put on the atlas&#39;s conversion scale because a library&#39;s
 non-conversion adds false gains, which would otherwise read as
 writing.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c16">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c16">the
 Decoder, C16</a>.</p>
 <p><strong>What is new against the field.</strong> epiTOC2 (Teschendorff
 2020) estimates cumulative stem-cell divisions from methylation gain at
@@ -17536,7 +17536,7 @@ reference, and require the late, mid and early steady-state maintenance
 errors to recover the planted values within their binomial standard
 errors at k = 2.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c17">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c17">the
 Decoder, C17</a>.</p>
 <p><strong>What is new against the field.</strong> Hypomethylation of
 late-replicating DNA and partially methylated domains is established
@@ -17558,7 +17558,7 @@ cell-family labels from the atlas, solo-WCGW probe set (field_ref:
 solo-WCGW / late-replication loss), stage_q2_selfref.py decoder
 producing 58 entries, chain_key iam_a.sites.timing and
 timing_by_family</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-maintenance-sites-timing">Copy timing: early against late
 replicating</a>; <a href="#res-maintenance-sites-timing-by-family">Copy
 timing by tissue family</a>.</p>
@@ -17633,7 +17633,7 @@ is a calibration of the instrument, measured by role. The whole-sample
 number is a summary line: the law is scored cell by cell, and the cells
 say which organ sits right of 1.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c18">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c18">the
 Decoder, C18</a>.</p>
 <p><strong>What is new against the field.</strong> The field deconvolves
 mixtures (for example Loyfer et al. 2023) and measures maintenance
@@ -17714,7 +17714,7 @@ differs from the law by more than its own counting noise. The map form
 lets a reader see where along the genome the hold is weaker or stronger
 than the reference point.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c20">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c20">the
 Decoder, C20</a>.</p>
 <p><strong>What is new against the field.</strong> informME (Jenkinson
 et al. 2017) computes methylation potential energy landscapes from
@@ -17924,7 +17924,7 @@ across depths, since a shallow sample has a larger angle from counting
 alone. The exact binomial sum is used because at a few reads per site
 the large-depth value 1/(4n) is too small by up to a third.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-f01">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f01">the
 Decoder, F01</a>.</p>
 <p><strong>What is new against the field.</strong> The Fisher-Rao
 distance (Rao 1945) and information geometry are established methods; no
@@ -17949,7 +17949,7 @@ depth (platform: sequencing, route: counts, decoder run_sample.py, 24
 entries); theta_rms_expected(depth) is the sampling-noise rms predicted
 from that same depth model; none of these are law-module constants or
 functions.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_sample.py">run_sample.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/run_sample.py">run_sample.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-globe">The Globe:
 where on the genome the sample departs from the law</a>; <a href="#res-law-sphere-layers-angle-atlas">Angle to the atlas (per
 unit)</a>; <a href="#res-law-sphere-whole-angle-atlas-rms">Angle to the
@@ -18004,7 +18004,7 @@ before scoring each, tells the reader whether a departure is confined to
 one tissue family or spread over many; without the person term, ordinary
 person-to-person variation would be called change.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-f02">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f02">the
 Decoder, F02</a>.</p>
 <p><strong>What is new against the field.</strong> The field reports
 tissue-of-origin or region-level methylation differences between case
@@ -18075,7 +18075,7 @@ counting at its depth; above 1 is a real departure. The exact floor is
 used at low depth because the large-depth form 1/(4n) is too small by up
 to a third at a few reads.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-f03">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f03">the
 Decoder, F03</a>.</p>
 <p><strong>What is new against the field.</strong> The field compares
 beta values or M-values between groups and has no stated zero for one
@@ -18103,7 +18103,7 @@ cell without its own, flagged)</p>
 domain law: why each cell type sits where it does); 1e.10 (The unwritten
 side: the writer&#39;s selection step D, from M). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-law-sphere-layers-alarm-law">Alarm over the counting floor
 (per unit)</a>; <a href="#res-law-sphere-layers-angle-law">Angle to the
 law (per unit)</a>; <a href="#res-law-sphere-whole-alarm-law">Alarm over
@@ -18165,7 +18165,7 @@ whole-sample value is taken from the root-mean-square angle so that the
 three readings (angle, power factor, fidelity) agree with one another
 exactly.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-f04">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f04">the
 Decoder, F04</a>.</p>
 <p><strong>What is new against the field.</strong> Quantum state
 fidelity (Jozsa 1994) and the Bhattacharyya coefficient (1943) are
@@ -18187,7 +18187,7 @@ cell without its own, flagged)</p>
 domain law: why each cell type sits where it does); 1e.10 (The unwritten
 side: the writer&#39;s selection step D, from M). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-law-sphere-layers-coins-per-restore">Coins per restore (per
 unit)</a>; <a href="#res-law-sphere-layers-fidelity-law">State fidelity
 to the law (per unit)</a>; <a href="#res-law-sphere-layers-kicks-held">Kicks held (per unit)</a>; <a href="#res-law-sphere-layers-phi">Efficiency phi (per unit)</a>; <a href="#res-law-sphere-whole-fidelity-law">State fidelity to the
@@ -18243,7 +18243,7 @@ itself. Its output currently rests on code review and the upstream
 checks named here, until a planted check with a known answer is
 written.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-f05">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f05">the
 Decoder, F05</a>.</p>
 <p><strong>What is new against the field.</strong> The Bhattacharyya
 coefficient (1943) is established statistics; the power factor is a
@@ -18265,7 +18265,7 @@ cell without its own, flagged)</p>
 domain law: why each cell type sits where it does); 1e.10 (The unwritten
 side: the writer&#39;s selection step D, from M). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-law-sphere-layers-power-factor">Power factor (per unit)</a>;
 <a href="#res-law-sphere-whole-power-factor">Power factor</a>.</p>
 <p><strong>Credit.</strong> Bhattacharyya coefficient (A. Bhattacharyya,
@@ -18316,7 +18316,7 @@ measured, because the atlas levels are data from reference libraries;
 mixing them into the score would bring the reference libraries back in
 as controls.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-f06">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f06">the
 Decoder, F06</a>.</p>
 <p><strong>What is new against the field.</strong> Distances of a sample
 to reference profiles are common in the field (correlation or Euclidean
@@ -18391,7 +18391,7 @@ function must come from the law module rather than be typed in the
 stage, so that one source defines it; until it exists the reading is
 withheld rather than computed from an untracked formula.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-f07">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f07">the
 Decoder, F07</a>.</p>
 <p><strong>What is new against the field.</strong> The held-versus-lost
 balance of a record, (1 + lost/held)/3, read on every unit of the genome
@@ -18463,7 +18463,7 @@ whole-sample code so that the parts add up to the whole and can be
 compared with the law&#39;s values (E_HOLD = 3.066 kT per mark, PHI =
 0.1464, 2 coins per restore, maintenance error rate 1).</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-f08">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f08">the
 Decoder, F08</a>.</p>
 <p><strong>What is new against the field.</strong> Tissue-specific
 methylation analyses in the field compare tissues or cell types with
@@ -18481,7 +18481,7 @@ families&#39; own layouts under the one law.</p>
 definitions (each with its own inputs, from their respective rows); the
 14 tissue families&#39; loose share and domain looseness values, taken from
 the atlas/layout calibration, not generated here.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-law-sphere-jobs">Readings by tissue family</a>; <a href="#res-law-sphere-layers-hold-vs-law">Hold against the law (per
 unit)</a>; <a href="#res-law-sphere-whole-hold-vs-law">Hold against the
 law, whole sample</a>.</p>
@@ -18533,7 +18533,7 @@ form on the sphere (Cavalli-Sforza and Edwards 1967) and the overlap
 form (Bhattacharyya 1943) are the same geometry, so one quantity serves
 the three readings.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t12">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t12">the
 Decoder, T12</a>.</p>
 <p><strong>What is new against the field.</strong> The field measures
 differences between methylation levels mostly as beta or M-value
@@ -18594,7 +18594,7 @@ the sample writes as the law predicts and values above 1 mean more
 writing, right of the reference point. Using the sample&#39;s own
 overdispersion keeps copy noise from being read as writing.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t16">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t16">the
 Decoder, T16</a>.</p>
 <p><strong>What is new against the field.</strong> Shannon entropy of
 methylation is established (Shannon 1948; methylation entropy, Xie et
@@ -18659,7 +18659,7 @@ with a known answer exists, no automated check guards this step: a
 change to its code would not make any check fail, so the step&#39;s output
 rests on code review and on the upstream checks named here.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-v01">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-v01">the
 Decoder, V01</a>.</p>
 <p><strong>What is new against the field.</strong> Hairpin-bisulfite
 sequencing (Laird et al. 2004) and dyad-level maintenance analysis exist
@@ -18705,7 +18705,7 @@ check fail, so the step&#39;s output rests on code review and on the
 upstream checks named here until a planted check with a known answer is
 written and added to the chain&#39;s checks.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-v02">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-v02">the
 Decoder, V02</a>.</p>
 <p><strong>What is new against the field.</strong> Maintenance kinetics
 and dyad-level persistence have been studied in the field from hairpin
@@ -18766,7 +18766,7 @@ its code would not make any check fail, so the step&#39;s output rests on
 code review and on the upstream checks named here until a planted check
 with a known answer is written and run.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-v03">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-v03">the
 Decoder, V03</a>.</p>
 <p><strong>What is new against the field.</strong> Methylation loss
 concentrates in late-replicating domains and tracks cell division. The
@@ -18821,7 +18821,7 @@ change to its code would not make any check fail, so the step&#39;s output
 rests on code review and on the upstream checks named here until a
 planted check with a known answer is written.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-v04">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-v04">the
 Decoder, V04</a>.</p>
 <p><strong>What is new against the field.</strong> Tissue ATP free
 energies are published (the law module cites Lehninger and tissue
@@ -19166,7 +19166,7 @@ beyond it, so domain-scale change is not confused with local
 correlation. Using the sample&#39;s own overdispersion phi keeps copy noise
 out of the departures.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g01">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g01">the
 Decoder, G01</a>.</p>
 <p><strong>What is new against the field.</strong> Spatial correlation
 of methylation along the genome is well studied: co-methylation decays
@@ -19258,7 +19258,7 @@ reads the gauge&#39;s direction: extreme pixels with more writing (toward
 the full surface) and with less. Because the null states the share it
 allows, the load has a reference value for one sample.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g02">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g02">the
 Decoder, G02</a>.</p>
 <p><strong>What is new against the field.</strong> Stochastic epigenetic
 mutations and the epigenetic mutation load are established (usually a
@@ -19330,7 +19330,7 @@ the sample&#39;s own level separates a uniform shift (more writing
 everywhere) from uneven writing; subtracting the copy overdispersion
 keeps PCR copies from being read as biology.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g03">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g03">the
 Decoder, G03</a>.</p>
 <p><strong>What is new against the field.</strong> Overdispersion of
 methylation counts is standard (beta-binomial models estimated
@@ -19445,7 +19445,7 @@ check to fail, so the step&#39;s output depends on code review and on the
 upstream checks named here, until a planted check with a known answer is
 added.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g04">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g04">the
 Decoder, G04</a>.</p>
 <p><strong>What is new against the field.</strong> Pseudo-C_l power
 spectra of masked maps (Hivon et al. 2002) are standard in cosmology. No
@@ -19527,7 +19527,7 @@ sexes, so a sex chromosome count is never mixed into the autosomal one.
 The right calls reproduce the Locator&#39;s own calls on the same input, so
 the Globe and the Locator never disagree on where.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g05">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g05">the
 Decoder, G05</a>.</p>
 <p><strong>What is new against the field.</strong> Differentially
 methylated blocks are called in the field between groups. New: one
@@ -19637,7 +19637,7 @@ share) must be named at 80 % or more, with false places within 5 % plus
 two standard errors. W_GLOBE checks that the Globe&#39;s right calls equal
 the Locator&#39;s on the same input.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g07">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g07">the
 Decoder, G07</a>.</p>
 <p><strong>What is new against the field.</strong> The field calls
 differentially methylated regions between groups or a single sample
@@ -19657,7 +19657,7 @@ sample (from the sequencing run); cell-type mixture estimate (from
 deconvolution, upstream of this step); reference expectation per place
 (an atlas/laboratory calibration, not a law output); Benjamini-Hochberg
 FDR threshold (alpha) set by the analysis.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where.py">stage_where.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_where.py">stage_where.py</a></p>
 <p><strong>Credit.</strong> Benjamini, Y. &amp; Hochberg, Y. (1995),
 Controlling the False Discovery Rate: A Practical and Powerful Approach
 to Multiple Testing, Journal of the Royal Statistical Society Series
@@ -19731,7 +19731,7 @@ the same chromosome and position as its key row (build_where_ref.py
 stops otherwise). No planted check in the chain yet covers the naming
 step itself.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g08">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g08">the
 Decoder, G08</a>.</p>
 <p><strong>What is new against the field.</strong> The field annotates
 places in the same way (genome annotation packages, island/shore/shelf
@@ -19750,7 +19750,7 @@ shelf or open sea context.</p>
 site coordinates from a genome annotation set; CpG island coordinates
 from a standard genomic track; the fixed 2 kb promoter window and the
 shore/shelf flanking widths used to band island/shore/shelf/open sea</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where.py">stage_where.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_where.py">stage_where.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-where-compare-places">Every flagged place, side by
 side</a>.</p>
 <p><strong>Credit.</strong> References: Lister et al., Nature 462,
@@ -19801,7 +19801,7 @@ this step: a change to its code would not make any check fail, so the
 step&#39;s output rests on code review and on the upstream checks named
 here, until a planted check with a known answer is written for it.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g09">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g09">the
 Decoder, G09</a>.</p>
 <p><strong>What is new against the field.</strong> Sequencing studies
 routinely report that many changes lie outside array coverage. New: each
@@ -19820,7 +19820,7 @@ so no array call there is not read as no change.</p>
 annotations; genome build coordinates; stage_where.py decoder (8
 entries); chain keys where.loss.array_blind_called and
 where.gain.array_blind_called</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where.py">stage_where.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_where.py">stage_where.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-array-visibility-n-cpgs">CpGs this array can report</a>; <a href="#res-where-gain">Places gaining marks</a>; <a href="#res-where-loss">Places losing marks</a>.</p>
 <p><strong>Credit.</strong> Illumina Infinium HumanMethylation450 (450K)
 and Infinium MethylationEPIC array platforms, per the manifest
@@ -19871,7 +19871,7 @@ use, makes it the honest companion of every call list: it falls with
 depth and rises with copy noise. Expressing it as times expected puts it
 on the gauge&#39;s ratio scale.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g10">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g10">the
 Decoder, G10</a>.</p>
 <p><strong>What is new against the field.</strong> Power and minimum
 detectable difference are computed in the field for group designs (for
@@ -19891,7 +19891,7 @@ calls expected.</p>
 (loss and gain); chain_key = where.loss.detection_limit,
 where.gain.detection_limit, where_shape.windows; decoder =
 stage_where.py (8 entries); units = count</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where.py">stage_where.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_where.py">stage_where.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-where-gain">Places
 gaining marks</a>; <a href="#res-where-loss">Places losing marks</a>; <a href="#res-where-shape">Shape of losses on single molecules</a>; <a href="#res-where-shape-windows">By window size</a>.</p>
 <p><strong>Credit.</strong> References: Lister et al., Nature 462,
@@ -19961,7 +19961,7 @@ division, clock sites gain stray marks with division, islands are where
 stray writing is most visible. Copy timing is family-specific because
 domains differ by cell family.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g12">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g12">the
 Decoder, G12</a>.</p>
 <p><strong>What is new against the field.</strong> Region-set analyses
 are common in the field (late-replicating domain loss, mitotic-clock
@@ -19982,7 +19982,7 @@ region family calls (copy-timing domains, clock CpG panel, CpG island
 annotation, domain run/PMD calls) from genome annotation and the
 sequencing platform&#39;s calling, read through stage_where.py&#39;s 8 entries
 under chain_key where_regions.families</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where.py">stage_where.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_where.py">stage_where.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-where-regions">Departures by region family</a>; <a href="#res-where-regions-families">Region families</a>.</p>
 <p><strong>Credit.</strong> References: Lister et al., Nature 462,
 315-322 (2009), doi:10.1038/nature08514. References: Teschendorff et
@@ -20046,7 +20046,7 @@ the counter&#39;s selection, and exact sums avoid a random-placement
 approximation where steady-state maintenance errors vary along the
 molecule.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g13">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g13">the
 Decoder, G13</a>.</p>
 <p><strong>What is new against the field.</strong> Read-level
 co-methylation measures exist in the field. New: clustering of losses on
@@ -20065,7 +20065,7 @@ scale.</p>
 and 10 kb window tiling of the genome; outlier threshold for the
 coupling/run-length distributions (a calibration of the calling
 pipeline, not a law output)</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where_shape.py">stage_where_shape.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_where_shape.py">stage_where_shape.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-where-shape">Shape
 of losses on single molecules</a>; <a href="#res-where-shape-windows">By
 window size</a>.</p>
@@ -20137,7 +20137,7 @@ guards this step: a change to its code would not make any check fail, so
 the step&#39;s output rests on code review and on the upstream checks named
 here until a planted check with a known answer is written and added.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g14">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g14">the
 Decoder, G14</a>.</p>
 <p><strong>What is new against the field.</strong> Reporting the
 expected number of false discoveries among calls is standard under
@@ -20162,7 +20162,7 @@ allowance is a calibration of the sequencing platform/assay&#39;s error and
 non-conversion behavior, set per cell type (role); it is a property of
 the laboratory&#39;s instrument and protocol, not a quantity IAM&#39;s Law
 produces from M or G_over_F</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where.py">stage_where.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_where.py">stage_where.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-where-judged">Places
 judged per reader</a>; <a href="#res-where-judged-cell">Places judged
 per cell</a>; <a href="#res-where-judged-changed">Places judged
@@ -20244,7 +20244,7 @@ planted check with a known answer is written. Constants used by the law
 are defined in stage_law_constants.py, computed from the law&#39;s measured
 inputs; changes are made there and the chain&#39;s checks are rerun.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g15">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g15">the
 Decoder, G15</a>.</p>
 <p><strong>What is new against the field.</strong> Minkowski functionals
 are standard for excursion sets of cosmological maps (Mecke, Buchert and
@@ -20328,7 +20328,7 @@ stays the zero: a monopole of 0 means the sample writes on average as
 the law predicts. Sign flips test the mean against a symmetric null;
 shuffles test arrangement.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g16">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g16">the
 Decoder, G16</a>.</p>
 <p><strong>What is new against the field.</strong> Monopole and dipole
 measurement and removal are standard in CMB analysis (Bennett et al.
@@ -20406,7 +20406,7 @@ the NESTED layout keeps neighbors together (median distance between
 consecutive sites under a tenth of that between random sites); no
 planted check yet covers the v3 counterpart.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t02">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t02">the
 Decoder, T02</a>.</p>
 <p><strong>What is new against the field.</strong> HEALPix (Gorski et
 al. 2005; healpy, Zonca et al. 2019) is standard in astronomy. Genome
@@ -20467,7 +20467,7 @@ null is a shift of the whole sample. Building each null from the sample
 itself means the test needs no other samples and adapts to the sample&#39;s
 own depth and noise.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t04">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t04">the
 Decoder, T04</a>.</p>
 <p><strong>What is new against the field.</strong> Null tests by
 shuffling and sign flipping are standard in CMB analysis (Planck
@@ -20528,7 +20528,7 @@ null built on the same mask cancels the mask&#39;s effect, so the coupling
 inversion is not needed for the question asked (is there more power than
 the null at this scale).</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t05">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t05">the
 Decoder, T05</a>.</p>
 <p><strong>What is new against the field.</strong> Pseudo-C_l estimation
 with MASTER (Hivon et al. 2002) is standard in cosmology. No prior
@@ -20595,7 +20595,7 @@ guards this step, a change to its code would not make any check fail, so
 the step&#39;s output rests on the code review and on the upstream checks
 named here until a planted check with a known answer is written.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t06">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t06">the
 Decoder, T06</a>.</p>
 <p><strong>What is new against the field.</strong> Minkowski functionals
 (Mecke, Buchert and Wagner 1994; Schmalzing and Gorski 1998 for CMB
@@ -20653,7 +20653,7 @@ mistaken for many regional changes. Sex chromosomes sit at the end of
 the genome order, so a sex-related difference can appear as a patch; the
 code makes no claim about it.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t11">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t11">the
 Decoder, T11</a>.</p>
 <p><strong>What is new against the field.</strong> No planted check yet
 covers a monopole and dipole of a methylome map. Monopole and dipole
@@ -20712,7 +20712,7 @@ about, and keeps power where a family-wise correction would lose it.
 Applying it separately per side and direction matches the nulls, which
 differ between held and unmethylated pixels.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t20">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t20">the
 Decoder, T20</a>.</p>
 <p><strong>What is new against the field.</strong> Benjamini and
 Hochberg (1995) is the field&#39;s standard multiple-testing control.
@@ -20760,7 +20760,7 @@ says whether stray writing there exceeds what the law allows for this
 cell mix, without a reference cohort or an age model. Taking 25 CpGs
 either side gives each clock site enough calls to be read.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t21">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t21">the
 Decoder, T21</a>.</p>
 <p><strong>What is new against the field.</strong> epiTOC2 (Teschendorff
 2020) estimates cumulative stem-cell divisions from these CpGs against a
@@ -20811,7 +20811,7 @@ to its code would not make any check fail, so the step&#39;s output rests on
 code review and on the upstream checks named here until a planted check
 with a known answer is written and added.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t22">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t22">the
 Decoder, T22</a>.</p>
 <p><strong>What is new against the field.</strong> The timing data are
 Repli-seq (Hansen et al. 2010, ENCODE); the concentration of methylation
@@ -20873,7 +20873,7 @@ clustering. Moving whole runs of 10 keeps it, so a reading beyond the
 block-shuffled null is structure at scales larger than a run. Shuffling
 within chromosomes keeps each chromosome&#39;s own level.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t32">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t32">the
 Decoder, T32</a>.</p>
 <p><strong>What is new against the field.</strong> Moving-block
 resampling is established statistics (Kunsch 1989). New in use: a
@@ -20916,7 +20916,7 @@ writing everywhere&#39; from &#39;uneven writing&#39;. The fourth-moment standar
 error gives the index its own uncertainty, so &#39;above 1&#39; is a stated
 distance, not a judgment.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t34">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t34">the
 Decoder, T34</a>.</p>
 <p><strong>What is new against the field.</strong> The index of
 dispersion (Fisher 1950) and extra-binomial variation (Williams 1982)
@@ -20978,7 +20978,7 @@ from one person; counting and copy noise are the only nulls. Placing
 both on the law&#39;s side keeps the direction readable on the gauge (more
 or less writing).</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t35">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t35">the
 Decoder, T35</a>.</p>
 <p><strong>What is new against the field.</strong> Image subtraction
 (Alard and Lupton 1998) is standard in astronomy; longitudinal
@@ -21198,7 +21198,7 @@ these from a fresh clone and exits 0 only when every check passes; a
 check that cannot run counts as a FAIL, never as a pass, and is never
 skipped silently.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-r01">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r01">the
 Decoder, R01</a>.</p>
 <p><strong>What is new against the field.</strong> Array intake QC is
 standard (Illumina control metrics, minfi). This row adds nothing new in
@@ -21220,7 +21220,7 @@ design for HM450K/EPIC v1/EPIC v2; SeSAMe decoding path for EPIC v2
 bead-count tables computed per probe; HM450 reference-CpG list used for
 the 80% coverage check; none of these are constants in
 stage_law_constants.py.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_0_intake.py">stage_0_intake.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_0_intake.py">stage_0_intake.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-array-visibility-probes-with-value">Probes with a value</a>;
 <a href="#res-epic-v2">EPIC v2 through SeSAMe</a>; <a href="#res-hard-failures">Hard failures at intake</a>; <a href="#res-intake">Intake (arrays)</a>; <a href="#res-intake-array-type">Array platform</a>; <a href="#res-intake-bead-qc">Bead-count check</a>; <a href="#res-intake-call-rate">Call rate</a>; <a href="#res-intake-call-rate-status">Call-rate status</a>; <a href="#res-intake-ctrl-qc">Control-probe check</a>; <a href="#res-intake-ctrl-qc-metrics">Control-probe measurements</a>; <a href="#res-intake-detection-qc">Detection-p check</a>; <a href="#res-intake-epic-identity-site-coverage">EPIC identity-site
 coverage</a>; <a href="#res-intake-hm450-coverage-gate">450K coverage
@@ -21412,7 +21412,7 @@ fail, so the step&#39;s output depends on code review and the upstream
 checks named here until a planted check with a known answer is
 written.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-r03">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r03">the
 Decoder, R03</a>.</p>
 <p><strong>What is new against the field.</strong> Array noise is
 assessed in the field from control probes, detection p-values and
@@ -21600,7 +21600,7 @@ Biological_Physics/MethylPhys/chain/release_check_v4.py after a fresh
 clone) runs every array check and exits 0 only when every check passes;
 a check that cannot run counts as a FAIL.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-r06">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r06">the
 Decoder, R06</a>.</p>
 <p><strong>What is new against the field.</strong> Shannon&#39;s binary
 entropy of a methylation level, and entropy measures of methylation in
@@ -21703,7 +21703,7 @@ Biological_Physics/MethylPhys/chain/release_check_v4.py after a fresh
 clone) runs every array check and exits 0 only when every check passes;
 a check that cannot run counts as a FAIL.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-r07">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r07">the
 Decoder, R07</a>.</p>
 <p><strong>What is new against the field.</strong> Spatial correlation
 of methylation changes is studied in the field (co-methylation, block
@@ -21790,7 +21790,7 @@ and more on its planted copy). The release check runs these from a fresh
 clone and exits 0 only when every check passes; a check that cannot run
 counts as a FAIL, never as a pass, and is never skipped silently.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-r09">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r09">the
 Decoder, R09</a>.</p>
 <p><strong>What is new against the field.</strong> Genome-wide
 difference displays are common. Nothing new is claimed for a picture;
@@ -21997,7 +21997,7 @@ law&#39;s constants live in stage_law_constants.py, computed from the law&#39;s
 measured inputs; changes are made there and the chain&#39;s checks are
 rerun.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-r11">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r11">the
 Decoder, R11</a>.</p>
 <p><strong>What is new against the field.</strong> Array normalization
 methods in the field map arrays onto each other or onto sequencing (for
@@ -22104,7 +22104,7 @@ are made there and the chain&#39;s checks are rerun. The planted check is
 written with its bar before it is run, and the function enters the chain
 only after the check passes.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-r12">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r12">the
 Decoder, R12</a>.</p>
 <p><strong>What is new against the field.</strong> Region-level
 summarization of array probes is standard (island means, DMR tools).
@@ -22410,7 +22410,7 @@ comparison therefore uses the remaining five sixths, narrower than two
 independent persons and wider than no person term. Using the law
 readings already on the gauge keeps both samples on one scale.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-i01">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-i01">the
 Decoder, I01</a>.</p>
 <p><strong>What is new against the field.</strong> Longitudinal
 within-person comparisons exist in the field, judged by changes in
@@ -22429,7 +22429,7 @@ shows that a single-sample check cannot.</p>
 (each already banded/scored upstream), the counting-band definition, and
 the decoder run_sample.py (24 entries) with the --prior-pat option that
 pairs a sample with its earlier one for the same person</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_within_person.py">stage_within_person.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_within_person.py">stage_within_person.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-each-cell-within-person">Each cell against the person&#39;s other
 cells</a>.</p>
 <p><strong>Credit.</strong> References: Xie et al., Nucleic Acids
@@ -22588,7 +22588,7 @@ the stated rate), so a researcher replicating the work uses the same
 code with the same bar. New validation samples are chosen from data sets
 the chain has never read.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t08">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t08">the
 Decoder, T08</a>.</p>
 <p><strong>What is new against the field.</strong> Blind analysis (Klein
 and Roodman 2005) and pre-registration are established practice in
@@ -22640,7 +22640,7 @@ they ran, and all passed. Each check builds its synthetic data with a
 seeded generator, so a failure can be reproduced on any machine; the
 suite reruns after every wiring change.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t09">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t09">the
 Decoder, T09</a>.</p>
 <p><strong>What is new against the field.</strong>
 Injection-and-recovery tests are established in astronomy (for example
@@ -22658,7 +22658,7 @@ testing</em> (same job). A known fault is injected at the instrument
 transformers and the whole scheme, through communications, must trip
 correctly. A known change is planted in real or synthetic data and read
 back through the whole chain.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/wire_checks_ident.py">wire_checks_ident.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/wire_checks_ident.py">wire_checks_ident.py</a></p>
 <p><strong>Credit.</strong> An established practice with no single
 originator; credited to its standard reference in astronomy:
 Christiansen J.L., Clarke B.D., Burke C.J. et al. (2013) Measuring
@@ -22803,7 +22803,7 @@ planted 5 % share must have an interval excluding 0 in at least 70 % of
 mixtures and require each share inside its 95 % interval in at least 90
 % of cells.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t17">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t17">the
 Decoder, T17</a>.</p>
 <p><strong>What is new against the field.</strong> Weighted non-negative
 least squares for cell mixtures and bootstrap intervals are established;
@@ -22862,7 +22862,7 @@ planted checks and release checks are rerun, with the bundle key and
 this row updated together so that readings from old and new bundles can
 be distinguished.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t18">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t18">the
 Decoder, T18</a>.</p>
 <p><strong>What is new against the field.</strong> Nothing new is
 claimed for the jackknife. Its use here is as an error-model-free
@@ -22933,7 +22933,7 @@ and unmethylated scores read 1), W_ATLAS_LAYERS (the constitutive
 background reads 1 and 1.3). No planted check yet covers every score in
 the bundle carrying its base and reading 1 on one planted sample.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t23">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t23">the
 Decoder, T23</a>.</p>
 <p><strong>What is new against the field.</strong> The per-unit system
 is the standard of power-system analysis (Grainger and Stevenson, Power
@@ -22983,7 +22983,7 @@ that input alone, which is the Type B uncertainty metrology asks for
 beside every reading. Using the same law() function guarantees the band
 is computed by the same equations as the central values.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-h10">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-h10">the
 Decoder, H10</a>.</p>
 <p><strong>What is new against the field.</strong> Type B evaluation of
 uncertainty from the stated range of an input is specified in JCGM
@@ -23035,7 +23035,7 @@ guards this step: a change to its code would not make any check fail, so
 the step&#39;s output is confirmed only by the upstream checks named here
 until a planted check with a known answer is written and added.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-s02">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-s02">the
 Decoder, S02</a>.</p>
 <p><strong>What is new against the field.</strong> Report validation and
 wording controls are standard in clinical reporting. Nothing new is
@@ -23055,7 +23055,7 @@ FAC-008 and FAC-011 require for facility ratings and operating
 limits.</p>
 <p><strong>Other inputs.</strong> the bundle; the allowed-wording
 list</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/report_v3.py">report_v3.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/report_v3.py">report_v3.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-report-safeguards">Report safeguards</a>; <a href="#res-report-safeguards-claim-scan">Claim scan</a>; <a href="#res-report-safeguards-red-flags">Red flags</a>.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-s03"></a></p>
@@ -23105,7 +23105,7 @@ same-person band for two samples is wider than the band against the law;
 per-cell fields resolve under every cell&#39;s name. Read on the real plasma
 pd01 (268 results read) and the synthetic full mix.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-s03">the
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-s03">the
 Decoder, S03</a>.</p>
 <p><strong>What is new against the field.</strong> A report whose every
 reading on the law carries a scale set by physics (floor, 1, full
@@ -23129,7 +23129,7 @@ on one board, each with its operating limits marked, so an operator sees
 at once what is inside its limits and what has exceeded them.</p>
 <p><strong>Other inputs.</strong> the bundle; the allowed-wording
 list</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/report_v3.py">report_v3.py</a></p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/report_v3.py">report_v3.py</a></p>
 <p><strong>Beware.</strong> The report shows what the bundle holds; a
 result the chain does not write on a route is shown as not assessed with
 its reason, and the showcase runs are the test that every result is
