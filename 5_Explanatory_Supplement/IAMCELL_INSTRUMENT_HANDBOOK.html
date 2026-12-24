@@ -21764,17 +21764,17 @@ binning and display aggregation across array probes, not a law
 computation (no EPS_DOMAIN, LND_DOMAIN, or STRAY_DOMAIN call
 involved)</p>
 <p><strong>How it works.</strong> The array globe the code holds
-(MethylPhys_Interface/report_globe_v4.py) is a picture, not a reading:
-every site of the chain&#39;s atlas version 2.1 sits on a frozen
-genome-order NESTED HEALPix pixel (NSIDE 256); layers show the sample&#39;s
-methylation, its reference (the atlas cell for an isolated type, or the
-six blood cells weighted by the Deconvolver&#39;s shares), their difference
-with a reader-set size below which differences fade, and at the 6,000
-identity sites the array clustering&#39;s departure map and the
-purified-array reference. Nothing on it is scored. A per-CpG departure
-in reference widths averaged in blocks of ten, as the row describes, was
-not found as an array globe stage on the branch; the blocks-of-ten
-departure map is the array clustering&#39;s.</p>
+(Interface/report_globe_v4.py) is a picture, not a reading: every site
+of the chain&#39;s atlas version 2.1 sits on a frozen genome-order NESTED
+HEALPix pixel (NSIDE 256); layers show the sample&#39;s methylation, its
+reference (the atlas cell for an isolated type, or the six blood cells
+weighted by the Deconvolver&#39;s shares), their difference with a
+reader-set size below which differences fade, and at the 6,000 identity
+sites the array clustering&#39;s departure map and the purified-array
+reference. Nothing on it is scored. A per-CpG departure in reference
+widths averaged in blocks of ten, as the row describes, was not found as
+an array globe stage on the branch; the blocks-of-ten departure map is
+the array clustering&#39;s.</p>
 <p><strong>Why it is built this way.</strong> The picture lets a reader
 see where a sample differs before any per-cell scoring, on the same
 layout as the atlas pages, so a whole-blood sample is compared with its
