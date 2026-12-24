@@ -201,7 +201,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Equation.** `level_cal = 1 - (1 - level) / T_lab ; T_lab = ATLAS_TERM_LAW ; applied at held CpGs`
 
-**What it does.** Held CpGs are the maintenance-methylated sites that should sit at the reference level; any laboratory's raw reading of them carries that lab's own instrument/batch term. This row divides the lab's departure from full methylation by its named term instead of running a standard batch correction against a chosen set of control samples, so the laboratory's offset (0.911) stays visible as a named quantity rather than being averaged away. That keeps every laboratory's held-CpG readings comparable as instances measured against the law's own reference, not as deviations from an arbitrary control cohort.
+**What it does.** Held CpGs are the maintenance-methylated sites that should sit at the reference level; any laboratory's raw reading of them carries that lab's own instrument/batch term. This row divides the lab's departure from full methylation by its named term instead of running a standard batch correction against a chosen set of control samples, so the laboratory's term stays visible as a named quantity (the atlas laboratory's is 1: measured 0.992, 95 % 0.975 to 1.013) rather than being averaged away. That keeps every laboratory's held-CpG readings comparable as instances measured against the law's own reference, not as deviations from an arbitrary control cohort.
 
 **IAM's Law used.** Calls **Reference maintenance error at one CpG** (`EPS_DOMAIN`); **The law's de novo selectivity for a sample** (`LND_LAW`).
 
