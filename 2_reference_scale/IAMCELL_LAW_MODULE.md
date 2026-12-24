@@ -23,7 +23,7 @@ One word on the term: in textbook physics, "equation of state" usually describes
 
 *The methylome is a continuously paid record: a live, driven system, like a power grid, in which every mark is restored against loss at a price set by the cell's energy. Knowing its equations of state lets you:*
 
-1. **Read one sample without a control group.** The reference point, floor and ceiling come from the free energy of ATP and the cell's temperature, so your answer does not move with the controls you happened to choose. *(the hold, the floor, the ceiling)*
+1. **Read one sample without a control group.** The reference point, floor and ceiling come from the free energy of ATP and the cell's temperature, so your answer does not move with the controls you happened to choose. The laboratory term and the operating widths are measured once on reference material, as a meter's calibration certificate, not chosen per study. *(the hold, the floor, the ceiling)*
 2. **Compare laboratories, platforms and years on one scale.** A laboratory enters as one measured term, the same for every cell type, so sequencing and arrays, your laboratory and another, meet on one physical scale. *(the coin; the laboratory term)*
 3. **Score every cell in a blood draw, not just the mixture.** Each cell type found in plasma is read on the law at its own neighborhood, including cell types for which no reference cohort exists anywhere. *(the neighborhood, the unmethylated side)*
 4. **See direction, not just abnormality.** A reading is more writing (toward the ceiling) or less writing (toward the floor), with its distance from the reference point and its distance to the ceiling. *(the gauge)*
@@ -125,9 +125,9 @@ $$M = \frac{\Delta G_{ATP}}{N_A\,k_B\,T} = 20.9405$$
 
 ### 2. The floor — the best fidelity one coin can buy
 $$\varepsilon_{floor} = \frac{1}{1 + e^{M}} = 8.0471e-10$$
-**What it is.** The smallest error a record held by one coin's energy barrier can have against thermal kicks (Boltzmann odds e^(−M)).
+**What it is.** The smallest error a two-state record can have against thermal kicks when its held and lost states differ in free energy by one coin (Boltzmann odds e^(−M)); a barrier between the states would set only how fast they exchange.
 **What it does.** It is the left end of the scale. Below it a cell can no longer hold its identity, so nothing reads there. On the restore balance (equation 9) the floor sits at (1 + ε_floor/(1 − ε_floor))/3 = (1 + e^{−M})/3 = 0.3333333336, a hair above ⅓ (exact; the shorter (1 + ε_floor)/3 differs only at the 19th decimal).
-**Tag.** DERIVED given I1 and I4 (the two-state odds of a barrier of M).
+**Tag.** DERIVED given I1 and I4 (the two-state odds of a free-energy gap of M).
 
 **What it lets you do.** Know the left end of every gauge before you read anything. A reading cannot fall below the floor; a cell whose record approached it could no longer keep its identity, so the floor marks where reading stops.
 
