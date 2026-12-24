@@ -56,7 +56,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Why it is built this way.** Under the law each pixel departs independently around its own expected point, so the variance of run means scaled by sqrt(L) equals the pixel variance: C = 1 is the law's value. Normalizing by shuffles of the sample's own z, instead of a typed constant, makes the null exact for the sample's own one-point distribution. The wide reading against the block-shuffled null keeps short-range correlation and asks whether runs of 100 pixels cluster beyond it, so domain-scale change is not confused with local correlation. Using the sample's own overdispersion phi keeps copy noise out of the departures.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G01](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g01).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G01](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g01).
 
 **What is new against the field.** Spatial correlation of methylation along the genome is well studied: co-methylation decays with distance, and block-like changes are called between groups by smoothing methods. New: clustering of one sample's departures from the law's expected point, measured against the sample's own shuffle and block-shuffle nulls, with the law's value 1 as the reference. No prior use of this variance-ratio form on methylation departures from a physical reference has been found.
 
@@ -93,7 +93,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Why it is built this way.** The field's three-sigma rule is kept so the reading is recognizable, but sigma is replaced by an exact tail under the law's own null, so a pixel's extremity is judged against what counting and ordinary person variation can produce at its own depth, not against the spread of a cohort. Splitting right and left reads the gauge's direction: extreme pixels with more writing (toward the full surface) and with less. Because the null states the share it allows, the load has a reference value for one sample.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G02](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g02).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G02](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g02).
 
 **What is new against the field.** Stochastic epigenetic mutations and the epigenetic mutation load are established (usually a value beyond a fixed spread of a cohort's distribution at that CpG). The field's definition needs a cohort. New: the load of one sample against the law's expected point and an exact counting-and-person null, split into more and less writing. The field compares, so its answer moves with the controls it chooses; here the reference is fixed by the law, so one sample gets a distance with its uncertainty and no control group is needed.
 
@@ -128,7 +128,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Why it is built this way.** If every held CpG is restored by its own paid restore at its own steady-state maintenance error, the counts of steady-state maintenance errors per pixel scatter binomially around the law's expectation: index 1. An index above 1 says some pixels lose more than others beyond counting, which is clustering of maintenance error by region. Comparing with the law's point and with the sample's own level separates a uniform shift (more writing everywhere) from uneven writing; subtracting the copy overdispersion keeps PCR copies from being read as biology.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G03](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g03).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G03](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g03).
 
 **What is new against the field.** Overdispersion of methylation counts is standard (beta-binomial models estimated empirically from replicates). New: the dispersion of one sample's steady-state maintenance errors measured against the law's own steady-state maintenance error at each pixel, so the reference is physical and index 1 has a meaning without replicates. The index around the sample's own level is the standard overdispersion statistic; the new part is the second index against the law's point and the separation of copy overdispersion from biological dispersion in one sample.
 
@@ -170,7 +170,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **How it was tested.** W_GLOBE (wire_checks_sphere_globe.py): on a sample drawn from the law, every band's ratio to the law's white level must lie within 2 sqrt(2/m) + 0.05 of 1, where m is the band's mode count times f_sky. No planted check yet requires a band to rise for a planted domain-scale change. No automated check yet covers this step: a change to its code would not cause any check to fail, so the step's output depends on code review and on the upstream checks named here, until a planted check with a known answer is added.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G04](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g04).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G04](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g04).
 
 **What is new against the field.** Pseudo-C_l power spectra of masked maps (Hivon et al. 2002) are standard in cosmology. No prior use in DNA methylation has been reported. New here: the scale spectrum of one sample's departures from the law, with a white level set by the law's constants (stage_law_constants.py, computed from the law's measured inputs), and shuffle and block-shuffle nulls. The bands' ratios to shuffled and block-shuffled nulls of the same map follow the CMB practice of testing a spectrum against its own noise realizations; here the noise is the law's counting and person spread.
 
@@ -207,7 +207,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Why it is built this way.** Counting calls in both directions reads the whole gauge: right is more writing toward the full surface, left is less writing toward the floor. False discoveries are controlled per direction and side because held and unmethylated pixels have different nulls (person width in ln of the unmethylated share, or in ln D). X and Y are counted apart because their dosage differs between sexes, so a sex chromosome count is never mixed into the autosomal one. The right calls reproduce the Locator's own calls on the same input, so the Globe and the Locator never disagree on where.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G05](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g05).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G05](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g05).
 
 **What is new against the field.** Differentially methylated blocks are called in the field between groups. New: one sample's pixels called against the law's expected point, in both gauge directions, with an operating-range flag and X and Y kept apart. The field compares, so its answer moves with the controls it chooses; here the reference is fixed by the law, so one sample gets a distance with its uncertainty and no control group is needed. The direction of each call is read on the gauge: right of the reference point is more writing, left is less writing.
 
@@ -247,7 +247,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **How it was tested.** W_LOCATOR (wire_checks.py): unplanted copies must carry a false place in at most 5 % plus two standard errors of side-copies, with the null not too narrow in its body; in the planted copy, held and unmethylated pixels raised past the stage's own detection limit (to 1 + 1.5 x (limit - 1) times the expected share) must be named at 80 % or more, with false places within 5 % plus two standard errors. W_GLOBE checks that the Globe's right calls equal the Locator's on the same input.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G07](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g07).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G07](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g07).
 
 **What is new against the field.** The field calls differentially methylated regions between groups or a single sample against a cohort. New: one sample against the law's point for its own cell mix, with no cohort, every place carrying its operating range and its detection limit. Every place carries its operating range, so an exceedance is a stated distance, and the variant guard keeps genetic variants out of the list.
 
@@ -255,7 +255,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Other inputs.** sequencing depth per place and per sample (from the sequencing run); cell-type mixture estimate (from deconvolution, upstream of this step); reference expectation per place (an atlas/laboratory calibration, not a law output); Benjamini-Hochberg FDR threshold (alpha) set by the analysis.
 
-**In the chain.** [stage_where.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where.py)
+**In the chain.** [stage_where.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_where.py)
 
 **Credit.** Benjamini, Y. & Hochberg, Y. (1995), Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing, Journal of the Royal Statistical Society Series B
 
@@ -287,7 +287,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **How it was tested.** The positions reference was checked when built: every array probe's recorded CpG index must land on the same chromosome and position as its key row (build_where_ref.py stops otherwise). No planted check in the chain yet covers the naming step itself.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G08](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g08).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G08](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g08).
 
 **What is new against the field.** The field annotates places in the same way (genome annotation packages, island/shore/shelf conventions); this row adds nothing new in method and claims nothing new. It is the address book of the Locator's law-based calls. The relation and context definitions follow Koldobskiy et al. 2021 so that gene lists from the law's calls can be set directly beside theirs. Both gene tables (RefSeq and UCSC known genes) are kept in the reference so a reader can match either convention.
 
@@ -295,7 +295,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Other inputs.** gene models and transcription start site coordinates from a genome annotation set; CpG island coordinates from a standard genomic track; the fixed 2 kb promoter window and the shore/shelf flanking widths used to band island/shore/shelf/open sea
 
-**In the chain.** [stage_where.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where.py)
+**In the chain.** [stage_where.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_where.py)
 
 **What it produces.** [Every flagged place, side by side](HB_6_everything_iamcell_reports.md#res-where-compare-places).
 
@@ -327,7 +327,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **How it was tested.** The probe-to-CpG mapping was checked when the reference was built (all probes must land on their key position, or processing stops). No planted check yet covers array-blind regions and counts them. This means no automated check currently guards this step: a change to its code would not make any check fail, so the step's output rests on code review and on the upstream checks named here, until a planted check with a known answer is written for it.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G09](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g09).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G09](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g09).
 
 **What is new against the field.** Sequencing studies routinely report that many changes lie outside array coverage. New: each place called against the law in one sample carries its array visibility, so the share of law-called change invisible to arrays is a per-sample number. Because every called place is named with its array probe count, a researcher can state, for each sample, how much of what the law finds an array study of the same person would have missed; this is an address count, not a reading.
 
@@ -335,7 +335,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Other inputs.** Illumina 450K and EPIC probe manifest annotations; genome build coordinates; stage_where.py decoder (8 entries); chain keys where.loss.array_blind_called and where.gain.array_blind_called
 
-**In the chain.** [stage_where.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where.py)
+**In the chain.** [stage_where.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_where.py)
 
 **What it produces.** [CpGs this array can report](HB_6_everything_iamcell_reports.md#res-array-visibility-n-cpgs); [Places gaining marks](HB_6_everything_iamcell_reports.md#res-where-gain); [Places losing marks](HB_6_everything_iamcell_reports.md#res-where-loss).
 
@@ -365,7 +365,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Why it is built this way.** A reading without a detection limit cannot say whether 'nothing called' means 'nothing changed' or 'not deep enough to see'. Computing the limit from the sample's own depth, overdispersion and cut, with the same null the calls use, makes it the honest companion of every call list: it falls with depth and rises with copy noise. Expressing it as times expected puts it on the gauge's ratio scale.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G10](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g10).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G10](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g10).
 
 **What is new against the field.** Power and minimum detectable difference are computed in the field for group designs (for example DMR power calculators). New: every single-sample reading prints its own detection limit against the law, at its own depth and overdispersion, beside its calls. A single-sample detection limit is what turns a list of calls into a measurement: it says how small a change the sample could have shown, at its own depth, against the law.
 
@@ -373,7 +373,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Other inputs.** platform = sequencing; route = both (loss and gain); chain_key = where.loss.detection_limit, where.gain.detection_limit, where_shape.windows; decoder = stage_where.py (8 entries); units = count
 
-**In the chain.** [stage_where.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where.py)
+**In the chain.** [stage_where.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_where.py)
 
 **What it produces.** [Places gaining marks](HB_6_everything_iamcell_reports.md#res-where-gain); [Places losing marks](HB_6_everything_iamcell_reports.md#res-where-loss); [Shape of losses on single molecules](HB_6_everything_iamcell_reports.md#res-where-shape); [By window size](HB_6_everything_iamcell_reports.md#res-where-shape-windows).
 
@@ -405,7 +405,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Why it is built this way.** A change too weak at one pixel can be clear across a region. A person's own shift moves every pixel of a group together, so it is modeled as one shift per group, not independent per pixel; otherwise group calls would be too many. The families follow known biology: late-copied domains lose marks with division, clock sites gain stray marks with division, islands are where stray writing is most visible. Copy timing is family-specific because domains differ by cell family.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G12](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g12).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G12](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g12).
 
 **What is new against the field.** Region-set analyses are common in the field (late-replicating domain loss, mitotic-clock sites, island gain), read against controls or as averages. New: each region group of one sample read against the law's expected point with the person's shift as one group shift, false discovery control and a detection limit. The modeling of the person's shift as one shift per group is what allows a region to be called from a single sample without an empirical null from reference libraries.
 
@@ -413,7 +413,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Other inputs.** cell family assignment from the atlas; region family calls (copy-timing domains, clock CpG panel, CpG island annotation, domain run/PMD calls) from genome annotation and the sequencing platform's calling, read through stage_where.py's 8 entries under chain_key where_regions.families
 
-**In the chain.** [stage_where.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where.py)
+**In the chain.** [stage_where.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_where.py)
 
 **What it produces.** [Departures by region family](HB_6_everything_iamcell_reports.md#res-where-regions); [Region families](HB_6_everything_iamcell_reports.md#res-where-regions-families).
 
@@ -444,7 +444,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Why it is built this way.** The law holds each methylated CpG by its own paid restore at its own steady-state maintenance error; nothing in the derivation couples neighbors, so the law's expectation is independence at each site's own error. Losses that cluster on the same molecule beyond that are a different signature from scattered loss. Conditioning on each molecule's own loss count removes the counter's selection, and exact sums avoid a random-placement approximation where steady-state maintenance errors vary along the molecule.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G13](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g13).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G13](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g13).
 
 **What is new against the field.** Read-level co-methylation measures exist in the field. New: clustering of losses on single molecules read against the law's independence at each CpG's own steady-state maintenance error, per window, with false discovery control and a detection limit. The law supplies the expectation (independence at each site's own steady-state maintenance error), so clustering on molecules has a zero without a reference set of molecules.
 
@@ -452,7 +452,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Other inputs.** bisulfite-sequencing CpG calls; 2 kb and 10 kb window tiling of the genome; outlier threshold for the coupling/run-length distributions (a calibration of the calling pipeline, not a law output)
 
-**In the chain.** [stage_where_shape.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where_shape.py)
+**In the chain.** [stage_where_shape.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_where_shape.py)
 
 **What it produces.** [Shape of losses on single molecules](HB_6_everything_iamcell_reports.md#res-where-shape); [By window size](HB_6_everything_iamcell_reports.md#res-where-shape-windows).
 
@@ -485,7 +485,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **How it was tested.** No planted check yet covers this step as a direct check of the labeling step. The false discovery control it relies on is tested in W_LOCATOR and W_WINDOW (false places within 5% plus two standard errors on unplanted copies). No automated check yet guards this step: a change to its code would not make any check fail, so the step's output rests on code review and on the upstream checks named here until a planted check with a known answer is written and added.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G14](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g14).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G14](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g14).
 
 **What is new against the field.** Reporting the expected number of false discoveries among calls is standard under Benjamini-Hochberg control. Nothing new is claimed for the method; what differs is that every reader it labels calls against the law, so 'changed' means changed from the law's point, not from controls. Earlier versions used an allowance file measured on reference libraries; the reader's own false discovery bound replaced it, so the label needs no reference libraries.
 
@@ -495,7 +495,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Why it is measured, not derived.** the chance-call allowance is a calibration of the sequencing platform/assay's error and non-conversion behavior, set per cell type (role); it is a property of the laboratory's instrument and protocol, not a quantity IAM's Law produces from M or G_over_F
 
-**In the chain.** [stage_where.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_where.py)
+**In the chain.** [stage_where.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_where.py)
 
 **What it produces.** [Places judged per reader](HB_6_everything_iamcell_reports.md#res-where-judged); [Places judged per cell](HB_6_everything_iamcell_reports.md#res-where-judged-cell); [Places judged changed](HB_6_everything_iamcell_reports.md#res-where-judged-changed).
 
@@ -529,7 +529,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **How it was tested.** No automated check yet covers this step. W_GLOBE runs the morphology on its on-law and planted samples but does not test its values. A check would require V1 and V2 inside the shuffle range on the law and outside it for a planted connected block. A change to its code would not make any check fail, so the step's output rests on code review and on the upstream checks named here until a planted check with a known answer is written. Constants used by the law are defined in stage_law_constants.py, computed from the law's measured inputs; changes are made there and the chain's checks are rerun.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G15](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g15).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G15](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g15).
 
 **What is new against the field.** Minkowski functionals are standard for excursion sets of cosmological maps (Mecke, Buchert and Wagner 1994; Schmalzing and Gorski 1998) and in imaging texture analysis. No prior use in DNA methylation analysis has been identified. New here: the morphology of one sample's departures from the law on a genome-order equal-area map, assessed against its own null from 20 shuffles. The thresholds sit on the law's scale, so a region "above 1" means more writing than the law's point by one standard unit, not more than the sample's mean.
 
@@ -568,7 +568,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Why it is built this way.** A shift of the whole sample (more writing everywhere, or a laboratory offset) shows as a monopole; a gradient along the genome order shows as a dipole. Reading both beside the finer readings (the spectrum's bands start at l = 2) lets a reader see whether many regional departures are one global shift. The map is not re-centered before the morphology, so the law's point stays the zero: a monopole of 0 means the sample writes on average as the law predicts. Sign flips test the mean against a symmetric null; shuffles test arrangement.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G16](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-g16).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G16](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g16).
 
 **What is new against the field.** Monopole and dipole measurement and removal are standard in CMB analysis (Bennett et al. 2003). No prior use in DNA methylation has been documented. This introduces measurement of the global offset (monopole) and largest-scale gradient (dipole) of one sample's departures from the law, each assessed against its own null (including sign-flip and shuffle nulls). A link between the dipole and chrX is not established by the code. Because the map's zero point is the law's value (law value 0), the monopole is the sample's average distance from the law, read with its null, in one number.
 
@@ -607,7 +607,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **How it was tested.** W_GLOBE (wire_checks_sphere_globe.py) runs every map statistic on 30,000 synthetic pixels and checks the on-law spectrum at the law's white level; the written map file must match the called count. The release check V3 (release_check_v4.py) showed, for the earlier array sky, that the NESTED layout keeps neighbors together (median distance between consecutive sites under a tenth of that between random sites); no planted check yet covers the v3 counterpart.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T02](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t02).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T02](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t02).
 
 **What is new against the field.** HEALPix (Gorski et al. 2005; healpy, Zonca et al. 2019) is standard in astronomy. Genome browsers and circular plots display methylation linearly or on circles. No equal-area sphere mapping of a methylome has been identified. New: one sample's departures from the law as one equal-area map, comparable pixel for pixel with the law or another sample.
 
@@ -640,7 +640,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Why it is built this way.** A shuffle keeps the map's own values, mask and pixel count and destroys only the arrangement, so a difference from the shuffle is arrangement. A sign flip keeps the magnitudes and destroys any common sign, so a monopole beyond the flip null is a shift of the whole sample. Building each null from the sample itself means the test needs no other samples and adapts to the sample's own depth and noise.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T04](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t04).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T04](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t04).
 
 **What is new against the field.** Null tests by shuffling and sign flipping are standard in CMB analysis (Planck Collaboration 2020) and permutation tests are standard statistics. New in use: every Globe statistic of one methylation sample carries a null built from that sample, beside the law's own value. A methylation sample's map statistics thereby carry the same kind of null a CMB map does, so a structure is reported only when the sample's own shuffles cannot produce it. The nulls are seeded, so a replication gets the same null.
 
@@ -673,7 +673,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Why it is built this way.** The spectrum tells broad domain-level change (power at low l) from focal change (high l). Under the law the map is white noise with a level the law fixes, so the law's value of every band is 1. Masking couples neighboring multipoles; MASTER corrects that coupling to recover the true spectrum, but a ratio to a null built on the same mask cancels the mask's effect, so the coupling inversion is not needed for the question asked (is there more power than the null at this scale).
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T05](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t05).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T05](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t05).
 
 **What is new against the field.** Pseudo-C_l estimation with MASTER (Hivon et al. 2002) is standard in cosmology. No prior application to DNA methylation is established. New here: a methylome departure map's spectrum is compared against a white level fixed by the law, with mode coupling handled by null ratios rather than by MASTER's coupling-matrix inversion. Reading this scale lets a researcher distinguish domain-level departure from focal departure in one sample, using the law's white level as the zero point, rather than by smoothing at a chosen window. Constants used here come from stage_law_constants.py, computed from the law's measured inputs.
 
@@ -708,7 +708,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **How it was tested.** No planted check yet covers this step. W_GLOBE runs the morphology but asserts nothing about it. A planted connected block must move V1 and V2 outside the shuffle range while an on-law sample stays inside. Because no automated check yet guards this step, a change to its code would not make any check fail, so the step's output rests on the code review and on the upstream checks named here until a planted check with a known answer is written.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T06](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t06).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T06](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t06).
 
 **What is new against the field.** Minkowski functionals (Mecke, Buchert and Wagner 1994; Schmalzing and Gorski 1998 for CMB maps) are standard in cosmology and used in image texture analysis. No prior use in DNA methylation is documented. This adds the shape of one sample's departures from the law on an equal-area genome map. The functionals add shape to the count and the scale: two samples with the same number of called pixels can differ in whether those pixels form a few connected regions or many scattered spots.
 
@@ -741,7 +741,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Why it is built this way.** A fit over the measured pixels only, rather than a full-sky transform, handles the unread sky without a correction. The monopole states whether the whole sample writes more or less than the law predicts on average; the dipole whether the departure grows along the genome order. Both are read before anyone interprets regional structure, so a single genome-wide offset is not mistaken for many regional changes. Sex chromosomes sit at the end of the genome order, so a sex-related difference can appear as a patch; the code makes no claim about it.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T11](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t11).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T11](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t11).
 
 **What is new against the field.** No planted check yet covers a monopole and dipole of a methylome map. Monopole and dipole estimation is standard in CMB work (Bennett et al. 2003). Global methylation level is reported in the field as a mean against controls. New: the global offset and gradient of one sample from the law's point, each with its own null.
 
@@ -774,7 +774,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Why it is built this way.** One sample tests hundreds of thousands of places; a per-place 5 % cut would call thousands by chance. Benjamini-Hochberg controls the expected share of false places among those called, which is the quantity a reader of a place list cares about, and keeps power where a family-wise correction would lose it. Applying it separately per side and direction matches the nulls, which differ between held and unmethylated pixels.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T20](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t20).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T20](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t20).
 
 **What is new against the field.** Benjamini and Hochberg (1995) is the field's standard multiple-testing control. Nothing new is claimed for the procedure; what differs is the null it controls, which is the law's expected point, not a control group. Each reader applies it per side and direction, so a sample's place list states how many of its places may be false, and the label written by the where-judge prints that number beside every call count. The rate is 5 % in every reader.
 
@@ -803,7 +803,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Why it is built this way.** Clock CpGs are unmethylated island CpGs that gain stray marks as cells divide; under the law they sit at the stray level (1/(1 + D) less active demethylation (TET)'s cleaning). Reading them on the gain side against the law's level says whether stray writing there exceeds what the law allows for this cell mix, without a reference cohort or an age model. Taking 25 CpGs either side gives each clock site enough calls to be read.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T21](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t21).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T21](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t21).
 
 **What is new against the field.** epiTOC2 (Teschendorff 2020) estimates cumulative stem-cell divisions from these CpGs against a model trained on reference data. New: the same sites read in one sample against the law's stray level for its own cell mix, as departures with false discovery control. The division estimate itself is not reproduced. A reader therefore sees whether the clock sites carry more stray writing than the law allows for this cell mix, place by place; how that relates to the number of divisions is left to the clock's own model.
 
@@ -834,7 +834,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **How it was tested.** No planted check yet covers the copy-timing groups. They share the Locator's null and reading, tested by W_LOCATOR. This means no automated check yet guards this step: a change to its code would not make any check fail, so the step's output rests on code review and on the upstream checks named here until a planted check with a known answer is written and added.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T22](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t22).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T22](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t22).
 
 **What is new against the field.** The timing data are Repli-seq (Hansen et al. 2010, ENCODE); the concentration of methylation loss in late-replicating domains is established in the field. New: domain-level loss of one sample read against the law's held level, per family's own timing, with false discovery control and a detection limit. A reader sees, domain by domain and with the family's own timing, where held marks are lost beyond the law's held level, and the copy-timing lag that would move the expectation itself is kept as a separate open row.
 
@@ -865,7 +865,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Why it is built this way.** A free shuffle destroys all arrangement, including the short-range correlation that neighboring pixels share for ordinary reasons (molecules spanning two pixels, local chromatin). Against a free shuffle, that correlation alone would read as clustering. Moving whole runs of 10 keeps it, so a reading beyond the block-shuffled null is structure at scales larger than a run. Shuffling within chromosomes keeps each chromosome's own level.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T32](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t32).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T32](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t32).
 
 **What is new against the field.** Moving-block resampling is established statistics (Kunsch 1989). New in use: a block-shuffled null for clustering and scale spectra of one methylation sample's departures from the law. Without it, the ordinary correlation of neighboring pixels in one sample would read as clustering against a free shuffle. Using runs of 10 pixels within each chromosome keeps that correlation and each chromosome's own level, so only structure larger than a run remains.
 
@@ -894,7 +894,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Why it is built this way.** For independent counts at a known probability the index is 1. Against the law's own probability it asks two things at once (level and spread); around the sample's own level it asks only about spread, so the two together separate 'more writing everywhere' from 'uneven writing'. The fourth-moment standard error gives the index its own uncertainty, so 'above 1' is a stated distance, not a judgment.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T34](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t34).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T34](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t34).
 
 **What is new against the field.** The index of dispersion (Fisher 1950) and extra-binomial variation (Williams 1982) are standard. New in use: the index of one sample's steady-state maintenance errors against the law's own steady-state maintenance error at each pixel. Comparing against the law's point and around the sample's own level in one sample separates a uniform shift of maintenance error from uneven maintenance error, which an index against the sample's own mean alone cannot do. The copy overdispersion from the two read halves is reported beside it.
 
@@ -925,7 +925,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Why it is built this way.** Subtracting a matched earlier sample cancels everything constant in the person: their own layout, genotype and the person's share of the person-to-person width. What remains is change. No person width enters because both samples come from one person; counting and copy noise are the only nulls. Placing both on the law's side keeps the direction readable on the gauge (more or less writing).
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T35](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t35).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T35](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t35).
 
 **What is new against the field.** Image subtraction (Alard and Lupton 1998) is standard in astronomy; longitudinal methylation and serial cell-free DNA comparisons exist in the field, mostly as differences of summary scores or at known markers. New: a genome-wide pixel-by-pixel subtraction of two samples of one person, each placed on the law's side, with false discovery control. Depth and conversion differences between runs read as change, as the code notes.
 

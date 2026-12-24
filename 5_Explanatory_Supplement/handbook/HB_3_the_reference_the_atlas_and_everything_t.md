@@ -100,7 +100,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **How it was tested.** W1 in wire_checks.py checks that a synthetic atlas folder is read through its manifest, that a slice returns the planted rows, and that a one-bit change in a file is refused; this protects the level layer as read by the chain. No planted check yet covers the one-pass summation itself (pooling halves and libraries into m and n); a check that sums a small set of synthetic .beta files and compares with brute force would cover this. The completion builder's per-cell known answer (held and unmethylated median ratios against the law) is a check on the layer's use, not on its construction.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT01](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at01).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT01](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at01).
 
 **What is new against the field.** The per-CpG levels come from the published human methylation atlas of Loyfer et al. (Nature 2023), credited as the source library set; per-CpG pooled levels by cell type are what that atlas and its tools already provide. This row adds the reorganization around IAM's Law: the counts are kept so that every level can be read as calls against the law's derived levels, the donor halves are carried for the noise maps, a megakaryocyte column is added, and every file is manifest-checked. The level itself is the same quantity the field uses.
 
@@ -139,7 +139,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **How it was tested.** W_IDENT_LAYOUT in wire_checks_ident.py checks that each planted class is read back exactly through the manifest-checked atlas reader. No planted check yet covers the classifier itself (synthetic calls drawn at each of the three levels, recovered at the stated rate, and unclassed when the margin is not met). The run summary reports per cell the count of held, unmethylated, loose and unclassed CpGs per block, which is a record, not a known-answer test.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT02](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at02).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT02](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at02).
 
 **What is new against the field.** Calling a CpG's methylation status from its read counts with a binomial model is established: the binomial method and binomial-mixture classifiers (the methylation status calling procedure in Bioinformatics 2014; Bis-class) assign methylated or unmethylated status per site, and segmentation tools use fixed level cutoffs. What this row adds: the class levels are not estimated from the data but fixed by the Law from the coin M, computed in stage_law_constants.py from the Law's measured inputs; a third state is the full surface at 1/2, and a CpG is classed only by a likelihood margin in nats. No prior use of physically derived class levels has been found.
 
@@ -172,7 +172,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Why it is built this way.** A reference level taken from a control cohort's mean moves with the choice of controls and has no zero. The law's level is fixed by the cost of a hold (E_HOLD from M), by the restore balance per restore (Q_CELL), and by the domain the CpG sits in: a held CpG in a looser domain is held with less energy, by the amount Q_CELL (1 - L) per e-fold of looseness, so its reference error rises. The domain intercept l* = 1/e is the stationary point of the looseness term, so at x = 1/e the domain term vanishes and the level is the reference hold. The loose level is left measured because the law does not set where a cell keeps its loose sites; that is layout. The result lets one read be placed against its own reference with no panel.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT03](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at03).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT03](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at03).
 
 **What is new against the field.** The reference level at a CpG is the mean of purified reference samples (Loyfer et al. 2023; Moss et al. 2018), providing a comparison with the reference cohort. This row replaces that mean, at held and unmethylated CpGs, with a level computed from physical constants: the cost of a hold from one ATP, the restore balance, and the CpG's own domain looseness. These constants are defined in stage_law_constants.py, computed from the law's measured inputs. The atlas still supplies the layout (which CpGs are held, unmethylated or loose) and the loose levels. No planted check yet covers a physically derived per-CpG reference level.
 
@@ -209,7 +209,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **How it was tested.** W_EXACT in wire_checks.py checks, on molecules drawn whole on the law, that the Information Sphere and the control-free reading read 1 and that the atlas laboratory's term acts as a pure divisor. W_ATLAS_LAYERS plants the constitutive background at the law's steady-state maintenance error as the atlas laboratory reads it and recovers 1 and 1.3. The completion builder's per-cell known answer reports the median of (1 - measured level) / term over held CpGs against the law's steady-state maintenance error for every atlas cell.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT04](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at04).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT04](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at04).
 
 **What is new against the field.** No planted check yet covers a laboratory-term correction measured against the law's reference rather than against control samples. Correcting laboratory or batch effects is standard practice (ComBat and related methods adjust samples toward a reference set; arrays use normalization against control probes). This differs in two ways: the correction is one named number per laboratory, measured against IAM's Law rather than against control samples, and it is applied only where it is measured, on held molecules. The offset remains visible instead of being absorbed. The law's constants live in stage_law_constants.py, computed from the law's measured inputs; changes are made there and the chain's checks are rerun.
 
@@ -254,7 +254,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **How it was tested.** W_PERSON in wire_checks.py checks the within-person half-widths that use the measured person width on synthetic persons (false calls between 0.02 and 0.08, planted departures called at least 0.90). W_ATLAS_LAYERS checks the noise-source record and the covariance sum factor that consume this layer. No planted check yet covers the sigma2 estimator itself (synthetic donors with a known person variance recovered within its standard error).
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT05](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at05).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT05](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at05).
 
 **What is new against the field.** Separating biological from technical variance is established: BSmooth models biological variability apart from binomial sampling, and beta-binomial methods (DSS, RADMeth, MOABS, MACAU) estimate overdispersion across replicates. Split-half differencing with the counting expectation subtracted is credited to the Planck mission's half-mission maps. This row's addition is where the width is used: it sets the operating range around the law's derived reference point, per CpG and per cell, rather than the spread of a control group around its own mean.
 
@@ -337,7 +337,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **How it was tested.** W_ATLAS_LAYERS in wire_checks.py plants one cell with both donor halves and one with a single half, and checks that noise_source reports the first as its own and the second as borrowed. A leave-one-out check evaluates the borrowing rule itself: for every seventh cell with its own halves, it computes the borrowed value as if the cell were thin and reports the median ratio of borrowed to own sigma2 per cell. No planted check yet covers whether the borrowed value equals the stratum median exactly.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT07](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at07).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT07](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at07).
 
 **What is new against the field.** Borrowing variance from similar features is established statistics: empirical Bayes shrinkage of dispersion (DSS, limma-style moderation) pools information across sites. What this row adds is a stratified borrowing across cell types, matched on the law's class, level decile and region, so that every atlas cell has a width around the law's reference point and the record states which cells carry a borrowed one. The row claims only that difference.
 
@@ -347,7 +347,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Why it is measured, not derived.** The atlas records a per-cell-type noise (sigma2) that depends on how many cells of that type were sampled and on how methylation noise varies with signal level and genomic domain. Thin cell types have too few cells to split and measure directly - the law cannot supply this, since it is a property of the atlas's cell-type composition, not of the underlying physics - so the value is assigned by borrowing the measured split-half variance of better-sampled cell types matched on class, level decile, and region.
 
-**In the chain.** [stage_atlas_layers.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_atlas_layers.py)
+**In the chain.** [stage_atlas_layers.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py)
 
 **What it produces.** [Atlas layers applied to this sample](HB_6_everything_iamcell_reports.md#res-atlas-layers); [Unmethylated runs of the present cells](HB_6_everything_iamcell_reports.md#res-atlas-layers-bare-runs); [Loose and highly methylated domains](HB_6_everything_iamcell_reports.md#res-atlas-layers-loose-firm-domains); [Library purity rule](HB_6_everything_iamcell_reports.md#res-atlas-layers-purity-rule).
 
@@ -379,7 +379,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Why it is built this way.** Readings that sum many CpGs (a region, a domain, a marker set) assume, if nothing else is said, that each CpG's departure is independent, so their error shrinks as 1 over the square root of the count. If neighboring CpGs move together in a person, that error is too small and a group of CpGs can appear to depart from the law when it is only one person's shift spread over several sites. Measuring the correlation by lag from the donor halves, with counting removed, gives the actual covariance; the sum factor then states how much larger the error of a sum must be. The lags are spaced roughly logarithmically so that both the short-range and the domain-scale correlation are seen.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT08](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at08).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT08](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at08).
 
 **What is new against the field.** That methylation at neighboring CpGs is correlated across individuals, and that the correlation decays with distance, is established (for example Zhang et al., Genome Biology 2015, on 450K arrays; local correlation of maintenance kinetics, Busto-Moner et al. 2022). Treating correlated noise with a measured covariance is the practice of cosmic microwave background maps, credited. This row adds the measurement per atlas cell type from donor halves with counting removed, and its use as the error model of every summed reading on the law.
 
@@ -389,7 +389,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Why it is measured, not derived.** this is a person-to-person difference property (how the cohort's deviations from the reference co-vary) compounded with a fact of genome organization (domain and PMD structure along the sequence) — IAM's Law supplies the single-cell reference and the spread around it, not how deviations from that reference correlate between individuals at different genomic positions
 
-**In the chain.** [stage_atlas_layers.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_atlas_layers.py)
+**In the chain.** [stage_atlas_layers.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py)
 
 **What it produces.** [Atlas layers applied to this sample](HB_6_everything_iamcell_reports.md#res-atlas-layers); [Unmethylated runs of the present cells](HB_6_everything_iamcell_reports.md#res-atlas-layers-bare-runs); [Loose and highly methylated domains](HB_6_everything_iamcell_reports.md#res-atlas-layers-loose-firm-domains); [Library purity rule](HB_6_everything_iamcell_reports.md#res-atlas-layers-purity-rule).
 
@@ -420,7 +420,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **How it was tested.** W_IDENT_LAYOUT in wire_checks_ident.py checks that planted brilliance values are read back exactly through the manifest-checked reader at the marker CpGs. W_ATLAS_LAYERS uses brilliance weights in the stacking check and recovers the planted share. No planted check yet covers the brilliance formula itself (synthetic levels and variances, brute-force comparison). The layout check covers reading only: it does not test that the stored value equals the formula applied to the stored levels and sigma2.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT09](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at09).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT09](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at09).
 
 **What is new against the field.** Selecting cell-type markers by effect size is established (Loyfer et al. 2023; Moss et al. 2018), credited. The sensitivity-at-a-given-depth form is borrowed from observational astronomy, and the separation of person and counting noise from the half-mission practice. What this row adds is the combination of the two noise maps of this atlas into one score per CpG and depth, used both to choose markers and to weight them. The underlying idea, signal over noise, is the field's.
 
@@ -428,7 +428,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Other inputs.** atlas levels ([Per-CpG methylation level, atlas layout (74 cell types)](#row-at01)), person noise ([Biological variability per CpG (donor-to-donor)](#row-at05)), counting noise ([Read-half noise per CpG (counting)](#row-at06))
 
-**In the chain.** [stage_atlas_layers.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_atlas_layers.py)
+**In the chain.** [stage_atlas_layers.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py)
 
 **What it produces.** [Atlas layers applied to this sample](HB_6_everything_iamcell_reports.md#res-atlas-layers); [Unmethylated runs of the present cells](HB_6_everything_iamcell_reports.md#res-atlas-layers-bare-runs); [Loose and highly methylated domains](HB_6_everything_iamcell_reports.md#res-atlas-layers-loose-firm-domains); [Library purity rule](HB_6_everything_iamcell_reports.md#res-atlas-layers-purity-rule).
 
@@ -461,7 +461,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **How it was tested.** W_IDENT_LAYOUT reads planted classes, looseness and brilliance at markers exactly through the reader. W_ATLAS_LAYERS stacks synthetic identifiers and recovers a planted share of 0.05 for a present cell and 0 for an absent one, and leaves out identifiers on set-aside CpGs. No planted check yet covers the identifier rule in the builder (synthetic class tables with known unique CpGs). Constants used for this law live in stage_law_constants.py, computed from the law's measured inputs; changes are made there and the chain's checks are rerun.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT10](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at10).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT10](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at10).
 
 **What is new against the field.** Cell-type-specific markers, especially CpGs unmethylated in one cell type only, are the basis of the published atlas (Loyfer et al. 2023), credited. This row's difference is that the classes behind each identifier are the law's three states called by likelihood margin, that loose-class identifiers are included, and that each identifier carries the law's level as its reference. The concept of a unique marker is the field's.
 
@@ -498,7 +498,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Why it is built this way.** The law's domain term needs a looseness at every CpG, not only a list of domains: the steady-state maintenance error at a CpG depends on ln(x / l*). Measuring x as the share of loose sites around each CpG ties it to the law's own classes rather than to a methylation-level cutoff. The boundary between loose and firm is the law's intercept l* = 1/e, the stationary point of the looseness term, so a domain is called loose where the law says the domain term starts to cost hold, not where a chosen percentage is crossed. The 125 kb half-window and the 100 kb minimum are measurement choices matched to the scale of partially methylated domains; the 20-CpG minimum avoids an x set by a handful of CpGs.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT11](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at11).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT11](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at11).
 
 **What is new against the field.** Partially methylated domains and highly methylated domains are established (Lister et al. 2011; Zhou et al. 2018), with callers such as MethylSeekR (Burger et al. 2013) using hidden Markov models or level cutoffs. This row adds a looseness value at every CpG for every cell, built from the law's classes, and a domain boundary set by the law's derived intercept 1/e rather than by a fitted or chosen level. No planted check yet covers a domain threshold derived from physics.
 
@@ -539,7 +539,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Why it is built this way.** Unique unmethylated runs are where one cell type's own DNA can be read inside a mixture: there, every other cell holds, so the cell's de novo strays and its share are read against the law's level of the other cells rather than against a mixture average. Using runs rather than single CpGs gives several calls per molecule, which is what makes per-molecule assignment and per-cell scoring possible at plasma depth. Bridging unclassed CpGs keeps runs intact across thin coverage, while never bridging a held or loose CpG keeps the run's state clean. The 80 % rule tolerates a few cells that share part of a run, which otherwise would erase most runs of closely related cells.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT12](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at12).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT12](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at12).
 
 **What is new against the field.** Unmethylated and low-methylated regions (Burger et al. 2013) and DNA methylation valleys (Xie et al. 2013) are established, credited. This row calls them on the law's classes rather than on a level cutoff, and adds uniqueness to one cell type so that each run can serve as that cell's reading address in a mixture. The region types themselves are the field's.
 
@@ -579,7 +579,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **How it was tested.** W_ATLAS_LAYERS builds a synthetic sites layer with mask bits and checks the readings that use it. W_FRAG_PAT plants an all-unmethylated background at a known rate and recovers it over the law's stray level. W2 reads the all-unmethylated meter in the per-cell scores. No planted check yet covers the region assignment (synthetic island coordinates, known distances). The two all-unmethylated definitions (85% of cells for the mask bit, 50 classed cells for the per-cell reference list) are not compared by any check. The law's constants live in stage_law_constants.py, computed from the law's measured inputs; changes are made there and the chain's checks are rerun.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT13](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at13).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT13](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at13).
 
 **What is new against the field.** CpG island, shore, shelf and open-sea annotation is the field's standard (UCSC annotation; shore and shelf bands as in array annotations), credited. Selecting CpGs unmethylated in all normal tissues as a low-background template for plasma is also practiced in marker design. This row's addition is that the all-unmethylated set is called on the law's classes and then read against the law's stray level, not against control plasma.
 
@@ -620,7 +620,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 W_ATLAS_LAYERS includes a bit-32 region in its synthetic sites layer and checks that the set-aside record counts calls per bit. No planted check yet covers the mapping from probe identifiers to CpG indices; it rests on the array atlas's sequencing key, whose files are hash-checked by the release check (F2 in release_check_v4.py checks the array atlas compact copy). No check of the mapping exists yet.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT14](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at14).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT14](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at14).
 
 **What is new against the field.** Array manifests and their coverage are the manufacturer's (Illumina HM450K, EPIC), and annotating sequencing CpGs with array visibility is common practice. This row claims only the bookkeeping: per-CpG visibility carried into every run and identifier, and the share of each cell's identity that no array can see. The flag says only whether any array probes a CpG; it does not separate the 450K probes from the EPIC probes. The array route on the new atlas, when built, will read law levels only at these CpGs, which is where this flag becomes a gate rather than a note.
 
@@ -661,7 +661,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Why it is built this way.** What one molecule can show is limited by its length: a cell-free fragment wraps one nucleosome plus linker, with a mode near 167 bp, so CpGs further apart than that are rarely seen on the same molecule. Molecule-level readings (cell of origin per molecule, sibling classes, runs on one molecule) need to know which CpGs can be read together, and marker choice needs to know when two markers are effectively one observation. Publishing the window with the atlas and recomputing it as a check makes the reading reproducible and catches a mismatch in coordinates.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT15](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at15).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT15](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at15).
 
 **What is new against the field.** The nucleosome core of 147 bp and the cell-free fragment mode near 167 bp are established (Luger et al. 1997; Lo et al. 2010; Snyder et al. 2016), credited. Grouping CpGs by what a read can cover is common in read-level methylation tools. This row claims only the per-CpG window stored with the atlas and its use to state what each molecule-level reading can see.
 
@@ -702,7 +702,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **How it was tested.** W_SET_ASIDE in wire_checks_decisions.py, on a synthetic atlas with mask bits, checks that the set-aside CpGs are zeroed in every count array and only they, that their calls are recorded first per bit exactly, that the atlas-layer readings take the same record, and that without the atlas nothing changes. W_ATLAS_LAYERS plants every opportunity as an error at allelic CpGs and all calls written at chrX identifiers and checks both are left out.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT16](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at16).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT16](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at16).
 
 **What is new against the field.** Excluding sex chromosomes, blacklisted regions and imprinted or allele-specific sites is common practice (ENCODE blacklists; imprinting catalogs), credited. This row adds an allelic-candidate mask called from the atlas itself across all cell types, applied before every law reading, with the reason stated in the law's terms: an allelic one half is a fact of the genome, not the upper fixed point.
 
@@ -716,7 +716,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Other inputs.** genome annotation; atlas levels
 
-**In the chain.** [stage_atlas_layers.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_atlas_layers.py)
+**In the chain.** [stage_atlas_layers.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py)
 
 **What it produces.** [Atlas layers applied to this sample](HB_6_everything_iamcell_reports.md#res-atlas-layers); [CpGs set aside before any reading](HB_6_everything_iamcell_reports.md#res-set-aside); [Set-aside mask](HB_6_everything_iamcell_reports.md#res-set-aside--aside); [Set aside, by reason](HB_6_everything_iamcell_reports.md#res-set-aside-by-bit); [Calls set aside](HB_6_everything_iamcell_reports.md#res-set-aside-calls-total); [CpGs left out](HB_6_everything_iamcell_reports.md#res-set-aside-cpgs-left-out); [Reasons applied](HB_6_everything_iamcell_reports.md#res-set-aside-set-aside-from-readings).
 
@@ -791,7 +791,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Why it is built this way.** Plasma carries fully written molecules at CpGs that no reference cell writes. If that background is not read first, it is attributed to whichever cell is scored on its unmethylated side and appears as that cell writing more. Reading it against the law's stray level, at the looseness and loose share of the cells actually present, gives a zero set by physics: at the law, the excess is zero within counting. The excess is then reported as the sample's own term and removed before any cell's unmethylated-side score, so a right-of-1 score on that side must come from the cell, not from the background.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT17](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at17).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT17](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at17).
 
 **What is new against the field.** The field knows that plasma from people without disease carries background methylation and designs markers to avoid it, typically by excluding CpGs methylated in control plasma (for example multi-CpG markers in Lehmann-Werman et al. 2016 and panel filters on cfDNA from controls). This row measures that background in each sample against the law's derived stray level, with no control plasma, and carries it as its own term before any cell is scored.
 
@@ -830,7 +830,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **How it was tested.** W2 in wire_checks.py plants two cells at shares one half, draws molecules whole across unique runs, loose CpGs and all-unmethylated CpGs, each from one cell at its per-call level, and checks that the held and unmethylated scores read 1 (10-seed means within 2 standard errors). W_LAWPRINT reads a planted cell through stage_percell_law and checks its position against its type's point.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT19](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at19).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT19](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at19).
 
 **What is new against the field.** Read-level deconvolution at cell-type-specific markers is established (the UXM fragment-level method of Loyfer et al. 2023, and read-level methods such as CelFEER). This adds scoring of each cell's own maintenance error and de novo rate at its unique runs, with every other cell's level taken from the law. No prior per-cell maintenance-error reading inside a mixture against a physically derived reference has been identified.
 
@@ -840,7 +840,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Derivation.** Derived in the long form: 1e.8 (The domain law: why each cell type sits where it does); 1e.10 (The unwritten side: the writer's selection step D, from M). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_percell_law.py), the atlas build code (published with the atlas)
+**In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_percell_law.py), the atlas build code (published with the atlas)
 
 **Credit.** none
 
@@ -881,7 +881,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Why it is measured, not derived.** a property of two laboratories' protocols, a calibration, not of the cell
 
-**In the chain.** [stage_atlas_layers.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_atlas_layers.py)
+**In the chain.** [stage_atlas_layers.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py)
 
 **What it produces.** [Atlas layers applied to this sample](HB_6_everything_iamcell_reports.md#res-atlas-layers).
 
@@ -958,7 +958,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **How it was tested.** W1 in wire_checks.py reads a synthetic atlas folder through its manifest, returns a planted slice, and refuses a file with one bit changed. W_IDENT_LAYOUT reads markers across chromosomes and small row groups through the same reader.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT23](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at23).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT23](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at23).
 
 **What is new against the field.** Chunked columnar storage with checksums and public deposit is established data practice. This row claims only the package's design for this atlas and the rule that the chain reads nothing it has not verified. Manifest-checked reading with refusal on any mismatch and no fallback is common in software supply chains; its use as the gate of every reading on a methylation reference is this work's practice, not a new method.
 
@@ -993,7 +993,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **How it was tested.** W_ATLAS_LAYERS plants steady-state maintenance errors at the law's steady-state maintenance error as the atlas laboratory reads it at each all-held CpG (EPS_DOMAIN at the planted looseness and the planted cells' loose shares) and checks that the reading is 1, that at 1.3 times it reads 1.3 with an exceedance above in every seed, and that allelic-candidate CpGs planted as all errors are left out (10-seed means within 2 standard errors of the mean).
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT24](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at24).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT24](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at24).
 
 **What is new against the field.** Maintenance failure rates have been estimated from hairpin-bisulfite data (Genereux et al. 2005; Fu et al. 2010, which also modeled conversion error), and error rates have been read at sites known in advance to be methylated (Wreczycka et al. 2017). This row reads a sample's maintenance error at the constitutively methylated CpGs against the law's steady-state maintenance error at each CpG, without control samples and without naming the cells. That reference is new to this work.
 
@@ -1003,7 +1003,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Derivation.** Derived in the long form: 1e.6 (The reference point: the maintained hold, from M alone). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_atlas_layers.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_atlas_layers.py)
+**In the chain.** [stage_atlas_layers.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py)
 
 **What it produces.** [Atlas layers applied to this sample](HB_6_everything_iamcell_reports.md#res-atlas-layers).
 
@@ -1075,7 +1075,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Why it is built this way.** Naming a cell by its address (the Deconvolver) and scoring it on the law are two separate readings. A second question is whether the found cell's own law numbers sit where its cell type's law numbers sit; if they do not, the cell is either misnamed or departs from its type. Reading the reference libraries with the same functions that read the sample makes the comparison like with like. At A = 1 the held numbers return the law module's E_HOLD, PHI and L_STAR exactly, so the type points are on the law's own scale. Positive departures are right of the type's point, more writing.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT26](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at26).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT26](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at26).
 
 **What is new against the field.** The field compares a sample with reference cell types by correlation or deconvolution. This row reads each reference library against the law's reference points, computed in stage_law_constants.py from the law's measured inputs, and names a cell by where its law numbers fall relative to each type's point, as a second, independent naming channel. Credited beside it: the spectral consistency check of separated components (Planck 2016) and template matching of source colors (Bolzonella et al. 2000). No planted check yet covers per-library reading of a methylation atlas against a physical law.
 
@@ -1114,7 +1114,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **How it was tested.** W_ATLAS_LAYERS plants a present cell at share 0.05 and an absent cell at 0 and recovers 0.05 and 0 (10-seed means within 2 standard errors), with chrX identifiers planted fully written left out. W_IDENT_SHARES checks that the Deconvolver's matched filter is unbiased for planted cells and that the stacked signal of absent cells has mean 0. Both checks judge the mean over seeds against its standard error of the mean, k = 2, the agreed bar.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT27](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at27).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT27](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at27).
 
 **What is new against the field.** Signal stacking is established in astronomy and cosmic microwave background analysis (galaxy and CMB stacking), credited, and aggregating signal over many methylation markers to detect a small fraction is common in cell-free DNA work (for example CancerDetector, Li et al. 2018; cfSort). This row adds a matched filter whose reference at each identifier is the law's level, weighted by the atlas's brilliance. The aggregation idea is the field's.
 
@@ -1124,7 +1124,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Other inputs.** markers ([Cell-type-specific markers (identifiers)](#row-at10)), brilliance ([Marker informativeness per CpG (brilliance)](#row-at09))
 
-**In the chain.** [stage_atlas_layers.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_atlas_layers.py)
+**In the chain.** [stage_atlas_layers.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py)
 
 **Credit.** signal stacking (galaxy and CMB stacking)
 
@@ -1155,7 +1155,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **How it was tested.** W_FRAG_BAM in wire_checks_fragments.py reads a planted paired-end BAM (junk reads skipped and counted exactly) on a tiny atlas folder and recovers the planted size profile, footprint, sharpness and discordance; .pat-only, single-end and hg38 inputs return not available with their reason and no number. The tiny atlas folder carries planted domain looseness, so the split at l* is exercised. The candidate relation between fuzziness and looseness is reported as loose minus firm with its error, not judged.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT28](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-at28).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, AT28](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at28).
 
 **What is new against the field.** Fragment size ratios (DELFI, Cristiano et al. 2019), nucleosome footprints at open sites (Snyder et al. 2016; Griffin, Doebley et al. 2022) and positioning fuzziness (NucleoATAC, Schep et al. 2015) are established, credited. This row adds their split at the law's domain boundary 1/e and their reading at each atlas cell's unique unmethylated runs beside the same sample's methylation readings.
 

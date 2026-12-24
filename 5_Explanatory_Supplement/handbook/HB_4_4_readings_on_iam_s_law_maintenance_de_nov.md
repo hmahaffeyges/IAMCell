@@ -61,7 +61,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **How it was tested.** The planted check W6 in wire_checks.py draws molecules whole on the law in five blocks of fixed looseness (loose share 0.20) and requires the maintenance error rate to read 1 inside the operating range; a second sample at 1.3 times the law's steady-state maintenance error must read its known answer, the exact expectations' ratio (1.26 on 6-10-call molecules), with exceedance above; the block must keep the raw counts and carry no retired key. The planted check W_EXACT requires, over ten seeds, the mean control-free reading within two standard errors of 1, the old per-CpG form at least three standard errors above 1 on the same molecules, and the laboratory term to act as a pure divisor.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C01](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c01).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C01](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c01).
 
 **What is new against the field.** The field measures maintenance fidelity from hairpin-bisulfite data: about 0.96 per site per division at the FMR1 island (Laird et al. 2004), a mean failure of maintenance of 0.024 per site after conversion-error correction (Fu et al. 2010), and dyad-level efficiencies in embryonic stem cells (Arand et al. 2012). These are measured values. This row derives the reference steady-state maintenance error from the ATP free energy and the cell's temperature at each CpG's domain looseness and the sample's PMD fraction, and reads one ordinary bisulfite sample against it with an exact molecule-level expectation and a stated operating range, with no control samples.
 
@@ -71,7 +71,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Derivation.** Derived in the long form: 1e.8 (The domain law: why each cell type sits where it does); 1e.14 (Each laboratory's term: measured by role, always). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_law_expect.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_expect.py)
+**In the chain.** [stage_law_expect.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_expect.py)
 
 **What it produces.** [Coins per restore (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-coins-per-restore); [Hold against the law (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-hold-vs-law); [Hold against the law before the term (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-hold-vs-law-raw); [Efficiency phi (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-phi); [Held losses counted](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-losses-counted); [Held losses expected by the law](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-losses-expected); [Hold against the law, whole sample](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law); [Hold against the law, all molecules](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law-all-molecules); [Hold against the law before the term](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law-raw); [Its standard error](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law-se); [Maintenance error rate on IAM's Law](HB_6_everything_iamcell_reports.md#res-maintenance-maintenance-error-rate); [Its standard error](HB_6_everything_iamcell_reports.md#res-maintenance-maintenance-error-rate-se); [Operating range](HB_6_everything_iamcell_reports.md#res-maintenance-operating-range).
 
@@ -102,7 +102,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Why it is built this way.** ln D = a_b − n_b ln(x) is a derived form: l* = 1/e is the stationary point of the looseness term, so the line's intercept there, LND_LEVEL, comes straight from the held energy plus one, with no fitted intercept. kappa = (1 − e) + t is a measurement choice forced by biology: active demethylation (TET)'s share of bare clean-up and the traffic power of strays near losses are properties of each cell type's own enzymes, not something the law can supply, so the code reads a cell's own value from the atlas dictionary and falls back to a pooled value, flagged, only when that cell has none — never silently. Working in log space lets the per-bin fit weight by stray counts without biasing the ratio the way averaging raw stray probabilities would. The operating half-width combines the fit's own counting uncertainty with the measured person-to-person width at k = 2 (the agreed bar), so a sample is not called an exceedance from counting noise alone, and that width is measured once across donors because no physical law fixes how people differ from one another. The reading is against the law, never against control samples.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, D01](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-d01).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, D01](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-d01).
 
 **What is new against the field.** The field already estimates maintenance and de novo rates directly from hairpin-bisulfite data against observation — Laird and colleagues' maintenance-efficiency estimate at one locus, and later per-site failure-of-maintenance rates with bisulfite-error correction (credited here, family de_novo, alongside Riggs- and Pfeifer-style models of de novo rates at unmethylated sites); these are measured against data, not against a derived physical prediction. This row's addition is the comparison itself: the writer's one-step selection curve 1/(1+D(L)) is derived from ATP's free energy and the cell's temperature with no fitted intercept, scaled by the sample's own domain looseness and PMD fraction, and read per sample against that curve rather than against a control group or another donor's measured rate — with the cell's own enzymatic response read from the atlas and flagged, never silently assumed, when it is missing.
 
@@ -112,7 +112,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Derivation.** Derived in the long form: 1e.10 (The unwritten side: the writer's selection step D, from M). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py)
+**In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py)
 
 **What it produces.** [IAM's Law on the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side); [De novo selectivity D](HB_6_everything_iamcell_reports.md#res-bare-side-d); [Loose share used](HB_6_everything_iamcell_reports.md#res-bare-side-l); [Unmethylated-side bins](HB_6_everything_iamcell_reports.md#res-bare-side-bare-bins); [Unmethylated-side line](HB_6_everything_iamcell_reports.md#res-bare-side-bare-line); [Depth dilution of the counted looseness](HB_6_everything_iamcell_reports.md#res-bare-side-dilution); [The law's drive](HB_6_everything_iamcell_reports.md#res-bare-side-drive-law); [Drive slope](HB_6_everything_iamcell_reports.md#res-bare-side-drive-slope); [Eraser's share](HB_6_everything_iamcell_reports.md#res-bare-side-eraser-share); [Held-side amount on the law](HB_6_everything_iamcell_reports.md#res-bare-side-held-amount-on-law); [Held-side bins](HB_6_everything_iamcell_reports.md#res-bare-side-held-bins); [Response of the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side-kappa); [ln D](HB_6_everything_iamcell_reports.md#res-bare-side-lnd); [lnD counting se](HB_6_everything_iamcell_reports.md#res-bare-side-lnd-counting-se); [lnD less nb](HB_6_everything_iamcell_reports.md#res-bare-side-lnd-less-nb); [lnD less nb law](HB_6_everything_iamcell_reports.md#res-bare-side-lnd-less-nb-law); [Unmethylated-side amount n_b](HB_6_everything_iamcell_reports.md#res-bare-side-n-b); [Held-side amount n_h](HB_6_everything_iamcell_reports.md#res-bare-side-n-h); [De novo reading (unmethylated side)](HB_6_everything_iamcell_reports.md#res-bare-side-score); [Stray power t](HB_6_everything_iamcell_reports.md#res-bare-side-t); [The Information Sphere](HB_6_everything_iamcell_reports.md#res-law-sphere); [Sphere on the unmethylated side](HB_6_everything_iamcell_reports.md#res-law-sphere-bare-side); [Gains at unmethylated sites (measured)](HB_6_everything_iamcell_reports.md#res-maintenance-count-gain-err).
 
@@ -143,7 +143,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Why it is built this way.** The reference entropy is the law's, at the sample's own cells and depth, so one sample is read against a derived point rather than against control samples. Taking the exact binomial expectation at each CpG's own depth removes the counting bias of plug-in entropy (a few calls make even a fully held CpG look mixed), so 1 means the law at any depth. Identity CpGs are used because their reference level sits near a fixed point (held or unmethylated), where writing toward a coin flip shows most clearly; a CpG classed loose in some cell would mix layout with performance. Standard errors are summed per pixel because CpGs within a pixel share molecules. The gauge follows the law: 1 at the reference point, right of 1 more writing toward the full surface (every identity CpG at a coin flip, printed as ratio_at_full_surface), and the lower fixed point printed as ratio_at_floor.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, E01](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-e01).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, E01](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-e01).
 
 **What is new against the field.** Read-level disorder is established: methylation entropy (Xie et al. 2011), epipolymorphism (Landan et al. 2012) and the proportion of discordant reads (Landau et al. 2014), all known to depend on the methylation level itself; informME (Jenkinson et al. 2017) reports a normalized methylation entropy from an Ising model fitted to the data. This row reads per-CpG entropy against the entropy the law expects at each CpG, from M and the cell's layout mixed at the sample's own shares and depth, so the level dependence is removed by construction and the upper fixed point is derived. The result is one sample's distance from the reference point, per found cell, with no control samples.
 
@@ -186,7 +186,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **How it was tested.** The planted check W6 in wire_checks.py builds its synthetic input by dividing a set of firm units' steady-state maintenance errors by their opportunities with exactly this row's own formula (sum of errors over sum of opportunities), then checks that the maintenance-error-rate reading built on top of that quantity returns 1 within two standard errors at the reference point, and its known ratio when the per-call loss is set to 1.3 times the law's steady-state maintenance error. That check exercises the same division this row performs, but as an already-given input to the downstream law comparison, not as the output of running the molecule-by-molecule counting itself — the read-once counter's molecule classification and isolated-loss rule — against a planted set of CpG call patterns with a known isolated-loss count. No planted check yet covers running that counting code directly on planted molecule lines and checking the recovered raw rate.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C02](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c02).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C02](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c02).
 
 **What is new against the field.** The field already counts exactly this kind of event: hairpin-bisulfite studies (Laird et al. 2004; Genereux et al. 2005; Fu et al. 2010) estimate a per-site failure-of-maintenance rate from isolated unmethylated calls on otherwise-methylated reads, and the proportion-discordant-reads style of read-level counting, credited on this row, counts discordant calls on individual reads in the same spirit. This row's raw count — isolated losses over opportunities on held molecules — is the same measurement the field already makes; it adds nothing of its own at this step. Where this instrument differs is one level downstream, not here: instead of comparing the count to a baseline fitted from data, as the hairpin-bisulfite and discordant-read literature does, a separate reading divides it by a reference steady-state maintenance error derived from the cell's ATP coin and the slow-write rule, with nothing fitted to biology. This row itself carries no such addition; it is simply the input that reading is built from.
 
@@ -196,7 +196,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Why it is measured, not derived.** This is the sample's own count, the measurement itself; its reference comes from the law (the maintenance error rate row).
 
-**In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py)
+**In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py)
 
 **What it produces.** [Steady-state maintenance error (Sphere)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-err); [Maintenance error rate (whole sample)](HB_6_everything_iamcell_reports.md#res-maintenance); [Steady-state maintenance error per call](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-e-call); [Steady-state maintenance error per site (measured)](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err).
 
@@ -227,7 +227,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Why it is built this way.** An unmethylated CpG carries one paid selection step of the de novo writer and no second check, so its stray level is 1/(1 + D); D is therefore the natural reading of the unmethylated side, in the same energy units as the methylated side. The line is read at l* = 1/e because that is the derived stationary point of the looseness term, where the law's own level is fixed at E_hold + 1 (4.0659 in the law module) before the cell's own bare amount; reading at any other looseness would mix the layout into the level. Binning by looseness keeps the domain effect out of the intercept, and removing the island meter keeps the library's false-call floor (non-conversion and sequencing error) from being read as writing. Depth dilution correction stops thin units from flattening the slope n_b, which would bias ln D through the a_b + n_b form.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, D02](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-d02).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, D02](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-d02).
 
 **What is new against the field.** The field estimates de novo methylation rates at unmethylated CpGs from hairpin-bisulfite data: about 0.05 per site per generation in partially methylated islands (Riggs and colleagues, as cited by Laird et al. 2004) and a daughter-strand de novo rate near 0.07 after conversion correction (Fu et al. 2010); the row's credit also notes the field's measured range of DNMT1's preference for hemimethylated over unmethylated DNA. These are rates measured against data. This row reads the writer's selection odds from one ordinary whole-genome bisulfite sample, with no hairpin protocol, in energy units, at the law's derived reading point l* = 1/e and with the library's false-call floor removed, so the value can be set directly beside the law's own D for that sample.
 
@@ -237,7 +237,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Derivation.** Derived in the long form: 1e.10 (The unwritten side: the writer's selection step D, from M). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py)
+**In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py)
 
 **What it produces.** [IAM's Law on the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side); [De novo selectivity D](HB_6_everything_iamcell_reports.md#res-bare-side-d); [Stray writing at never-marked islands](HB_6_everything_iamcell_reports.md#res-never-marked-islands); [Islands meter beside](HB_6_everything_iamcell_reports.md#res-never-marked-islands-meter-beside).
 
@@ -271,7 +271,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Why it is built this way.** Normalizing to the exact binomial expectation at each CpG's own call depth, rather than to a plug-in or pooled compartment mean, is a measurement choice forced by binomial counting: entropy computed from few calls is biased toward the extremes (0 or 1), so shallow-depth compartments would otherwise read falsely low or high relative to well-covered ones for reasons of coverage alone, not biology. Splitting the ratio by compartment is a measurement choice too: maintenance methylation, de novo writing and erasure act with different strength in different genomic contexts, so a single genome-wide ratio can average an excess in one compartment against a deficit in another and show nothing; reading identity CpGs, islands, partially methylated domains and the rest separately lets a change too weak to show genome-wide appear where it occurs. The upper fixed point used for headroom (CEILING_EPS, every identity site at a coin flip) is set by the law, not fitted; grouping ratio-estimator residuals by pixel rather than by CpG is required because CpGs on one pixel share molecules, so their counting errors are correlated and an ungrouped standard error would understate the true uncertainty.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, E02](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-e02).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, E02](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-e02).
 
 **What is new against the field.** Methylation entropy and read-level epipolymorphism by locus are established (Xie et al. 2011; Landan et al. 2012), as is reading an entropy or energy landscape from whole-genome bisulfite data with region-level structure (informME, Jenkinson et al. 2017), whose energies are fitted Ising parameters rather than derived from a physical coin. This row's difference is narrower than the row's own text claims: contrary to its 'not a law reading' description, the reference level it divides by is the atlas v3's law_level, itself built from the physically derived law (M, the ATP coin) at each CpG's own domain looseness and the cell's layout, not a fitted or empirical compartment mean. What is genuinely added is comparing observed entropy to the exact binomial expectation of entropy at that same level and the CpG's own call depth (removing a depth-driven bias before comparing compartments), reported separately for held and unmethylated identity CpGs, islands, partially methylated domains and the rest in one consistent read, each with a pixel-grouped standard error.
 
@@ -310,7 +310,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **How it was tested.** The planted check W4 in wire_checks.py plants a record at the law's own D (bare amount from the cell's own kappa) and requires 0 in ln D and a score of 1, then lowers ln D by 0.2 and requires +0.2; a layout given without kappa must take KAPPA_POOLED and be flagged. The planted check W6 plants strays at STRAY_DOMAIN(x, L, kappa) with a synthetic dictionary kappa and requires D_law / D to read 1 within two standard errors with the cell's own kappa, and a cell without kappa to take the pooled value with its flag.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, D03](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-d03).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, D03](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-d03).
 
 **What is new against the field.** The field measures de novo methylation rates from hairpin data (Laird et al. 2004, citing Riggs and colleagues; Fu et al. 2010) and finds island hypermethylation in cancer by comparing tumors with control samples (CpG island methylator phenotype, Toyota et al. 1999). In both, the reference is data. This row computes the expected de novo selectivity for this sample from the law, at its own PMD fraction and its cell type's layout, and reports one sample's distance from that reference point with a stated operating range, without any control group. A reading right of 1 is more writing than the law gives; the cell keeps its identity.
 
@@ -320,7 +320,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Derivation.** Derived in the long form: 1e.10 (The unwritten side: the writer's selection step D, from M); 1e.11 (D rises with the cell's loose share: one coin budget). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py)
+**In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py)
 
 **What it produces.** [IAM's Law on the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side); [De novo reading (unmethylated side)](HB_6_everything_iamcell_reports.md#res-bare-side-score).
 
@@ -351,7 +351,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Why it is built this way.** The ceiling at 1 bit per site is not fitted: it is the entropy of a coin flip, which the law identifies with CEILING_EPS = 1/2, the full surface where every identity site has lost its distinguishing hold or bareness — the physics sets where maximum disorder sits, not a chosen cutoff. The reference entropy E is computed by exact binomial enumeration over the sample's own call count, not a smooth approximation, because the plug-in entropy estimator h2(k/n) is a nonlinear, biased function of a binomial count at low depth; enumerating every k at the CpG's own n keeps that depth-dependent bias inside the reference rather than letting it leak into headroom as a spurious shift. Standard errors are built from residuals summed per pixel, not per CpG, because CpGs on the same pixel share molecules (the same reads), so treating their counting noise as independent would understate the true uncertainty — a ratio-estimator (delta-method) form on pixel sums carries that structure correctly. Headroom is scaled against the law's own reference entropy rather than a cross-sample control average, so a reviewer reads distance-to-collapse off a derived level, not an empirical cohort mean; without that anchor the same entropy value could not be told apart from ordinary person-to-person spread.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, E03](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-e03).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, E03](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-e03).
 
 **What is new against the field.** The field already reports methylation entropy per CpG (Xie et al. 2011) and read-level disorder measures such as epipolymorphism (Landan et al. 2012); informME (Jenkinson et al. 2017) already reads an energy landscape and entropy from WGBS, but its energies are fitted one-dimensional Ising parameters estimated from the data, not derived from a physical coin and temperature. This row keeps Shannon's 1 bit per site as the ceiling (credited to Shannon 1948) but replaces the reference a sample's entropy is read against: instead of a fitted landscape or a control cohort's mean, the reference entropy comes from IAM's Law's own steady-state maintenance error and stray level at each CpG's domain looseness, computed by exact enumeration at the sample's own depth, and headroom reports the fraction of the law-to-ceiling distance that remains — for a single site, a region family, or one deconvolved cell-type component, rather than for a difference between two groups of samples.
 
@@ -392,7 +392,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Why it is built this way.** Energy, not a bare error rate, is the quantity the law derives (the maintained hold, from M alone through the slow-write rule), so a sample's reading must land on the same footing to be compared against it directly. This follows from physics, not from a free measurement choice: under a two-state picture, a held mark's retention is set by held-to-lost odds, and the same logarithmic relation that turns those odds into an energy is used both to derive the reference and to read the sample. Reading a bare rate instead would hide this: two samples at the same error rate but a different coin size or temperature in the card would not land on a shared kT scale, and the comparison to how much a kept bit costs would not hold. Where the steady-state maintenance error is counted from is a measurement choice: only interior calls on qualifying held molecules, with depth pile-up units excluded first, so a depth artifact does not masquerade as an energy loss. The law's constants live in stage_law_constants.py, computed from the law's measured inputs; changes are made there and the chain's checks are rerun.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C04](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c04).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C04](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c04).
 
 **What is new against the field.** The field already reads methylation in energetic terms: Landauer's bound (Landauer 1961) gives the generic cost of a held bit, and Sanchez and Mackenzie (2016 PLoS One; 2023 Scientific Reports) apply the k_B T ln2 Landauer bound directly to cytosine methylation changes — credit both. informME (Jenkinson et al. 2017, Nature Genetics) already reports an energy landscape and entropy from whole-genome bisulfite data, but its energies are Ising parameters fitted to each dataset, not derived from a physical coin. This row's reading instead reports the energy of an observed error with exactly the same logarithmic form used to derive the law's own reference energy — applied once to one ATP's drive through the slow-write rule, giving the reference with nothing fitted, and again to the sample's own steady-state maintenance error — so sample and reference sit on one derived kT scale rather than a fitted landscape or a generic bound, reported per CpG, per unit, per region and whole-sample.
 
@@ -402,7 +402,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Derivation.** Derived in the long form: 1e.6 (The reference point: the maintained hold, from M alone). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
+**In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py)
 
 **What it produces.** [The Globe: where on the genome the sample departs from the law](HB_6_everything_iamcell_reports.md#res-globe); [Each region's angle over its floor](HB_6_everything_iamcell_reports.md#res-globe-territories-territories); [Retention energy (kicks held), kT](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-kicks-held); [Maintenance error rate (whole sample)](HB_6_everything_iamcell_reports.md#res-maintenance); [The Locator: places that depart, at full resolution](HB_6_everything_iamcell_reports.md#res-where).
 
@@ -434,7 +434,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Why it is built this way.** kappa's form, (1 - e) + t, is set by the law's link 3: one coin budget at a bare CpG is shared between losses erased by TET (share e) and strays written near those losses (traffic t), so the two terms must sum against a fixed budget rather than be fitted freely - a physics constraint from the law's chain, not a free choice. Which value of e and t a given cell type carries, though, is a measurement: it is read from that cell's own bare-side counts. Falling back to the pooled value when a cell type has no kappa of its own is a measurement choice to keep a sample readable rather than refuse it outright, but it is always flagged, because a pooled stand-in can hide a real difference in TET activity or stray traffic between cell types; using it silently, or using one global kappa for every cell type, would make the bare score mistake a cell-type difference in writing behavior for a property of the sample itself. Reading against an operating half-width built from the law module's own measured person-to-person width, rather than a fixed tolerance, keeps the exceedance call tied to a measured range of between-person variation.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, D04](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-d04).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, D04](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-d04).
 
 **What is new against the field.** The field already estimates per-site maintenance and de novo methylation rates from data - hairpin-bisulfite work (Laird et al. 2004; Genereux et al. 2005; Fu et al. 2010) measures maintenance efficiency and de novo failure rates directly against observed strand pairs, with no derived physical reference to compare to. This row's kappa is instead a response coefficient in a form set by the law's link 3 (one coin budget shared between TET erasure and nearby stray traffic), used to build a predicted stray level, STRAY_DOMAIN, that changes with a CpG's own domain looseness and the cell's loose share. A sample's own measured de novo line is then read as a ratio to that predicted level, at the sample's own layout, rather than reported as a bare rate on its own; and where a cell type's own kappa is thin or missing, the chain substitutes a flagged pooled value rather than silently dropping the reading.
 
@@ -444,7 +444,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Derivation.** Derived in the long form: 1e.12 (Link 3: how the unwritten side answers its domain); 1e.10 (The unwritten side: the writer's selection step D, from M). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py)
+**In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py)
 
 **What it produces.** [IAM's Law on the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side); [Response of the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side-kappa).
 
@@ -478,7 +478,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **How it was tested.** The planted check W_ENTROPY (wire_check_entropy.py) leg (b) requires the stage's 1% loss sensitivity to equal a direct enumeration with math.comb, independent of the stage's grouped binomial tables, within an absolute 2e-5. It also requires, on a sample based on the law, that the reading itself is computed on exactly the set's CpGs. No check plants a known loss and requires the ratio to move by the printed sensitivity on real depth. No planted check yet covers this; it would plant a 1% loss at held CpGs and read the shift at k = 2.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, E04](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-e04).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, E04](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-e04).
 
 **What is new against the field.** The field's disorder measures (Xie et al. 2011; Landan et al. 2012; Landau et al. 2014) are known to depend on the methylation level, and that dependence is usually handled by stratifying or modeling across samples. This row gives, for one sample, the exact change in its entropy reading per 1 % loss at held CpGs, computed from the law's expected entropy at that sample's own depth and cells. It is a calibration aid that lets an entropy reading be translated into percentage points of held methylation without reference libraries.
 
@@ -519,7 +519,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **How it was tested.** The planted check W3 in wire_checks.py checks the Information Sphere's pixels, expected point, steady-state maintenance error and maintenance error rate on a synthetic atlas v3, but no check plants a known efficiency and requires the phi output to recover it. The law's value is checked against the measured 0.1473 band in IAMCell_equations.py. A suitable check would plant steady-state maintenance errors at the law's own steady-state maintenance error and at a known multiple, through the counter, and require the efficiency to read PHI_OF_ODDS of the planted odds within its counting band at k = 2, with the bar written before the run.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C05](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c05).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C05](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c05).
 
 **What is new against the field.** The field measures maintenance fidelity as a per-site probability (Laird et al. 2004; Fu et al. 2010; Arand et al. 2012) and has applied Landauer's bound to methylation changes (Sanchez and Mackenzie 2016, 2023). This row expresses one sample's maintenance as the share of each ATP coin delivered as hold, against a reference share derived from the ATP free energy and the cell's temperature (0.1464) and a derived ceiling (1/3).
 
@@ -529,7 +529,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Derivation.** Derived in the long form: 1e.6 (The reference point: the maintained hold, from M alone). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
+**In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py)
 
 **What it produces.** [Efficiency phi](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-phi); [The Locator: places that depart, at full resolution](HB_6_everything_iamcell_reports.md#res-where).
 
@@ -559,7 +559,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Why it is built this way.** The law sets the form through which TET erasure enters, not its size: a mark removed by active demethylation (TET) is not restored by maintenance, so the unmethylated side's response to looseness is the methylated side's amount scaled by (1 - e), plus any traffic of strays toward losses. Reading kappa as a ratio of two slopes from the same sample cancels the laboratory's scale and the depth, which affect both sides alike. How much TET a cell runs is its own regulation, so e is measured in the sample, never fixed by the law; reading it backwards from two measured slopes avoids a separate oxidative bisulfite or TET-specific assay. Without t, the traffic of strays toward losses would be read as extra erasure.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, D05](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-d05).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, D05](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-d05).
 
 **What is new against the field.** The field measures TET activity directly, with 5-hydroxymethylcytosine assays (oxidative bisulfite sequencing, TAB-seq) that separate oxidized from unmodified cytosines, and estimates maintenance and de novo rates from hairpin data (Laird et al. 2004; Fu et al. 2010). This row instead infers active demethylation (TET)'s share of losses from an ordinary bisulfite sample, as the part of the methylated side's domain response that does not reappear on the unmethylated side, through the law's link 3. It does not replace a 5hmC assay; it gives one sample a TET share read on the same law-based scale as its other readings.
 
@@ -571,7 +571,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Why it is measured, not derived.** A property of each cell type's TET activity, read in the sample: the law fixes how e enters kappa, but how much TET a cell runs is the cell's own regulation (TET enzymes and their product, 5-hydroxymethylcytosine, are abundant in embryonic stem cells and neurons and scarce in most mature blood cells; Tahiliani et al. 2009; Ito et al. 2010). IAMCell gives no fixed value per type: each sample's e is reported beside its kappa and t, and it is read only when both are finite.
 
-**In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py)
+**In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py)
 
 **What it produces.** [IAM's Law on the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side); [Eraser's share](HB_6_everything_iamcell_reports.md#res-bare-side-eraser-share).
 
@@ -607,7 +607,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **How it was tested.** The planted check W_ENTROPY (wire_check_entropy.py) leg (a) plants a sample on the law and requires every compartment's ratio to read 1 and its level change 0 within their standard errors; leg (f) plants loose domains 0.1 below the law and requires a level change of -0.1 within its standard error. Both legs run on synthetic atlas v3 folders through the same stage function the one command uses, pooled over independent plants with the agreed bar (pooled mean z within 2/sqrt(count) of 0, coverage of |z| at most 2 at the stated rate).
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, E05](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-e05).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, E05](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-e05).
 
 **What is new against the field.** PMDs were described by Lister et al. (2009) and their hypomethylation used as a mitotic clock (Zhou et al. 2018); island hypermethylation in cancer is the CpG island methylator phenotype (Toyota et al. 1999); read-level entropy is established (Xie et al. 2011). The field finds these changes by comparison with control samples or flanking regions. This row reads the level change and the entropy at islands and loose domains against the law's expected values at the sample's own cells and depth, so one sample has a distance from the reference point in each compartment.
 
@@ -648,7 +648,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **How it was tested.** The planted check W3 in wire_checks.py checks the Information Sphere's steady-state maintenance error and maintenance error rate, but no check plants a known push and requires coins_per_restore to recover it; the law's own value of 2 is a definition (W = 2M). Such a check would plant steady-state maintenance errors that correspond to known pushes (for example the law's own push of 2M kicks and a push of one coin), read them through reading_v3, and require coins_per_restore to recover the planted coins within the counting band at k = 2.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C06](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c06).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C06](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c06).
 
 **What is new against the field.** The field measures maintenance fidelity as probabilities (Laird et al. 2004; Fu et al. 2010) and DNMT1's processivity in vitro (Vilkaitis et al. 2005; Goyal et al. 2006), but does not convert an observed error into an energy paid per restore. This row reads, for one sample, how many ATP coins each restore implies, by inverting a derived first-passage rule, and sets it beside the reference of two coins per restore fixed by the SAM cost.
 
@@ -658,7 +658,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Derivation.** Derived in the long form: 1e.6 (The reference point: the maintained hold, from M alone); 1e.5 (The slow-write rule: how much a paid restore holds). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
+**In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py)
 
 **What it produces.** [Coins per restore](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-coins-per-restore).
 
@@ -693,7 +693,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **How it was tested.** The planted checks W4 and W6 in wire_checks.py exercise the bare-side stage but neither plants strays that follow nearby losses with a known power and requires t to be recovered. A suitable check would plant unmethylated units whose stray rate rises with nearby held losses as a known power at fixed looseness, plus units without traffic, read them through stage_bare_side.read, and require t to recover the planted power within its standard error at k = 2, and 0 where none was planted.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, D06](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-d06).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, D06](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-d06).
 
 **What is new against the field.** The field documents that neighboring CpG states are correlated and that the correlation decays with distance (Bell et al. 2011; Busto-Moner et al. 2022, who attribute part of it to DNMT1 processivity), and that de novo methylation can be elevated at unmethylated sites inside hypermethylated islands (Laird et al. 2004). This row asks a narrower question: whether stray writing at unmethylated CpGs follows nearby maintenance losses at fixed domain looseness, as a power law, read in one sample, and it feeds that power into the law's unmethylated-side response.
 
@@ -705,7 +705,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Why it is measured, not derived.** A property of each cell's de novo enzymes and chromatin, read in the sample: the law gives the form through which t acts (kappa), not its size in a given cell.
 
-**In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py)
+**In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py)
 
 **What it produces.** [Stray power t](HB_6_everything_iamcell_reports.md#res-bare-side-t).
 
@@ -734,7 +734,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Why it is built this way.** The law links domain architecture to maintenance through energy: looser domains hold less energy by Q_cell (1 - L) per e-fold of looseness (the domain term), and the slow-write rule converts held energy into the push paid per restore; at the maintained hold one more coin buys DE_DC kT (0.4878 in the law module). Their ratio is the derived coefficient, so the expected slope needs no fit. Converting each bin's error through the same slow-write rule the law uses keeps the sample and the law on one scale (coins of one ATP at 310.15 K). The factor (1 - L) is used because a cell with a larger loose share feels the domain term less. A within-sample fit avoids comparing across samples, where person and laboratory differ.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C07](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c07).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C07](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c07).
 
 **What is new against the field.** The field reports that partially methylated domains lose methylation (Lister et al. 2009) and that loss there accumulates with cell division (Zhou et al. 2018), and it measures maintenance fidelity from hairpin data (Laird et al. 2004; Fu et al. 2010). It does not express the domain effect as an energy cost. This row reads, inside one sample, how many ATP coins per restore are lost per e-fold of domain looseness, and sets it beside a slope derived from M, the slow-write rule and the restore balance, with no fitted parameter on the law's side.
 
@@ -744,7 +744,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Derivation.** Derived in the long form: 1e.1 (The two measured inputs and the cell's drive M); 1e.7 (the restore balance of one restore, and the pump's ceiling); 1e.9 (Link 2: the drive the domain costs). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py)
+**In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py)
 
 **What it produces.** [IAM's Law on the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side); [The law's drive](HB_6_everything_iamcell_reports.md#res-bare-side-drive-law); [Drive slope](HB_6_everything_iamcell_reports.md#res-bare-side-drive-slope); [Held slope n_h (tiles)](HB_6_everything_iamcell_reports.md#res-maintenance-count-tile-line-n).
 
@@ -777,7 +777,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **How it was tested.** The planted check W_ENTROPY (wire_check_entropy.py) leg (e) requires the set to be exactly the islands unmethylated in all four synthetic cells (islands 0-29 always, islands 30-44 never, because the absent cell holds them), the stray level to read 1 times the law when planted on the law and 2 when planted at twice the law, and the off-array subset to read the CpGs whose array flag is 0.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, D07](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-d07).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, D07](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-d07).
 
 **What is new against the field.** Island hypermethylation in cancer is established (CpG island methylator phenotype, Toyota et al. 1999), found on arrays or bisulfite data by comparison with controls. This row reads, in one sample, the stray methylation at every island no atlas cell type methylates, against the law's derived stray level, and reports separately the islands the arrays cannot see. Reading array-invisible islands is a property of whole-genome sequencing, not new in itself; the new step is the derived reference for every such site.
 
@@ -818,7 +818,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **How it was tested.** No planted check in wire_checks.py or the release checks calls hold_alarm; the planted check W3 requires the Information Sphere's angle alarm to sit at its counting floor, which is a different alarm. A suitable check would plant steady-state maintenance errors at the law's steady-state maintenance error and at a known multiple, with losses correlated within genome blocks, and require the block jackknife to give z within two of 0 for the first and the expected z for the second, at the agreed bar, with the bar written before the run.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C08](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c08).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C08](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c08).
 
 **What is new against the field.** The field flags samples by comparison with control distributions (z-scores against matched controls). This row computes a z for one sample's steady-state maintenance error against the law's derived steady-state maintenance error, with an uncertainty from the sample's own block jackknife, so no control group is needed. The block jackknife itself is established statistics. Two choices make the reading specific: the reference is the law's EPS_LAW, which does not move with any choice of controls, and the spread is the sample's own, by blocks in genome order, so correlated losses are not mistaken for independent ones.
 
@@ -828,7 +828,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Derivation.** Derived in the long form: 1e.6 (The reference point: the maintained hold, from M alone). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
+**In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py)
 
 **What it produces.** [Per-unit layers](HB_6_everything_iamcell_reports.md#res-law-sphere-layers); [Alarm over the counting floor (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-alarm-law); [Alarm over the counting floor](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-alarm-law).
 
@@ -857,7 +857,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Why it is built this way.** The restore balance (1 + lost/held)/3 is the same balance the law uses on the methylated side for one restore (Q_cell, 0.3489 in the law module). Reading it on the unmethylated side, with lost/kept = 1/D, puts both sides of the methylome on one dimensionless scale with fixed points at 1/3 (no loss) and 2/3 (a sudden write, one restore per loss). Because strays are rare, the unmethylated balance sits just above 1/3, and its distance from 1/3 is 1/(3D). The law's value is computed at the sample's own loose share and the cell's own kappa, so the comparison is the sample against the law at its own layout; it follows from D and adds no new input.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, D08](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-d08).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, D08](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-d08).
 
 **What is new against the field.** The field has de novo rates and island hypermethylation measures (Laird et al. 2004; Fu et al. 2010) but no dimensionless balance of kept against lost on the unmethylated side. This row puts the unmethylated record on the same restore-balance scale the law uses for maintained methylated sites, with derived fixed points, so the two sides of one sample can be read on one gauge. It adds no new measurement: it is a derived view of D.
 
@@ -892,7 +892,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Why it is built this way.** The qualifying rule (six calls, 80 % methylated) is length dependent: a short molecule that carries a second loss fails to qualify, so the isolated losses per chance fall with molecule length even at a constant per-call loss. Tallying by length lets the chain remove that bias exactly with qual_iso_expect, a walk over every pattern with no fitted parameter; this matters for plasma, whose molecules are short. Tallying by distance from the molecule end separates damage that a library preparation adds at ends (end repair, over-conversion) from losses in the chromatin, which have no reason to depend on the end. Both tallies are recorded beside the maintenance error rate and change no reading.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C09](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c09).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C09](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c09).
 
 **What is new against the field.** M-bias by read position is established (Hansen et al. 2012; Bismark's M-bias report) and the dependence of cfDNA methylation on fragment length has been reported. This row tallies the maintenance error itself, on held molecules, by molecule length and by distance from the molecule's end, and removes the qualifying rule's length bias with an exact expectation. The by-position view is the field's M-bias idea applied to isolated losses; the exact length correction is the addition.
 
@@ -900,7 +900,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Other inputs.** Bisulfite-sequencing read molecule-length distribution and CpG-to-read-end / CpG-to-CpG distance bins, drawn from stage_q2_selfref.py (58 entries); M-bias correction is the standard bisulfite-sequencing positional-bias trim; chain key iam_a.count.held_by_length, held_by_distance
 
-**In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py)
+**In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py)
 
 **What it produces.** [Steady-state maintenance error by CpG distance](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-by-distance); [Steady-state maintenance error by molecule length](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-by-length); [Steady-state maintenance error, length bias removed](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err-length).
 
@@ -941,7 +941,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Other inputs.** Per-molecule loss counts from bisulfite sequencing reads, aggregated along the 'molecules' route on the sequencing platform; no law-module constants are used.
 
-**In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py)
+**In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py)
 
 **What it produces.** [Loss overdispersion across molecules](HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-dispersion).
 
@@ -985,7 +985,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Other inputs.** P(both_neighbours_lost) and P(single_CpG_lost) are tallied directly from held-molecule sequencing reads by stage_q2_selfref.py (58 entries); chain key iam_a.count.coupling, coupling-A. No law-module inputs are used.
 
-**In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py)
+**In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py)
 
 **What it produces.** [Coupling of neighboring losses](HB_6_everything_iamcell_reports.md#res-maintenance-count-coupling); [Coupled share of losses](HB_6_everything_iamcell_reports.md#res-maintenance-count-coupling-err-share); [Coupled pair share](HB_6_everything_iamcell_reports.md#res-maintenance-count-coupling-pair-share).
 
@@ -1028,7 +1028,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Other inputs.** per-CpG loss rate p estimated per sample/region from the bisulfite sequencing calls; observed run-length counts N_obs(k) from calling consecutive lost CpGs along reads or sites; expected run-length counts N_exp(k) from a standard independence-null runs-test calculation (not a law constant); decoder stage_q2_selfref.py (58 entries)
 
-**In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py)
+**In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py)
 
 **What it produces.** [Excess of runs of 2](HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-run-excess-2); [Excess of runs of 3 or more](HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-run-excess-3); [Loss-run ratio](HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-run-ratio); [Loss runs counted](HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-runs).
 
@@ -1061,7 +1061,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **How it was tested.** No planted check in wire_checks.py or the release checks plants different steady-state maintenance errors in firm and loose tiles and requires _tile_line to recover them. A suitable check would plant tiles in two groups, firm and loose, with steady-state maintenance errors at EPS_DOMAIN at each group's looseness, and require the firm and loose steady-state maintenance errors to recover the planted values within their standard errors at k = 2, with tiles judged on one half and counted on the other.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C13](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c13).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C13](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c13).
 
 **What is new against the field.** Lower methylation and higher disorder in partially methylated domains are established (Lister et al. 2009; Zhou et al. 2018). This row measures the maintenance error itself in firm and loose tiles of one sample, with the two halves of the molecules kept apart, giving a within-sample test of the law's domain term without control samples. Because both halves come from the same sample, the person, the laboratory and the depth cancel in the comparison between firm and loose tiles.
 
@@ -1069,7 +1069,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Other inputs.** held_err_firm_tiles, held_err_loose_tiles, tile_line_n (opportunities) from decoder stage_q2_selfref.py (58 entries); domain looseness LS per tile class and tile size/position X used only on the law side (EPS_DOMAIN) for comparison, not in computing this reading
 
-**In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py)
+**In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py)
 
 **What it produces.** [Steady-state maintenance error by tile call](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err-by-tile-call); [Steady-state maintenance error, firm tiles](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err-firm-tiles); [Steady-state maintenance error, loose tiles](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err-loose-tiles); [Held slope n_h (tiles)](HB_6_everything_iamcell_reports.md#res-maintenance-count-tile-line-n); [Tile held-error 10th percentile](HB_6_everything_iamcell_reports.md#res-maintenance-count-tile-p10).
 
@@ -1102,7 +1102,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **How it was tested.** The planted check W6 in wire_checks.py plants samples at a stated loose share and reads the maintenance error rate and bare score through it, so an error in passing L through would fail W6; no planted check requires Q2Counter's tile pass to recover a planted loose share directly. No planted check yet covers this. A suitable check would draw molecules over tiles of which a known share sits below the 0.70 cut, through Q2Counter, and require the loose share to recover the planted share within its binomial standard error at k = 2, at plasma-like and tissue-like depths.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C14](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c14).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C14](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c14).
 
 **What is new against the field.** PMDs were described by Lister et al. (2009), detected by segmentation tools such as MethylSeekR (Burger et al. 2013), and their hypomethylation at solo-WCGW CpGs is used as a mitotic clock (Zhou et al. 2018). The PMD fraction itself is a field quantity. What this row adds is its use: the sample's own fraction enters every reference level through the law's domain term, so a cell type's reference follows from its layout and a sample's change in L is read, not absorbed into a control group.
 
@@ -1112,7 +1112,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Derivation.** Derived in the long form: 1e.7 (the restore balance of one restore, and the pump's ceiling); 1e.10 (The unwritten side: the writer's selection step D, from M); 1e.12 (Link 3: how the unwritten side answers its domain); 1e.8 (The domain law: why each cell type sits where it does). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py)
+**In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py)
 
 **What it produces.** [The Information Sphere](HB_6_everything_iamcell_reports.md#res-law-sphere); [Loose share L (counted)](HB_6_everything_iamcell_reports.md#res-maintenance-count-loose-share); [Inputs to the Information Sphere](HB_6_everything_iamcell_reports.md#res-sphere-inputs); [Loose share L](HB_6_everything_iamcell_reports.md#res-sphere-inputs-loose-share).
 
@@ -1146,7 +1146,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **How it was tested.** The planted check W_FRAG_PAT in wire_checks_fragments.py plants molecules from three cells in known states on a tiny atlas v3 and requires the law U/X/M shares to recover the planted state shares, and requires the old cut-off U/X/M keys to have left the bundle. The plant uses the same law states the reading uses, so the check confirms the assignment and the bookkeeping; a plant with a known share of coin-flip molecules among short molecules would further show how the shares behave at plasma lengths.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C15](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c15).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C15](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c15).
 
 **What is new against the field.** U/X/M fragment classes were introduced with the human methylation atlas (Loyfer et al. 2023, wgbstools), with cut-offs on each fragment's methylated fraction. This row keeps the field's three classes and names but assigns each molecule by likelihood among the law's three derived states at the sample's own PMD fraction, so the classes are set by physics rather than by cut-offs, and X is read as writing toward the full surface.
 
@@ -1184,7 +1184,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Why it is built this way.** The mitotic-clock CpGs are islands that gain methylation with cell division, so writing at them is a direct, published marker of division history; counting both sides there, with the same isolated-call rules used genome-wide, puts the clock on the same footing as the law's held and unmethylated sides. Using the counter's own rules, not array beta values, lets one sequencing sample be read at the clock sites. Keying the sites by CpG number removes the dependence on an older array-to-sequencing key. The gain rate is put on the atlas's conversion scale because a library's non-conversion adds false gains, which would otherwise read as writing.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C16](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c16).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C16](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c16).
 
 **What is new against the field.** epiTOC2 (Teschendorff 2020) estimates cumulative stem-cell divisions from methylation gain at 163 clock CpGs on arrays. This row reads the same CpGs, with their neighborhoods, on whole-genome bisulfite molecules, counting isolated gains and losses by the same rules the chain uses for the law's two sides. It does not compute the epiTOC2 score; it gives one sequencing sample's writing and loss at the clock sites on the counter's scale.
 
@@ -1227,7 +1227,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **How it was tested.** No planted check in wire_checks.py or the release checks plants steady-state maintenance errors that differ by timing third and requires count_pat_timing to recover them. A suitable check would plant steady-state maintenance errors at a known excess in late-replicating thirds, through count_pat_timing on synthetic molecule lines with a synthetic timing reference, and require the late, mid and early steady-state maintenance errors to recover the planted values within their binomial standard errors at k = 2.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C17](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c17).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C17](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c17).
 
 **What is new against the field.** Hypomethylation of late-replicating DNA and partially methylated domains is established (Berman et al. 2012; Zhou et al. 2018), shown by comparing levels across samples. This row measures the maintenance error itself, as isolated losses on held molecules, by replication-timing third within one sample, and with cell-family-specific timing references. Using the counter's isolated-loss rule keeps this reading on the same footing as the maintenance error rate, so the two can be read together for one sample.
 
@@ -1235,7 +1235,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Other inputs.** Repli-seq early/late timing tracks, cell-family labels from the atlas, solo-WCGW probe set (field_ref: solo-WCGW / late-replication loss), stage_q2_selfref.py decoder producing 58 entries, chain_key iam_a.sites.timing and timing_by_family
 
-**In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_q2_selfref.py)
+**In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py)
 
 **What it produces.** [Copy timing: early against late replicating](HB_6_everything_iamcell_reports.md#res-maintenance-sites-timing); [Copy timing by tissue family](HB_6_everything_iamcell_reports.md#res-maintenance-sites-timing-by-family).
 
@@ -1267,7 +1267,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Why it is built this way.** A plasma or blood sample is a mixture, so the law's expected steady-state maintenance error is the mixture of each found cell's law error at its share; a single cell type's line would not apply. The exact molecule-level expectation is used because the counter only counts isolated losses on molecules that qualify (at least six calls, at least 80 % methylated), which compresses a per-CpG expectation; the exact walk removes that bias, so a sample on the law reads 1. The laboratory term enters as a pure divisor because it is a calibration of the instrument, measured by role. The whole-sample number is a summary line: the law is scored cell by cell, and the cells say which organ sits right of 1.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C18](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c18).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C18](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c18).
 
 **What is new against the field.** The field deconvolves mixtures (for example Loyfer et al. 2023) and measures maintenance fidelity in purified material (Laird et al. 2004; Fu et al. 2010), but has no expected maintenance error for a mixture. This row computes the law's expected steady-state maintenance error for the sample's own cell mixture and reads the whole sample against it, with an operating range, while keeping each cell's own score on the law as the answer. It is a consistency and summary line, not a diagnosis.
 
@@ -1302,7 +1302,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Why it is built this way.** Boltzmann's two-state odds turn a steady-state maintenance error into the energy that holds the mark, so the record can be read as a map of hold strength in kT, the law's own unit; the law's reference is E_hold (3.066 kT in the law module) adjusted at each pixel for its domain looseness and the sample's cells. The law's value is passed through the laboratory's term (EPS_LAB) because the sample's counts are read on that laboratory's instrument. The band is per pixel and from counting alone, so a pixel outside it differs from the law by more than its own counting noise. The map form lets a reader see where along the genome the hold is weaker or stronger than the reference point.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C20](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-c20).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, C20](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c20).
 
 **What is new against the field.** informME (Jenkinson et al. 2017) computes methylation potential energy landscapes from whole-genome bisulfite data with an Ising model whose parameters are fitted to the data; Sanchez and Mackenzie (2016, 2023) apply Landauer's bound to methylation changes. This row reads the energy that holds each mark directly from the sample's own maintenance error, in kT, pixel by pixel with a counting band, and sets it beside the law's derived energy at the same pixel. The map is a measurement against a derived reference, not a fitted landscape.
 

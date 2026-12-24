@@ -43,7 +43,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Why it is built this way.** The Fisher-Rao angle is the natural distance between two probability states: it is the geodesic on the sphere of square-root probabilities, and it does not depend on how the level is parametrized, so a change near 0 or 1 and a change near 1/2 are weighed by how distinguishable they are. Dividing by the exact counting floor at the sample's own depth makes the reading comparable across depths, since a shallow sample has a larger angle from counting alone. The exact binomial sum is used because at a few reads per site the large-depth value 1/(4n) is too small by up to a third.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F01](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-f01).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F01](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f01).
 
 **What is new against the field.** The Fisher-Rao distance (Rao 1945) and information geometry are established methods; no prior use in DNA methylation has been identified (information geometry has been applied to single-cell expression). This row reads one sample's distance from its expected state as a Fisher-Rao angle, over its exact counting floor at the sample's own depth, via info_sphere.fisher_rao_over_expected and rms in run_sample.py. The expectation is taken from the measured reference; the angle to the law's predicted state, computed from constants in stage_law_constants.py, is read separately.
 
@@ -51,7 +51,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Other inputs.** p_i and q_i come from per-sample, per-unit methylated/unmethylated read counts at the observed sequencing depth (platform: sequencing, route: counts, decoder run_sample.py, 24 entries); theta_rms_expected(depth) is the sampling-noise rms predicted from that same depth model; none of these are law-module constants or functions.
 
-**In the chain.** [run_sample.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_sample.py)
+**In the chain.** [run_sample.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/run_sample.py)
 
 **What it produces.** [The Globe: where on the genome the sample departs from the law](HB_6_everything_iamcell_reports.md#res-globe); [Angle to the atlas (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-atlas); [Angle to the atlas (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-atlas-rms); [Counting floor angle (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-floor-rms).
 
@@ -80,7 +80,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Why it is built this way.** The law fixes the point each region should read: 1, the maintenance error rate at the law's steady-state maintenance error (EPS_LAW, derived from M through the slow-write rule). A region is therefore judged against physics, not against other samples. The half-width combines two terms because a region can move for two reasons that are not a change of the cell: counting noise at the sample's depth, and the ordinary spread between persons (SD_PERSON_LN_HELD, measured once over purified libraries). Reading in ln makes the range symmetric in ratio, so a doubling right and a halving left are judged alike. Counting the regions that moved, before scoring each, tells the reader whether a departure is confined to one tissue family or spread over many; without the person term, ordinary person-to-person variation would be called change.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F02](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-f02).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F02](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f02).
 
 **What is new against the field.** The field reports tissue-of-origin or region-level methylation differences between case and control groups; a region changes only relative to the chosen controls. Here each region of one sample is read against the law's own maintenance error rate, with a stated operating range from counting and a measured person width, and its direction is read on the gauge (more or less writing). No planted check yet covers a per-tissue-family maintenance error rate read against a physical reference point. The region map itself (the family where a pixel departs most) is an address, not a score.
 
@@ -115,7 +115,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Why it is built this way.** The angle is the natural distance between probability states: it is the same for a shift near 0, near 1 or near the coin flip once counting is accounted for, unlike a difference in beta value, which compresses near the ends where held and unmethylated CpGs live. The reference is the law's predicted state, built from the law's levels (EPS_LAW, the stray level, EPS_LAB for the laboratory term) in the sample's own shares, so no control sample is needed. Dividing by the counting floor turns the angle into a reading with a stated zero: about 1 means the sample sits on the law within counting at its depth; above 1 is a real departure. The exact floor is used at low depth because the large-depth form 1/(4n) is too small by up to a third at a few reads.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F03](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-f03).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F03](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f03).
 
 **What is new against the field.** The field compares beta values or M-values between groups and has no stated zero for one sample. The Fisher-Rao angle (Rao 1945) is standard information geometry and has been applied to single-cell gene expression, but no prior use in DNA methylation is known. New here: one sample's angle to the state the law predicts for its own cell mix, divided by the angle counting alone would give at its depth, so the reading has a physical zero and a counting scale.
 
@@ -125,7 +125,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Derivation.** Derived in the long form: 1e.8 (The domain law: why each cell type sits where it does); 1e.10 (The unwritten side: the writer's selection step D, from M). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
+**In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py)
 
 **What it produces.** [Alarm over the counting floor (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-alarm-law); [Angle to the law (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-law); [Alarm over the counting floor](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-alarm-law); [Angle to the law (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-law-rms); [Counting floor angle (rms)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-floor-rms).
 
@@ -154,7 +154,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Why it is built this way.** cos^2 of the Fisher-Rao angle between two distributions is the squared Bhattacharyya overlap, the classical form of the fidelity between two states. It runs from 1 (the sample's state is the law's) toward 0, so it states how much of the sample's state the law accounts for, on a fixed scale with no control group. It is printed beside the angle and the alarm because a reader may prefer a 0-to-1 number; it carries no information beyond the angle. The whole-sample value is taken from the root-mean-square angle so that the three readings (angle, power factor, fidelity) agree with one another exactly.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F04](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-f04).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F04](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f04).
 
 **What is new against the field.** Quantum state fidelity (Jozsa 1994) and the Bhattacharyya coefficient (1943) are established measures. The field measures read-level disorder and group differences, but no planted check yet covers a fidelity to a predicted methylation state. New: the overlap (cos^2) of one sample's state with the state predicted for its own cell mix, using a physical reference rather than a control group.
 
@@ -164,7 +164,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Derivation.** Derived in the long form: 1e.8 (The domain law: why each cell type sits where it does); 1e.10 (The unwritten side: the writer's selection step D, from M). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
+**In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py)
 
 **What it produces.** [Coins per restore (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-coins-per-restore); [State fidelity to the law (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-fidelity-law); [Kicks held (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-kicks-held); [Efficiency phi (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-phi); [State fidelity to the law](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-fidelity-law).
 
@@ -195,7 +195,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **How it was tested.** Through the angle: W3 in wire_checks.py checks expected level per pixel and alarm at its floor on a sample drawn on the law, and W_SPHERE checks sphere readings on a synthetic atlas v3. No planted check yet covers the power factor value itself. Its output currently rests on code review and the upstream checks named here, until a planted check with a known answer is written.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F05](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-f05).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F05](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f05).
 
 **What is new against the field.** The Bhattacharyya coefficient (1943) is established statistics; the power factor is a grid-engineering term. No planted check yet covers use of either as a reading of a methylation sample against a predicted state. New: one sample's in-phase share with the law's predicted state for its own cell mix, on a scale whose 1 is set by the law, not by controls.
 
@@ -205,7 +205,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Derivation.** Derived in the long form: 1e.8 (The domain law: why each cell type sits where it does); 1e.10 (The unwritten side: the writer's selection step D, from M). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
+**In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py)
 
 **What it produces.** [Power factor (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-power-factor); [Power factor](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-power-factor).
 
@@ -234,7 +234,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Why it is built this way.** The score is the angle to the law; these two angles are kept as context and never scored. The angle to the atlas's counted level shows how far the sample sits from the measured reference libraries of the same cells, which helps a reader see drift toward another region. The angle between law and atlas is a running check that the law tracks the data: if the law's predicted point and the atlas's counted point drift apart in some region, the reader sees it in every sample without running a separate study. Both are measured, because the atlas levels are data from reference libraries; mixing them into the score would bring the reference libraries back in as controls.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F06](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-f06).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F06](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f06).
 
 **What is new against the field.** Distances of a sample to reference profiles are common in the field (correlation or Euclidean distance to cell-type profiles). New here: the same Fisher-Rao angle is read to both the measured atlas and the law, so every sample also reports how far the law's predicted state sits from the measured reference in its own cell mix. No prior use of a Fisher-Rao angle in DNA methylation has been found.
 
@@ -273,7 +273,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Why it is built this way.** The balance places the observed hold on a fixed scale set by the law alone: 1/3 at the floor, Q_CELL at the law's slow-write hold (odds G_OVER_F = 21.45 restores per loss), 2/3 at a sudden write. It is the same quantity as the steady-state maintenance error, re-expressed so that the floor, the reference point and the coin flip are evenly readable, and it is the form in which the same balance appears at other scales of the law. The function must come from the law module rather than be typed in the stage, so that one source defines it; until it exists the reading is withheld rather than computed from an untracked formula.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F07](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-f07).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F07](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f07).
 
 **What is new against the field.** The held-versus-lost balance of a record, (1 + lost/held)/3, read on every unit of the genome against the law's own value: 1/3 is a fully held record, 2/3 a coin-flip write, and the law's maintained hold sits at Q_cell between them.
 
@@ -310,7 +310,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Why it is built this way.** The law is the same for every cell; cell types differ in their layout (which CpGs they hold, their domain looseness and loose share). Reading each region on its own shows whether a departure is general or confined to one tissue family, without any control group. The per-region summaries use exactly the whole-sample code so that the parts add up to the whole and can be compared with the law's values (E_HOLD = 3.066 kT per mark, PHI = 0.1464, 2 coins per restore, maintenance error rate 1).
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F08](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-f08).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F08](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f08).
 
 **What is new against the field.** Tissue-specific methylation analyses in the field compare tissues or cell types with each other. New here: every Information Sphere reading of one sample is repeated per tissue family against the same physical law, so a family that departs is seen as a departure from the law itself, not from other families. No planted check yet covers per-tissue-family readings against a derived maintenance law.
 
@@ -318,7 +318,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Other inputs.** The 34 Information Sphere reading definitions (each with its own inputs, from their respective rows); the 14 tissue families' loose share and domain looseness values, taken from the atlas/layout calibration, not generated here.
 
-**In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_law_sphere.py)
+**In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py)
 
 **What it produces.** [Readings by tissue family](HB_6_everything_iamcell_reports.md#res-law-sphere-jobs); [Hold against the law (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-hold-vs-law); [Hold against the law, whole sample](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law).
 
@@ -345,7 +345,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Why it is built this way.** A distance between probability distributions should not depend on where on the 0-to-1 scale the change happens once counting is allowed for; the Fisher-Rao metric is the unique metric with that property (Rao 1945, building on Fisher's information). It is computed between the sample and the state the law predicts, so the distance has a physical zero: the law's state, built from EPS_LAW, the stray level and the laboratory term EPS_LAB. The chord form on the sphere (Cavalli-Sforza and Edwards 1967) and the overlap form (Bhattacharyya 1943) are the same geometry, so one quantity serves the three readings.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T12](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t12).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T12](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t12).
 
 **What is new against the field.** The field measures differences between methylation levels mostly as beta or M-value differences, and divergences between epiallele distributions in some read-level work. The Fisher-Rao distance has not previously been used for DNA methylation. This adds the distance of one sample to the state the law predicts for its own cell mix, with a counting floor, so the distance has a zero and a scale.
 
@@ -378,7 +378,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Why it is built this way.** Entropy reads writing directly: a held CpG at the law's error and an unmethylated CpG at the law's stray level carry little entropy; every step toward the coin flip raises it, up to 1 bit at the full surface. Comparing with the law's expected entropy at the same calls removes the plug-in bias that makes any finite sample look more ordered than it is, so a ratio of 1 means the sample writes as the law predicts and values above 1 mean more writing, right of the reference point. Using the sample's own overdispersion keeps copy noise from being read as writing.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T16](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t16).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T16](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t16).
 
 **What is new against the field.** Shannon entropy of methylation is established (Shannon 1948; methylation entropy, Xie et al. 2011), read against controls or as an absolute level. New: each sample's entropy is read against the entropy the law predicts for its own cell mix at its own depth, with the full surface printed as the ceiling, so the reading has a reference point and an end.
 
@@ -409,7 +409,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **How it was tested.** No planted check yet covers this step. A check would draw hairpin molecules at the law's odds and require the U, H, M shares to read back within counting. Until a planted check with a known answer exists, no automated check guards this step: a change to its code would not make any check fail, so the step's output rests on code review and on the upstream checks named here.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, V01](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-v01).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, V01](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-v01).
 
 **What is new against the field.** Hairpin-bisulfite sequencing (Laird et al. 2004) and dyad-level maintenance analysis exist in the field, mostly in cell lines and mouse stem cells. New, once built: the human dyad shares read against the law's derived expectation, cell type by cell type. No claim is made until it is built. The difference would be that the expectation for the half-methylated share comes from the derived restore odds, so a human sample's dyads test the law directly rather than fitting a kinetic model to them.
 
@@ -436,7 +436,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **How it was tested.** No planted check yet covers this. A check would plant regions at chosen pushes, draw hairpin molecules, and require the inverted push to read back within counting. No automated check yet guards this step: a change to its code would not make any check fail, so the step's output rests on code review and on the upstream checks named here until a planted check with a known answer is written and added to the chain's checks.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, V02](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-v02).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, V02](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-v02).
 
 **What is new against the field.** Maintenance kinetics and dyad-level persistence have been studied in the field from hairpin and time-course data. New, once built: regional suddenness read on the law's slow-write rule, in kicks and coins, from one sample. No claim is made until it is built. The difference would be that each region's suddenness is expressed as a push in kicks against the law's two coins per restore, a physical scale, rather than as a fitted rate constant per region.
 
@@ -463,7 +463,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **How it was tested.** No planted check yet covers this step. A check would plant the timing term in simulated molecules (the simulator has the lag lever) and require the layer to remove it from the departures. Currently no automated check guards this step: a change to its code would not make any check fail, so the step's output rests on code review and on the upstream checks named here until a planted check with a known answer is written and run.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, V03](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-v03).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, V03](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-v03).
 
 **What is new against the field.** Methylation loss concentrates in late-replicating domains and tracks cell division. The timing term enters the law's expected point from a physical lag, so late-domain loss is read as departure only beyond what the restore's time budget predicts. The law's constants live in stage_law_constants.py, computed from the law's measured inputs; changes are made there and the chain's checks are rerun. No planted check yet covers this term; the claim concerns how the reading is constructed, not a result on data.
 
@@ -492,7 +492,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **How it was tested.** No planted check yet covers this step. An earlier test of per-type coins as the source of each type's own level did not establish this alone. The law module's equations are re-evaluated independently by the physics audit referenced in stage_law_constants.py. No automated check yet guards this step: a change to its code would not make any check fail, so the step's output rests on code review and on the upstream checks named here until a planted check with a known answer is written.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, V04](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-v04).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, V04](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-v04).
 
 **What is new against the field.** Tissue ATP free energies are published (the law module cites Lehninger and tissue measurements). New: a method to carry a type's own coin through every derived law value. No claim beyond the tool is made, because the test has not met its bar. If per-type data become available, the difference would be that a type's own level follows from its own measured coin through the derived law, instead of being calibrated per type; the test so far does not support that alone.
 

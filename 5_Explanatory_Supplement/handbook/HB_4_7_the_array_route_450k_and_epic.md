@@ -45,7 +45,7 @@ The same readings on methylation arrays.
 
 **How it was tested.** Release checks: V9 (release_check_v4.py) constructs every kind of Stage 0 stop and requires each to stop and carry its five-part explanation, while a clean array proceeds; E1 and E2 (release_check_v3.py) run bundled EPIC and 450K IDAT pairs end to end; E6 checks specimen refusals. The release check runs these from a fresh clone and exits 0 only when every check passes; a check that cannot run counts as a FAIL, never as a pass, and is never skipped silently.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, R01](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-r01).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, R01](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r01).
 
 **What is new against the field.** Array intake QC is standard (Illumina control metrics, minfi). This row adds nothing new in method; what it adds is that every stop is explained in five parts and none is silent. The thresholds of the control-probe gates were calibrated on reference arrays of three laboratories, and the sex check follows minfi's getSex rule; both are the field's conventions, kept so that a laboratory can compare the chain's intake with its own.
 
@@ -53,7 +53,7 @@ The same readings on methylation arrays.
 
 **Other inputs.** Illumina IDAT file header fields (platform type, nSNPsRead); Illumina manifest-defined control probe design for HM450K/EPIC v1/EPIC v2; SeSAMe decoding path for EPIC v2 (935K); no planted check yet covers this path; detection p-value and bead-count tables computed per probe; HM450 reference-CpG list used for the 80% coverage check; none of these are constants in stage_law_constants.py.
 
-**In the chain.** [stage_0_intake.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_0_intake.py)
+**In the chain.** [stage_0_intake.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_0_intake.py)
 
 **What it produces.** [Probes with a value](HB_6_everything_iamcell_reports.md#res-array-visibility-probes-with-value); [EPIC v2 through SeSAMe](HB_6_everything_iamcell_reports.md#res-epic-v2); [Hard failures at intake](HB_6_everything_iamcell_reports.md#res-hard-failures); [Intake (arrays)](HB_6_everything_iamcell_reports.md#res-intake); [Array platform](HB_6_everything_iamcell_reports.md#res-intake-array-type); [Bead-count check](HB_6_everything_iamcell_reports.md#res-intake-bead-qc); [Call rate](HB_6_everything_iamcell_reports.md#res-intake-call-rate); [Call-rate status](HB_6_everything_iamcell_reports.md#res-intake-call-rate-status); [Control-probe check](HB_6_everything_iamcell_reports.md#res-intake-ctrl-qc); [Control-probe measurements](HB_6_everything_iamcell_reports.md#res-intake-ctrl-qc-metrics); [Detection-p check](HB_6_everything_iamcell_reports.md#res-intake-detection-qc); [EPIC identity-site coverage](HB_6_everything_iamcell_reports.md#res-intake-epic-identity-site-coverage); [450K coverage gate](HB_6_everything_iamcell_reports.md#res-intake-hm450-coverage-gate); [450K reference coverage](HB_6_everything_iamcell_reports.md#res-intake-hm450-reference-coverage); [File integrity](HB_6_everything_iamcell_reports.md#res-intake-integrity-status); [Probes with 3 or more beads](HB_6_everything_iamcell_reports.md#res-intake-pct-probes-bead-count-ge-3); [Probes detected](HB_6_everything_iamcell_reports.md#res-intake-pct-probes-detected-p-le-01); [Sex predicted from the array](HB_6_everything_iamcell_reports.md#res-intake-predicted-sex); [Sex check](HB_6_everything_iamcell_reports.md#res-intake-sex-check); [Borderline checks](HB_6_everything_iamcell_reports.md#res-intake-stage0-borderline); [Stopping checks](HB_6_everything_iamcell_reports.md#res-intake-stage0-hard-fail); [Intake verdict](HB_6_everything_iamcell_reports.md#res-intake-stage0-verdict); [Stage 1 record](HB_6_everything_iamcell_reports.md#res-intake-stage1-qc).
 
@@ -126,7 +126,7 @@ The same readings on methylation arrays.
 
 **How it was tested.** Release check E8 (release_check_v3.py): with 10,000 noise sites removed (below 90%), the array returns its reading as a number, with no gauge state, no gauge drawn, and a plain explanation. No planted check yet covers the gate's value. This means a change to the code would not cause any check to fail, so the step's output depends on code review and the upstream checks named here until a planted check with a known answer is written.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, R03](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-r03).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, R03](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r03).
 
 **What is new against the field.** Array noise is assessed in the field from control probes, detection p-values and SNP-probe outliers. New: a noise index read as entropy at sites every blood cell holds fixed, in the same bits as the reading it gates. No prior use of this form has been identified. The gate itself is measured on reference arrays, as array gates are in the field.
 
@@ -200,7 +200,7 @@ The same readings on methylation arrays.
 
 **How to change or replicate it.** Frozen inputs in the identity-site floors folder under Runtime Matrices (site list, reference entropy, composition profiles); code in conductor_v3.py and its identity-site stage. A law-based reference needs the array transfer built first. Re-run release_check_v4.py. The array route's frozen inputs are pinned by sha256 in FROZEN_INPUTS_v4.json and compared by release check F1, so any change to a reference file shows as a changed hash and must be recorded with its reason. The release check (python3 Biological_Physics/MethylPhys/chain/release_check_v4.py after a fresh clone) runs every array check and exits 0 only when every check passes; a check that cannot run counts as a FAIL.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, R06](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-r06).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, R06](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r06).
 
 **What is new against the field.** Shannon's binary entropy of a methylation level, and entropy measures of methylation in general, are established. On arrays this reading is a ratio to a measured reference, as in the field; what differs is the composition-matched reference for each sample and the tare.
 
@@ -244,7 +244,7 @@ The same readings on methylation arrays.
 
 **How to change or replicate it.** Reference profile, spreads, clustering block and median in the identity-site floors folder under Runtime Matrices (file neutrophil_reference_v1_2.json) and companions (frozen inputs); code in conductor_v3._clustering. Re-run release_check_v4.py. The array route's frozen inputs are pinned by sha256 in FROZEN_INPUTS_v4.json and compared by release check F1, so any change to a reference file shows as a changed hash and must be recorded with its reason. The release check (python3 Biological_Physics/MethylPhys/chain/release_check_v4.py after a fresh clone) runs every array check and exits 0 only when every check passes; a check that cannot run counts as a FAIL.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, R07](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-r07).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, R07](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r07).
 
 **What is new against the field.** Spatial correlation of methylation changes is studied in the field (co-methylation, block calling). On arrays this reading is normalized by reference arrays, as the field would; what differs is that it is read on the identity-site entropy residuals of one sample. The law-referenced form is the sequencing Globe's clustering row. The array form is validated on whole blood with a one-sided band from reference arrays, which is the field's way of setting a band.
 
@@ -283,7 +283,7 @@ The same readings on methylation arrays.
 
 **How it was tested.** Release checks V12 (release_check_v4.py: the atlas's reference neutrophil against itself shows no difference; blood weights rescale to 1; the script parses) and V13 (the globe page in a browser lights under 1 % on a reference blood and more on its planted copy). The release check runs these from a fresh clone and exits 0 only when every check passes; a check that cannot run counts as a FAIL, never as a pass, and is never skipped silently.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, R09](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-r09).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, R09](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r09).
 
 **What is new against the field.** Genome-wide difference displays are common. Nothing new is claimed for a picture; the equal-area genome-order layout is the chain's shared address. The array globe is a display that lets a reader see where an array sample differs from its own blood mix on the same layout as the atlas pages; it is not scored, and its reference is measured atlas data. A law-referenced array globe would need the array transfer, which is not built.
 
@@ -360,7 +360,7 @@ The same readings on methylation arrays.
 
 **How to change or replicate it.** Needs the per-platform line and noise as measured inputs, the sample's L and the cell's L_ref (atlas dictionary), and a stage applying LND_LAW and EPS_DOMAIN through the transfer. No planted check yet covers this. Until then, no reading of this row appears in a bundle or report. Each new input must be entered as measured or derived, with its source, before a stage reads it; the planted check is written with its bar before it is run, and the function enters the chain only after the check passes. The law's constants live in stage_law_constants.py, computed from the law's measured inputs; changes are made there and the chain's checks are rerun.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, R11](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-r11).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, R11](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r11).
 
 **What is new against the field.** Array normalization methods in the field map arrays onto each other or onto sequencing (for example BMIQ, noob, cross-platform harmonization). New, once built: the law's levels carried forward through each array's own measured transfer, with no second instrument and no controls. Nothing is claimed until built. The difference would be that no second instrument and no control cohort define the array's scale: the law's levels and the array's measured line and noise do.
 
@@ -403,7 +403,7 @@ The same readings on methylation arrays.
 
 **How to change or replicate it.** Requires the array transfer, island probe sets from the manifest, and a stage evaluating the law module's domain functions on pooled levels. No planted check yet covers this computation. Until a check is in place and passes, the row stays open in the instrument database and no reading of it appears in a bundle or report. Each new input must be entered as measured or derived, with its source, before a stage reads it. The law's constants live in stage_law_constants.py, computed from the law's measured inputs; changes are made there and the chain's checks are rerun. The planted check is written with its bar before it is run, and the function enters the chain only after the check passes.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, R12](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-r12).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, R12](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r12).
 
 **What is new against the field.** Region-level summarization of array probes is standard (island means, DMR tools). New, once built: island-level law readings (hold, stray, amounts) from one array with no control cohort. Nothing is claimed until built. The difference, once built, would be that a cheap array reading of one person is placed on the same law-based operating range and exceedance scale as a sequencing reading of the same person, so the two platforms answer on one gauge.
 

@@ -43,7 +43,7 @@ How every number gets its uncertainty and every test its pass line.
 
 **Why it is built this way.** One sixth of the person-to-person variance (PERSON_SHARE = 1/6, derived: half a settled record times the pump's third) is an offset the person carries across all their cells; it appears in both samples and cancels. A within-person comparison therefore uses the remaining five sixths, narrower than two independent persons and wider than no person term. Using the law readings already on the gauge keeps both samples on one scale.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, I01](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-i01).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, I01](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-i01).
 
 **What is new against the field.** Longitudinal within-person comparisons exist in the field, judged by changes in scores or by population reference ranges. New: the change is read on the law's gauge with a half-width in which the person's derived shared sixth cancels. No planted check yet covers a person's share of the width. Both samples are read against the law, not against each other's controls, so the change is a difference of two measurements.
 
@@ -51,7 +51,7 @@ How every number gets its uncertainty and every test its pass line.
 
 **Other inputs.** the two prior readings for this person (each already banded/scored upstream), the counting-band definition, and the decoder run_sample.py (24 entries) with the --prior-pat option that pairs a sample with its earlier one for the same person
 
-**In the chain.** [stage_within_person.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_within_person.py)
+**In the chain.** [stage_within_person.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_within_person.py)
 
 **What it produces.** [Each cell against the person's other cells](HB_6_everything_iamcell_reports.md#res-each-cell-within-person).
 
@@ -121,7 +121,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **How to change or replicate it.** Changes are made in stage_law_constants.py, computed from the law's measured inputs, and the chain's checks are rerun. The planted checks' bars are in each check's docstring and body (wire_checks*.py). To change a bar, a new bar is written and dated before any new result is read; a bar is never moved after its result is seen, and conditions are never added after reading. The verdict is computed only by the agreed-bar code (k = 2, coverage at the stated rate), so a researcher replicating the work uses the same code with the same bar. New validation samples are chosen from data sets the chain has never read.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T08](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t08).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T08](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t08).
 
 **What is new against the field.** Blind analysis (Klein and Roodman 2005) and pre-registration are established practice in physics and in clinical trials. Nothing new is claimed for the practice. The chain applies it to every validation test and every planted check: the bar is fixed before the result, and the verdict is computed only by the agreed-bar code at k = 2. A replicating laboratory can run the same code with the same bars.
 
@@ -152,7 +152,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **How it was tested.** This row is the testing itself; its correctness rests on the checks being independent of the code they test (for example, wire_checks.py states q = eps independently of the chain). The identification checks had their bars defined in code before they ran, and all passed. Each check builds its synthetic data with a seeded generator, so a failure can be reproduced on any machine; the suite reruns after every wiring change.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T09](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t09).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T09](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t09).
 
 **What is new against the field.** Injection-and-recovery tests are established in astronomy (for example Kepler transit recovery, Christiansen et al. 2013) and in silico mixtures are used for deconvolution. New in use: every law reading of the chain is checked by planting on the law itself. The difference from common practice is that the truth is the law itself: samples are drawn at the law's levels in known shares, so every check also tests that the chain reads the law's own point as 1.
 
@@ -160,7 +160,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **In power-system terms.** *end-to-end protection testing* (same job). A known fault is injected at the instrument transformers and the whole scheme, through communications, must trip correctly. A known change is planted in real or synthetic data and read back through the whole chain.
 
-**In the chain.** [wire_checks_ident.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/wire_checks_ident.py)
+**In the chain.** [wire_checks_ident.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/wire_checks_ident.py)
 
 **Credit.** An established practice with no single originator; credited to its standard reference in astronomy: Christiansen J.L., Clarke B.D., Burke C.J. et al. (2013) Measuring transit signal recovery in the Kepler pipeline. I. Individual events, ApJS 207:35, doi 10.1088/0067-0049/207/2/35 (simulated signals injected into the real data and recovered through the full pipeline). References: Kang et al., Genome Biology 18, 53 (2017), doi:10.1186/s13059-017-1191-5; Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6. References: Benjamini et al., Journal of the Royal Statistical Society Series B: Statistical Methodology 57, 289-300 (1995), doi:10.1111/j.2517-6161.1995.tb02031.x; Benjamini et al., The Annals of Statistics 29, 1165-1188 (2001), doi:10.1214/aos/1013699998.
 
@@ -222,7 +222,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **How it was tested.** Main's planted test (stage_deconv_v21.py planted) builds arrays from the atlas itself with each cell's DNA drawn from the donor spread, one laboratory shift and array noise: pure cells must come back at a share of at least 0.80; over 40 random mixtures the mean absolute error must be at most 0.03 and the intervals must cover the planted share in at least 80 % of cells; a planted 5 % share must have an interval excluding 0 in at least 70 % of 20 mixtures. On the v3 reference, W5 and W5U (wire_checks.py) plant mixtures and require each share inside its 95 % interval in at least 90 % of cells.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T17](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t17).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T17](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t17).
 
 **What is new against the field.** Weighted non-negative least squares for cell mixtures and bootstrap intervals are established; nothing new is claimed for them. What the chain adds is that the profiles are redrawn from the atlas's person spread in every refit, so each share's interval carries the difference between this person's cells and the atlas average, and every share of one sample is stated with its interval.
 
@@ -253,7 +253,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **How to change or replicate it.** NB (50) and jackknife are computed in stage_deconv_tools.py; the signed-off interval is produced in stage_deconv_v21.deconvolve (BOOT). Changing the block count, or making the jackknife part of the reported interval, requires updating the law's constants in stage_law_constants.py, computed from the law's measured inputs. Changes are made there, and the chain's planted checks and release checks are rerun, with the bundle key and this row updated together so that readings from old and new bundles can be distinguished.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T18](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t18).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T18](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t18).
 
 **What is new against the field.** Nothing new is claimed for the jackknife. Its use here is as an error-model-free cross-check on each share's interval in one sample, so that a cell's presence can be stated with an uncertainty that does not rest on one assumption. The search covered methylation place-calling, clustering and single-sample methods (); the claim concerns how the reading is constructed, not any result on data, which rests on the tests above.
 
@@ -288,7 +288,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **How it was tested.** The per-unit form is checked wherever a score is checked at the law: W_EXACT (molecules drawn whole on the law read 1 on the Information Sphere and on the control-free reading), W6 (the maintenance block and the unmethylated side read 1, and 1.3 times the law's error reads its known answer), W2 (per-cell held and unmethylated scores read 1), W_ATLAS_LAYERS (the constitutive background reads 1 and 1.3). No planted check yet covers every score in the bundle carrying its base and reading 1 on one planted sample.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T23](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t23).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T23](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t23).
 
 **What is new against the field.** The per-unit system is the standard of power-system analysis (Grainger and Stevenson, Power System Analysis, 1994, section on per-unit quantities), credited. Normalizing methylation readings to a control mean is common; this row's difference is the base: the law's derived reference, not a control sample, so every score has a fixed zero and a fixed scale. The device itself is borrowed; the derived base is what makes it a measurement rather than a comparison.
 
@@ -313,7 +313,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **Why it is built this way.** The gauge has one measured physical input, the size of the coin, which is set by the cell's own ATP, ADP and phosphate concentrations and is published as a range. Every fixed point (the floor, the reference point, the ceiling's position in balance units) scales with it. Evaluating the whole law at both ends of the range states how much of a reading's distance from 1 could come from that input alone, which is the Type B uncertainty metrology asks for beside every reading. Using the same law() function guarantees the band is computed by the same equations as the central values.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, H10](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-h10).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, H10](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-h10).
 
 **What is new against the field.** Type B evaluation of uncertainty from the stated range of an input is specified in JCGM 100:2008 (the GUM). Methylation readings are reported without a physical gauge, so there is no such input to propagate. This item concerns the uncertainty of the gauge itself, from its one measured physical input, printed with every run by IAMCell_equations.py. The bundle carries the band at iamrcell.gauge.atp_band, and the report prints it. No prior use of a physical-input band as the gauge uncertainty of methylation readings is known.
 
@@ -344,7 +344,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **How it was tested.** Release checks V11 (release_check_v4.py: every stop of the one command explained and shown in the report) and E10 (incomplete blocks are labeled) apply. The claim scan itself raises an error in report_v4 when it matches. No planted claim is yet included in the rebuilt report. No automated check yet guards this step: a change to its code would not make any check fail, so the step's output is confirmed only by the upstream checks named here until a planted check with a known answer is written and added.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, S02](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-s02).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, S02](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-s02).
 
 **What is new against the field.** Report validation and wording controls are standard in clinical reporting. Nothing new is claimed for the method. Its purpose here is specific: a law-based reading is a measurement of distance from the law, and the report must not turn it into a diagnosis or a population claim. The scan enforces that on every rendered page; the scope statement and red flags still owe their rebuild in the current report.
 
@@ -352,7 +352,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **Other inputs.** the bundle; the allowed-wording list
 
-**In the chain.** [report_v3.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/report_v3.py)
+**In the chain.** [report_v3.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/report_v3.py)
 
 **What it produces.** [Report safeguards](HB_6_everything_iamcell_reports.md#res-report-safeguards); [Claim scan](HB_6_everything_iamcell_reports.md#res-report-safeguards-claim-scan); [Red flags](HB_6_everything_iamcell_reports.md#res-report-safeguards-red-flags).
 
@@ -378,7 +378,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **How it was tested.** Planted check W_REPORT_PLACES: every one of the 396 results placed; a reading planted at 1 reads inside its range; one at 1.30 reads as an exceedance right of 1; the same-person band for two samples is wider than the band against the law; per-cell fields resolve under every cell's name. Read on the real plasma pd01 (268 results read) and the synthetic full mix.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, S03](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-s03).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, S03](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-s03).
 
 **What is new against the field.** A report whose every reading on the law carries a scale set by physics (floor, 1, full surface) and an operating range from the sample's own counts and one measured width, rather than a comparison with control samples.
 
@@ -392,7 +392,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **Other inputs.** the bundle; the allowed-wording list
 
-**In the chain.** [report_v3.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/report_v3.py)
+**In the chain.** [report_v3.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/report_v3.py)
 
 **Beware.** The report shows what the bundle holds; a result the chain does not write on a route is shown as not assessed with its reason, and the showcase runs are the test that every result is written on at least one route.
 

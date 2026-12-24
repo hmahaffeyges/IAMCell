@@ -74,7 +74,7 @@ Which cells are present and in what share. Two Deconvolvers share one order (mas
 
 **Why it is built this way.** Identify by address first, then score by performance: a change in the mixture must never be read as a change in a cell's writing. Weights fixed at equal shares keep the shares linear in the levels and unbiased; weights refitted from the fitted shares pulled every planted share low. The fit is not clipped at zero, because a clip gives absent cells a positive share taken from present ones; a cell whose interval holds 0 is reported as not detected with its upper limit. raw_sum away from 1 says a cell is missing from the atlas. The held and unmethylated reference levels come from M and each cell's own layout, so the reference carries no one laboratory's counting noise; loose levels stay measured because the layout classes them loose (measured by role).
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B01](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b01).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B01](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b01).
 
 **What is new against the field.** Reference-based methylation deconvolution is established: MethAtlas (Moss et al. 2018, non-negative least squares on a measured atlas), UXM (Loyfer et al. 2023, fragment level), CelFiE (Caggiano et al. 2021, EM with unknown components), cfSort, MetDecode, and the Houseman and EpiDISH methods on arrays. All of them fit against reference levels measured on sorted cells or tissues. The mixture equation is kept, with a reference derived from theory: at markers a cell holds or keeps unmethylated, its level comes from IAM's Law at that cell's own layout. The fit is unclipped, with fixed weights and a k = 2 interval. No planted check yet covers a theory-derived methylation reference.
 
@@ -82,7 +82,7 @@ Which cells are present and in what share. Two Deconvolvers share one order (mas
 
 **Other inputs.** reference dictionary mu_{g,i} (cell-type atlas/layout crossed with law held/bare levels, built upstream of this step); block-jackknife partition structure for error propagation; the sample's measured beta_i values from bisulfite sequencing
 
-**In the chain.** [stage_deconv_tools.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_deconv_tools.py)
+**In the chain.** [stage_deconv_tools.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_deconv_tools.py)
 
 **What it produces.** [Cell-type composition (the Deconvolver's shares)](HB_6_everything_iamcell_reports.md#res-cell-shares); [Fit with every atlas cell](HB_6_everything_iamcell_reports.md#res-cell-shares-all-cell-fit); [Array identification record](HB_6_everything_iamcell_reports.md#res-cell-shares-array-identification); [Plasma background share](HB_6_everything_iamcell_reports.md#res-cell-shares-background); [Each cell's share](HB_6_everything_iamcell_reports.md#res-cell-shares-cells); [Cells called present](HB_6_everything_iamcell_reports.md#res-cell-shares-cells-called); [Confidence map](HB_6_everything_iamcell_reports.md#res-cell-shares-confidence-map); [Banana interval of each small share](HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-banana); [Marker halves](HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-halves); [Lineages in the confirmation](HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-lineages); [Cells rejected by their own evidence](HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-rejected); [Reliability by injection](HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-reliability-by-injection); [Second method](HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-second-method); [Each called cell's own stacked evidence (z)](HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-z); [Signed-off array solver's shares](HB_6_everything_iamcell_reports.md#res-cell-shares-main-solver-beside); [Reading name](HB_6_everything_iamcell_reports.md#res-cell-shares-reading); [Unknown-cell share](HB_6_everything_iamcell_reports.md#res-cell-shares-unknown-cell); [The Deconvolver's tools](HB_6_everything_iamcell_reports.md#res-deconv-tools); [Per-cell tool readings](HB_6_everything_iamcell_reports.md#res-deconv-tools-cells); [Laboratory correction in the tools](HB_6_everything_iamcell_reports.md#res-deconv-tools-laboratory-correction); [Copy overdispersion phi](HB_6_everything_iamcell_reports.md#res-deconv-tools-overdispersion); [Read origin summary](HB_6_everything_iamcell_reports.md#res-deconv-tools-read-origin).
 
@@ -118,7 +118,7 @@ Which cells are present and in what share. Two Deconvolvers share one order (mas
 
 **How it was tested.** A planted six-blood mixture is run through run_sample.py --betas, verified by release_check_v4.py. Each modeled cell type's share must fall within 0.03 of the planted value; no planted check yet covers the remaining cell types. The mixture uses the atlas's own six blood profiles at shares 0.55, 0.10, 0.07, 0.14, 0.10 and 0.04, so the expected answer is exact; the error bars are informational, not calibrated. The report must also include the shares section.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, R04](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-r04).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, R04](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r04).
 
 **What is new against the field.** Array composition by weighted non-negative least squares is the Houseman and EpiDISH tradition, credited. This row is that method on the chain's array atlas with nearest-neighbor markers and resampled profiles; it claims no new method. Its error bars come from refits on resampled sites and redrawn cell profiles, so a new person's cells are not treated as the average cell.
 
@@ -160,7 +160,7 @@ Which cells are present and in what share. Two Deconvolvers share one order (mas
 
 **How it was tested.** W_ARRAY_ID: on a planted array atlas the chrX probes are set aside, exactly the three planted cells are called with every share inside its interval (0.6002, 0.3005, 0.0993 against 0.6, 0.3, 0.1), each shows in both halves, all three are confirmed and a false cell is not.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B41](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b41).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B41](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b41).
 
 **What is new against the field.** Published array deconvolution reports shares from one fit; presence confirmed across independent evidence on arrays is new.
 
@@ -209,13 +209,13 @@ An internal linear combination gives each cell unit a response of one to itself 
 
 **How it was tested.** Planted check W_NILC: planted whole-blood-like mixtures of the 12 atlas templates with template, donor and technical spread; each fraction unbiased within 2 SE over 40 replicates and inside its own 2-sigma interval in at least 0.90 of cell-replicates. Observed coverage was 0.958 against a target of 0.954 for k = 2.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T33](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-t33).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T33](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t33).
 
 **What is new against the field.** The needlet internal linear combination is a cosmic microwave background method (Delabrouille et al. 2009). No prior use of an ILC for methylation composition is known. This row is an array version implemented in site space. The name carries the cosmology credit; the method as coded is a constrained ILC with a diagonal covariance.
 
 **In power-system terms.** *relay sequence filter (unit response to the wanted component, nulls on the others)* (same job). A relay filter passes the component it protects on and nulls the ones it must ignore. The array composition method, implemented in stage_toolkit.py::nilc_e (bundle section nilc), is a constrained linear combination in site space that passes one cell type and suppresses the others. It runs on every array sample. No planted check yet covers sequencing samples.
 
-**In the chain.** [stage_toolkit.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_toolkit.py)
+**In the chain.** [stage_toolkit.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_toolkit.py)
 
 **What it produces.** [Composition on arrays (the array Deconvolver)](HB_6_everything_iamcell_reports.md#res-cell-shares-blood6); [Array composition by matched combination (extras)](HB_6_everything_iamcell_reports.md#res-nilc).
 
@@ -297,7 +297,7 @@ An internal linear combination gives each cell unit a response of one to itself 
 
 **Why it is built this way.** Searching 74 cells at once means some will clear 2u by chance. Controlling the false-discovery rate across every cell searched keeps the share of false presence calls at or below 5 %, the same rate the chain's Locator uses. The 2u bar is the chain's agreed coverage factor (k = 2, GUM). Both are measurement conventions, not law values. The test is one-sided because only a positive share is evidence of presence. Without the correction, close blood relatives of the background (T-cell subsets, macrophages, erythroid cells) are called present in a steady fraction of fits.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B02](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b02).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B02](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b02).
 
 **What is new against the field.** Benjamini-Hochberg control (Benjamini and Hochberg 1995) is standard in methylation work for CpGs and differential methylation, and the look-elsewhere correction comes from particle physics (Gross and Vitells 2010). In deconvolution the field usually reports every fitted fraction, and benchmarks report absent cell types receiving fractions of a few percent. This row adds a presence call for every atlas cell in one sample, made on the cell's own share and uncertainty with false-discovery control across all cells searched. No prior use of this per-sample call is established.
 
@@ -339,7 +339,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Why it is built this way.** Near zero a small share's posterior is one-sided and piled at the boundary, so share +/- 2u can run below zero and misstate a small contributor. Quantiles of draws on the simplex respect the boundary and give an honest range for a rare cell. Pairwise exact moves keep the sum condition without tuning a proposal width. Interval sampling only reports a range: presence is determined on the unclipped fit with false-discovery control, so the boundary can never manufacture presence. This is a measurement choice; no law piece enters.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B03](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b03).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B03](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b03).
 
 **What is new against the field.** Posterior intervals for cell fractions exist: decemedip reports MCMC credible intervals for MeDIP-seq deconvolution and CelFiE fits a Bayesian model by EM. The sampling of a parameter near a hard boundary follows cosmological parameter estimation (Lewis and Bridle 2002, CosmoMC). This row adds a zero-bounded 5-95 % interval per cell on the same fit and reference the Deconvolver uses, printed beside the k = 2 interval rather than replacing it.
 
@@ -387,7 +387,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **How it was tested.** W_IDENT_SHARES runs lineages_v3 on every planted mixture (the matched filter uses its groups as siblings) but sets no bar on the lineage share. No planted check yet covers recovery of a planted sibling pair's summed share within its error. The planted mixtures already contain relatives on the v3 reference (T-cell subsets, macrophages), so the grouping is exercised on every run; what is missing is a bar on the summed share. Each check builds a synthetic input with a known answer and judges it by its own counting uncertainty at k = 2; it runs alone with python3 wire_checks.py NAME, and the file exits 0 only when every check passes.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B04](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b04).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B04](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b04).
 
 **What is new against the field.** The field already pools cell types that a reference cannot separate, usually by fixed groups chosen in advance (for example group references built as the mean of inseparable cell types in marker-discovery work), and identifiability through Fisher information is classical (R. A. Fisher). This row adds a grouping read from each sample's own share covariance, so the lineages follow the sample's depth, with the group's share and error reported beside each cell's.
 
@@ -434,7 +434,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **How it was tested.** W_IDENT_SHARES: the filter's bias for planted cells must lie within 2 standard errors of zero; recorded -0.00023 +/- 0.00109. W_IDENT_READ: the planted cells' filter weights use brilliance. The plant uses the real v3 reference (74 cells, 6,646 markers), so the siblings nulled are the reference's own close relatives; the bias is averaged over every planted cell of 50 mixtures. Each check builds a synthetic input with a known answer and judges it by its own counting uncertainty at k = 2; it runs alone with python3 wire_checks.py NAME, and the file exits 0 only when every check passes.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B05](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b05).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B05](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b05).
 
 **What is new against the field.** The constrained internal linear combination is a cosmic microwave background component-separation method (Remazeilles, Delabrouille and Cardoso 2011; Tegmark, de Oliveira-Costa and Hamilton 2003). No prior application of a constrained ILC or matched filter to cell types in methylation deconvolution is known. This addition provides a per-cell share that nulls the cell's inseparable siblings and the offset, with an exact error, reported alongside the joint fit.
 
@@ -479,7 +479,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **How it was tested.** W_GOF_COV (wire_checks_decisions.py): the chi-square variance under the genome covariance equals a brute-force double sum to 1e-9, equals N with no correlation, and a Monte Carlo of correlated residuals has the stated variance within 2 Monte Carlo standard errors; the null widens when correlated pairs exist. W_IDENT_READ: the law-level reference fits its own data at least as well as the measured one.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B06](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b06).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B06](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b06).
 
 **What is new against the field.** Fit checks exist: MethylResolver reports goodness of fit, and residual factorization recovers missing cell types in expression deconvolution (Genome Biology 2025). Residual null tests and jackknife practice are borrowed from cosmic microwave background analysis. This row adds the split into explained-by-the-atlas and unexplained parts, and a null width that carries the genome covariance of person differences. The orthogonal part is the reading a researcher looks at for a cell the atlas lacks; the span part is read beside the shares.
 
@@ -518,7 +518,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **How it was tested.** W_PLATFORM_METER (wire_checks_decisions.py): a planted non-conversion (the sample's meter 0.03 against the atlas's 0.004) is removed before the fit; planted shares lie inside +/- 2u at the stated rate; the line is not applied in the fit and, metered beside it, reads a = 0 and b = 1; without the correction the meter sees the offset. W_IDENT_SHARES: planted offset and gain read back.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B07](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b07).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B07](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b07).
 
 **What is new against the field.** Normalizing methylation levels across platforms and laboratories is established; normalization methods are benchmarked together with deconvolution (Nature Communications, 2024). The null-channel idea is credited to symmetrical components (Fortescue) and the LISA null channel. This row adds a per-sample reading of the offset and gain left after one correction, on the atlas's scale, with its uncertainty. A line that departs from a = 0, b = 1 is recorded as a residual of the correction, not used to rescale the sample.
 
@@ -566,7 +566,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **How it was tested.** What a check would plant: a sample whose label names one cell while its planted shares are led by another, with the known answer agrees = false and the shares unchanged by the label; and a sample whose label and shares agree. The recorded history (a CD4 label read as mostly monocytes) is the case such a check must reproduce. Until it exists, the rule is enforced by the chain's gate that refuses a stage reading a cell from the specimen's words.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B09](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b09).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B09](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b09).
 
 **What is new against the field.** The field verifies the identity and purity of sorted cells by deconvolving the sorted sample itself ('DNA methylation purity', used to corroborate cell identity and residual contamination after flow cytometry; Salas et al. 2022). This row runs that comparison on every sample automatically and makes the measured shares, never the label, decide which cells the chain scores. The label is kept in the bundle as a recorded claim, so a disagreement is visible to the reader without being acted on.
 
@@ -574,7 +574,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Other inputs.** declared cell type (from sample sheet/LIMS metadata, as submitted with the sample); Deconvolver top type and top family (output of the atlas-based deconvolution step, decoder run_sample.py, 24 entries); no IAM law constants are called
 
-**In the chain.** [run_sample.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_sample.py)
+**In the chain.** [run_sample.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/run_sample.py)
 
 **What it produces.** [Atlas cell named for the sample](HB_6_everything_iamcell_reports.md#res-atlas-cell); [Cells found, each read on its own reference](HB_6_everything_iamcell_reports.md#res-cells-found); [Cells found and their instruments](HB_6_everything_iamcell_reports.md#res-cells-found-cells); [Label check](HB_6_everything_iamcell_reports.md#res-label-check); [Label agrees with the cells found](HB_6_everything_iamcell_reports.md#res-label-check-agrees); [Cell named in the label](HB_6_everything_iamcell_reports.md#res-label-check-claimed-cell); [Cells found against the label](HB_6_everything_iamcell_reports.md#res-label-check-found).
 
@@ -606,7 +606,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **How it was tested.** No planted check yet covers this component, since no code implements it. Simulated recovery from earlier code is recorded: a hidden 15% component recovered with profile correlation 0.80 and share 0.155; recovery was weaker at a 5% hidden share with only 12 samples. A check for a series tool would plant a hidden column in many synthetic plasmas and require its profile and share to be recovered within their errors, and its share to read zero within error when nothing is hidden.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B10](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b10).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B10](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b10).
 
 **What is new against the field.** Learning unknown components jointly across samples is published: CelFiE estimates the methylation patterns and proportions of one or more unknown cell types across individuals (Caggiano et al. 2021); MetDecode learns unknown contributors on the fly from cfDNA; CelFEER carries the idea to reads. If wired, this row would add nothing beyond them except running on the law-level v3 markers. The chain's own contribution here is the per-sample unknown column set by the law.
 
@@ -620,7 +620,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Other inputs.** 33 reference plasma samples (code-check cohort); simulated-recovery check: hidden 15% component recovered with profile correlation r=0.80 and estimated share 0.155; weaker recovery at a 5% hidden share with only 12 samples; runs performed with and without the megakaryocyte column in the atlas; on the 33 reference plasmas the solved unknown share is about 3% and its profile is blood-like (no missing cell type signal).
 
-**In the chain.** [run_series.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_series.py)
+**In the chain.** [run_series.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/run_series.py)
 
 **Credit.** IAM (this work); blind component separation across maps (CMB practice). References: Caggiano et al., Nature Communications 12, 2717 (2021), doi:10.1038/s41467-021-22901-x; Moss et al., Nature Communications 9, 5068 (2018), doi:10.1038/s41467-018-07466-6; Sun et al., Proceedings of the National Academy of Sciences 112,  (2015), doi:10.1073/pnas.1508736112.
 
@@ -650,7 +650,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Why it is built this way.** The CpGs of one molecule were written together on one strand of one cell, so the whole pattern is evidence for one origin; averaging per CpG throws that away. The posteriors are used as weights, not calls: cfDNA fragments carry a median of 2 calls at a marker unit, so single fragments cannot be named one by one. The comparison with the coin flip uses the law's ceiling (CEILING_EPS = 1/2): a molecule unlike every atlas cell and nearer the full surface is counted, never assigned to a cell.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B12](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b12).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B12](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b12).
 
 **What is new against the field.** Read-level cell of origin is established: Lehmann-Werman et al. 2016 identified tissue-specific cell death from the methylation patterns of single cfDNA molecules; UXM (Loyfer et al. 2023) deconvolves at fragment level; CelFEER uses read averages; per-fragment Bayesian origin was used for radiation damage (JCI Insight). This row uses that approach and adds two things: the law-level reference in the per-molecule likelihood, and a count of molecules nearer the full surface than any atlas cell.
 
@@ -687,7 +687,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Why it is built this way.** Held and unmethylated levels are set by the law (M, the slow-write rule, the domain term around l* = 1/e) and by each cell's own layout, so the reference carries no one laboratory's counting noise and no donor set's quirks. The laboratory's term enters only on held molecules, where it is measured. Loose markers keep their measured level by role: the coin flip is the law's ceiling, not a cell's operating level. After the planted comparison showed the law-level reference identifies at least as well as the measured one, it became the main identification reference; the measured reference is read beside it on every sample.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B13](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b13).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B13](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b13).
 
 **What is new against the field.** Every published deconvolution reference (MethAtlas, UXM, CelFiE, cfSort, MetDecode) is measured on sorted cells or tissues, and CelFiE re-estimates its reference from the samples. No published reference methylation levels derived from a physical law exist. This adds that reference, cell by cell at its own layout, with the measured-level reference read beside it on every sample.
 
@@ -733,7 +733,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Why it is built this way.** Close relatives share most markers, so a level-based fit trades share between them. Reading molecules only at the markers that separate the pair, and only molecules likely to belong to the pair, gives an independent split to set beside the Deconvolver's. Weighting by pair membership keeps other cells' molecules out of the count. Fifty markers matches the Deconvolver reference's marker count per class.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B14](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b14).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B14](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b14).
 
 **What is new against the field.** Molecule-level classification against reference patterns is established (Lehmann-Werman et al. 2016; UXM, Loyfer et al. 2023; CelFEER). This row applies it pair by pair to close relatives the level fit cannot separate, at the markers that separate that pair, and prints the molecule split beside the Deconvolver's split as a second meter. Where the two splits agree, the level fit's split of the relatives is supported; where they differ beyond the errors, the pair is read at lineage level.
 
@@ -774,7 +774,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **How it was tested.** W_FRAG_PAT: an all-bare background planted at a known rate is recovered over the law's stray level. No planted check yet covers the stage-1 flagging rule itself. Such a check would plant molecules with held losses and strays at the law's levels, along with a small set departing beyond the counting band, and would require the flagged set to recover the planted departures at its stated false-flag rate, with the all-bare background planted separately.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B15](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b15).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B15](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b15).
 
 **What is new against the field.** Read-level summaries of disorder are established: the proportion of discordant reads (Landau et al. 2014), epipolymorphism (Landan et al. 2012) and methylation haplotype load; they summarize reads, or score them against measured profiles. This row, once its rule is written, would add a molecule flag judged against the law's steady-state maintenance error and stray level at each CpG's domain, before any tissue is named. It is not built yet.
 
@@ -813,7 +813,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Why it is built this way.** Unique runs mean X's score does not come out of unmixing: only X holds there, so other cells' molecules are recognizable and are modeled at their own law levels. The fitted rate and the law's rate are both per call, so like is compared with like. 1 is the law's reference point; above 1 reads right of it, more writing toward the full surface. No control samples enter.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B16](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b16).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B16](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b16).
 
 **What is new against the field.** Cell-type-specific methylation in bulk samples is estimated by TCA (Rahmani et al. 2019) and CellDMC (Zheng et al. 2018), which learn each cell's levels across many samples and compare groups. This row reads one cell in one sample against the law's derived steady-state maintenance error at that cell's own layout, on molecules at runs only that cell holds, with no cohort and no control samples.
 
@@ -823,7 +823,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Derivation.** Derived in the long form: 1e.8 (The domain law: why each cell type sits where it does); 1e.14 (Each laboratory's term: measured by role, always). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_percell_law.py)
+**In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_percell_law.py)
 
 **What it produces.** [Each cell's maintenance error rate](HB_6_everything_iamcell_reports.md#res-each-cell-cells-held); [The Information Sphere](HB_6_everything_iamcell_reports.md#res-law-sphere); [Chromosomes read](HB_6_everything_iamcell_reports.md#res-law-sphere-chromosomes); [E_hold](HB_6_everything_iamcell_reports.md#res-law-sphere-law-e-hold); [Second per-cell score (extras)](HB_6_everything_iamcell_reports.md#res-percell-b).
 
@@ -861,7 +861,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **How it was tested.** W_COMPSEP: three cells, planted maintenance readings 1.0, 1.5, 0.8 and de novo readings 1.0, 2.0, 1.0, 40 draws: recovered within 2 SE, SE matching the scatter. W_COMPSEP_LINE: the same through an instrument line (a = 0.028, b = 0.967). W_COMPSEP_BANANA: a 2 % cell with its share uncertain (a posterior bounded at zero), fitted jointly: maintenance 1.54 +- 0.34 (planted 1.5), de novo 2.24 +- 0.66 (planted 2.0), SE matching the scatter; with the shares held fixed the same cell's SE was 6.5. W_COMPSEP_TEMPLATE: real cells scattering around the law's level site by site (mean zero, siblings correlated): the planted readings recovered on the law's template within 2 SE.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B46](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b46).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B46](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b46).
 
 **What is new against the field.** Cell-type-specific methylation in bulk samples is estimated by learning levels across many samples (TCA, CellDMC) and by assigning reads to cells (CelFiE, UXM). New here: each found cell is read against a scale fixed by IAM's Law, from one sample, with its share and its readings fitted jointly as in Planck's Commander.
 
@@ -877,7 +877,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Derivation.** The levels it reads against are derived in the long form (the domain law; the unmethylated side's stray level). The fit itself is the instrument's measurement model.
 
-**In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_percell_law.py)
+**In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_percell_law.py)
 
 **Credit.** Component separation: Planck's Commander (Eriksen et al. 2008, ApJ 676, 10), the joint fit of amplitudes and spectral parameters; the bounded share posterior as in the Deconvolver's banana. This work: the readings on IAM's Law per found cell. References: Caggiano et al., Nature Communications 12, 2717 (2021), doi:10.1038/s41467-021-22901-x; Moss et al., Nature Communications 9, 5068 (2018), doi:10.1038/s41467-018-07466-6; Sun et al., Proceedings of the National Academy of Sciences 112,  (2015), doi:10.1073/pnas.1508736112.
 
@@ -906,7 +906,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Why it is built this way.** Strays at a cell's unmethylated CpGs are the writer's (DNMT3A/B) selection errors, and the law sets their rate through ln D at the domain's looseness. The meter removes the laboratory's false marks (incomplete conversion) without removing the law's own strays, so the score reads the cell and not the chemistry. 1 is the law's reference point; above 1 is more writing.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B17](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b17).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B17](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b17).
 
 **What is new against the field.** Gains of methylation at unmethylated regions are studied in the field as differences between groups, and cell-specific levels are estimated across cohorts (TCA, CellDMC). This row reads one cell's stray rate in one sample against the law's level at that cell's layout, with the laboratory's false-mark rate removed as its excess over the law. The meter is the sample's own excess at sites every cell keeps unmethylated, so it needs no control sample.
 
@@ -916,7 +916,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Derivation.** Derived in the long form: 1e.10 (The unwritten side: the writer's selection step D, from M). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_percell_law.py)
+**In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_percell_law.py)
 
 **What it produces.** [Each cell's stray writing rate](HB_6_everything_iamcell_reports.md#res-each-cell-cells-bare); [The Information Sphere](HB_6_everything_iamcell_reports.md#res-law-sphere); [Second per-cell score (extras)](HB_6_everything_iamcell_reports.md#res-percell-b).
 
@@ -947,7 +947,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Why it is built this way.** Sporadic strays are independent per call at the law's stray level, so a molecule written at every all-bare CpG should be rare: the product of small levels. An excess over that expectation says coordinated writing on one molecule, a block. Comparing with the law's expectation, not a control, gives the zero. The coin-flip state is the full surface (CEILING_EPS = 1/2), so X counts molecules at the ceiling.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B18](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b18).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B18](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b18).
 
 **What is new against the field.** Coordinated methylation on single reads is summarized in the field by methylation haplotype load, the proportion of discordant reads (Landau et al. 2014) and epipolymorphism (Landan et al. 2012), and UXM (Loyfer et al. 2023) classes molecules as U, X or M by fixed cut-offs. This row replaces the cut-offs with the law's three levels and compares fully written molecules at all-bare CpGs with the law's exact expectation.
 
@@ -957,7 +957,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Derivation.** Derived in the long form: 1e.10 (The unwritten side: the writer's selection step D, from M). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_percell_law.py)
+**In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_percell_law.py)
 
 **What it produces.** [Sporadic versus coordinated writing](HB_6_everything_iamcell_reports.md#res-fragment-channel-blocks); [The Information Sphere](HB_6_everything_iamcell_reports.md#res-law-sphere); [Shape of losses on single molecules](HB_6_everything_iamcell_reports.md#res-where-shape); [Expected under the law](HB_6_everything_iamcell_reports.md#res-where-shape-expected); [Molecules read](HB_6_everything_iamcell_reports.md#res-where-shape-molecules); [Sites read](HB_6_everything_iamcell_reports.md#res-where-shape-sites); [Whole-sample shape reading](HB_6_everything_iamcell_reports.md#res-where-shape-whole); [By window size](HB_6_everything_iamcell_reports.md#res-where-shape-windows).
 
@@ -989,7 +989,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Why it is built this way.** A cell too faint at any one marker can show when every marker is added with its sign. The weights never depend on the sample's own levels, because a weight built from the data correlates with the residual it multiplies and biases z. Refitting without k is the conservative choice: only signal the other cells cannot take counts for k.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B19](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b19).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B19](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b19).
 
 **What is new against the field.** Stacking many faint signals with fixed weights is a cosmology practice (stacked maps, as in Planck analyses), and methylation deconvolution already pools markers into regions (UXM, CelFiE). This row adds a per-cell stacked residual taken after refitting the sample without that cell, with weights fixed by the atlas and not by the sample. It is read beside the share and the matched filter as a third look at the same cell.
 
@@ -1032,7 +1032,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Why it is built this way.** A cell named by its address should also sit where its type sits on the law's two independent axes. If it does not, the naming, a contamination or a real departure is flagged for re-check, never diagnosed. One person width from the law module, not a per-type spread from a cohort, keeps the gauge free of control samples. E_hold, phi and l* are one held number shown three ways, so the check uses only two axes: held and bare.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B20](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b20).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B20](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b20).
 
 **What is new against the field.** The field checks a sample's identity by comparing its methylation profile with reference profiles. The consistency check of a separated component (Planck 2016) and template matching of a source's colors (Bolzonella, Miralles and Pello 2000) are the borrowed ideas. This row adds a second, independent naming channel: the cell's performance on the law, compared with its type's point, inside a k = 2 range set by the law module's person width.
 
@@ -1042,7 +1042,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Why it is measured, not derived.** the type's expected point follows from the law once the type's loose share and domain looseness are supplied, but the spread (sigma) around that point is an empirical property of the atlas reference cohort for that cell type -- a calibration of the reference measurement, not a universal output of the law formula.
 
-**In the chain.** [run_sample.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_sample.py)
+**In the chain.** [run_sample.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/run_sample.py)
 
 **What it produces.** [Each cell scored on IAM's Law](HB_6_everything_iamcell_reports.md#res-each-cell); [Each cell's law fingerprint](HB_6_everything_iamcell_reports.md#res-each-cell-cells-law-fingerprint); [Island excess per cell](HB_6_everything_iamcell_reports.md#res-each-cell-island-excess); [Cells not detected for scoring](HB_6_everything_iamcell_reports.md#res-each-cell-not-detected); [Cells separated on the law](HB_6_everything_iamcell_reports.md#res-each-cell-separated).
 
@@ -1073,7 +1073,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Why it is built this way.** The markers are the 74 cells' identity marks. A cell the atlas lacks carries none of them, so at every marker it sits in the state most cells are in, at the level the law gives that state at the marker's looseness and the sample's loose share. That gives a column with nothing learned, from one sample. kappa is pooled because an unknown cell has no dictionary value of its own.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B21](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b21).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B21](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b21).
 
 **What is new against the field.** Unknown components in cfDNA deconvolution are published: CelFiE learns the patterns and proportions of unknown cell types across many samples (Caggiano et al. 2021); CelFEER sets the unknown reference to zero and tends to overestimate it; MetDecode learns unknown contributors from cfDNA. This row sets the unknown column's levels from the law in one sample, with nothing learned. No prior use of a law-derived unknown column has been documented.
 
@@ -1114,7 +1114,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Why it is built this way.** Fragment length is address, read with established nucleosome geometry and DELFI's class limits. The law enters only through L_STAR, which splits firm from loose domains: if looser chromatin is cut differently, loose - firm shows it with its error, without a control cohort. Paired ends are needed because a .pat file carries no fragment ends. Bins of 5 Mb and mapping quality 30 follow the published method so the ratio is comparable with it.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B22](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b22).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B22](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b22).
 
 **What is new against the field.** The short-to-long fragment ratio in 5 Mb bins is DELFI (Cristiano et al. 2019), used here as published. This row adds only the split of the same ratio at the law's l* = 1/e into firm and loose domains of the cells present. The rest of the reading, its classes, bins and filters, is the published method and is credited as such.
 
@@ -1155,7 +1155,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Why it is built this way.** Where a cell's chromatin is open, fewer nucleosomes protect the DNA and fewer fragments are centered there; the coverage dip is a second address for the same cells the Deconvolver names, independent of methylation. Taking the runs from the same atlas keeps the two instruments on the same cells. The flanks of 1-3 kb give each run its own local baseline, so coverage differences along the genome cancel.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B23](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b23).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B23](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b23).
 
 **What is new against the field.** Coverage dips at open sites in cfDNA are established: window protection (Snyder et al. 2016) and Griffin (Doebley et al. 2022). This row applies that method at each atlas cell's unique unmethylated runs taken from the methylation atlas, so its shares can be set beside the Deconvolver's. The shares are read only as a second meter; the Deconvolver's methylation shares remain the identification.
 
@@ -1196,7 +1196,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Why it is built this way.** Well-positioned nucleosomes leave fragment ends at a fixed helical phase; fuzzier positioning blurs it. Splitting at l* asks whether looser domains carry fuzzier positioning, the candidate tie to the law's looseness term; the difference is reported with its error, not assumed. Only sub-nucleosomal fragments are used because their two ends lie on one nucleosome's surface, where the helical phase is defined. A block jackknife gives the error without assuming a distribution.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B24](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b24).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B24](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b24).
 
 **What is new against the field.** Nucleosome positioning and its fuzziness from fragments are established (NucleoATAC, Schep et al. 2015; Snyder et al. 2016). This row uses that reading and adds only the firm/loose split at l* = 1/e. The positioning reading itself, phase and its circular spread, is established and credited; the split by the law's domain looseness is the only addition, and its sign is reported, not assumed.
 
@@ -1234,7 +1234,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Why it is built this way.** Two independent meters on one target: methylation reads each cell's writing at its markers; the footprint reads nucleosome protection at its open runs. Agreement within the combined error supports both. A difference beyond it says one instrument is biased for that cell, or the cell is missing from one reference, which is not a bias of either. Both shares are renormalized over the cells both instruments read, so a cell one reference lacks does not distort the others.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B25](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b25).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B25](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b25).
 
 **What is new against the field.** Comparing fragmentation-based and methylation-based tissue of origin on the same plasma is published: FinaleMe compared tissue-of-origin profiles from fragment-predicted and measured methylation in paired WGS and WGBS from the same blood tube, and FRAGMA compared placental contributions with bisulfite-based estimates. This row adds a per-cell difference with its error, both instruments read on one atlas's cells. A difference beyond the error is reported as a discordance to re-check, never as a correction to either share.
 
@@ -1277,7 +1277,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **How it was tested.** What a check would plant: a sorted sample with a relative at a share above the limit (pooled, so not mixed), a second lineage above 0.12 (mixed), and one just below (not mixed). The limit itself was measured on the 154 sorted atlas libraries.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B26](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b26).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B26](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b26).
 
 **What is new against the field.** The field checks the purity of sorted samples by deconvolving them (DNA methylation purity, Salas et al. 2022). This row turns that check into an automatic gate with a measured limit and pooling of relatives. A sample read as mixed is refused for single-cell readings and read on the mixture route instead, with the reason in the bundle. The pooling of relatives before the test is what keeps a sorted sample with a close relative from being refused.
 
@@ -1317,7 +1317,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **How it was tested.** Through the shares: W_IDENT_SHARES and W_LAWREF_MAIN; on arrays, release check V1. No planted check yet covers chain_cell itself. A known-answer check would plant samples led by one cell, and by two relatives at near-equal shares, and require the top cell, its interval and the lineage share to match the plant. Until then, the top cell is checked only through the shares it is taken from, which the checks named above cover on planted mixtures.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B27](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b27).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B27](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b27).
 
 **What is new against the field.** Every deconvolution method yields a largest fraction; nothing is new in that. The chain's difference is a rule: its single-cell readings take their cell only from this measured top share. The label is recorded beside it and never used to choose the cell. On a mixture, the top cell is reported but the single-cell readings are refused by the mixture check, so the top cell is never scored as if the sample were pure.
 
@@ -1327,7 +1327,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Why it is measured, not derived.** which cell types are actually mixed in a given plasma or tissue sample, and in what proportion, is a fact about that particular sample's cellular origins (and the reference atlas used to decompose it) - IAM's Law scores methylation performance once a cell's identity is known, it does not predict or supply cell-of-origin fractions
 
-**In the chain.** [stage_deconv_tools.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_deconv_tools.py)
+**In the chain.** [stage_deconv_tools.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_deconv_tools.py)
 
 **What it produces.** [Cell-type composition (the Deconvolver's shares)](HB_6_everything_iamcell_reports.md#res-cell-shares); [Each cell's share](HB_6_everything_iamcell_reports.md#res-cell-shares-cells); [Cells found, each read on its own reference](HB_6_everything_iamcell_reports.md#res-cells-found); [Cells found and their instruments](HB_6_everything_iamcell_reports.md#res-cells-found-cells).
 
@@ -1360,7 +1360,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Why it is built this way.** At sites every cell holds, an unwritten run on one molecule should occur only as often as independent per-call losses allow, and the law gives that loss from M at each domain's looseness (EPS_DOMAIN, through the slow-write rule). Runs beyond it mark molecules whose held record was lost together. An exceedance is a re-check, not a call. The expectation is exact, computed molecule by molecule from the calls each molecule actually carries, so short fragments with few calls are handled without approximation.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B28](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b28).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B28](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b28).
 
 **What is new against the field.** Read-level summaries such as methylation haplotype load and the proportion of discordant reads (Landau et al. 2014) describe coordinated states on reads, without an expected value from first principles. This row compares runs of unwritten calls at all-held CpGs with an exact expectation from the law at each present cell's own layout. An excess is reported as an exceedance to re-check, beside its expectation, never as a call.
 
@@ -1399,7 +1399,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Why it is built this way.** The law's person share 1/6 (derived: half a settled record times the pump's third) is the part of the person-to-person variance a person carries across all their cells. It cancels when a person is compared with themself, so an organ's cell is read against the same person's other cells with a narrower and correct range, without a cohort. A departure above is more writing than the person's own cells.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B29](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b29).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B29](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b29).
 
 **What is new against the field.** This field tracks cfDNA cell shares within a person over time (fold change from baseline; within-person stability of contributions). No planted check yet covers reading one cell's methylation score against that same person's other cells within one sample using a derived person-shared variance. A departure is reported as a state to re-check, never a diagnosis.
 
@@ -1434,7 +1434,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Why it is built this way.** If all of a sample's cells move together, the cause is shared by the sample, not one organ. The person's sixth sets how far one person's cells may sit together off the reference point; beyond it the shift is more than a person's normal offset. This keeps a laboratory shift from being read as an organ, and the within-person comparison keeps a shift from hiding one.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B30](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b30).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B30](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b30).
 
 **What is new against the field.** Batch and handling effects are usually removed in the field by normalization against control or reference samples. This row reads a sample-wide shift against the law's reference point in one sample, with a derived person share, and separates it from an organ's own departure. Read together with each cell against the person's own cells, it tells a laboratory or whole-person shift apart from one organ's departure without a control sample.
 
@@ -1622,7 +1622,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **How it was tested.** W_ID_ORDER leg (h): on the planted sky the three planted cells (0.667, 0.222, 0.111) show in both halves and the halves agree.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B35](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b35).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B35](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b35).
 
 **What is new against the field.** Published cfDNA deconvolution reports one fit on one marker set; a split-marker consistency test as a required witness of presence is new to the field.
 
@@ -1672,7 +1672,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **How it was tested.** W_ID_FAMILIES leg (a): on 30,000 planted pixels, removing each of three present cells raises the angle (z 125, 111, 36) and removing a false cell does not (z -13).
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B36](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b36).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B36](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b36).
 
 **What is new against the field.** No published deconvolution checks a called cell against the whole genome outside its markers on an information-geometric metric.
 
@@ -1816,7 +1816,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **How it was tested.** Planted check W_ID_NEEDED (two true cells pass, a lookalike at 0.03 fails at z = -3.1, fewer than 30 molecules is not assessable, the reference loses only the dropped column). On the full-atlas known answer it fails exactly the two absent cells (z -2.58, -2.62) and passes every planted cell. W_STANDIN_NULL: a residue of 0.004 fully unmethylated molecules no called cell owns; the null reads 0.0042; a stand-in called at 0.03 is refitted out against it (it passes against zero); present cells at readability 1 and 0.68 are kept. On the full-mix known answer the two absent cells (0.0052 and 0.0033 at their runs) pass against zero and fail against a null of 0.004.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B44](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b44).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B44](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b44).
 
 **What is new against the field.** A decisive per-cell test of necessity at the genome's cell-exclusive unmethylated runs, followed by a refit, before any cell is scored.
 
@@ -1910,7 +1910,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **How it was tested.** W_WHERE_COMPARE: every place source on a planted record, the run caller on planted runs, and the real gene library naming chr17:42295862-42296000 as the UBTF promoter island.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B40](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b40).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B40](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b40).
 
 **What is new against the field.** A single list of places flagged by many independent law-referenced readings, named with genes, is new.
 
@@ -1960,7 +1960,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **How it was tested.** W_FRAG_PLACES leg (c): at about 30x, A (0.7) calibrates, B (0.3) supports at 27 SE, and a false cell C called at 0.2 reads 16.6 SE below its prediction and is no longer confirmed.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B42](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b42).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B42](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b42).
 
 **What is new against the field.** Published fragmentomics estimates tissue shares from coverage; using the footprint to confirm or refute each methylation-called cell, calibrated in the sample, is new.
 
@@ -2010,7 +2010,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **How it was tested.** W_FRAG_PLACES legs (a), (b), (d): at about 30x all 54 of A's blocks and 49 of B's are called and none of the absent cell's; exactly the three planted size bins are called; both sources appear in the where table.
 
-**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B43](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/manual/OM_v4_decoder.md#walk-b43).
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, B43](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b43).
 
 **What is new against the field.** Footprint and size places sorted beside methylation places in one gene-named table is new.
 
