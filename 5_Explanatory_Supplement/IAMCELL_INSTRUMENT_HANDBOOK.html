@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-96e1b2dca238f562; law module 289cd9ed3357e9a7). One of the four
+d7596a734af23a06; law module 289cd9ed3357e9a7). One of the four
 instrument documents, with the book, the SOP and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -5953,9 +5953,9 @@ sha256 checksum per file, the atlas build code (published with the
 atlas), Zenodo deposit target, and documentation references (book
 chapter ch:atlasv3, SOP, Decoder section 21b).</p>
 <p><strong>Credit.</strong> Zenodo v3 deposit; sha256 checksums listed;
-the atlas build code (published with the atlas); book chapter ch:atlasv3
-(p6_14d_atlas_v3.tex); SOP &quot;The IAMCell atlas (v3)&quot;; Decoder &quot;21b. The
-IAMCell atlas (v3): how to rebuild every product&quot;.</p>
+the atlas build code (published with the atlas); book chapter
+ch:atlasv3; SOP &quot;The IAMCell atlas (v3)&quot;; Decoder &quot;21b. The IAMCell
+atlas (v3): how to rebuild every product&quot;.</p>
 <p><strong>Beware.</strong> Check each file&#39;s sha256 before reading.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-at24"></a></p>
@@ -6389,13 +6389,14 @@ in release_check_v4.py checks the compact copy&#39;s hashes. No planted
 check in wire_checks.py refits synthetic data with known levels and
 offsets; no recovery test of the sampler setup yet exists.</p>
 <p><strong>How to change or replicate it.</strong> The fit&#39;s environment
-and records are under Biological_Physics/MethylPhys/atlas/v2
-(environment requirements, inputs, records) and the fit record named in
-the atlas documentation; the outputs are exported to the compact copy in
-atlas/v2.1. Any change to the model, priors or inputs requires a full
-refit, re-export, new manifests and the release check. The compact copy
-carries only the posterior summaries and the donor spread; R-hat and
-effective sample size are in the full atlas file in the deposit.</p>
+and records are in <a href="https://github.com/hmahaffeyges/IAM-Validation/tree/information-sphere/Biological_Physics/MethylPhys/atlas/v2">the
+atlas fit package</a> (environment requirements, inputs, records) and
+the fit record named in the atlas documentation; the outputs are
+exported to the compact copy in atlas/v2.1. Any change to the model,
+priors or inputs requires a full refit, re-export, new manifests and the
+release check. The compact copy carries only the posterior summaries and
+the donor spread; R-hat and effective sample size are in the full atlas
+file in the deposit.</p>
 <p><strong>What is new against the field.</strong> Markov chain Monte
 Carlo (Metropolis et al. 1953), the No-U-Turn sampler (Hoffman and
 Gelman 2014) and NumPyro (Phan et al. 2019) are established, as is MCMC
@@ -15393,8 +15394,7 @@ domains and the rest of the genome, showing where writing toward the
 coin flip sits.</p>
 <p><strong>Other inputs.</strong> genomic compartment annotation
 (identity sites, CpG islands, domains/PMDs, rest) from the atlas;
-read-level bisulfite sequencing CpG calls; entropy formula eq:meanH
-(p6_03)</p>
+read-level bisulfite sequencing CpG calls; entropy formula eq:meanH</p>
 <p><strong>What it produces.</strong> <a href="#res-methylation-entropy">Methylation entropy on the law</a>; <a href="#res-methylation-entropy-beside">Entropy readings beside</a>; <a href="#res-methylation-entropy-by-compartment">Entropy by
 compartment</a>.</p>
 <p><strong>Credit.</strong> References: Xie et al., Nucleic Acids
@@ -16164,12 +16164,12 @@ engineering study.</p>
 <p><strong>Other inputs.</strong> bisulfite sequencing read counts
 (platform: sequencing, route: counts); run_sample.py decoder, 24
 entries; chain key regions.sets.islands, domains; entropy formula from
-book eq:jensen (p6_03)</p>
+book eq:jensen</p>
 <p><strong>What it produces.</strong> <a href="#res-methylation-entropy">Methylation entropy on the law</a>; <a href="#res-methylation-entropy-by-compartment">Entropy by
 compartment</a>.</p>
-<p><strong>Credit.</strong> eq:jensen (p6_03). References: Xie et al.,
-Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017;
-Shannon et al., Bell System Technical Journal 27, 379-423 (1948),
+<p><strong>Credit.</strong> eq:jensen. References: Xie et al., Nucleic
+Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et
+al., Bell System Technical Journal 27, 379-423 (1948),
 doi:10.1002/j.1538-7305.1948.tb01338.x. References: Lister et al.,
 Nature 462, 315-322 (2009), doi:10.1038/nature08514.</p>
 <p><strong>Prior art.</strong> Partially methylated domains first
@@ -21312,9 +21312,9 @@ release_check_v4.py. The array route&#39;s frozen inputs are pinned by
 sha256 in FROZEN_INPUTS_v4.json and compared by release check F1, so any
 change to a reference file shows as a changed hash and must be recorded
 with its reason. The release check (python3
-Biological_Physics/MethylPhys/chain/release_check_v4.py after a fresh
-clone) runs every array check and exits 0 only when every check passes;
-a check that cannot run counts as a FAIL.</p>
+IAMCell_Instrument/chain/release_check_v4.py after a fresh clone) runs
+every array check and exits 0 only when every check passes; a check that
+cannot run counts as a FAIL.</p>
 <p><strong>What is new against the field.</strong> noob (Triche et al.
 2013, as implemented in methylprep and minfi) and dye-bias correction
 are standard. Nothing new is claimed for Stage 1; the self-tare onto a
@@ -21503,13 +21503,13 @@ arrays are recorded in the chain. The full fit&#39;s convergence diagnostics
 (R-hat and effective sample size per site and cell) are stored with the
 full atlas.</p>
 <p><strong>How to change or replicate it.</strong> The compact copy
-lives in Biological_Physics/MethylPhys/atlas/v2.1 (mu, mu_lo, mu_hi,
-donor_sd parts, sites, keys, compact_manifest.json); the full fit and
-its draws are in the public deposit. A new source or cell type requires
-refitting the hierarchical model, re-exporting the compact copy,
-updating the manifest, and re-running release check F2 and the array
-Deconvolver&#39;s planted test. The array Deconvolver reads only the named
-cells&#39; columns, so the compact copy&#39;s column names must match.</p>
+lives in IAMCell_Instrument/atlas/v2.1 (mu, mu_lo, mu_hi, donor_sd
+parts, sites, keys, compact_manifest.json); the full fit and its draws
+are in the public deposit. A new source or cell type requires refitting
+the hierarchical model, re-exporting the compact copy, updating the
+manifest, and re-running release check F2 and the array Deconvolver&#39;s
+planted test. The array Deconvolver reads only the named cells&#39; columns,
+so the compact copy&#39;s column names must match.</p>
 <p><strong>What is new against the field.</strong> Reference methylomes
 for deconvolution are established (Moss et al. 2018 array atlas; the
 FlowSorted blood references of Salas et al.; Loyfer et al. 2023),
@@ -21596,9 +21596,9 @@ built first. Re-run release_check_v4.py. The array route&#39;s frozen inputs
 are pinned by sha256 in FROZEN_INPUTS_v4.json and compared by release
 check F1, so any change to a reference file shows as a changed hash and
 must be recorded with its reason. The release check (python3
-Biological_Physics/MethylPhys/chain/release_check_v4.py after a fresh
-clone) runs every array check and exits 0 only when every check passes;
-a check that cannot run counts as a FAIL.</p>
+IAMCell_Instrument/chain/release_check_v4.py after a fresh clone) runs
+every array check and exits 0 only when every check passes; a check that
+cannot run counts as a FAIL.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r06">the
 Decoder, R06</a>.</p>
@@ -21699,9 +21699,9 @@ release_check_v4.py. The array route&#39;s frozen inputs are pinned by
 sha256 in FROZEN_INPUTS_v4.json and compared by release check F1, so any
 change to a reference file shows as a changed hash and must be recorded
 with its reason. The release check (python3
-Biological_Physics/MethylPhys/chain/release_check_v4.py after a fresh
-clone) runs every array check and exits 0 only when every check passes;
-a check that cannot run counts as a FAIL.</p>
+IAMCell_Instrument/chain/release_check_v4.py after a fresh clone) runs
+every array check and exits 0 only when every check passes; a check that
+cannot run counts as a FAIL.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-r07">the
 Decoder, R07</a>.</p>
@@ -22517,9 +22517,9 @@ array route&#39;s frozen inputs are pinned by sha256 in
 FROZEN_INPUTS_v4.json and compared by release check F1, so any change to
 a reference file shows as a changed hash and must be recorded with its
 reason. The release check (python3
-Biological_Physics/MethylPhys/chain/release_check_v4.py after a fresh
-clone) runs every array check and exits 0 only when every check passes;
-a check that cannot run counts as a FAIL.</p>
+IAMCell_Instrument/chain/release_check_v4.py after a fresh clone) runs
+every array check and exits 0 only when every check passes; a check that
+cannot run counts as a FAIL.</p>
 <p><strong>What is new against the field.</strong> Welch&#39;s t-test (1947)
 is standard for group comparison; nothing new is claimed for the method
 itself. In stage_groupa, A_rel = A / median(A_ref) normalizes each
@@ -28882,7 +28882,7 @@ the intake&#39;s own functions when this text was built.</p>
 <td>split_align</td>
 <td>FASTQ in SRA (by run accession)</td>
 <td>.github/workflows/split_align.yml with
-Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_gh.sh</td>
+IAMCell_Instrument/doors/data/DEV_ERASE_01/erase_gh.sh</td>
 <td>reads fetched in blocks from SRA (fastq-dump), aligned by bwa-meth
 to hg19 + lambda + pUC19 on up to 20 GitHub machines (the index streamed
 from the release hg19-bwameth-index-v1 and checked against its
@@ -30084,8 +30084,8 @@ per-region calibration.</td>
 <tr>
 <td><a href="#row-at23">Packaging and deposit</a></td>
 <td>Zenodo v3 deposit; sha256 checksums listed; the atlas build code
-(published with the atlas); book chapter ch:atlasv3
-(p6_14d_atlas_v3.tex); SOP &quot;The IAMCell atlas (v3)&quot;; Decoder &quot;21b.</td>
+(published with the atlas); book chapter ch:atlasv3; SOP &quot;The IAMCell
+atlas (v3)&quot;; Decoder &quot;21b.</td>
 <td>Fixes how the atlas&#39;s per-CpG layers are chunked into Parquet files
 and deposited with per-file sha256 hashes, so that every downstream
 product can be rebuilt and verified rather than read from partial,
@@ -31683,7 +31683,7 @@ law&#39;s error before erasure from what the sample shows after it.</td>
 <tr>
 <td><a href="#row-e05">Island and PMD regions (entropy, level
 change)</a></td>
-<td>eq:jensen (p6_03).</td>
+<td>eq:jensen.</td>
 <td>Locates CpG islands and PMDs by genomic address and reports how much
 methylation entropy and level shift across them relative to flanking
 sequence, the atlas step that precedes scoring any site on the law.</td>
