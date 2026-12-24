@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Joins the Handbook's parts (5_IAMCell_Documents/IAMCELL_INSTRUMENT_HANDBOOK.md and handbook/HB_*.md, in the order its contents list them)
+"""Joins the Handbook's parts (5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md and handbook/HB_*.md, in the order its contents list them)
 into one document whose links all point inside it, for the single-file HTML and the printable PDF. Usage: handbook_whole.py OUT.md"""
 import os, re, sys
-D = "5_IAMCell_Documents"; FRONT = os.path.join(D, "IAMCELL_INSTRUMENT_HANDBOOK.md")
+D = "5_Explanatory_Supplement"; FRONT = os.path.join(D, "IAMCELL_INSTRUMENT_HANDBOOK.md")
 front = open(FRONT, encoding="utf-8").read()
 parts = list(dict.fromkeys(re.findall(r"\]\(handbook/(HB_[^)#]+\.md)", front)))
 missing = sorted(set(f for f in os.listdir(os.path.join(D, "handbook")) if f.endswith(".md")) - set(parts))
