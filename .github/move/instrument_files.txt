@@ -1,5 +1,6 @@
 Biological_Physics/MethylPhys/atlas/tools/fetch_atlas.py
 Biological_Physics/MethylPhys/atlas/tools/fetch_atlas_v3.py
+Biological_Physics/MethylPhys/atlas/tools/sky_maps_v21.py
 Biological_Physics/MethylPhys/atlas/v2.1/README.md
 Biological_Physics/MethylPhys/atlas/v2.1/compact_manifest.json
 Biological_Physics/MethylPhys/atlas/v2.1/donor_sd_part1.parquet
@@ -20,7 +21,9 @@ Biological_Physics/MethylPhys/atlas/v2.1/sites_key_hg38.parquet
 Biological_Physics/MethylPhys/atlas/v2.1/sites_sequencing_key.parquet
 Biological_Physics/MethylPhys/chain/CHAIN_MANIFEST.md
 Biological_Physics/MethylPhys/chain/CPG_Lessons_Learned_2026-06-29.md
+Biological_Physics/MethylPhys/chain/MethylPhys_Interface/Planck_Parchment_RGB.txt
 Biological_Physics/MethylPhys/chain/MethylPhys_Interface/README.md
+Biological_Physics/MethylPhys/chain/MethylPhys_Interface/data/Planck_Parchment_RGB.txt
 Biological_Physics/MethylPhys/chain/MethylPhys_Interface/globe_viewer.py
 Biological_Physics/MethylPhys/chain/MethylPhys_Interface/info_sphere_viewer.py
 Biological_Physics/MethylPhys/chain/MethylPhys_Interface/reference_globes.py
@@ -222,7 +225,6 @@ Biological_Physics/MethylPhys/chain/Runtime Matrices/Where/where_units_v1.parque
 Biological_Physics/MethylPhys/chain/Runtime Matrices/Where/where_units_v2.parquet
 Biological_Physics/MethylPhys/chain/Runtime Matrices/trace_detection_panel_v1.json
 Biological_Physics/MethylPhys/chain/TOOLKIT.md
-Biological_Physics/MethylPhys/chain/build_all.py
 Biological_Physics/MethylPhys/chain/build_chain_sequence.py
 Biological_Physics/MethylPhys/chain/build_lab_split.py
 Biological_Physics/MethylPhys/chain/chain_inventory_2026-10-20.txt
@@ -234,8 +236,6 @@ Biological_Physics/MethylPhys/chain/pat_eps_fast.py
 Biological_Physics/MethylPhys/chain/preflight.py
 Biological_Physics/MethylPhys/chain/reference_door.py
 Biological_Physics/MethylPhys/chain/reference_manifest.json
-Biological_Physics/MethylPhys/chain/release_check_v3.py
-Biological_Physics/MethylPhys/chain/release_check_v4.py
 Biological_Physics/MethylPhys/chain/requirements.txt
 Biological_Physics/MethylPhys/chain/serial_mode.py
 Biological_Physics/MethylPhys/chain/sky_statistics.py
@@ -321,6 +321,9 @@ Biological_Physics/MethylPhys/chain/wire_checks_rows.py
 Biological_Physics/MethylPhys/chain/wire_checks_rows2.py
 Biological_Physics/MethylPhys/chain/wire_checks_sphere_globe.py
 Biological_Physics/MethylPhys/doors/data/DEV_ATLAS_V21_01/transfer_bounded_v21.json
+Biological_Physics/MethylPhys/doors/data/DEV_ATLAS_V21_01/transfer_bounded_v21.py
+Biological_Physics/MethylPhys/doors/data/DEV_ATLAS_V21_01/transfer_shape_v21.csv
 Biological_Physics/MethylPhys/doors/data/DEV_ATLAS_V21_01/transfer_v21_final.json
+Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_blocks.py
 Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_gh.sh
 Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_samples.csv

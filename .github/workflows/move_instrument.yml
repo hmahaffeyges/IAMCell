@@ -2,8 +2,8 @@ name: Move the instrument into IAMCell and test it
 on:
   workflow_dispatch:
     inputs:
-      source_ref: {description: "IAM-Validation ref to copy", default: "information-sphere"}
-      base: {description: "IAMCell branch to build on", default: "documents-layout"}
+      source_ref: {description: "IAM-Validation ref to copy", default: "38865e3"}
+      base: {description: "IAMCell branch to build on", default: "main"}
 jobs:
   move:
     runs-on: ubuntu-latest
@@ -41,9 +41,12 @@ jobs:
         run: pip install -q -r IAMCell_Instrument/chain/requirements.txt || pip install -q numpy scipy pandas pyarrow
       - name: Planted checks from the new layout, part ${{ matrix.part }} of 8
         working-directory: IAMCell_Instrument/chain
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.github/move/trace
+          TRACE_LOG: ${{ runner.temp }}/missing_${{ matrix.part }}.tsv
         run: |
           NAMES=$(python3 -c "import sys; sys.path.insert(0,'.'); import wire_checks as W; k=list(W.CHECKS); print(' '.join(k[i] for i in range(len(k)) if i % 8 == ${{ matrix.part }}))")
           python3 wire_checks.py $NAMES 2>&1 | tee $RUNNER_TEMP/checks_${{ matrix.part }}.log | grep -E "^(PASS|FAIL|ERROR|wire_checks:)" | cut -c1-200
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "checks-${{ matrix.part }}", path: "${{ runner.temp }}/checks_${{ matrix.part }}.log"}
+        with: {name: "checks-${{ matrix.part }}", path: "${{ runner.temp }}/*_${{ matrix.part }}.*"}
