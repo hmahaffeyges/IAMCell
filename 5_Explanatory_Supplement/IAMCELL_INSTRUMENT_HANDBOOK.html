@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-54387b07f02e706a; law module 289cd9ed3357e9a7). One of the four
+f3362e5b7943f6ea; law module 289cd9ed3357e9a7). One of the four
 instrument documents, with the book, the SOP and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -413,7 +413,7 @@ de novo writing and entropy</a></li>
 CpGs</a></li>
 <li><a href="#row-c02">Maintenance error rate (raw), interior lone
 losses on held reads</a></li>
-<li><a href="#row-d02">Writer selectivity (odds against writing a
+<li><a href="#row-d02">Writer selectivity (odds against writing an
 unmethylated site)</a></li>
 <li><a href="#row-e02">Methylation entropy ratio by genomic
 compartment</a></li>
@@ -3473,7 +3473,7 @@ novo selectivity at the reference looseness
 <p><strong>What it means.</strong> ln D at l* = 1/e for a sample with
 unmethylated-side amount n_b.</p>
 <p><strong>Instruments that use it.</strong> <a href="#row-d02">Writer
-selectivity (odds against writing a unmethylated site)</a></p>
+selectivity (odds against writing an unmethylated site)</a></p>
 <p><strong>Readings that use it.</strong> <a href="#row-d02">Writer
 selectivity (odds against writing a unmethylated site)</a></p>
 <p><a id="law-lnd-domain"></a></p>
@@ -14536,7 +14536,7 @@ isolated lost-methylation calls?</td>
 <td>MEASURED</td>
 </tr>
 <tr>
-<td><a href="#row-d02">Writer selectivity (odds against writing a
+<td><a href="#row-d02">Writer selectivity (odds against writing an
 unmethylated site)</a></td>
 <td>Read at the law&#39;s reference held share l* = 1/e, what are the odds D
 that the methylation writer selects against placing a mark on a bare,
@@ -15214,8 +15214,8 @@ efficiencies in mouse ES cells (Arand et al. 2012). <a href="#prior-maintenance"
 give few interior CpGs with both neighbors called.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-d02"></a></p>
-<h3 id="writer-selectivity-odds-against-writing-a-unmethylated-site">Writer
-selectivity (odds against writing a unmethylated site)</h3>
+<h3 id="writer-selectivity-odds-against-writing-an-unmethylated-site">Writer
+selectivity (odds against writing an unmethylated site)</h3>
 <p><strong>Basis:</strong> DERIVED</p>
 <p><strong>Read against.</strong> DERIVED: ln D set by law intercept
 E_law+1+n_b, read through sample at l*=1/e per equation.</p>
@@ -24923,7 +24923,7 @@ novo selectivity D, its drive with looseness, active demethylation
 <p><strong>Computed by.</strong> <a href="#row-c07">Push lost per e-fold
 of domain looseness (drive slope)</a>; <a href="#row-d01">Stray writing
 rate at unmethylated CpGs (1/(1+D))</a>; <a href="#row-d02">Writer
-selectivity (odds against writing a unmethylated site)</a>; <a href="#row-d03">De novo methylation rate on IAM&#39;s Law (D_law / D, with
+selectivity (odds against writing an unmethylated site)</a>; <a href="#row-d03">De novo methylation rate on IAM&#39;s Law (D_law / D, with
 its operating range)</a>; <a href="#row-d04">Response of the
 unmethylated side to domain looseness (kappa)</a>; <a href="#row-d05">Active demethylation share (TET share of losses,
 e)</a>.</p>
@@ -24947,7 +24947,7 @@ range</a>.</p>
 CpGs, against the law&#39;s value.</p>
 <p><strong>Computed by.</strong> <a href="#row-d01">Stray writing rate
 at unmethylated CpGs (1/(1+D))</a>; <a href="#row-d02">Writer
-selectivity (odds against writing a unmethylated site)</a>.</p>
+selectivity (odds against writing an unmethylated site)</a>.</p>
 <p><strong>Equation (De novo methylation rate at unmethylated CpGs
 (stray writing)).</strong> <code>u = 1 / (1 + D(L)) + meter</code></p>
 <p><strong>IAM&#39;s Law used.</strong> <a href="#law-stray-domain">STRAY_DOMAIN</a>. Placed on <a href="#gauge">the gauge</a> with its <a href="#band">operating
@@ -26524,9 +26524,8 @@ never-marked islands</h4>
 stray level, with the islands meter beside (D07).</p>
 <p><strong>Computed by.</strong> <a href="#row-a07">Islands meter
 (library false-call floor)</a>; <a href="#row-d02">Writer selectivity
-(odds against writing a unmethylated site)</a>; <a href="#row-d07">Stray
-hypermethylation at never-marked CpG islands (array and
-off-array)</a>.</p>
+(odds against writing an unmethylated site)</a>; <a href="#row-d07">Stray hypermethylation at never-marked CpG islands
+(array and off-array)</a>.</p>
 <p><strong>Also records.</strong> <code>reading</code>,
 <code>set</code>.</p>
 <p><a id="res-never-marked-islands-all"></a></p>
@@ -26548,9 +26547,8 @@ in all reference cells (incl. array-blind)).</strong>
 beside.</p>
 <p><strong>Computed by.</strong> <a href="#row-a07">Islands meter
 (library false-call floor)</a>; <a href="#row-d02">Writer selectivity
-(odds against writing a unmethylated site)</a>; <a href="#row-d07">Stray
-hypermethylation at never-marked CpG islands (array and
-off-array)</a>.</p>
+(odds against writing an unmethylated site)</a>; <a href="#row-d07">Stray hypermethylation at never-marked CpG islands
+(array and off-array)</a>.</p>
 <p><a id="res-never-marked-islands-off-array"></a></p>
 <h5 id="never-marked-islands-off-the-array">Never-marked islands off the
 array</h5>
@@ -31615,7 +31613,7 @@ held molecules, which the law-based reading then divides by the law&#39;s
 reference error.</td>
 </tr>
 <tr>
-<td><a href="#row-d02">Writer selectivity (odds against writing a
+<td><a href="#row-d02">Writer selectivity (odds against writing an
 unmethylated site)</a></td>
 <td>DNMT1 hemi- vs unmethylated preference (field reference: 80-fold on
 average, 29 to &gt;300 by flanking sequence; Adam et al., Nucleic Acids
@@ -32782,7 +32780,7 @@ named with their genes</a></li>
 CpGs</a></li>
 <li><a href="#row-c02">Maintenance error rate (raw), interior lone
 losses on held reads</a></li>
-<li><a href="#row-d02">Writer selectivity (odds against writing a
+<li><a href="#row-d02">Writer selectivity (odds against writing an
 unmethylated site)</a></li>
 <li><a href="#row-e02">Methylation entropy ratio by genomic
 compartment</a></li>
