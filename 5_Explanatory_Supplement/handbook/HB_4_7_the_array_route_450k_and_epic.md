@@ -82,7 +82,7 @@ The same readings on methylation arrays.
 
 **How it works.** Stage 1 (stage_1_idat_calibration.py) turns one array's raw IDAT pair into calibrated beta values with the standard per-sample preprocessing in methylprep 1.7.1 with pinned Illumina manifests: noob background correction (normal-exponential, from the array's own out-of-band probes) and dye-bias correction, with probe-type normalization, using only the patient's own on-chip control and out-of-band probes. Array type is detected from the probe count. Beta = M/(M + U + 100). Then Stage T step 1, self-tare II (stage_t_selftare.selftare_map): per probe design, beta' = Lr + (beta - L)(Ur - Lr)/(U - L), mapping this array's own low and high fixed-site anchors L, U onto the frozen reference scale Lr, Ur. A SNP-probe noise model, sigma^2(beta) = a + b beta(1 - beta) from the array's own SNP probes, exists in the toolkit (stage_4_6_patient_cmb.snp_noise), not in Stage 1.
 
-**Why it is built this way.** Without dye-bias and type normalization the methylated peak sits near 0.85 instead of 0.95 and inflates every later reading (the reason given in the stage). Using only the array's own probes keeps the step free of any cohort. The self-tare maps each array onto one frozen scale by its own fixed sites, so no other person enters. These are calibrations of the platform's chemistry and optics; the law supplies nothing here.
+**Why it is built this way.** Without dye-bias and probe-type normalization the methylated peak sits too low and every later reading inherits the error: Infinium Type II probes have a compressed range relative to Type I (Dedeurwaerder et al. 2011; Teschendorff et al. 2013). Using only the array's own probes keeps the step free of any cohort. The self-tare maps each array onto one frozen scale by its own fixed sites, so no other person enters. These are calibrations of the platform's chemistry and optics; the law supplies nothing here.
 
 **How it was tested.** Release checks: E1 and E2 (release_check_v3.py) run Stage 1 on bundled EPIC and 450K IDAT pairs; F1 pins the frozen inputs (including the self-tare matrix) by sha256; E3 sets self-tare fixed sites to the reference scale on a constructed specimen. The release check runs these from a fresh clone and exits 0 only when every check passes; a check that cannot run counts as a FAIL, never as a pass, and is never skipped silently.
 
@@ -96,7 +96,7 @@ The same readings on methylation arrays.
 
 **What it produces.** [Probes detected (Stage 1)](HB_6_everything_iamcell_reports.md#res-stage1-detection); [Probes carried forward](HB_6_everything_iamcell_reports.md#res-stage1-n-cpgs).
 
-**Credit.** noob (methylprep). References: Triche et al., Nucleic Acids Research 41, e90-e90 (2013), doi:10.1093/nar/gkt090.
+**Credit.** noob (methylprep). References: Triche et al., Nucleic Acids Research 41, e90-e90 (2013), doi:10.1093/nar/gkt090. Dedeurwaerder S. et al. (2011) Epigenomics 3:771, doi:10.2217/epi.11.105; Teschendorff A.E. et al. (2013) Bioinformatics 29:189, doi:10.1093/bioinformatics/bts680.
 
 **Beware.** SNP probes report genotype, not methylation, and are used only as a noise read; background parameters are fitted per array batch, so mixed batches need the correction run per batch.
 
@@ -443,7 +443,7 @@ The same readings on methylation arrays.
 
 **Why it is built this way.** A two-point map on sites whose level is known is the least that corrects offset and stretch and the most that cannot absorb biology: the anchors hold the same level in every cell type, so a cell-type change cannot move them.
 
-**How it was tested.** Pinned by the release check as a frozen input (same sha256 since); runs on every array reading; the anchors and slopes are recorded in each bundle (on GSM2794387: type I 1.0075, type II 1.029).
+**How it was tested.** Pinned by the release check as a frozen input (same sha256 throughout); runs on every array reading; the anchors and slopes are recorded in each bundle (on GSM2794387: type I 1.0075, type II 1.029).
 
 **How to change or replicate it.** The matrix in Runtime Matrices/Stage_T (frozen, pinned by sha256) and stage_t_selftare.py.
 

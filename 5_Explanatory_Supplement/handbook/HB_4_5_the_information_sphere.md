@@ -13,7 +13,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 | [Angle to the law's predicted state, and its alarm over the counting floor](#row-f03) | At each CpG, how far does the observed methylated-versus-unmethylated split sit, in angular distance, from the split IAM's Law predicts for that CpG's domain, and has that distance crossed the angle set by the counting floor? | DERIVED |
 | [State fidelity to the law (cos^2)](#row-f04) | How closely does a CpG site's held-versus-stray methylation split match the split IAM's Law predicts for that domain's looseness, expressed as a squared overlap between the two distributions? | DERIVED |
 | [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](#row-f05) | How much of the sample's methylation state overlaps the state IAM's Law predicts, on a 0 to 1 scale? | DERIVED |
-| [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](#row-f06) | How far, as an angle on the space of methylation-state probabilities, does a cell's measured CpG methylation state sit from the measured reference atlas, and separately, how far does the law's predicted reference state sit from that same measured atlas? | MEASURED |
+| [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle; Bhattacharyya 1943, Rao 1945)](#row-f06) | How far, as an angle on the space of methylation-state probabilities, does a cell's measured CpG methylation state sit from the measured reference atlas, and separately, how far does the law's predicted reference state sit from that same measured atlas? | MEASURED |
 | [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](#row-f07) | What is the characteristic balance between the methylated (held) mass and the lost (unmethylated/demethylated) mass of the record, read at the single-CpG level, at the level of a tissue-specific job, and for the whole methylome? | DERIVED |
 | [Information Sphere readings per tissue family (Jobs)](#row-f08) | When every Information Sphere reading is recomputed on each tissue family's own layout, what does the full panel look like across all 14 tissue families? | DERIVED |
 | [Distance between methylation states (Fisher-Rao, Bhattacharyya)](#row-t12) | How far is the sample's methylation state from the law's predicted state? | DERIVED |
@@ -216,7 +216,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="row-f06"></a>
-### Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)
+### Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle; Bhattacharyya 1943, Rao 1945)
 
 **Basis:** MEASURED
 

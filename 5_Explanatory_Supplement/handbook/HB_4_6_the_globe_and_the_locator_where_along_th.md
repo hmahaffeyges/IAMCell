@@ -234,7 +234,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Purpose.** Locates the places whose methylation counts depart from what the sample's depth and cell mixture give, with false discovery rate control and a loss or gain direction, the address-finding step before any place is scored on the law.
 
-**Equation.** `per place: counts against the reference expectation at the sample's depth and mix; Benjamini-Hochberg q; direction loss/gain`  
+**Equation.** `per place: x ~ beta-binomial(n, expected share from the law's level in the sample's own cell shares, the sample's own overdispersion), mixed over the person width by 9-node Gauss-Hermite quadrature; upper-tail p; Benjamini-Hochberg q; direction loss/gain`  
 *Symbols:* place = CpG site or region tested; counts = observed methylated/unmethylated read counts at that place; depth = sequencing depth at that place in the sample; mix = the sample's cell-type mixture; reference_expectation = predicted count at that place given depth and mix; q = Benjamini-Hochberg false-discovery-rate-adjusted p-value; direction = loss (hypomethylation) or gain (hypermethylation) relative to the reference expectation
 
 **What it does.** This step locates which CpG places have methylation counts that depart from what the sample's sequencing depth and cell-type mixture predict, testing each place and then controlling the false discovery rate (Benjamini-Hochberg q) across all places tested at once. Each called place also carries a direction, loss or gain, relative to its reference expectation. It is an address-finding step for the atlas (Globe side): it finds and flags the differentially methylated places in bisulfite sequencing data, upstream of and separate from scoring any one CpG's performance against IAM's Law.
@@ -259,7 +259,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Credit.** Benjamini, Y. & Hochberg, Y. (1995), Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing, Journal of the Royal Statistical Society Series B
 
-**Beware.** The expectation depends on the deconvolved mixture, so a cell type missing from the atlas produces false calls; low depth limits which places can be called.
+**Beware.** The expectation depends on the deconvolved mixture, so a cell type missing from the atlas produces false calls; low depth limits which places can be called. Neighboring places are positively correlated through co-methylation; for one-sided tests on positively correlated statistics this is the positive regression dependence under which Benjamini-Hochberg holds (Benjamini and Yekutieli 2001), approximately here since the counts are not normal. The Benjamini-Yekutieli procedure, valid under any dependence, is the stricter check entered in the sealed test plan.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 

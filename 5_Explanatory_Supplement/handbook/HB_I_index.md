@@ -154,7 +154,7 @@ Everything IAMCell offers, one line each, in the order it appears in this Handbo
 142. [Angle to the law's predicted state, and its alarm over the counting floor](HB_4_5_the_information_sphere.md#row-f03)
 143. [State fidelity to the law (cos^2)](HB_4_5_the_information_sphere.md#row-f04)
 144. [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](HB_4_5_the_information_sphere.md#row-f05)
-145. [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](HB_4_5_the_information_sphere.md#row-f06)
+145. [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle; Bhattacharyya 1943, Rao 1945)](HB_4_5_the_information_sphere.md#row-f06)
 146. [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](HB_4_5_the_information_sphere.md#row-f07)
 147. [Information Sphere readings per tissue family (Jobs)](HB_4_5_the_information_sphere.md#row-f08)
 148. [Distance between methylation states (Fisher-Rao, Bhattacharyya)](HB_4_5_the_information_sphere.md#row-t12)

@@ -225,6 +225,7 @@ Biological_Physics/MethylPhys/chain/Runtime Matrices/Where/where_units_v1.parque
 Biological_Physics/MethylPhys/chain/Runtime Matrices/Where/where_units_v2.parquet
 Biological_Physics/MethylPhys/chain/Runtime Matrices/trace_detection_panel_v1.json
 Biological_Physics/MethylPhys/chain/TOOLKIT.md
+Biological_Physics/MethylPhys/chain/build_all.py
 Biological_Physics/MethylPhys/chain/build_chain_sequence.py
 Biological_Physics/MethylPhys/chain/build_lab_split.py
 Biological_Physics/MethylPhys/chain/chain_inventory_2026-10-20.txt
@@ -236,6 +237,8 @@ Biological_Physics/MethylPhys/chain/pat_eps_fast.py
 Biological_Physics/MethylPhys/chain/preflight.py
 Biological_Physics/MethylPhys/chain/reference_door.py
 Biological_Physics/MethylPhys/chain/reference_manifest.json
+Biological_Physics/MethylPhys/chain/release_check_v3.py
+Biological_Physics/MethylPhys/chain/release_check_v4.py
 Biological_Physics/MethylPhys/chain/requirements.txt
 Biological_Physics/MethylPhys/chain/serial_mode.py
 Biological_Physics/MethylPhys/chain/sky_statistics.py

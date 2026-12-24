@@ -1999,7 +1999,7 @@ The angle to the law over the angle counting noise alone gives; about 1 on the l
 
 Fisher-Rao angle from the sample to the atlas's level (F06).
 
-**Computed by.** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](HB_4_5_the_information_sphere.md#row-f06); [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](HB_4_5_the_information_sphere.md#row-f01).
+**Computed by.** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle; Bhattacharyya 1943, Rao 1945)](HB_4_5_the_information_sphere.md#row-f06); [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](HB_4_5_the_information_sphere.md#row-f01).
 
 
 <a id="res-law-sphere-layers-angle-law"></a>
@@ -2019,7 +2019,7 @@ Fisher-Rao angle from the sample to the law's predicted level (F03).
 
 How far the atlas's level sits from the law's (F06).
 
-**Computed by.** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](HB_4_5_the_information_sphere.md#row-f06).
+**Computed by.** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle; Bhattacharyya 1943, Rao 1945)](HB_4_5_the_information_sphere.md#row-f06).
 
 
 <a id="res-law-sphere-layers-coins-per-restore"></a>
@@ -2135,7 +2135,7 @@ Retention energy per methylated CpG, pixel by pixel, in k_BT (E_hold on the law)
 
 Every Sphere reading over all units together.
 
-**Computed by.** [Read depth (calls per CpG, per unit)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a04); [Retention energy per methylated CpG](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04); [Thermodynamic efficiency of the methylation hold (phi)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05); [ATP cost per restore (coins paid per mark restored)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06); [Hold alarm (steady-state maintenance error vs reference, in sigma)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c08); [Stray writing rate at unmethylated CpGs (1/(1+D))](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01); [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](HB_4_5_the_information_sphere.md#row-f01); [State fidelity to the law (cos^2)](HB_4_5_the_information_sphere.md#row-f04); [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](HB_4_5_the_information_sphere.md#row-f05); [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](HB_4_5_the_information_sphere.md#row-f06); [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](HB_4_5_the_information_sphere.md#row-f07).
+**Computed by.** [Read depth (calls per CpG, per unit)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a04); [Retention energy per methylated CpG](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04); [Thermodynamic efficiency of the methylation hold (phi)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05); [ATP cost per restore (coins paid per mark restored)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06); [Hold alarm (steady-state maintenance error vs reference, in sigma)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c08); [Stray writing rate at unmethylated CpGs (1/(1+D))](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01); [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](HB_4_5_the_information_sphere.md#row-f01); [State fidelity to the law (cos^2)](HB_4_5_the_information_sphere.md#row-f04); [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](HB_4_5_the_information_sphere.md#row-f05); [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle; Bhattacharyya 1943, Rao 1945)](HB_4_5_the_information_sphere.md#row-f06); [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](HB_4_5_the_information_sphere.md#row-f07).
 
 **Equation (Read depth (calls per CpG, per unit)).** `depth = calls / CpG (and calls / Information Sphere unit)`
 
@@ -2165,7 +2165,7 @@ The angle to the law over the counting floor's angle; the hold alarm.
 
 
 
-**Computed by.** [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](HB_4_5_the_information_sphere.md#row-f01); [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](HB_4_5_the_information_sphere.md#row-f06); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25).
+**Computed by.** [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](HB_4_5_the_information_sphere.md#row-f01); [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle; Bhattacharyya 1943, Rao 1945)](HB_4_5_the_information_sphere.md#row-f06); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25).
 
 **Equation (Fisher-Rao distance from the expected reference state (vs depth-matched expectation)).** `theta = arccos sum_i sqrt(p_i q_i) (Fisher-Rao), rms over units, over its expected value at this depth`
 
@@ -2179,7 +2179,7 @@ The angle to the law over the counting floor's angle; the hold alarm.
 
 
 
-**Computed by.** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](HB_4_5_the_information_sphere.md#row-f06); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25).
+**Computed by.** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle; Bhattacharyya 1943, Rao 1945)](HB_4_5_the_information_sphere.md#row-f06); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25).
 
 **Equation (Angle to the reference atlas; angle between law and atlas).** `theta to the reference atlas; theta between the law's state and the atlas's`
 

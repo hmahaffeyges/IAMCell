@@ -35,7 +35,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 | [Error in firm vs loose (intermediate) tiles](#row-c13) | In 2,000-CpG tiles, does the measured held-error rate differ between firmly held (compact) tiles and loosely held (intermediate) tiles, and does that difference track the domain-looseness shape predicted region by region? | DERIVED |
 | [PMD fraction (loose share L)](#row-c14) | What fraction of the genome falls inside partially methylated domains (PMDs) — the loosely held share of the methylome, as opposed to the tightly maintained share? | DERIVED |
 | [U/X/M read fractions](#row-c15) | At a given locus, what share of sequenced DNA fragments are mostly unmethylated (U), mixed (X), or mostly methylated (M) across their CpGs? | DERIVED |
-| [Mitotic clock (epiTOC2) gain and loss](#row-c16) | At the 163 epiTOC2 clock CpGs, how much of the measured departure is held (maintenance-methylation) error versus gain (de novo-methylation) error, within a site-count tolerance of +/-25? | MEASURED |
+| [Mitotic clock (epiTOC2) gain and loss](#row-c16) | At the 163 epiTOC2 clock CpGs, how much of the measured departure is held (maintenance-methylation) error versus gain (de novo-methylation) error, with each clock CpG widened to the 25 CpGs on either side? | MEASURED |
 | [Late- vs early-replication hypomethylation](#row-c17) | How does the held-error rate of CpG methylation differ between late-replicating and early-replicating genomic domains, and across cell families, as read from replication timing data? | DERIVED |
 | [Whole-sample maintenance error in a mixture](#row-c18) | When a bulk or plasma cfDNA sample is a mixture of cell types, does its measured maintenance-methylation error rate match what the law predicts once you deconvolve the sample into cell-type shares and read each type's own maintenance-error line? | DERIVED |
 | [Retention energy per CpG (map, kT)](#row-c20) | How much energy, in kT, holds each unit's methylated CpGs, along the genome? | DERIVED |
@@ -569,11 +569,13 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Derivation.** Derived in the long form: 1e.12 (Link 3: how the unwritten side answers its domain). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**Why it is measured, not derived.** A property of each cell type's TET activity, read in the sample: the law fixes how e enters kappa, but how much TET a cell runs is the cell's own regulation (stem cells about 14 %, mature B cells about 0).
+**Why it is measured, not derived.** A property of each cell type's TET activity, read in the sample: the law fixes how e enters kappa, but how much TET a cell runs is the cell's own regulation (TET enzymes and their product, 5-hydroxymethylcytosine, are abundant in embryonic stem cells and neurons and scarce in most mature blood cells; Tahiliani et al. 2009; Ito et al. 2010). IAMCell gives no fixed value per type: each sample's e is reported beside its kappa and t, and it is read only when both are finite.
 
 **In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAM-Validation/blob/information-sphere/Biological_Physics/MethylPhys/chain/stage_bare_side.py)
 
 **What it produces.** [IAM's Law on the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side); [Eraser's share](HB_6_everything_iamcell_reports.md#res-bare-side-eraser-share).
+
+**Credit.** References: Tahiliani M. et al. (2009) Science 324:930, doi:10.1126/science.1170116; Ito S. et al. (2010) Nature 466:1129, doi:10.1038/nature09303.
 
 **Prior art.** De novo methylation efficiency at unmethylated CpGs estimated from hairpin data (about 0.05 per site per generation in partially methylated islands, Riggs and colleagues as cited by Laird et al. 2004; daughter de novo rate about 0.07 after conversion correction, Fu et al. 2010). [what this adds](HB_A_annexes.md#prior-de_novo)
 
@@ -1169,14 +1171,14 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Read against.** MEASURED LAYOUT: published clock sites (epiTOC2) placed on atlas v3; their readings use the law's levels
 
-**Question.** At the 163 epiTOC2 clock CpGs, how much of the measured departure is held (maintenance-methylation) error versus gain (de novo-methylation) error, within a site-count tolerance of +/-25?
+**Question.** At the 163 epiTOC2 clock CpGs, how much of the measured departure is held (maintenance-methylation) error versus gain (de novo-methylation) error, with each clock CpG widened to the 25 CpGs on either side?
 
 **Purpose.** Splits the departure at the 163 published mitotic-clock CpGs into held (maintenance) error and gain (de novo) error, reading the tissue's cumulative division history.
 
-**Equation.** `held and gain errors at the 163 epiTOC2 CpGs +/- 25`  
+**Equation.** `held and gain errors at the 163 epiTOC2 CpGs, each widened to the 25 CpGs on either side`  
 *Symbols:* error_held(site_i) = departure at CpG i attributable to maintenance methylation by DNMT1 carried forward each division; error_gain(site_i) = departure at CpG i attributable to de novo methylation by DNMT3A/B gained over divisions; N = count of epiTOC2 clock CpGs scored, nominal 163, with a working tolerance of +/-25 sites depending on panel coverage
 
-**What it does.** epiTOC2 is a mitotic-clock panel of CpGs chosen because their methylation moves in a division-dependent way, so the held versus gain split at these 163 sites is read out as a proxy for cumulative stem-cell division history. Separating held (maintenance) error from gain (de novo) error at this fixed panel is what lets the clock be used downstream for mitotic-rate. The +/-25 reflects that not every sample retains full coverage of all 163 designated CpGs after quality filtering.
+**What it does.** epiTOC2 (Teschendorff 2020) is built from 163 promoter CpGs that are Polycomb targets, unmethylated in fetal tissue, and that gain methylation with each cell division; its own estimator turns that gain into a cumulative count of stem-cell divisions. IAMCell uses only the clock's sites, not its estimator. At each site, widened to the 25 CpGs on either side to cover the island it sits in, it counts the two sides separately: losses on held molecules (maintenance error) and gains on unmethylated molecules (de novo error). Separating the two shows which side moves with division at the panel the clock was built on.
 
 **IAM's Law used.** none: this is a direct measured readout at a fixed, literature-defined CpG panel, not a law computation; the input itself marks it 'not a law reading'
 
