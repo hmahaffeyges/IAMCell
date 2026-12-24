@@ -330,3 +330,4 @@ Biological_Physics/MethylPhys/doors/data/DEV_ATLAS_V21_01/transfer_v21_final.jso
 Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_blocks.py
 Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_gh.sh
 Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_samples.csv
+Biological_Physics/MethylPhys/manual/OM_v4_decoder.md
