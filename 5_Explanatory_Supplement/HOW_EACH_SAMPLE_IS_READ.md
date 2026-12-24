@@ -228,7 +228,7 @@ The whole sample is then read on IAM's Law as a summary line: the maintenance an
 - **F03** [Angle to the law's predicted state, and its alarm over the counting floor](handbook/HB_4_5_the_information_sphere.md#row-f03): seen working
 - **F04** [State fidelity to the law (cos^2)](handbook/HB_4_5_the_information_sphere.md#row-f04): seen working
 - **F05** [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](handbook/HB_4_5_the_information_sphere.md#row-f05): seen working
-- **F06** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](handbook/HB_4_5_the_information_sphere.md#row-f06): seen working
+- **F06** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle; Bhattacharyya 1943, Rao 1945)](handbook/HB_4_5_the_information_sphere.md#row-f06): seen working
 - **F07** [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](handbook/HB_4_5_the_information_sphere.md#row-f07): seen working
 - **G02** [Epimutation load (stochastic epigenetic mutations, SEM load)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g02): seen working
 - **G03** [Overdispersion of maintenance error between regions](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g03): seen working
@@ -480,7 +480,7 @@ The whole sample is then read on IAM's Law as a summary line: the maintenance an
 - **F03** [Angle to the law's predicted state, and its alarm over the counting floor](handbook/HB_4_5_the_information_sphere.md#row-f03): seen working
 - **F04** [State fidelity to the law (cos^2)](handbook/HB_4_5_the_information_sphere.md#row-f04): seen working
 - **F05** [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](handbook/HB_4_5_the_information_sphere.md#row-f05): seen working
-- **F06** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](handbook/HB_4_5_the_information_sphere.md#row-f06): seen working
+- **F06** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle; Bhattacharyya 1943, Rao 1945)](handbook/HB_4_5_the_information_sphere.md#row-f06): seen working
 - **F07** [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](handbook/HB_4_5_the_information_sphere.md#row-f07): seen working
 - **G02** [Epimutation load (stochastic epigenetic mutations, SEM load)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g02): seen working
 - **G03** [Overdispersion of maintenance error between regions](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g03): seen working
@@ -705,7 +705,7 @@ Each confirmed cell is scored on IAM's Law at its own layout, through the same m
 - **F03** [Angle to the law's predicted state, and its alarm over the counting floor](handbook/HB_4_5_the_information_sphere.md#row-f03)
 - **F04** [State fidelity to the law (cos^2)](handbook/HB_4_5_the_information_sphere.md#row-f04)
 - **F05** [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](handbook/HB_4_5_the_information_sphere.md#row-f05)
-- **F06** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle, Rao 1945/Fisher 1922)](handbook/HB_4_5_the_information_sphere.md#row-f06)
+- **F06** [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle; Bhattacharyya 1943, Rao 1945)](handbook/HB_4_5_the_information_sphere.md#row-f06)
 - **F07** [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](handbook/HB_4_5_the_information_sphere.md#row-f07)
 - **T16** [Methylation entropy (Shannon entropy)](handbook/HB_4_5_the_information_sphere.md#row-t16)
 - **T12** [Distance between methylation states (Fisher-Rao, Bhattacharyya)](handbook/HB_4_5_the_information_sphere.md#row-t12)
