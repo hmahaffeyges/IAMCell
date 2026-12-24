@@ -331,3 +331,5 @@ Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_blocks.py
 Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_gh.sh
 Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_samples.csv
 Biological_Physics/MethylPhys/manual/OM_v4_decoder.md
+Biological_Physics/MethylPhys/chain/Runtime Matrices/Atlas_Law_Calibration/atlas_law_calibration_v3_libraries.csv
+Biological_Physics/MethylPhys/chain/tools/atlas_heldonly_reading.py
