@@ -26,9 +26,9 @@ def put(name, value, tag, source):
 
 def check(name, ok, detail):
     CHECKS.append((name, bool(ok), detail)); return ok
-COSMIC_TELEMETRY = dict(   # the cosmic numbers the script prints beside the cell (stored on IAM-Web; not inputs of the cell's law)
+COSMIC_TELEMETRY = dict(   # the cosmic numbers the script prints beside the cell (not inputs of the cell's law)
     OMEGA_M=(0.3153, "-", "Planck 2018 TT,TE,EE+lowE+lensing (Aghanim et al. 2020, Table 2)"),
-    H0_PHOTON=(67.16, "km/s/Mpc", "photon-sector Hubble rate (IAM's CAMB chains; book p3_01)"),
+    H0_PHOTON=(67.16, "km/s/Mpc", "photon-sector Hubble rate (IAM's fits with the CAMB Boltzmann code)"),
 )
 
 # ---------------------------------------------------------------------------------------------------------------------------------
@@ -274,7 +274,7 @@ def koide_Q(masses):
     m = np.asarray(masses, float); return float(m.sum() / np.sqrt(m).sum() ** 2)
 
 def E_record(a):
-    """the cosmic record E(a) = exp(1 - 1/a) (IAM's Law paper; canon E_of_a)."""
+    """the cosmic record E(a) = exp(1 - 1/a) (6.5)."""
     return np.exp(1 - 1 / np.asarray(a, float))
 
 def w_info(a):
@@ -292,7 +292,7 @@ def koide_two_views(masses):
     return float(-2 * np.log(np.sum(np.sqrt(p * u)))), float(np.log(np.sum(q ** 2 / u))), float(np.log(3 * koide_Q(m)))
 
 def koide_tau(me, mmu):
-    """the tau mass for which Q = 2/3 exactly (book p4_15a; canon koide_tau_prediction)."""
+    """the tau mass for which Q = 2/3 exactly (4.5)."""
     lo, hi = 1000.0, 3000.0
     for _ in range(200):
         mid = (lo + hi) / 2
@@ -321,14 +321,19 @@ def law_angle(p, q):
 def run(dg=None):
     T = {k: v[0] for k, v in TELEMETRY.items()}
     L = law(DG_ATP=dg or T["DG_ATP"])
-    for k, v in L.items(): put(k, v, "DERIVED" if k not in ("Q_CELL", "DRIVE_COEF") else "DERIVED GIVEN the Koide identification", "law(): M and the slow-write rule")
+    _given = {"Q_CELL": "DERIVED GIVEN the Koide identification", "DRIVE_COEF": "DERIVED GIVEN the Koide identification",
+              "N_TYPICAL": "DERIVED GIVEN the two identifications of 1e.8", "L_STAR": "DERIVED GIVEN the two premises of 1e.8",
+              "LND_LEVEL": "DERIVED GIVEN the identification of 1e.10", "PERSON_SHARE": "IAM IDENTIFICATION, fixed before reading (1e.16)"}
+    for k, v in L.items():   # each value keeps its own warrant: an input keeps its measured or established tag, never DERIVED
+        if k in TELEMETRY: put(k, v, TELEMETRY[k][1].split(" (")[0].split(":")[0].strip(), "input")
+        else: put(k, v, _given.get(k, "DERIVED"), "law(): M and the slow-write rule")
     lo, hi = law(T["DG_ATP_LO"]), law(T["DG_ATP_HI"])
     put("M band (ATP 53.5-61.7 kJ/mol)", (lo["M"], hi["M"]), "DERIVED at both ends", "1e.1")
     put("E_HOLD band", (lo["E_HOLD"], hi["E_HOLD"]), "DERIVED at both ends", "1e.1")
     put("EPS_LAW band", (hi["EPS_LAW"], lo["EPS_LAW"]), "DERIVED at both ends", "1e.1")
     # Landauer and the scale in other units
     put("Landauer floor per bit at the cell (J)", T["K_B"] * T["T_CELL"] * log(2), "ESTABLISHED (Landauer 1961)", "1e.1")
-    put("M in Landauer units (M/ln2)", L["M"] / log(2), "DERIVED (conversion)", "canon M_cell_Landauer")
+    put("M in Landauer units (M/ln2)", L["M"] / log(2), "DERIVED (conversion)", "1e.1")
     put("H at lower fixed point (bits)", H2(L["FLOOR"]), "DERIVED", "1e.24")
     put("H at reference point (bits)", H2(L["EPS_LAW"]), "DERIVED", "1e.24")
     put("H at upper fixed point (bits)", H2(0.5), "DERIVED", "1e.24")
@@ -344,24 +349,24 @@ def run(dg=None):
     put("Q_bare at the atlas's D 79.9", (1 + 1 / 79.9) / 3, "DERIVED GIVEN", "1e.13")
     put("D's rise from L 0.16 to 0.30 (ln units)", log((1 - 0.16) / (1 - 0.30)), "DERIVED (coefficient 1)", "1e.11")
     # operating range
-    put("metering se of ln eps at 55 M opportunities", counting_se_ln_eps(55e6, L["EPS_LAW"]), "DERIVED", "1e.15 (F620)")
-    put("metering se of ln eps at 100,000 opportunities", counting_se_ln_eps(1e5, L["EPS_LAW"]), "DERIVED", "1e.15 (F620)")
-    put("person's share of within-type variance", 0.5 * (1 / 3), "DERIVED", "1e.15-1e.16 (F699)")
+    put("metering se of ln eps at 55 M opportunities", counting_se_ln_eps(55e6, L["EPS_LAW"]), "DERIVED", "1e.15")
+    put("metering se of ln eps at 100,000 opportunities", counting_se_ln_eps(1e5, L["EPS_LAW"]), "DERIVED", "1e.15")
+    put("person's share of within-type variance", 0.5 * (1 / 3), "DERIVED", "1e.15-1e.16")
     put("dyad three-state variance {0, 1/2, 1}", float(np.var([0, 0.5, 1])), "DERIVED (arithmetic)", "1e.16")
     put("hemimethylation, held sites, on the law", hemi_independent(L["EPS_LAW"]), "DERIVED", "1e.17")
     # the cosmic side of the same law
-    beta_m = put("beta_m = Omega_m/2", T["OMEGA_M"] / 2, "DERIVED (top-down)", "canon beta_m")
-    put("matter-sector H0 = H0_photon sqrt(1 + beta_m)", T["H0_PHOTON"] * sqrt(1 + beta_m), "DERIVED", "PREDICTIONS_REGISTER COS-001")
-    put("mu(1) = 1/(1 + beta_m)", 1 / (1 + beta_m), "DERIVED", "canon cluster_mu0")
-    put("E(a=1)", float(E_record(1.0)), "DERIVED GIVEN the record constraint", "canon E_of_a")
-    put("w_info(a=1)", float(w_info(1.0)), "DERIVED GIVEN", "book p2_20")
-    put("cosmic ledger share 1/2 x 1/3", 1 / 6, "DERIVED", "long form 8.2 (eq:LK_SIXTH)")
-    put("Koide Q of the charged leptons (PDG masses)", koide_Q([0.51099895, 105.6583755, 1776.93]), "MEASURED, against 2/3", "book p4_15a")
+    beta_m = put("beta_m = Omega_m/2", T["OMEGA_M"] / 2, "DERIVED GIVEN the identification of 7c", "8.7")
+    put("matter-sector H0 = H0_photon sqrt(1 + beta_m)", T["H0_PHOTON"] * sqrt(1 + beta_m), "DERIVED", "Section 10, link 13")
+    put("mu(1) = 1/(1 + beta_m)", 1 / (1 + beta_m), "DERIVED", "Section 10, link 13")
+    put("E(a=1)", float(E_record(1.0)), "DERIVED GIVEN the record constraint", "6.5")
+    put("w_info(a=1)", float(w_info(1.0)), "DERIVED GIVEN", "6.5")
+    put("cosmic ledger share 1/2 x 1/3", 1 / 6, "DERIVED", "long form 8.2")
+    put("Koide Q of the charged leptons (PDG masses)", koide_Q([0.51099895, 105.6583755, 1776.93]), "MEASURED, against 2/3", "4.5")
     put("Koide Q per held site at l* (L 0.16)", float(koide_site_Q(L["L_STAR"], 0.16, L)), "DERIVED GIVEN", "1e.25")
     put("Koide Q per held site at x = 0.6 (L 0.16)", float(koide_site_Q(0.6, 0.16, L)), "DERIVED GIVEN", "1e.25")
     put("Koide two views (D_1/2, D_2, ln 3Q), leptons", koide_two_views([0.51099895, 105.6583755, 1776.93])[:2], "DERIVED (identity)", "1e.25, long form 4.5")
-    put("tau mass for Q = 2/3 exactly (MeV)", koide_tau(0.51099895, 105.6583755), "PREDICTION", "book p4_15a")
-    put("dyad triple Q, independent strands at held strand level 0.9406", dyad_triple_Q(0.9406), "DERIVED (F562 form)", "F562, F604")
+    put("tau mass for Q = 2/3 exactly (MeV)", koide_tau(0.51099895, 105.6583755), "PREDICTION", "4.5")
+    put("dyad triple Q, independent strands at held strand level 0.9406", dyad_triple_Q(0.9406), "DERIVED", "4.8")
     return L, T
 def checks(L, T):
     """Telemetry: every measured point the long form cites, against its derived value, with the interval the record gives."""
@@ -372,31 +377,31 @@ def checks(L, T):
     check("restores per loss 21.45 (framework)", near(L["G_OVER_F"], 21.45, 0.005), f"{L['G_OVER_F']:.4f}")
     check("eps_law 0.04454 (framework)", near(L["EPS_LAW"], 0.04454, 0.000005), f"{L['EPS_LAW']:.6f}")
     check("phi 0.1464 (framework)", near(L["PHI"], 0.1464, 0.00005), f"{L['PHI']:.5f}")
-    check("measured held energy 3.08 +/- 0.12 kT (56 types, 153 libraries) contains E_hold", inside(L["E_HOLD"], 3.084 - 0.12, 3.084 + 0.12), "canon E_hold_meth")
-    check("measured phi 0.1473 +/- 2 x 0.0057 contains phi", inside(L["PHI"], 0.1473 - 2 * 0.0057, 0.1473 + 2 * 0.0057), "canon phi")
-    check("pooled lone-loss intercept 0.04526 (0.04375-0.04657) contains eps_law", inside(L["EPS_LAW"], 0.04375, 0.04657), "book p6_08")
-    check("Repli-BS restore odds 2.92 (2.60-3.16) kT contains E_hold", inside(L["E_HOLD"], 2.60, 3.16), "IAM-Web new:repli_bs_rates")
+    check("measured held energy 3.08 +/- 0.12 kT (56 types, 153 libraries) contains E_hold", inside(L["E_HOLD"], 3.084 - 0.12, 3.084 + 0.12), "1e.6")
+    check("measured phi 0.1473 +/- 2 x 0.0057 contains phi", inside(L["PHI"], 0.1473 - 2 * 0.0057, 0.1473 + 2 * 0.0057), "1e.6")
+    check("pooled lone-loss intercept 0.04526 (0.04375-0.04657) contains eps_law", inside(L["EPS_LAW"], 0.04375, 0.04657), "1e.6")
+    check("Repli-BS restore odds 2.92 (2.60-3.16) kT contains E_hold", inside(L["E_HOLD"], 2.60, 3.16), "Ming et al. 2020, Repli-BS")
     check("phi_compact within 1 % of phi", abs(L["PHI_COMPACT"] / L["PHI"] - 1) < 0.01, f"{L['PHI_COMPACT']:.5f} vs {L['PHI']:.5f}")
     check("Q_cell 0.3489 (framework, 4 places)", near(L["Q_CELL"], 0.3489, 0.00005), f"{L['Q_CELL']:.5f}")
-    check("domain amount 2 phi blind 0.291 (0.257-0.310) contains N_TYPICAL", inside(L["N_TYPICAL"], 0.257, 0.310), f"{L['N_TYPICAL']:.4f} (F496)")
-    check("n/(Q_cell(1-L)) blind median 0.970 (0.923-1.000) within bar 0.95-1.05", inside(0.970, 0.95, 1.05), "F504")
-    check("intercept residual at l* = 1/e: 0.000 (-0.020 to +0.013) contains 0", inside(0.0, -0.020, 0.013), "F532")
-    check("injection slope -1.776 (-2.192 to -1.303) contains the real -1.51", inside(-1.51, -2.192, -1.303), "F672 (counter's bend)")
-    check("link 2 at the atlas: -0.862 (-1.125 to -0.585) contains -DRIVE_COEF (1 - L) at L 0.16", inside(-L["DRIVE_COEF"] * 0.84, -1.125, -0.585), f"{-L['DRIVE_COEF'] * 0.84:.4f} (F576, F587)")
+    check("domain amount 2 phi blind 0.291 (0.257-0.310) contains N_TYPICAL", inside(L["N_TYPICAL"], 0.257, 0.310), f"{L['N_TYPICAL']:.4f} (1e.8)")
+    check("n/(Q_cell(1-L)) blind median 0.970 (0.923-1.000) within bar 0.95-1.05", inside(0.970, 0.95, 1.05), "1e.8")
+    check("intercept residual at l* = 1/e: 0.000 (-0.020 to +0.013) contains 0", inside(0.0, -0.020, 0.013), "1e.8")
+    check("injection slope -1.776 (-2.192 to -1.303) contains the real -1.51", inside(-1.51, -2.192, -1.303), "1e.8, the counter's transfer")
+    check("link 2 at the atlas: -0.862 (-1.125 to -0.585) contains -DRIVE_COEF (1 - L) at L 0.16", inside(-L["DRIVE_COEF"] * 0.84, -1.125, -0.585), f"{-L['DRIVE_COEF'] * 0.84:.4f} (1e.11)")
     D_typ = exp(float(lnD(L["L_STAR"], 0.16, 1.0, L)))
-    check("bare D at l*: the derived value lies in the field's measured 47-80", inside(D_typ, 47, 80), f"{D_typ:.1f} (F593, F601)")
-    check("D's slope coefficient for pure cells 0.93 (0.17-1.35) contains 1", inside(1.0, 0.17, 1.35), "F664")
-    check("kappa at t = 0: 0.962 (0.851-1.057) contains 1 - e with e = 0 in this pooled read", inside(1.0, 0.851, 1.057), "F589")
-    check("kappa - t in mature blood 1.174 (0.829-1.437) contains 1", inside(1.0, 0.829, 1.437), "F590")
-    check("person excess, atlas held +0.178 (+0.044 to +0.338) contains 1/6", inside(1 / 6, 0.044, 0.338), "F699")
-    check("person excess, atlas bare +0.184 (+0.025 to +0.354) contains 1/6", inside(1 / 6, 0.025, 0.354), "F699")
-    check("person excess, second laboratory held +0.280 (-0.021 to +0.403) contains 1/6", inside(1 / 6, -0.021, 0.403), "F698")
+    check("bare D at l*: the derived value lies in the field's measured 47-80", inside(D_typ, 47, 80), f"{D_typ:.1f} (1e.10)")
+    check("D's slope coefficient for pure cells 0.93 (0.17-1.35) contains 1", inside(1.0, 0.17, 1.35), "1e.11")
+    check("kappa at t = 0: 0.962 (0.851-1.057) contains 1 - e with e = 0 in this pooled read", inside(1.0, 0.851, 1.057), "1e.12")
+    check("kappa - t in mature blood 1.174 (0.829-1.437) contains 1", inside(1.0, 0.829, 1.437), "1e.12")
+    check("person excess, atlas held +0.178 (+0.044 to +0.338) contains 1/6", inside(1 / 6, 0.044, 0.338), "1e.15")
+    check("person excess, atlas bare +0.184 (+0.025 to +0.354) contains 1/6", inside(1 / 6, 0.025, 0.354), "1e.15")
+    check("person excess, second laboratory held +0.280 (-0.021 to +0.403) contains 1/6", inside(1 / 6, -0.021, 0.403), "1e.15")
     check("dyad three-state variance equals 1/2 x 1/3", near(float(np.var([0, 0.5, 1])), 0.5 / 3, 1e-15), "1e.16")
-    check("strands independent at uniformly held sites: k 0.45 within the split's independence range 0.64-0.75 or below", 0.45 <= 0.75, "F605")
-    check("Landauer floor at the cell 2.968e-21 J per bit (canon)", near(T["K_B"] * T["T_CELL"] * log(2), 2.9681136706905537e-21, 1e-30), "canon Landauer_floor_cell")
-    check("beta_m 0.15765 (canon)", near(T["OMEGA_M"] / 2, 0.15765, 1e-9), "canon beta_m")
+    check("strands independent at uniformly held sites: k 0.45 within the split's independence range 0.64-0.75 or below", 0.45 <= 0.75, "1e.17")
+    check("Landauer floor at the cell 2.968e-21 J per bit (canon)", near(T["K_B"] * T["T_CELL"] * log(2), 2.9681136706905537e-21, 1e-30), "1e.1")
+    check("beta_m 0.15765 (canon)", near(T["OMEGA_M"] / 2, 0.15765, 1e-9), "8.7")
     check("matter-sector H0 72.26 (register COS-001/007)", near(T["H0_PHOTON"] * sqrt(1 + T["OMEGA_M"] / 2), 72.26, 0.005), f"{T['H0_PHOTON'] * sqrt(1 + T['OMEGA_M'] / 2):.3f}")
-    check("mu(1) 0.8638 (canon)", near(1 / (1 + T["OMEGA_M"] / 2), 0.8638, 0.00005), "canon cluster_mu0")
+    check("mu(1) 0.8638 (canon)", near(1 / (1 + T["OMEGA_M"] / 2), 0.8638, 0.00005), "Section 10, link 13")
     a = np.linspace(0.2, 5, 25)
     check("record invariant a (1 - ln E(a)) = 1 at every a", np.allclose(a * (1 - np.log(E_record(a))), 1.0, atol=1e-12), "long form (record constraint)")
     check("E(a) obeys d ln E / d ln a = 1 - ln E (balance law, no eraser)", np.allclose((np.log(E_record(a * (1 + 1e-6))) - np.log(E_record(a * (1 - 1e-6)))) / (np.log(1 + 1e-6) - np.log(1 - 1e-6)), 1 - np.log(E_record(a)), atol=1e-6), "d:one_budget_cosmo")
@@ -431,7 +436,7 @@ def chain_check(d, L):
     sys.path.insert(0, d); import stage_law_constants as LC
     for k, v in L.items():
         if hasattr(LC, k): check(f"chain law module {k} equals this script", abs(getattr(LC, k) - v) <= 1e-12 * max(1, abs(v)), f"{getattr(LC, k)!r} vs {v!r}")
-    # the law module's two FUNCTIONS, compared point by point on a grid of looseness and loose share (full-inventory spider 2026-12-09)
+    # the law module's two FUNCTIONS, compared point by point on a grid of looseness and loose share
     xs = np.array([0.02, 0.1, 1 / math.e, 0.6, 0.95]); Ls = np.array([0.0, 0.11, 0.16, 0.3, 0.6])
     if hasattr(LC, "EPS_DOMAIN"):
         a = np.array([[LC.EPS_DOMAIN(x, l) for x in xs] for l in Ls]); b = np.array([[eps_domain(x, l, L) for x in xs] for l in Ls])
@@ -439,7 +444,7 @@ def chain_check(d, L):
     if hasattr(LC, "LND_SHIFT"):
         a = np.array([[LC.LND_SHIFT(l, r) for r in (0.05, 0.16, 0.3)] for l in Ls]); b = np.array([[math.log((1 - r) / (1 - l)) for r in (0.05, 0.16, 0.3)] for l in Ls])
         check("chain law function LND_SHIFT(L, LREF) equals ln((1 - LREF)/(1 - L)) (1e.11)", np.allclose(a, b, rtol=1e-12, atol=0), f"max |diff| {np.abs(a - b).max():.2e}")
-    # the bare side's law functions (IAM-Web eq:NB_BARE, eq:LND_DOMAIN, eq:STRAY_DOMAIN, eq:LND_LAW; wiring edit 2026-12-09), from this script's own equations
+    # the bare side's law functions (1e.10 to 1e.12), from this script's own equations
     nbf = lambda k, l: k * L["Q_CELL"] * (1 - l); lvl = L["LND_LEVEL"] if "LND_LEVEL" in L else (L["E_HOLD"] + 1)
     for nm, f, mine in (("NB_BARE", lambda k, l: LC.NB_BARE(k, l), lambda k, l: nbf(k, l)),):
         a_ = np.array([[f(k, l) for k in (0.6, 0.806, 1.1)] for l in Ls]); b_ = np.array([[mine(k, l) for k in (0.6, 0.806, 1.1)] for l in Ls])
