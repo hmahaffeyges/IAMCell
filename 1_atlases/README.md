@@ -353,7 +353,7 @@ Methods that do not come from cosmology: the methods of this work first, then ev
 |---|---|---|---|---|
 | README.md | 401 | `b88a220b3a7f3def` | - | stage_atlas_layers.py, stage_iamcell_atlas.py, wire_checks.py |
 | atlas_law_calibration_v1.json | 18,471 | `19e4ba91351a5333` | JSON, keys: laboratory_terms, columns, version | build_atlas_calibration.py, stage_atlas_layers.py |
-| atlas_law_calibration_v3.json | 12,610 | `080060f0b9067621` | JSON, keys: version, laboratory_terms, columns | build_atlas_calibration.py, stage_atlas_layers.py |
+| atlas_law_calibration_v3.json | 12,653 | `166200cfe84f70ff` | JSON, keys: version, laboratory_terms, columns | build_atlas_calibration.py, stage_atlas_layers.py |
 
 </details>
 
