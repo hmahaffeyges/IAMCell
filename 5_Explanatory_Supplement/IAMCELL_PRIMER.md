@@ -49,6 +49,8 @@ Everything IAMCell expects of a cell's record, before it looks at any data, star
 
 M is a ratio of two energies, so it has no units.
 
+Every term is a textbook quantity. ΔG<sub>ATP</sub> and body temperature were measured and published long before IAMCell existed, and the gas constant R only puts energy and temperature into the same units. Nothing in M is hidden or proprietary. What is new is not the ingredients but the recognition that their ratio fixes the state a kept record must hold, with the same form in physical systems that have nothing to do with biology (see the end of this section).
+
 - **The numerator, ΔG<sub>ATP</sub>**, is the free energy released by hydrolyzing one ATP *inside a living cell*, about 54 kJ/mol. ATP is the energy supply that every enzyme in the cell draws on to do ordering work, including the enzymes that write methyl marks back onto DNA.
 - **The denominator, RT** (or k<sub>B</sub>T per molecule), is the size of one random thermal kick at the cell's own temperature, 37 °C (310.15 K). Thermal kicks are what knock a record toward disorder.
 
@@ -89,7 +91,7 @@ Change M and every line of the table changes with it. That is why the gauge has 
 
 ### What M is not
 
-**It is not metabolism or a metabolic rate.** Basal metabolic rate is a flow: energy per unit time, which rises with exercise and falls with rest. M is energy divided by energy, with no time in it. A cell frozen at one instant would still have M = 20.94. Metabolism is how fast fuel is burned; M is how far above the noise each unit of ordering work stands.
+**It is not metabolism or a metabolic rate.** Basal metabolic rate is a flow: energy per unit time, which rises with exercise and falls with rest. M is energy divided by energy, with no time in it. A cell frozen at one instant would still have M = 20.94. Metabolism is how fast fuel is burned; M is how far above the noise each unit of ordering work stands. Metabolism is a river's flow rate; M is the river's depth relative to the rocks. The tell is the units: metabolism has *per day* in it, and M has no time in it at all.
 
 **It is not a difference.** M does not mean "20.94 more than the noise". It means 20.94 *times* the noise. As a ratio it compares directly across systems of any size and at any temperature; a difference in joules would not.
 
@@ -103,6 +105,8 @@ Change M and every line of the table changes with it. That is why the gauge has 
 
 **It does not change with how the energy is counted.** ΔG<sub>ATP</sub>/RT per mole and ΔG<sub>ATP</sub>/k<sub>B</sub>T per molecule are the same number, because the units cancel either way.
 
+**It is not a reading of the sample.** M does not change when a cell drifts toward disease or age. Every human cell keeps the same M. What IAMCell measures is how far a cell's record sits from the state M fixes for it, on the gauge between the floor and the ceiling.
+
 **It is not tuned.** No value of M was chosen to make the readings come out right. It is fixed by two measured quantities before any sample is read.
 
 ### How well M is known
@@ -111,7 +115,15 @@ Body temperature is known to a fraction of a percent. The in-cell free energy of
 
 ### The same ratio outside the cell
 
-The ratio itself is not specific to biology. Any system that keeps a record against thermal noise has an M: the energy it spends on one ordering act divided by the thermal energy at its own temperature. A memory chip pays switching energy against room temperature, and a quantum processor lowers its denominator by running near absolute zero. IAMCell evaluates M once, for the human cell, and everything IAMCell computes follows from that value.
+The ratio is not specific to biology. Any system that keeps a record against thermal noise has an M: the energy it spends on one ordering act divided by the thermal energy at its own temperature.
+
+| System | What it spends to keep order | What it is measured against |
+|---|---|---|
+| A living cell | the free energy of one ATP | the thermal energy at 37 °C |
+| A computer chip | the switching energy of one bit | the thermal energy at the chip's temperature, with Landauer's minimum of k<sub>B</sub>T ln 2 per bit |
+| A quantum processor | the energy of one operation | the thermal energy near absolute zero: it is chilled to shrink the denominator so its fragile states survive |
+
+Landauer's principle (1961), that settling one bit of a record has a minimum energy cost set by temperature, is established physics and is used every day in chip design. IAMCell evaluates M once, for the human cell, and everything IAMCell computes follows from that value.
 
 ## 5. The nine equations of state
 
