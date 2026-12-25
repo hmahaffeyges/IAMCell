@@ -990,7 +990,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Equation.** `CpGs where every classed cell (>= 50 of 74) holds and none is unmethylated or loose`
 
-**What it does.** The CpGs every cell keeps methylated. Each call there is unmethylated with probability T eps_law, so they read the maintenance error of whatever DNA is present without needing to know its cell.
+**What it does.** The CpGs every cell keeps methylated. Each call there is unmethylated with probability T eps_law, so they read the maintenance error of whatever DNA is present without needing to know its cell. In the sequencing atlas v3 they are the 2,247,053 CpGs that every classed atlas cell holds (at least 50 classed cells).
 
 **IAM's Law used.** Calls **Reference maintenance error per methylated CpG** (`EPS_LAW`).
 

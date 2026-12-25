@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the project's single record (fingerprint bc285a739eac7f35; law module b0180d9b492c93c2). One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the project's single record (fingerprint ffa3f4fc82ef2bd7; law module b0180d9b492c93c2). One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 <a id="contents"></a>
 ## Contents
@@ -140,7 +140,7 @@
 - [4.2 Sample quality: measuring the run's own errors first](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#sec-meters)
 
 <details>
-<summary>&#9654; Show the 24 entries in 4.2</summary>
+<summary>&#9654; Show the 25 entries in 4.2</summary>
 
 - [Sample intake checks (file, genome build, conversion, coverage, duplicates)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a01)
 - [Genetic sex from the molecules](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a02)
@@ -160,6 +160,7 @@
 - [Reference integrity and provenance](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a13)
 - [CpG-density standardization](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k15)
 - [Atlas column calibration flag](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k17)
+- [Library purity rule for coefficients](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k18)
 - [Calibrated uncertainty of each share](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k20)
 - [Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k21)
 - [Array dye bias, background and probe-type normalization](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k22)
@@ -1109,7 +1110,7 @@ IAM's Law prices every irreversible record at $k_BT \ln 2$ per bit, written on t
 <a id="numbers"></a>
 ### IAMCell by the numbers
 
-Counted from the chain's code and records each time this Handbook is built. **The code:** 117 modules; 1,495 functions (1,051 public, the rest internal helpers of their module), plus 167 small helpers defined inside other functions; 23,531 lines of code, 4,367 lines of documentation inside the code and 913 comment lines (blank lines not counted). **The checks:** 126 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 202 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)); 216 reference files, each with the instruments that read it. **What comes out:** 406 reportable results in all: 314 on the sequencing route and 152 on the array route (some on both); by kind 78 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
+Counted from the chain's code and records each time this Handbook is built. **The code:** 117 modules; 1,495 functions (1,051 public, the rest internal helpers of their module), plus 167 small helpers defined inside other functions; 23,531 lines of code, 4,367 lines of documentation inside the code and 913 comment lines (blank lines not counted). **The checks:** 126 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 203 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)); 216 reference files, each with the instruments that read it. **What comes out:** 406 reportable results in all: 314 on the sequencing route and 152 on the array route (some on both); by kind 78 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
 
 | Part of the chain | Modules | Functions | Public | Inner helpers | Lines of code | Lines of documentation | Comment lines |
 |---|---|---|---|---|---|---|---|
@@ -1122,11 +1123,11 @@ Counted from the chain's code and records each time this Handbook is built. **Th
 
 ### IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit 6e3e77eb8 each time the documents are built.
+Counted from the instrument's code and outputs at commit 34b39e1f6 each time the documents are built.
 
 | | Count |
 |---|---:|
-| Instruments and tools | 202 |
+| Instruments and tools | 203 |
 | Pieces of IAM's Law | 50 |
 | Reportable results | 406 |
 | &nbsp;&nbsp;&nbsp;On the sequencing route | 314 |

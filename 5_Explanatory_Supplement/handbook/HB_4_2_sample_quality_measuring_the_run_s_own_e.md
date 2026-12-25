@@ -26,6 +26,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 | [Reference integrity and provenance](#row-a13) | Which reference genome build, CpG manifest, and annotation files were actually used to make methylation calls on this run, and have any of those files changed since they were recorded? | RULE |
 | [CpG-density standardization](#row-k15) | When a short cfDNA fragment's held (stray) error is compared to the reference level, how do we strip out the part of the shift that comes only from fragment length moving the mix of dense and sparse CpG stretches, not from a change in writing? | MEASURED |
 | [Atlas column calibration flag](#row-k17) | Which columns of the methylation atlas sit off the law's reference level for reasons such as purity, donor condition, or 5hmC content, and does that flag travel forward into any reading that names that atlas cell? | MEASURED |
+| [Library purity rule for coefficients](#row-k18) | How pure must a nominally 'purified' library be, in terms of the fraction belonging to the target cell type, before its data can be used to calibrate a coefficient read across that type's libraries? | RULE |
 | [Calibrated uncertainty of each share](#row-k20) | When a Deconvolver read reports a 90% interval and error for a called cell type's share, does that interval come from the same fit that produced the share itself? | STATISTICS |
 | [Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)](#row-k21) | In plasma from donors labeled reference controls, what is the measured rate and donor-to-donor spread of fully methylated (fully written) fragments at CpG sites that every atlas cell keeps bare, so this background can be modeled and removed before bare-side scoring in plasma? | MEASURED BY ROLE |
 | [Array dye bias, background and probe-type normalization](#row-k22) | How are raw IDAT intensities from the array corrected for dye bias, optical background and the two probe-chemistry designs before any methylation fraction is computed? | ESTABLISHED |
@@ -721,6 +722,42 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 **Credit.** References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
 
 **Beware.** 20 of 73 atlas columns are off the law: B cells, breast basal and luminal epithelium, cardiomyocytes, cortical neurons, effector memory CD8 T cells, endometrium epithelium, granulocytes, kidney tubular endothelium, lung bronchus smooth muscle, monocytes, ovary epithelium, pancreatic alpha, beta, delta and duct, pharynx epithelium, prostate smooth muscle, central memory CD4 T cells and thyroid epithelium. Five of them rest on a single library (effector memory CD8, lung bronchus smooth muscle, ovary epithelium, pharynx epithelium, prostate smooth muscle), so their flag carries a wide u. A flag records that a column sits off the law; its cause (purity, donor condition, 5hmC) is a separate reading of the column's own libraries.
+
+[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+
+<a id="row-k18"></a>
+### Library purity rule for coefficients
+
+**Basis:** RULE
+
+**Read against.** STATISTICS: Purity cutoff is a calibration/data-quality convention, not derived from IAM Law pieces.
+
+**Question.** How pure must a nominally 'purified' library be, in terms of the fraction belonging to the target cell type, before its data can be used to calibrate a coefficient read across that type's libraries?
+
+**Purpose.** Admits only libraries at purity 0.85 or above into any coefficient read across a cell type's atlas libraries, and names those left out, so the reference carries the cell type's own value rather than one diluted by other cells.
+
+**Equation.** `libraries used for a coefficient = { atlas libraries in use with purity >= 0.85 }`  
+*Symbols:* purity = the fraction of a nominally purified library's cells that belong to its named cell type, as the atlas's library table lists it; 0.85 = PURITY_MIN, the bar (a rule).
+
+**What it does.** Cells of other types sitting inside a nominally purified library pull any coefficient read across that type's libraries toward a blend instead of the single-type value. The worked case: a slope that should read 1 read 0.67 until the libraries below purity 0.85 were removed (20 libraries of the atlas list sat at purity 0.48 to 0.85). So every coefficient IAMCell reads across a cell type's atlas libraries uses only the libraries at purity 0.85 or above, and the libraries left out are named in the record.
+
+**IAM's Law used.** none: this is a library-composition quality-control rule for assembling clean reference tables, not a Information Sphere computation; IAM's Law supplies the reference level and operating range once a clean, single-cell-type coefficient is in hand, but it cannot tell you whether a given library is cross-contaminated with other cell types.
+
+**Why it is built this way.** The law has no way to know whether a nominally purified library holds other cells, so purity is a measurement rule, not a law value. A contaminated library's coefficient is a mixture of the target type's and the contaminant's, weighted by their cell fractions, so a coefficient read across such libraries drifts from the single-type value as purity falls. Leaving the impure libraries out, and naming them, keeps the reference coefficient that of the cell type itself.
+
+**How it was tested.** Planted check W_PURITY: (a) a table of six libraries at purity 0.95, 0.90, 0.85, 0.849, none and 0.99 (the last not in use) keeps the first three and names the two left out; (b) a table with no purity column records NOT_CHECKED and keeps all five in use; (c) on a planted atlas the fingerprint's type point is read from the three pure libraries only (A = 1 exactly, four libraries left out); (d) the person-variance source uses a type's own donor halves from kept libraries and names a borrowed source otherwise; (e) a full read records the rule as applied.
+
+**The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, K18](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k18).
+
+**What is new against the field.** The field already screens purified reference libraries for cross-contamination before using them in reference-based methylation deconvolution. What this row adds is one stated bar applied everywhere a coefficient is read across a cell type's libraries, with every library left out named in the sample's own record.
+
+**In power-system terms.** *test results corrected to rated conditions* (same job). Equipment is calibrated only on test results taken under clean, defined conditions. Only libraries of high purity calibrate a coefficient, so it is the cell type's own value.
+
+**Other inputs.** the atlas's library table (libraries.csv: library, cell type, purity, in use); PURITY_MIN = 0.85
+
+**Credit.** IAM (this work). Leaving out the impure libraries is treated as a foreground cut, as cosmology masks contaminated sky before it calibrates.
+
+**Beware.** The bar 0.85 is a rule chosen from the measured dilution, not derived. Even above it a residual contamination remains, so a coefficient read at purity 0.85 to 0.90 can sit slightly below the single-type value. Each library's purity is itself an estimate whose uncertainty is not carried into the coefficient.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
