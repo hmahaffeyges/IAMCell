@@ -946,6 +946,8 @@ $$M = \frac{\Delta G_{\mathrm{ATP}}}{R\,T} = \frac{\Delta G_{\mathrm{ATP}}}{N_A\
 
 M is a ratio of two energies, so it has no units.
 
+Every term is a textbook quantity. ΔG<sub>ATP</sub> and body temperature were measured and published long before IAMCell existed, and the gas constant R only puts energy and temperature into the same units. Nothing in M is hidden or proprietary. What is new is not the ingredients but the recognition that their ratio fixes the state a kept record must hold, with the same form in physical systems that have nothing to do with biology (see the end of this section).
+
 - **The numerator, ΔG<sub>ATP</sub>**, is the free energy released by hydrolyzing one ATP *inside a living cell*, about 54 kJ/mol. ATP is the energy supply that every enzyme in the cell draws on to do ordering work, including the enzymes that write methyl marks back onto DNA.
 - **The denominator, RT** (or k<sub>B</sub>T per molecule), is the size of one random thermal kick at the cell's own temperature, 37 °C (310.15 K). Thermal kicks are what knock a record toward disorder.
 
@@ -986,7 +988,7 @@ Change M and every line of the table changes with it. That is why the gauge has 
 
 ### What M is not
 
-**It is not metabolism or a metabolic rate.** Basal metabolic rate is a flow: energy per unit time, which rises with exercise and falls with rest. M is energy divided by energy, with no time in it. A cell frozen at one instant would still have M = 20.94. Metabolism is how fast fuel is burned; M is how far above the noise each unit of ordering work stands.
+**It is not metabolism or a metabolic rate.** Basal metabolic rate is a flow: energy per unit time, which rises with exercise and falls with rest. M is energy divided by energy, with no time in it. A cell frozen at one instant would still have M = 20.94. Metabolism is how fast fuel is burned; M is how far above the noise each unit of ordering work stands. Metabolism is a river's flow rate; M is the river's depth relative to the rocks. The tell is the units: metabolism has *per day* in it, and M has no time in it at all.
 
 **It is not a difference.** M does not mean "20.94 more than the noise". It means 20.94 *times* the noise. As a ratio it compares directly across systems of any size and at any temperature; a difference in joules would not.
 
@@ -1000,6 +1002,8 @@ Change M and every line of the table changes with it. That is why the gauge has 
 
 **It does not change with how the energy is counted.** ΔG<sub>ATP</sub>/RT per mole and ΔG<sub>ATP</sub>/k<sub>B</sub>T per molecule are the same number, because the units cancel either way.
 
+**It is not a reading of the sample.** M does not change when a cell drifts toward disease or age. Every human cell keeps the same M. What IAMCell measures is how far a cell's record sits from the state M fixes for it, on the gauge between the floor and the ceiling.
+
 **It is not tuned.** No value of M was chosen to make the readings come out right. It is fixed by two measured quantities before any sample is read.
 
 ### How well M is known
@@ -1008,7 +1012,15 @@ Body temperature is known to a fraction of a percent. The in-cell free energy of
 
 ### The same ratio outside the cell
 
-The ratio itself is not specific to biology. Any system that keeps a record against thermal noise has an M: the energy it spends on one ordering act divided by the thermal energy at its own temperature. A memory chip pays switching energy against room temperature, and a quantum processor lowers its denominator by running near absolute zero. IAMCell evaluates M once, for the human cell, and everything IAMCell computes follows from that value.
+The ratio is not specific to biology. Any system that keeps a record against thermal noise has an M: the energy it spends on one ordering act divided by the thermal energy at its own temperature.
+
+| System | What it spends to keep order | What it is measured against |
+|---|---|---|
+| A living cell | the free energy of one ATP | the thermal energy at 37 °C |
+| A computer chip | the switching energy of one bit | the thermal energy at the chip's temperature, with Landauer's minimum of k<sub>B</sub>T ln 2 per bit |
+| A quantum processor | the energy of one operation | the thermal energy near absolute zero: it is chilled to shrink the denominator so its fragile states survive |
+
+Landauer's principle (1961), that settling one bit of a record has a minimum energy cost set by temperature, is established physics and is used every day in chip design. IAMCell evaluates M once, for the human cell, and everything IAMCell computes follows from that value.
 
 
 [Back to contents](#contents)
@@ -1192,20 +1204,20 @@ IAM's Law prices every irreversible record at $k_BT \ln 2$ per bit, written on t
 <a id="numbers"></a>
 ### IAMCell by the numbers
 
-Counted from the chain's code and records each time this Handbook is built. **The code:** 117 modules; 1,495 functions (1,051 public, the rest internal helpers of their module), plus 167 small helpers defined inside other functions; 23,531 lines of code, 4,367 lines of documentation inside the code and 913 comment lines (blank lines not counted). **The checks:** 126 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 203 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)); 216 reference files, each with the instruments that read it. **What comes out:** 406 reportable results in all: 314 on the sequencing route and 152 on the array route (some on both); by kind 78 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
+Counted from the chain's code and records each time this Handbook is built. **The code:** 117 modules; 1,495 functions (1,051 public, the rest internal helpers of their module), plus 167 small helpers defined inside other functions; 23,532 lines of code, 4,367 lines of documentation inside the code and 913 comment lines (blank lines not counted). **The checks:** 126 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 203 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)); 216 reference files, each with the instruments that read it. **What comes out:** 406 reportable results in all: 314 on the sequencing route and 152 on the array route (some on both); by kind 78 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
 
 | Part of the chain | Modules | Functions | Public | Inner helpers | Lines of code | Lines of documentation | Comment lines |
 |---|---|---|---|---|---|---|---|
 | the instruments (stage modules) | 63 | 892 | 688 | 61 | 11,992 | 2,819 | 492 |
 | the one button and the report | 14 | 220 | 117 | 35 | 5,235 | 405 | 225 |
-| the planted checks | 14 | 229 | 144 | 57 | 4,089 | 705 | 120 |
+| the planted checks | 14 | 229 | 144 | 57 | 4,090 | 705 | 120 |
 | the chain's tools | 9 | 30 | 13 | 3 | 370 | 57 | 9 |
 | other chain modules | 17 | 124 | 89 | 11 | 1,845 | 381 | 67 |
-| **Total** | **117** | **1,495** | **1,051** | **167** | **23,531** | **4,367** | **913** |
+| **Total** | **117** | **1,495** | **1,051** | **167** | **23,532** | **4,367** | **913** |
 
 ### IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit 53eaaa15b each time the documents are built.
+Counted from the instrument's code and outputs at commit fac5ede9a each time the documents are built.
 
 | | Count |
 |---|---:|
@@ -1227,7 +1239,7 @@ Counted from the instrument's code and outputs at commit 53eaaa15b each time the
 | Settings and run details | 263 |
 | Modules | 117 |
 | Public functions | 1,051 |
-| Lines of code | 23,531 |
+| Lines of code | 23,532 |
 
 ### Terms used here
 
