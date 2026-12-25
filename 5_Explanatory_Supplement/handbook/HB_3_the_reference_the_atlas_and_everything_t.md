@@ -114,7 +114,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Credit.** Loyfer et al. Nature 2023 atlas (39 cell types, 205 libraries): levels per CpG
 
-**Beware.** Libraries below purity 0.85 are excluded. A downstream coefficient is set by library purity rather than by the choice of library list, so purity must be checked before any library is added. The megakaryocyte column is a thin pool of single cells from 3 donors.
+**Beware.** Libraries below purity 0.85 are excluded. A downstream coefficient is set by library purity rather than by the choice of library list, so purity must be checked before any library is added. The megakaryocyte column is a thin pool of single cells from 3 donors. The level m/n treats the calls within a cell type as independent and of equal probability; a CpG with no calls is left empty, not filled. Spread between libraries and donors is carried by the noise maps ([Biological variability per CpG (donor-to-donor)](#row-at05), [Covariance of person differences along the genome](#row-at08)), not by the level, and the level has no prior. This row does not report the atlas's held-out classification error.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -227,7 +227,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Credit.** Credited to this work; methods are documented in the sections where they are used.
 
-**Beware.** After the single term, 45 of 57 columns sit within 10% of the law; 13 are flagged, including erythrocyte progenitors (low purity), cortical neurons (5hmC and purity), and naive CD4 and CD8 T cells (one library each). The term measured on the level side (1.046) differs from the error-side term (1.128), so the term must match the quantity being read.
+**Beware.** After the single term, 45 of 57 columns sit within 10% of the law; 13 are flagged, including erythrocyte progenitors (low purity), cortical neurons (5hmC and purity), and naive CD4 and CD8 T cells (one library each). The term measured on the level side (1.046) differs from the error-side term (1.128), so the term must match the quantity being read. The inversion holds only for levels inside 0 to 1. Donor weighting, unequal call counts between libraries and the uncertainty of the term itself are not stated, nor how a negative variance estimate is handled; estimates from split halves of the same libraries share reads and are not independent.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -434,7 +434,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Credit.** marker selection by effect size (Loyfer; credited); denominator from the atlas noise maps (person and counting separated; Planck half-mission practice) and the sensitivity-at-a-given-depth form of observational astronomy
 
-**Beware.** Informativeness depends on depth: the counting term grows at shallow coverage and lowers every CpG's weight.
+**Beware.** Informativeness depends on depth: the counting term grows at shallow coverage and lowers every CpG's weight. Brilliance depends on which cell types the atlas holds and on their labels: a CpG unique among the 74 types need not be unique against a cell type the atlas lacks. The highest-contrast CpGs are chosen from the same data they are scored on, so their contrast is biased upward, and uniqueness outside the atlas's own libraries is not tested.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -514,7 +514,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Prior art.** Partially methylated domains first described in IMR90 fibroblasts (Lister et al. 2009); PMD hypomethylation at solo-WCGW CpGs accumulates with cell division and age and is used as a mitotic clock (Zhou et al. 2018). [what this adds](HB_A_annexes.md#prior-pmd)
 
-**Beware.** Cell types without their own kappa use the pooled value, which is flagged.
+**Beware.** Cell types without their own kappa use the pooled value, which is flagged. The window, the 1/e threshold and the 100 kb length define a domain; they are definitions, not measured boundaries. The genome build (hg19) and the order in which regions, the array manifest and masks take precedence are fixed in the code. Whether fragment readings use each fragment's observed ends rather than a window centered on the CpG is not stated.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -803,7 +803,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Credit.** none as a template. References: Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6.
 
-**Beware.** The background must be modeled in each plasma sample before any unmethylated-side score; reading those scores without it places the background on the cells.
+**Beware.** The background must be modeled in each plasma sample before any unmethylated-side score; reading those scores without it places the background on the cells. The all-unmethylated set is defined by the atlas's own cell types, so a per-sample background can absorb real writing by a cell the atlas lacks. That the background and such an unnamed cell can be told apart is not shown on held-out cell types.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -844,7 +844,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Credit.** none
 
-**Beware.** Cell types without their own kappa use the pooled value, which is flagged.
+**Beware.** Cell types without their own kappa use the pooled value, which is flagged. Each cell's unique runs and the other cells' levels there are compiled from the atlas's own libraries; masks estimated on separate samples, and how many cell types keep unique runs after them, are not reported.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -930,7 +930,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Credit.** end-to-end simulation (inject and recover)
 
-**Beware.** The synthetic samples are made from the atlas's own cell types and noise maps, so recovery of a cell type missing from the atlas is not tested this way.
+**Beware.** The synthetic samples are made from the atlas's own cell types and noise maps, so recovery of a cell type missing from the atlas is not tested this way. The synthetic samples follow the chain's own generator, so recovery here shows recovery under that generator only. Misspecified generators (extra cell types, correlated molecules, batch shifts) are not tested.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -1009,7 +1009,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Credit.** constitutively methylated regions (field term)
 
-**Beware.** The reading covers the whole mixture, not one cell type.
+**Beware.** The reading covers the whole mixture, not one cell type. With consensus required in 50 of 74 types, up to 24 types may be unclassed at a CpG. Held CpGs at different looseness carry different law levels, so the background's expected error depends on the mixture's composition; the largest possible effect of composition is not quantified.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -1052,7 +1052,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Credit.** cell-type-specific markers (Loyfer 2023), LMRs, valleys, PMDs (credited). References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
-**Beware.** No planted check yet covers unique scoring sets for five cell types, including adipocytes and CD4 and CD8 T cells; four cell types rely on marks shared with their nearest relative and one on marks shared with two.
+**Beware.** No planted check yet covers unique scoring sets for five cell types, including adipocytes and CD4 and CD8 T cells; four cell types rely on marks shared with their nearest relative and one on marks shared with two. The nearest relatives, layouts and looseness context are estimates from the atlas's libraries and carry their uncertainty; the dictionary is version 1, and entries for cell types without their own value use the pooled value, which is flagged.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -1128,7 +1128,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Credit.** signal stacking (galaxy and CMB stacking)
 
-**Beware.** Cell types with few markers gain little from stacking.
+**Beware.** Cell types with few markers gain little from stacking. The stacked signal's null mean and spread are taken from the sample refitted without the cell; the weights are fixed from the atlas (brilliance), not optimized, and their own estimation error is not propagated. Absent long fragments simply contribute nothing; whether size bins compare across library protocols is not tested.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -1204,7 +1204,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Credit.** Metropolis N., Rosenbluth A.W., Rosenbluth M.N., Teller A.H. & Teller E. (1953) J. Chem. Phys. 21:1087-1092, doi 10.1063/1.1699114; Hoffman M.D. & Gelman A. (2014) J. Mach. Learn. Res. 15:1593-1623 (NUTS); Phan D., Pradhan N. & Jankowiak M. (2019) arXiv:1912.11554 (NumPyro); in cosmology: Lewis A. & Bridle S. (2002) Phys. Rev. D 66:103511, doi 10.1103/PhysRevD.66.103511 (CosmoMC)
 
-**Beware.** Cell types with few libraries or a single source get wide posterior intervals; this is the array atlas only, not the sequencing atlas.
+**Beware.** Cell types with few libraries or a single source get wide posterior intervals; this is the array atlas only, not the sequencing atlas. Prior sensitivity and convergence diagnostics of the posterior are not given in this row.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 

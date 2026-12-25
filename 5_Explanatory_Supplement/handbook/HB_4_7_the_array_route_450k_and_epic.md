@@ -59,7 +59,7 @@ The same readings on methylation arrays.
 
 **Credit.** Illumina/minfi QC. References: Zhou et al., Nucleic Acids Research 46, e123 (2018), doi:10.1093/nar/gky691. References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
 
-**Beware.** The EPIC v2 route through SeSAMe has no planted check yet. A declared platform that does not match the IDAT header is refused. Arrays near the 80% reference-CpG coverage threshold carry fewer atlas markers.
+**Beware.** The EPIC v2 route through SeSAMe has no planted check yet. A declared platform that does not match the IDAT header is refused. Arrays near the 80% reference-CpG coverage threshold carry fewer atlas markers. The checks are rules. Background and dye correction are those of methylprep (noob, then nonlinear dye-bias correction; row [Array dye bias, background and probe-type normalization](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k22)); the manifests, thresholds and tested software versions are those named in the code and the inputs list.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -116,7 +116,7 @@ The same readings on methylation arrays.
 **Equation.** `noise index from SNP probes' spread around 0, 0.5, 1`  
 *Symbols:* {'SNP_probe_beta_values': "beta-value readings from the array's built-in SNP genotyping control probes", '0, 0.5, 1': 'expected beta-value cluster centers for the three genotype calls (homozygous unmethylated allele, heterozygous, homozygous methylated allele) these probes should resolve to', 'spread(...)': 'dispersion of probe signal around each expected center, reported in bits', 'noise_index': 'the resulting per-array noise score', 'reference_array_spread_threshold': "the acceptable spread set from the laboratory's own batch of reference arrays", 'gate': "pass/fail flag that admits or blocks a sample's methylation calls from entering the chain"}
 
-**What it does.** This is an array-platform quality gate: SNP genotyping control probes on the methylation array should cluster tightly at 0, 0.5, and 1 (DNA methylation beta-value calls for homozygous-unmethylated, heterozygous, and homozygous-methylated alleles), and any blur around those three points is read out as a noise index. The gate compares that noise against the spread seen on the laboratory's own reference arrays and blocks downstream CpG methylation calls, deconvolution, or entropy/epipolymorphism scoring on any array that fails it.
+**What it does.** This is an array-platform quality gate: SNP genotyping control probes on the methylation array should cluster tightly at 0, 0.5, and 1 (the genotype of each SNP: one allele on both copies, one of each, or the other allele on both copies), and any blur around those three points is read out as a noise index. The gate compares that noise against the spread seen on the laboratory's own reference arrays and blocks downstream CpG methylation calls, deconvolution, or entropy/epipolymorphism scoring on any array that fails it.
 
 **IAM's Law used.** none: this is a meter reading from the array platform's built-in SNP control probes (background-noise QC), not a reading of IAM's Law
 
@@ -136,7 +136,7 @@ The same readings on methylation arrays.
 
 **Why it is measured, not derived.** The noise index is a property of this particular array platform and this particular laboratory's reference-array batch — probe hybridization noise and batch-to-batch spread are instrument/laboratory calibration facts, not a cell-biology quantity that follows from M = DG_ATP/(N_A k_B T); IAM's Law has no term for array hybridization noise, so it cannot supply this number.
 
-**Beware.** The gate's acceptable range comes from the laboratory's own reference-array batch, so a laboratory with few reference arrays has a less certain gate.
+**Beware.** The gate's acceptable range comes from the laboratory's own reference-array batch, so a laboratory with few reference arrays has a less certain gate. The clusters at 0, 0.5 and 1 are genotypes (allele balance), not methylation states. The noise threshold comes from the laboratory's own reference arrays, not from the array's own controls.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -256,7 +256,7 @@ The same readings on methylation arrays.
 
 **Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
-**Beware.** Array probes are sparse and unevenly spaced, so neighbor definitions and the power to see clustering vary across the genome.
+**Beware.** Array probes are sparse and unevenly spaced, so neighbor definitions and the power to see clustering vary across the genome. Array coverage is a non-random mask; it must be carried through the clustering baseline, and a fitted line used here needs its residual and prediction errors and a test outside the source batches.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -417,7 +417,7 @@ The same readings on methylation arrays.
 
 **Credit.** References: Kang et al., Genome Biology 18, 53 (2017), doi:10.1186/s13059-017-1191-5; Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6.
 
-**Beware.** Arrays have few probes per island for many islands and no read-level information, so pooled island levels are coarser than sequencing.
+**Beware.** Arrays have few probes per island for many islands and no read-level information, so pooled island levels are coarser than sequencing. Pooled intensities carry no fragment order, no joint strand status and no isolated-loss conditioning, so the per-molecule readings cannot be made on arrays; what survives is level-based, and recovery against paired sequencing of the same samples is not shown.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 

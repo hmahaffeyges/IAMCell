@@ -37,7 +37,7 @@ How every number gets its uncertainty and every test its pass line.
 
 **Equation.** `d = ln(later) - ln(earlier); |d| > WITHIN_PERSON_HALFWIDTH(sqrt(se1^2 + se2^2), W, 1)`
 
-**What it does.** This is the person acting as their own reference: a later cfDNA/methylation reading is subtracted from that same person's earlier reading instead of being set against a cohort reference range. It is the serial-sampling analog of subtracting a baseline frame to see what changed (field_ref: difference imaging), applied here to track departure in held-CpG fraction, stray methylation, or methylation entropy for one individual over time, which an operating-range check on a single sample cannot show.
+**What it does.** This is the person acting as their own reference: the same person's earlier cfDNA/methylation reading is subtracted from the later one instead of being set against a cohort reference range. It is the serial-sampling analog of subtracting a baseline frame to see what changed (field_ref: difference imaging), applied here to track departure in held-CpG fraction, stray methylation, or methylation entropy for one individual over time, which an operating-range check on a single sample cannot show.
 
 **IAM's Law used.** WITHIN_PERSON_HALFWIDTH (the derived person share)
 
@@ -57,7 +57,7 @@ How every number gets its uncertainty and every test its pass line.
 
 **Credit.** References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
 
-**Beware.** Both samples must go through the same chain, laboratory and counting rules; a change smaller than the two counting bands combined is not a measured move, and low-depth cfDNA widens those bands.
+**Beware.** Both samples must go through the same chain, laboratory and counting rules; a change smaller than the two counting bands combined is not a measured move, and low-depth cfDNA widens those bands. The two readings' covariance (same person, same reference, possibly the same run) is not propagated; the band uses the two standard errors as if independent.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -96,7 +96,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **Credit.** Welch, B. L. (1947), 'The generalization of Student's problem when several different population variances are involved' - unequal-variance t-test used here
 
-**Beware.** As a comparison, its answer moves with the reference group chosen, unlike the per-person reading on the law's gauge; small groups give little power.
+**Beware.** As a comparison, its answer moves with the reference group chosen, unlike the per-person reading on the law's gauge; small groups give little power. When both groups are divided by the same reference median the normalization cancels in the Welch statistic; it matters only when the groups use different reference estimates, whose joint uncertainty then has to be carried.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -130,6 +130,8 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 **In power-system terms.** *settings fixed and approved before energization* (same job). Relay settings are calculated, reviewed and filed before the equipment is energized, not adjusted after an event. Every pass line is written before the result is seen, including validation on never-seen samples.
 
 **Credit.** Klein J.R. & Roodman A. (2005) Annu. Rev. Nucl. Part. Sci. 55:141-163, doi 10.1146/annurev.nucl.55.090704.151521
+
+**Beware.**  Blindness is a procedure: what counts is the record (sealed test files with their hashes, the order of unmasking, any amendments, every result). Recovery on synthetic samples is not the same as transfer to a new platform or donor population.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -197,7 +199,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **Credit.** Two methods read on the same objects and their differences studied: Bland J.M. & Altman D.G. (1986) Statistical methods for assessing agreement between two methods of clinical measurement, Lancet 327(8476):307-310 (the standard method-comparison reference); in cosmology the same move is the cross-calibration of two distance ladders. References: Martin Bland et al., The Lancet 327, 307-310 (1986), doi:10.1016/S0140-6736(86)90837-8.
 
-**Beware.** The whole-sample route reads about 6-8% below the sorted-cell route on never-used libraries, a uniform method offset. The offset comes from the mix weights used on a sorted library and disappears when the library's own type is used, but a library-level scatter of about +-0.18 remains, and only 2 of 12 libraries met the written prediction.
+**Beware.** The whole-sample route reads about 6-8% below the sorted-cell route on never-used libraries, a uniform method offset. The offset comes from the mix weights used on a sorted library and disappears when the library's own type is used, but a library-level scatter of about +-0.18 remains, and only 2 of 12 libraries met the written prediction. Limits of agreement and proportional bias are not given; a per-unit ratio needs a nonzero reference of the same dimension, and jackknife blocks must match the unit being compared.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 

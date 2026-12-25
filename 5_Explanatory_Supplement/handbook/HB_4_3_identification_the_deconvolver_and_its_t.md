@@ -90,7 +90,7 @@ Which cells are present and in what share. Two Deconvolvers share one order (mas
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
-**Beware.** At the cell level, cell types absent from the mixture are called present in 10-15% of fits, flat with depth, almost all sibling blood types of the background (T-cell subsets, macrophages, erythroid cells); close sibling types should be read with care. A cell type missing from the atlas is spread over its nearest neighbors. Low depth and few marker units widen the jackknife errors.
+**Beware.** At the cell level, cell types absent from the mixture are called present in 10-15% of fits, flat with depth, almost all sibling blood types of the background (T-cell subsets, macrophages, erythroid cells); close sibling types should be read with care. A cell type missing from the atlas is spread over its nearest neighbors. Low depth and few marker units widen the jackknife errors. The mixture model assumes every cell type releases DNA of the same kind and reads without bias; cell-specific yield is not modeled. With shares bounded at zero, a cell that is absent sits on the boundary, where the usual error formulas do not hold (the interval in [Small-share credible interval](#row-b03) handles the boundary). The marker matrix's rank after masks is not reported per sample. The rule for reporting only a lineage sum when its members cannot be separated is applied case by case (for example kidney glomerular epithelium in [Small-share credible interval](#row-b03)), not as one frozen rule.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -132,7 +132,7 @@ Which cells are present and in what share. Two Deconvolvers share one order (mas
 
 **Credit.** Houseman / EpiDISH NNLS. References: Teschendorff et al., BMC Bioinformatics 18, 105 (2017), doi:10.1186/s12859-017-1511-5.
 
-**Beware.** A cell type missing from the atlas cannot be found and its signal is spread over the others; arrays cover only part of the marker CpGs, so cell types with few markers on the array are estimated less precisely.
+**Beware.** A cell type missing from the atlas cannot be found and its signal is spread over the others; arrays cover only part of the marker CpGs, so cell types with few markers on the array are estimated less precisely. The array atlas (IAM-Atlas v2.1) is a separate reference from the 74-type sequencing atlas; a crosswalk between their cell types and the handling of types present in only one are not given in this row.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -328,7 +328,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Purpose.** Gives a 5-95 % credible interval, bounded at zero, for a cell type whose share sits near the edge of the simplex, so that rare contributors to cfDNA are called or excluded on an honest one-sided range rather than a mean plus or minus a standard deviation.
 
-**Equation.** `posterior of f_g on the simplex (Dirichlet prior, MCMC); 5-95 % interval bounded at 0`  
+**Equation.** `posterior of f_g on the simplex (Dirichlet prior, MCMC); 90 % interval (5th to 95th percentile) bounded at 0`  
 *Symbols:* f_g = fractional contribution of cell type g to the cfDNA mixture; K = number of cell types in the simplex; Dirichlet prior = prior distribution over the simplex of shares; MCMC chain = sampled draws from the posterior; 5-95% interval = the reported credible range, truncated at the f_g=0 boundary
 
 **What it does.** Near the zero boundary of the simplex, a small cell type's share has a one-sided, boundary-piled posterior (the 'banana') rather than a symmetric bump, so a plain mean +/- SD misreports it and can imply a negative share. Reporting a 5-95% interval bounded at zero gives an honest range for low-abundance cell types in cfDNA deconvolution, which matters for calling or excluding rare contributors before any methylation scoring is attempted on them.
@@ -422,7 +422,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Purpose.** Extracts one cell type's methylation signal from a cfDNA mixture with a filter built to have unit response to the target cell and null response to its named siblings and to the instrument's offset, using the full covariance of the mixture.
 
-**Equation.** `w = C^-1 a / (a^T C^-1 a): a matched filter for one type, blind to its siblings and the instrument offset (constrained ILC)`
+**Equation.** `w = C^-1 X (X^T C^-1 X)^-1 e_1, with X = [a, the siblings' columns, a constant]: unit response to the target type a, zero response to each named sibling and to the instrument offset (constrained ILC); every other cell is removed at its fitted share first. C^-1 is the inverse-variance weight times the cell's brilliance at each marker.`
 
 **What it does.** This is a per-cell filter built to answer one question cleanly: how much of this plasma cfDNA signal is really coming from this one cell type, not its close lineage relatives or the sequencing instrument's baseline offset. It matters because sibling cell types share much of their CpG layout and methylation pattern, so a naive read of methylation fraction would smear signal across related types; this filter is constructed to have unit response to the target cell and null response to named siblings and the offset term, using the full covariance structure of the mixture rather than a simple linear unmixing.
 
@@ -454,7 +454,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
-**Beware.** Only siblings that are named are nulled; an unnamed relative or a cell type missing from the atlas can leak into the signal. The covariance is estimated from the reference panel and becomes unstable with few markers or thin reference donors.
+**Beware.** Only siblings that are named are nulled; an unnamed relative or a cell type missing from the atlas can leak into the signal. The covariance is estimated from the reference panel and becomes unstable with few markers or thin reference donors. The weight matrix is the inverse variance times brilliance, not a covariance estimated between markers; a pseudo-inverse is used when the constraint matrix is near-singular, and the rank of X at a sample is not reported.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -493,7 +493,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
-**Beware.** A per-marker noise term set too small inflates the reduced chi-square and mimics a missing cell type. Allelic and sex-chromosome sites can leave residual that is not a missing cell. Low depth lowers the power to see the orthogonal part.
+**Beware.** A per-marker noise term set too small inflates the reduced chi-square and mimics a missing cell type. Allelic and sex-chromosome sites can leave residual that is not a missing cell. Low depth lowers the power to see the orthogonal part. The split into a span part and an orthogonal part is an identity, so its use rests on the noise model: the residuals are standardized by their own variance, not fully whitened, and the degrees of freedom under the share constraints (non-negative, summing to one) are counted, not calibrated.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -626,7 +626,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
-**Beware.** Across 33 reference plasmas the unknown component takes about 3% (1.0-7.4% across arms), with a flat, blood-like profile and no single cell type standing out, with or without the megakaryocyte column; a share of that size is the baseline, not evidence of a missing type. Recovery weakens at a 5% hidden share with only 12 samples; the tool needs many plasmas solved together.
+**Beware.** Across 33 reference plasmas the unknown component takes about 3% (1.0-7.4% across arms), with a flat, blood-like profile and no single cell type standing out, with or without the megakaryocyte column; a share of that size is the baseline, not evidence of a missing type. Recovery weakens at a 5% hidden share with only 12 samples; the tool needs many plasmas solved together. An unknown column solved jointly is not unique by itself: it can trade with a mixture of itself and a known column while the shares compensate, so it needs anchors (sites it cannot hold) and bounds, and its rank must be checked.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -709,7 +709,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
-**Beware.** A cell without its own value in the atlas dictionary uses the pooled value and is flagged; read those cells with care. Low depth at a cell's classed CpGs leaves the channels thin. A cell type missing from the atlas has no channel.
+**Beware.** A cell without its own value in the atlas dictionary uses the pooled value and is flagged; read those cells with care. Low depth at a cell's classed CpGs leaves the channels thin. A cell type missing from the atlas has no channel. EPS_DOMAIN and STRAY_DOMAIN are per-call probabilities; expected counts are these times each CpG's calls, before conversion effects (row [Conversion correction to the reference's scale (to_ref)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k04)). The level fit and the two channels use the same molecules, so they are correlated and not independent evidence; a joint likelihood is not given.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -747,7 +747,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
-**Beware.** Close siblings may share only a few markers with a large difference, and short cfDNA fragments carry few calls at them. Reference profiles from thin donor sets make the marker choice unstable.
+**Beware.** Close siblings may share only a few markers with a large difference, and short cfDNA fragments carry few calls at them. Reference profiles from thin donor sets make the marker choice unstable. Markers chosen for their large difference are chosen from the same reference they are scored on, so their difference is biased upward; detection and misclassification have not been measured together on donors outside the atlas.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -835,7 +835,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 errors to the left of it, and no planted check yet covers this range. A planted gain became readable only at a 10% share.
 
-Cells with no runs of their own. The score reads a cell only on runs that no other cell type in the atlas holds, so that every molecule's origin is read and nothing is shared out by the cells' shares (an earlier reading that shared the steady-state maintenance error out by the shares was 10 to 30 times noisier than counting allows in plasma). Blood cells are held wherever almost every tissue is held, so granulocytes and monocytes have no such held runs and read as not assessable, although many of the sample's molecules sit on their own unmethylated runs. This is a limit of the site rule, not of IAM's Law, which gives the expected level at every CpG for every cell.
+Cells with no runs of their own. The score reads a cell only on runs that no other cell type in the atlas holds, so that every molecule's origin is read and nothing is shared out by the cells' shares (an earlier reading that shared the steady-state maintenance error out by the shares was 10 to 30 times noisier than counting allows in plasma). Blood cells are held wherever almost every tissue is held, so granulocytes and monocytes have no such held runs and read as not assessable, although many of the sample's molecules sit on their own unmethylated runs. This is a limit of the site rule, not of IAM's Law, which gives the expected level at every CpG for every cell. The EM's mixture likelihood is a statistical model: that a cell's error and its share can be told apart, and that calls on one molecule are independent given its origin, are assumptions, not consequences of the site levels. Shares here are molecule fractions, not DNA-mass fractions. Recovery at low abundance with an unnamed cell present is not measured.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -965,7 +965,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
-**Beware.** The number of CpGs per read is set by the assay, and short cfDNA fragments give few calls and little power. Incomplete bisulfite conversion produces spurious methylated marks that can mimic strays or blocks. Allelic (imprinted) and sex-chromosome sites can carry coordinated patterns that are not new writing.
+**Beware.** The number of CpGs per read is set by the assay, and short cfDNA fragments give few calls and little power. Incomplete bisulfite conversion produces spurious methylated marks that can mimic strays or blocks. Allelic (imprinted) and sex-chromosome sites can carry coordinated patterns that are not new writing. The binomial assumes every CpG on the read has the same independent rate; with unequal rates the count follows a Poisson-binomial, which is wider. A count beyond the tail says nothing about whether the marks sit together on the read; a spatial test, conversion errors and a correction for testing many reads are needed before calling a block coordinated.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -1009,7 +1009,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
-**Beware.** The weights rest on per-site variances estimated from unique runs; poorly estimated variances distort the stack. Neighboring marker CpGs are correlated and overstate the evidence if treated as independent. Few markers or low depth limit the combined score.
+**Beware.** The weights rest on per-site variances estimated from unique runs; poorly estimated variances distort the stack. Neighboring marker CpGs are correlated and overstate the evidence if treated as independent. Few markers or low depth limit the combined score. The denominator treats the markers as independent; correlation between neighboring markers is not included, so the z can overstate the evidence. The refit without the cell estimates the others' shares and platform line from the same sample, and that estimation error is not propagated.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -1089,7 +1089,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
-**Beware.** The layout solved in the sample is poorly constrained at low depth. The pooled cell value is used when no cell-specific value exists and is flagged.
+**Beware.** The layout solved in the sample is poorly constrained at low depth. The pooled cell value is used when no cell-specific value exists and is flagged. Because the unknown column's layout is solved in the sample it is used on, it can absorb a real discrepancy; whether it recovers a known cell type deliberately left out of the atlas (held-out type, held-out markers) is not tested.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -1130,7 +1130,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Prior art.** cfDNA fragmentation: the window protection score maps nucleosome footprints and informs tissue of origin (Snyder et al. 2016); genome-wide fragment-size profiles in 5 Mb windows detect cancer (DELFI, Cristiano et al. 2019); Griffin and related nucleosome-profiling tools. [what this adds](HB_A_annexes.md#prior-fragmentomics)
 
-**Beware.** Library preparation must retain true fragment ends; size selection or end trimming distorts the ratio. Pre-analytical handling of plasma changes the fragment length distribution.
+**Beware.** Library preparation must retain true fragment ends; size selection or end trimming distorts the ratio. Pre-analytical handling of plasma changes the fragment length distribution. The ratio is a measured summary, not a law reading. It is not normalized for coverage per bin, and the firm and loose split uses the same fragments as other fragment readings, so the two are not independent.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -1306,7 +1306,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Purpose.** Reports which cell type contributes the largest share of a sample's methylation mixture and the uncertainty on that share, so that downstream readings are attributed to the right layout.
 
-**Equation.** `top cell = argmax_g f_g, with its 5-95 % interval`  
+**Equation.** `top cell = argmax_g f_g, with its 90 % interval (5th to 95th percentile)`  
 *Symbols:* f_g = estimated fractional contribution of cell type g in the deconvolution; argmax_g = the cell-type index with the largest f_g; top cell = the identified dominant cell type; 5-95% interval = the uncertainty band on f_top returned by the deconvolution
 
 **What it does.** This tells the reviewer which cell type's methylation signature dominates the cfDNA (or tissue) mixture and how confidently, before any per-cell methylation reading is scored. It is the address step of the Globe: establish who is contributing the signal so that downstream methylation entropy, epipolymorphism, or maintenance/de novo methylation readings are attributed to the right layout.
@@ -1376,7 +1376,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
-**Beware.** Allelic (imprinted) and sex-chromosome sites can carry unmethylated alleles at sites the atlas calls held; exclude them. Short cfDNA fragments carry few calls at maintained methylated sites, so runs of three are rare and depth-limited. A count beyond the expectation is an exceedance to re-check, not a call.
+**Beware.** Allelic (imprinted) and sex-chromosome sites can carry unmethylated alleles at sites the atlas calls held; exclude them. Short cfDNA fragments carry few calls at maintained methylated sites, so runs of three are rare and depth-limited. A count beyond the expectation is an exceedance to re-check, not a call. A run of unwritten calls at sites every atlas cell holds is counted as loss; an unnamed cell that leaves these sites unmethylated, a correlated loss on one molecule, and a conversion or alignment failure can all give the same run, and they are not separated against each other.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 

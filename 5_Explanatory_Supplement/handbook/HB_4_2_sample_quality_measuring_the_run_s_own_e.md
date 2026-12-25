@@ -219,7 +219,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **In the chain.** [stage_conv_corr.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_conv_corr.py)
 
-**Beware.** With 1 % planted non-conversion and no correction, the islands region, the clock's gain, unused-island strays and the Information Sphere's writes moved by x1.6 to x2.8, while molecule-only readings held within 3 %; that is why the correction is applied. Intake accepts conversion down to 98%, so up to twice that shift is possible.
+**Beware.** With 1 % planted non-conversion and no correction, the islands region, the clock's gain, unused-island strays and the Information Sphere's writes moved by x1.6 to x2.8, while molecule-only readings held within 3 %; that is why the correction is applied. Intake accepts conversion down to 98%, so up to twice that shift is possible. The correction models one error only: unconverted unmethylated cytosines read as methylated (a one-direction error). It does not model over-conversion of methylated cytosines, position-specific errors or CpH methylation, which are separate quantities; a two-direction error model is not tested. For the site levels, q_s comes from a true non-conversion count (unconverted non-CpG cytosines or an unmethylated spike-in) and is not applied when the input carries none (a .pat file carries none). One path still differs: the Information Sphere's writes correction takes its sample rate from marks at islands no reference cell writes, which assumes those islands are truly unwritten and so would remove part of the stray writing that row [Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)](#row-k21) reads; this is open work (WRITES-CONV-ISLAND-Q).
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -369,7 +369,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py)
 
-**Beware.** Repeat-rich and collapsed regions are masked, so CpGs there are not read; in very low-depth cfDNA libraries the median depth is small and the mask threshold sits low.
+**Beware.** Repeat-rich and collapsed regions are masked, so CpGs there are not read; in very low-depth cfDNA libraries the median depth is small and the mask threshold sits low. The tenfold threshold is fixed in the code; how the readings move with it (for example at 5x and 20x) is not reported. Calls stacked at one unit are counted as reads, not as distinct source molecules, and the mask does not separate position bias from fragment length or sequence context. A shipped, frozen mask list for the reference genome is not used: the mask is computed from each sample's own depth.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -479,7 +479,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **Credit.** Split-half / half-mission null test method, from CMB map validation (cosmology). References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
 
-**Beware.** At low depth the counting floor dominates and the test has little power; an excess over the floor flags real heterogeneity or a technical issue that needs a re-check, not a conclusion.
+**Beware.** At low depth the counting floor dominates and the test has little power; an excess over the floor flags real heterogeneity or a technical issue that needs a re-check, not a conclusion. The two halves are splits of one file's reads, so they can share source molecules (copies of one molecule may fall in both halves); the statistic then measures technical agreement, not independent replicates. Its counting floor uses the level pooled from the same calls, the finite-sample point stated in row [Copy overdispersion (read-half phi)](#row-k24). Identical readings across aligner versions, reference builds and thread counts have not been shown.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -562,7 +562,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Credit.** References: Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6. References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
-**Beware.** Sex-chromosome CpGs (X inactivation in women, Y only in men) are scored separately and should not be compared with autosomal readings; hg38 files must be lifted or re-aligned, not passed through.
+**Beware.** Sex-chromosome CpGs (X inactivation in women, Y only in men) are scored separately and should not be compared with autosomal readings; hg38 files must be lifted or re-aligned, not passed through. The build check and the sex check are rules applied before any reading; every count after them is conditional on the build being right and on the reference used.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 

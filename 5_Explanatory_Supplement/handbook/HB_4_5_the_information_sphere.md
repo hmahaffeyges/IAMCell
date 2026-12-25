@@ -57,7 +57,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Credit.** Fisher-Rao / Rao distance, information geometry: C. R. Rao, 'Information and accuracy attainable in the estimation of statistical parameters,' Bulletin of the Calcutta Mathematical Society, 1945. References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
-**Beware.** The expected angle depends on the depth model, so uneven coverage across units must be modeled correctly; the reference here is depth-matched, not the law (the law's angle is a separate reading).
+**Beware.** The expected angle depends on the depth model, so uneven coverage across units must be modeled correctly; the reference here is depth-matched, not the law (the law's angle is a separate reading). The reading is the root mean square of the per-unit angles, which differs from one angle between normalized whole-sample vectors; its null distribution and the definition of a changed region are not given.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -131,7 +131,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Credit.** Fisher-Rao angle (information-geometry distance between probability distributions): C. R. Rao, 1945, 'Information and accuracy attainable in the estimation of statistical parameters,' Bulletin of the Calcutta Mathematical Society. References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
-**Beware.** The counting angle grows at low depth, so shallow samples can only show large departures; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged); the predicted split uses the sample's own cell shares, so a cell type missing from the atlas biases it.
+**Beware.** The counting angle grows at low depth, so shallow samples can only show large departures; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged); the predicted split uses the sample's own cell shares, so a cell type missing from the atlas biases it. Once the angle is defined, its cosine and square carry no new information; the alarm is its ratio to the counting angle, whose null distribution is not given, and it is undefined when the counting angle is zero.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -250,7 +250,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Credit.** Fisher–Rao angle / information metric on the probability simplex: C. R. Rao, 1945, "Information and accuracy attainable in the estimation of statistical parameters"; R. A. Fisher, 1922. References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
-**Beware.** These are context, never a score; a cell type missing from the atlas makes the angle to the atlas uninformative for that cell.
+**Beware.** These are context, never a score; a cell type missing from the atlas makes the angle to the atlas uninformative for that cell. The angles are unsigned: they say how far, not in which direction.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -357,7 +357,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Credit.** Rao C.R. (1945) Bull. Calcutta Math. Soc. 37:81-91 (Fisher-Rao distance); Bhattacharyya A. (1943) Bull. Calcutta Math. Soc. 35:99-109; Cavalli-Sforza L.L. & Edwards A.W.F. (1967) Phylogenetic analysis: models and estimation procedures, Evolution 21:550-570, doi 10.1111/j.1558-5646.1967.tb03411.x (the chord distance on the sphere). References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
-**Beware.** At low depth counting noise alone produces an angle, so read it against the counting floor; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged).
+**Beware.** At low depth counting noise alone produces an angle, so read it against the counting floor; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged). The angle on the sphere, the Fisher distance (twice the angle) and the fidelity (the squared cosine) are three expressions of one quantity, not three measurements; any further decomposition into phases needs a stated order, phase convention and normalization and identifies no physical phase by itself.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 

@@ -70,7 +70,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Prior art.** Read-level methylation heterogeneity: methylation entropy (Xie et al. 2011), epipolymorphism (Landan et al. 2012), proportion of discordant reads (Landau et al. 2014); these measures are known to depend on the methylation level itself. [what this adds](HB_A_annexes.md#prior-entropy)
 
-**Beware.** Low-coverage regions break runs and pull clustering toward chance; the random-arrangement baseline is set for 10-CpG blocks, so other block sizes need their own baseline.
+**Beware.** Low-coverage regions break runs and pull clustering toward chance; the random-arrangement baseline is set for 10-CpG blocks, so other block sizes need their own baseline. For independent z scores of equal variance the ratio c is 1; the 1.0103 divisor is the measured value of c under random arrangement of the sample's own departures, and its uncertainty is not stated. The 3-standard-deviation cut is a rule, not a derived threshold.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -182,7 +182,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Credit.** pseudo-C_l / MASTER algorithm: Hivon, E., Gorski, K.M., Netterfield, C.B., Crill, B.P., Prunet, S., Hansen, F. 2002, ApJ, 567, 2, 'MASTER of the Cosmic Microwave Background Anisotropy Power Spectrum: A Fast Method for Statistical Analysis of Large and Complex Cosmic Microwave Background Data Sets'. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
-**Beware.** The coverage mask (low-coverage and blacklisted regions) couples scales and must be corrected; sparse array coverage leaves large masked areas.
+**Beware.** The coverage mask (low-coverage and blacklisted regions) couples scales and must be corrected; sparse array coverage leaves large masked areas. The spectrum depends on how the genome is laid out as a map. Its null must preserve local genomic structure and the mask; whether the block shuffle does so, and error control for regions chosen after looking, are not shown.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -301,7 +301,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
-**Beware.** Labels depend on the genome build and annotation set used, which must match the sample's alignment.
+**Beware.** Labels depend on the genome build and annotation set used, which must match the sample's alignment. Gene, promoter and island labels need fixed annotation releases; any enrichment test on them needs the eligible background, and nearby sites are correlated. A call threshold is not a detection limit unless its power is stated.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -543,7 +543,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Credit.** Minkowski functionals for excursion-set morphology, developed for CMB map analysis (Mecke, Buchert & Wagner 1994; Schmalzing & Gorski 1998), used in WMAP/Planck non-Gaussianity studies. References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
-**Beware.** The result depends on the excursion threshold and on masked low-coverage regions breaking patches apart.
+**Beware.** The result depends on the excursion threshold and on masked low-coverage regions breaking patches apart. The functionals depend on the chosen genome-to-sphere layout: equal pixel areas do not preserve genomic distance. Repeating with altered chromosome order and orientation, and comparing with direct genomic statistics, is not done.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -782,7 +782,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Credit.** Benjamini Y. & Hochberg Y. (1995) Controlling the false discovery rate: a practical and powerful approach to multiple testing, J. R. Stat. Soc. B 57:289-300
 
-**Beware.** Neighboring CpGs are correlated, so called places cluster and a count of places overstates the number of independent changes; low depth limits which places can be called.
+**Beware.** Neighboring CpGs are correlated, so called places cluster and a count of places overstates the number of independent changes; low depth limits which places can be called. The Benjamini-Hochberg procedure controls the false-discovery rate under independence or positive dependence among tests; with correlated neighboring sites this is assumed, not shown. Paired readings from one person share person, reference and technical sources and are not independent because the visits differ.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
