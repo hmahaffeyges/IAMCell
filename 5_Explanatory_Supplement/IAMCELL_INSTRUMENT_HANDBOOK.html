@@ -34,8 +34,8 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-ffa3f4fc82ef2bd7; law module b0180d9b492c93c2). One of the four
-instrument documents, with the book, the SOP and the Decoder.</em></p>
+a30f66bf397b43ac; law module b0180d9b492c93c2). One of the three
+instrument documents, with the book and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
 <p><strong><a href="#part-1">1. Introduction</a></strong></p>
@@ -2279,7 +2279,7 @@ settings and run details beside them.</p>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit 34b39e1f6
+<p>Counted from the instrument&#39;s code and outputs at commit f6973fd8e
 each time the documents are built.</p>
 <table>
 <thead>
@@ -6062,11 +6062,11 @@ hashes), not a reading of the system.</p>
 GB), row-group size of 250,000 CpG, one-column-per-cell convention,
 sha256 checksum per file, the atlas build code (published with the
 atlas), Zenodo deposit target, and documentation references (book
-chapter ch:atlasv3, SOP, Decoder section 21b).</p>
+chapter ch:atlasv3, Decoder section 21b).</p>
 <p><strong>Credit.</strong> Zenodo v3 deposit; sha256 checksums listed;
 the atlas build code (published with the atlas); book chapter
-ch:atlasv3; SOP &quot;The IAMCell atlas (v3)&quot;; Decoder &quot;21b. The IAMCell
-atlas (v3): how to rebuild every product&quot;.</p>
+ch:atlasv3; Decoder &quot;21b. The IAMCell atlas (v3): how to rebuild every
+product&quot;.</p>
 <p><strong>Beware.</strong> Check each file&#39;s sha256 before reading.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-at24"></a></p>
@@ -17540,7 +17540,7 @@ ratio is recorded beside the maintenance error rate and changes no
 reading. Its tallies are part of the stored count state
 (Q2Counter.state, with its density variant in KDEN), so a change to them
 needs that state&#39;s version raised and stored count files re-read; the
-Decoder and SOP change in the same edit.</p>
+Decoder changes in the same edit.</p>
 <p><strong>What is new against the field.</strong> Correlation of
 methylation states between neighboring CpGs, decaying with distance, is
 well documented (Bell et al. 2011; Affinito et al. 2020), and read-level
@@ -17656,7 +17656,7 @@ run_sample.py; add a planted check with runs drawn at a known
 processivity before relying on it. The spectrum is recorded beside the
 maintenance error rate and changes no reading; its tallies are part of
 the stored count state (Q2Counter.state), so a change needs that state&#39;s
-version raised. The Decoder and SOP change in the same edit.</p>
+version raised. The Decoder changes in the same edit.</p>
 <p><strong>What is new against the field.</strong> DNMT1 acts
 processively on hemimethylated DNA in vitro (Vilkaitis et al. 2005;
 Goyal et al. 2006), and post-replication remethylation rates are
@@ -28974,34 +28974,19 @@ read files before alignment) and that the same aligner version (bwa-meth
 <p><a id="run-inputs_references"></a></p>
 <h4 id="what-the-chain-can-read-and-every-file-it-reads">What the chain
 can read, and every file it reads</h4>
-<p>Everything the chain can read is listed in one generated document,
-<code>sop/INPUTS_AND_REFERENCES.md</code>, built from the same tables as
-this SOP. It has four parts:</p>
-<ol type="1">
-<li><strong>The inputs of the one button.</strong> Every option,
-grouped: sample data (IDAT pairs, beta tables, molecule files, aligned
-reads, coverage files, GEO samples), information about the sample, an
-earlier sample of the same person, outputs, run controls, measurements
-by role, and the builders. For each sample-data option it gives what the
-chain does with it, what it cannot give, and whether it has run end to
-end on the branch. The help text the one button prints at the terminal
-is generated from the same table.</li>
-<li><strong>The specimen routes.</strong> Every specimen word goes
-through the intake&#39;s own functions when the document is built, so the
-list is the code&#39;s.</li>
-<li><strong>The routes into the one button.</strong> These are the
-workflows that carry raw data to it: aligning FASTQ files from SRA,
-published per-CpG tables, GEO molecule files, IDAT folders, and
-whole-genome runs on cloud machines.</li>
-<li><strong>Every reference file.</strong> The releases outside the
-repository are listed with their source, how each is fetched and how it
-is checked: the sequencing atlas the sequencing atlas v3, the aligner
-index release with its CpG dictionary, the CpG positions, the Illumina
-manifests, methylprep, SeSAMe, the UCSC annotation and the hg38 lift.
-Every file in the chain&#39;s reference folders and the array atlas is
-listed with its size, sha256, what is inside, and the chain files that
-name it.</li>
-</ol>
+<p>Every input the one button takes is printed by
+<code>python3 MethylPhys_Interface/run_sample.py --help</code>,
+generated from the same table on the project record as this Handbook:
+sample data (IDAT pairs, beta tables, molecule files, aligned reads,
+coverage files, GEO samples), information about the sample, an earlier
+sample of the same person, outputs, run controls, measurements by role,
+and the builders.</p>
+<p>Every reference file the chain reads is listed with its sha256 in
+<code>reference_manifest.json</code>; the one button checks them before
+it reads a sample and refuses the sample when a file differs. The
+sequencing atlas v3 is checked against its published checksums the same
+way. Part 3 of this Handbook describes each reference and how it was
+built.</p>
 <p>A commit is refused if an option is missing from that table, if its
 help text differs, or if a reference file was added or changed without
 its row.</p>
@@ -31187,8 +31172,7 @@ per-region calibration.</td>
 <tr>
 <td><a href="#row-at23">Packaging and deposit</a></td>
 <td>Zenodo v3 deposit; sha256 checksums listed; the atlas build code
-(published with the atlas); book chapter ch:atlasv3; SOP &quot;The IAMCell
-atlas (v3)&quot;; Decoder &quot;21b.</td>
+(published with the atlas); book chapter ch:atlasv3; Decoder &quot;21b.</td>
 <td>Fixes how the atlas&#39;s per-CpG layers are chunked into Parquet files
 and deposited with per-file sha256 hashes, so that every downstream
 product can be rebuilt and verified rather than read from partial,
@@ -32151,8 +32135,8 @@ depart, with coupling and run lengths against independent sites at each
 CpG&#39;s own steady-state maintenance error.</li>
 <li><strong>Statistics and reporting</strong>: GUM uncertainty,
 jackknife errors, null tests, end-to-end simulation, within-person
-change between two samples, and the report, with the operator&#39;s
-procedures (SOP) and every function documented (Decoder).</li>
+change between two samples, and the report, with how to run it (Handbook
+Part 7, Running IAMCell) and every function documented (Decoder).</li>
 </ul>
 <p><strong>What is new.</strong> Each reading is a measurement against a
 physically derived reference point rather than a comparison with
