@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-fa6f9fce566539f5; law module b0180d9b492c93c2). One of the four
+7c963d08c7b46aac; law module b0180d9b492c93c2). One of the four
 instrument documents, with the book, the SOP and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -2270,7 +2270,7 @@ settings and run details beside them.</p>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit ecfb5d7f5
+<p>Counted from the instrument&#39;s code and outputs at commit e6c831833
 each time the documents are built.</p>
 <table>
 <thead>
@@ -4126,7 +4126,11 @@ types, 205 libraries): levels per CpG</p>
 downstream coefficient is set by library purity rather than by the
 choice of library list, so purity must be checked before any library is
 added. The megakaryocyte column is a thin pool of single cells from 3
-donors.</p>
+donors. The level m/n treats the calls within a cell type as independent
+and of equal probability; a CpG with no calls is left empty, not filled.
+Spread between libraries and donors is carried by the noise maps (<a href="#row-at05">Biological variability per CpG (donor-to-donor)</a>, <a href="#row-at08">Covariance of person differences along the genome</a>),
+not by the level, and the level has no prior. This row does not report
+the atlas&#39;s held-out classification error.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-at02"></a></p>
 <h3 id="methylation-state-per-cpg-methylated--unmethylated--intermediate">Methylation
@@ -4406,7 +4410,11 @@ within 10% of the law; 13 are flagged, including erythrocyte progenitors
 (low purity), cortical neurons (5hmC and purity), and naive CD4 and CD8
 T cells (one library each). The term measured on the level side (1.046)
 differs from the error-side term (1.128), so the term must match the
-quantity being read.</p>
+quantity being read. The inversion holds only for levels inside 0 to 1.
+Donor weighting, unequal call counts between libraries and the
+uncertainty of the term itself are not stated, nor how a negative
+variance estimate is handled; estimates from split halves of the same
+libraries share reads and are not independent.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-at05"></a></p>
 <h3 id="biological-variability-per-cpg-donor-to-donor">Biological
@@ -4911,8 +4919,12 @@ credited); denominator from the atlas noise maps (person and counting
 separated; Planck half-mission practice) and the
 sensitivity-at-a-given-depth form of observational astronomy</p>
 <p><strong>Beware.</strong> Informativeness depends on depth: the
-counting term grows at shallow coverage and lowers every CpG&#39;s
-weight.</p>
+counting term grows at shallow coverage and lowers every CpG&#39;s weight.
+Brilliance depends on which cell types the atlas holds and on their
+labels: a CpG unique among the 74 types need not be unique against a
+cell type the atlas lacks. The highest-contrast CpGs are chosen from the
+same data they are scored on, so their contrast is biased upward, and
+uniqueness outside the atlas&#39;s own libraries is not tested.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-at10"></a></p>
 <h3 id="cell-type-specific-markers-identifiers">Cell-type-specific
@@ -5074,7 +5086,12 @@ at solo-WCGW CpGs accumulates with cell division and age and is used as
 a mitotic clock (Zhou et al. 2018). <a href="#prior-pmd">what this
 adds</a></p>
 <p><strong>Beware.</strong> Cell types without their own kappa use the
-pooled value, which is flagged.</p>
+pooled value, which is flagged. The window, the 1/e threshold and the
+100 kb length define a domain; they are definitions, not measured
+boundaries. The genome build (hg19) and the order in which regions, the
+array manifest and masks take precedence are fixed in the code. Whether
+fragment readings use each fragment&#39;s observed ends rather than a window
+centered on the CpG is not stated.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-at12"></a></p>
 <h3 id="unmethylated-regions-and-dna-methylation-valleys-unmethylated-runs">Unmethylated
@@ -5632,7 +5649,11 @@ calls</p>
 al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6.</p>
 <p><strong>Beware.</strong> The background must be modeled in each
 plasma sample before any unmethylated-side score; reading those scores
-without it places the background on the cells.</p>
+without it places the background on the cells. The all-unmethylated set
+is defined by the atlas&#39;s own cell types, so a per-sample background can
+absorb real writing by a cell the atlas lacks. That the background and
+such an unnamed cell can be told apart is not shown on held-out cell
+types.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-at19"></a></p>
 <h3 id="per-cell-reference">Per-cell reference</h3>
@@ -5713,7 +5734,10 @@ side: the writer&#39;s selection step D, from M). Every number from M =
 the atlas build code (published with the atlas)</p>
 <p><strong>Credit.</strong> none</p>
 <p><strong>Beware.</strong> Cell types without their own kappa use the
-pooled value, which is flagged.</p>
+pooled value, which is flagged. Each cell&#39;s unique runs and the other
+cells&#39; levels there are compiled from the atlas&#39;s own libraries; masks
+estimated on separate samples, and how many cell types keep unique runs
+after them, are not reported.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-at20"></a></p>
 <h3 id="laboratory-split-map">Laboratory-split map</h3>
@@ -5881,7 +5905,10 @@ covariance</p>
 recover)</p>
 <p><strong>Beware.</strong> The synthetic samples are made from the
 atlas&#39;s own cell types and noise maps, so recovery of a cell type
-missing from the atlas is not tested this way.</p>
+missing from the atlas is not tested this way. The synthetic samples
+follow the chain&#39;s own generator, so recovery here shows recovery under
+that generator only. Misspecified generators (extra cell types,
+correlated molecules, batch shifts) are not tested.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-at23"></a></p>
 <h3 id="packaging-and-deposit">Packaging and deposit</h3>
@@ -6032,7 +6059,11 @@ layers applied to this sample</a>.</p>
 <p><strong>Credit.</strong> constitutively methylated regions (field
 term)</p>
 <p><strong>Beware.</strong> The reading covers the whole mixture, not
-one cell type.</p>
+one cell type. With consensus required in 50 of 74 types, up to 24 types
+may be unclassed at a CpG. Held CpGs at different looseness carry
+different law levels, so the background&#39;s expected error depends on the
+mixture&#39;s composition; the largest possible effect of composition is not
+quantified.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-at25"></a></p>
 <h3 id="atlas-dictionary-one-entry-per-cell-type">Atlas dictionary (one
@@ -6131,7 +6162,10 @@ LMRs, valleys, PMDs (credited). References: Lister et al., Nature 462,
 <p><strong>Beware.</strong> No planted check yet covers unique scoring
 sets for five cell types, including adipocytes and CD4 and CD8 T cells;
 four cell types rely on marks shared with their nearest relative and one
-on marks shared with two.</p>
+on marks shared with two. The nearest relatives, layouts and looseness
+context are estimates from the atlas&#39;s libraries and carry their
+uncertainty; the dictionary is version 1, and entries for cell types
+without their own value use the pooled value, which is flagged.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-at26"></a></p>
 <h3 id="law-fingerprint-per-library">Law fingerprint per library</h3>
@@ -6265,7 +6299,11 @@ brilliance (<a href="#row-at09">Marker informativeness per CpG
 <p><strong>Credit.</strong> signal stacking (galaxy and CMB
 stacking)</p>
 <p><strong>Beware.</strong> Cell types with few markers gain little from
-stacking.</p>
+stacking. The stacked signal&#39;s null mean and spread are taken from the
+sample refitted without the cell; the weights are fixed from the atlas
+(brilliance), not optimized, and their own estimation error is not
+propagated. Absent long fragments simply contribute nothing; whether
+size bins compare across library protocols is not tested.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-at28"></a></p>
 <h3 id="fragment-channel-size-footprint-fuzziness">Fragment channel:
@@ -6429,7 +6467,8 @@ S. (2002) Phys. Rev. D 66:103511, doi 10.1103/PhysRevD.66.103511
 (CosmoMC)</p>
 <p><strong>Beware.</strong> Cell types with few libraries or a single
 source get wide posterior intervals; this is the array atlas only, not
-the sequencing atlas.</p>
+the sequencing atlas. Prior sensitivity and convergence diagnostics of
+the posterior are not given in this row.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-av01"></a></p>
 <h3 id="iam-atlas-v21-per-site-level-of-79-cell-types-the-array-reference">IAM-Atlas
@@ -8020,7 +8059,20 @@ correction, the islands region, the clock&#39;s gain, unused-island strays
 and the Information Sphere&#39;s writes moved by x1.6 to x2.8, while
 molecule-only readings held within 3 %; that is why the correction is
 applied. Intake accepts conversion down to 98%, so up to twice that
-shift is possible.</p>
+shift is possible. The correction models one error only: unconverted
+unmethylated cytosines read as methylated (a one-direction error). It
+does not model over-conversion of methylated cytosines,
+position-specific errors or CpH methylation, which are separate
+quantities; a two-direction error model is not tested. For the site
+levels, q_s comes from a true non-conversion count (unconverted non-CpG
+cytosines or an unmethylated spike-in) and is not applied when the input
+carries none (a .pat file carries none). One path still differs: the
+Information Sphere&#39;s writes correction takes its sample rate from marks
+at islands no reference cell writes, which assumes those islands are
+truly unwritten and so would remove part of the stray writing that row
+<a href="#row-k21">Plasma all-bare-site background (fully written
+fragments, unowned by any atlas cell)</a> reads; this is open work
+(WRITES-CONV-ISLAND-Q).</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-a05"></a></p>
 <h3 id="bisulfite-non-conversion-rate-cph-lambda-spike-in">Bisulfite
@@ -8412,7 +8464,13 @@ sequencing sample, not a law constant)</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
 <p><strong>Beware.</strong> Repeat-rich and collapsed regions are
 masked, so CpGs there are not read; in very low-depth cfDNA libraries
-the median depth is small and the mask threshold sits low.</p>
+the median depth is small and the mask threshold sits low. The tenfold
+threshold is fixed in the code; how the readings move with it (for
+example at 5x and 20x) is not reported. Calls stacked at one unit are
+counted as reads, not as distinct source molecules, and the mask does
+not separate position bias from fragment length or sequence context. A
+shipped, frozen mask list for the reference genome is not used: the mask
+is computed from each sample&#39;s own depth.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-a08"></a></p>
 <h3 id="m-bias--read-end-damage">M-bias / read-end damage</h3>
@@ -8697,7 +8755,13 @@ doi:10.1002/j.1538-7305.1948.tb01338.x.</p>
 <p><strong>Beware.</strong> At low depth the counting floor dominates
 and the test has little power; an excess over the floor flags real
 heterogeneity or a technical issue that needs a re-check, not a
-conclusion.</p>
+conclusion. The two halves are splits of one file&#39;s reads, so they can
+share source molecules (copies of one molecule may fall in both halves);
+the statistic then measures technical agreement, not independent
+replicates. Its counting floor uses the level pooled from the same
+calls, the finite-sample point stated in row <a href="#row-k24">Copy
+overdispersion (read-half phi)</a>. Identical readings across aligner
+versions, reference builds and thread counts have not been shown.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-a11"></a></p>
 <h3 id="laboratory-term-instrument-calibration-to-the-law">Laboratory
@@ -8932,7 +8996,9 @@ Nature 462, 315-322 (2009), doi:10.1038/nature08514.</p>
 <p><strong>Beware.</strong> Sex-chromosome CpGs (X inactivation in
 women, Y only in men) are scored separately and should not be compared
 with autosomal readings; hg38 files must be lifted or re-aligned, not
-passed through.</p>
+passed through. The build check and the sex check are rules applied
+before any reading; every count after them is conditional on the build
+being right and on the reference used.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-k12"></a></p>
 <h3 id="counting-band">Counting band</h3>
@@ -10531,8 +10597,16 @@ the mixture are called present in 10-15% of fits, flat with depth,
 almost all sibling blood types of the background (T-cell subsets,
 macrophages, erythroid cells); close sibling types should be read with
 care. A cell type missing from the atlas is spread over its nearest
-neighbors. Low depth and few marker units widen the jackknife
-errors.</p>
+neighbors. Low depth and few marker units widen the jackknife errors.
+The mixture model assumes every cell type releases DNA of the same kind
+and reads without bias; cell-specific yield is not modeled. With shares
+bounded at zero, a cell that is absent sits on the boundary, where the
+usual error formulas do not hold (the interval in <a href="#row-b03">Small-share credible interval</a> handles the boundary).
+The marker matrix&#39;s rank after masks is not reported per sample. The
+rule for reporting only a lineage sum when its members cannot be
+separated is applied case by case (for example kidney glomerular
+epithelium in <a href="#row-b03">Small-share credible interval</a>), not
+as one frozen rule.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-r04"></a></p>
 <h3 id="the-array-deconvolver-cell-type-composition-from-arrays-iam-atlas-v21">The
@@ -10651,7 +10725,10 @@ doi:10.1186/s12859-017-1511-5.</p>
 <p><strong>Beware.</strong> A cell type missing from the atlas cannot be
 found and its signal is spread over the others; arrays cover only part
 of the marker CpGs, so cell types with few markers on the array are
-estimated less precisely.</p>
+estimated less precisely. The array atlas (IAM-Atlas v2.1) is a separate
+reference from the 74-type sequencing atlas; a crosswalk between their
+cell types and the handling of types present in only one are not given
+in this row.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b41"></a></p>
 <h3 id="identification-in-plancks-order-on-arrays-450k-epic-v1-epic-v2">Identification
@@ -11060,7 +11137,7 @@ so that rare contributors to cfDNA are called or excluded on an honest
 one-sided range rather than a mean plus or minus a standard
 deviation.</p>
 <p><strong>Equation.</strong>
-<code>posterior of f_g on the simplex (Dirichlet prior, MCMC); 5-95 % interval bounded at 0</code><br />
+<code>posterior of f_g on the simplex (Dirichlet prior, MCMC); 90 % interval (5th to 95th percentile) bounded at 0</code><br />
 <em>Symbols:</em> f_g = fractional contribution of cell type g to the
 cfDNA mixture; K = number of cell types in the simplex; Dirichlet prior
 = prior distribution over the simplex of shares; MCMC chain = sampled
@@ -11283,7 +11360,7 @@ from a cfDNA mixture with a filter built to have unit response to the
 target cell and null response to its named siblings and to the
 instrument&#39;s offset, using the full covariance of the mixture.</p>
 <p><strong>Equation.</strong>
-<code>w = C^-1 a / (a^T C^-1 a): a matched filter for one type, blind to its siblings and the instrument offset (constrained ILC)</code></p>
+<code>w = C^-1 X (X^T C^-1 X)^-1 e_1, with X = [a, the siblings&#39; columns, a constant]: unit response to the target type a, zero response to each named sibling and to the instrument offset (constrained ILC); every other cell is removed at its fitted share first. C^-1 is the inverse-variance weight times the cell&#39;s brilliance at each marker.</code></p>
 <p><strong>What it does.</strong> This is a per-cell filter built to
 answer one question cleanly: how much of this plasma cfDNA signal is
 really coming from this one cell type, not its close lineage relatives
@@ -11373,7 +11450,10 @@ markers and cell types in the reference. <a href="#prior-deconvolution">what thi
 <p><strong>Beware.</strong> Only siblings that are named are nulled; an
 unnamed relative or a cell type missing from the atlas can leak into the
 signal. The covariance is estimated from the reference panel and becomes
-unstable with few markers or thin reference donors.</p>
+unstable with few markers or thin reference donors. The weight matrix is
+the inverse variance times brilliance, not a covariance estimated
+between markers; a pseudo-inverse is used when the constraint matrix is
+near-singular, and the rank of X at a sample is not reported.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b06"></a></p>
 <h3 id="deconvolution-goodness-of-fit-residual-unexplained-signal">Deconvolution
@@ -11470,7 +11550,11 @@ markers and cell types in the reference. <a href="#prior-deconvolution">what thi
 <p><strong>Beware.</strong> A per-marker noise term set too small
 inflates the reduced chi-square and mimics a missing cell type. Allelic
 and sex-chromosome sites can leave residual that is not a missing cell.
-Low depth lowers the power to see the orthogonal part.</p>
+Low depth lowers the power to see the orthogonal part. The split into a
+span part and an orthogonal part is an identity, so its use rests on the
+noise model: the residuals are standardized by their own variance, not
+fully whitened, and the degrees of freedom under the share constraints
+(non-negative, summing to one) are counted, not calibrated.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b07"></a></p>
 <h3 id="platform-calibration-line-offset-and-gain-of-methylation-levels">Platform
@@ -11787,7 +11871,11 @@ component takes about 3% (1.0-7.4% across arms), with a flat, blood-like
 profile and no single cell type standing out, with or without the
 megakaryocyte column; a share of that size is the baseline, not evidence
 of a missing type. Recovery weakens at a 5% hidden share with only 12
-samples; the tool needs many plasmas solved together.</p>
+samples; the tool needs many plasmas solved together. An unknown column
+solved jointly is not unique by itself: it can trade with a mixture of
+itself and a known column while the shares compensate, so it needs
+anchors (sites it cannot hold) and bounds, and its rank must be
+checked.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b12"></a></p>
 <h3 id="read-level-cell-of-origin-assignment-each-cfdna-fragments-cell">Read-level
@@ -11972,7 +12060,12 @@ markers and cell types in the reference. <a href="#prior-deconvolution">what thi
 <p><strong>Beware.</strong> A cell without its own value in the atlas
 dictionary uses the pooled value and is flagged; read those cells with
 care. Low depth at a cell&#39;s classed CpGs leaves the channels thin. A
-cell type missing from the atlas has no channel.</p>
+cell type missing from the atlas has no channel. EPS_DOMAIN and
+STRAY_DOMAIN are per-call probabilities; expected counts are these times
+each CpG&#39;s calls, before conversion effects (row <a href="#row-k04">Conversion correction to the reference&#39;s scale
+(to_ref)</a>). The level fit and the two channels use the same
+molecules, so they are correlated and not independent evidence; a joint
+likelihood is not given.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b14"></a></p>
 <h3 id="sibling-pair-markers">Sibling-pair markers</h3>
@@ -12051,7 +12144,10 @@ markers and cell types in the reference. <a href="#prior-deconvolution">what thi
 <p><strong>Beware.</strong> Close siblings may share only a few markers
 with a large difference, and short cfDNA fragments carry few calls at
 them. Reference profiles from thin donor sets make the marker choice
-unstable.</p>
+unstable. Markers chosen for their large difference are chosen from the
+same reference they are scored on, so their difference is biased upward;
+detection and misclassification have not been measured together on
+donors outside the atlas.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b15"></a></p>
 <h3 id="anomalous-read-detection-then-tissue-of-origin-score-first-identify-after">Anomalous
@@ -12257,7 +12353,12 @@ Blood cells are held wherever almost every tissue is held, so
 granulocytes and monocytes have no such held runs and read as not
 assessable, although many of the sample&#39;s molecules sit on their own
 unmethylated runs. This is a limit of the site rule, not of IAM&#39;s Law,
-which gives the expected level at every CpG for every cell.</p>
+which gives the expected level at every CpG for every cell. The EM&#39;s
+mixture likelihood is a statistical model: that a cell&#39;s error and its
+share can be told apart, and that calls on one molecule are independent
+given its origin, are assumptions, not consequences of the site levels.
+Shares here are molecule fractions, not DNA-mass fractions. Recovery at
+low abundance with an unnamed cell present is not measured.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b46"></a></p>
 <h3 id="per-cell-maintenance-and-de-novo-readings-by-component-separation">Per-cell
@@ -12539,7 +12640,12 @@ markers and cell types in the reference. <a href="#prior-deconvolution">what thi
 assay, and short cfDNA fragments give few calls and little power.
 Incomplete bisulfite conversion produces spurious methylated marks that
 can mimic strays or blocks. Allelic (imprinted) and sex-chromosome sites
-can carry coordinated patterns that are not new writing.</p>
+can carry coordinated patterns that are not new writing. The binomial
+assumes every CpG on the read has the same independent rate; with
+unequal rates the count follows a Poisson-binomial, which is wider. A
+count beyond the tail says nothing about whether the marks sit together
+on the read; a spatial test, conversion errors and a correction for
+testing many reads are needed before calling a block coordinated.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b19"></a></p>
 <h3 id="stacked-per-cell-signal-across-marker-cpgs-brilliance-weighted-z">Stacked
@@ -12634,7 +12740,11 @@ markers and cell types in the reference. <a href="#prior-deconvolution">what thi
 estimated from unique runs; poorly estimated variances distort the
 stack. Neighboring marker CpGs are correlated and overstate the evidence
 if treated as independent. Few markers or low depth limit the combined
-score.</p>
+score. The denominator treats the markers as independent; correlation
+between neighboring markers is not included, so the z can overstate the
+evidence. The refit without the cell estimates the others&#39; shares and
+platform line from the same sample, and that estimation error is not
+propagated.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b20"></a></p>
 <h3 id="cell-type-consistency-check-law-fingerprint-check">Cell-type
@@ -12798,7 +12908,10 @@ cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing
 markers and cell types in the reference. <a href="#prior-deconvolution">what this adds</a></p>
 <p><strong>Beware.</strong> The layout solved in the sample is poorly
 constrained at low depth. The pooled cell value is used when no
-cell-specific value exists and is flagged.</p>
+cell-specific value exists and is flagged. Because the unknown column&#39;s
+layout is solved in the sample it is used on, it can absorb a real
+discrepancy; whether it recovers a known cell type deliberately left out
+of the atlas (held-out type, held-out markers) is not tested.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b22"></a></p>
 <h3 id="cfdna-fragment-size-profile-fragmentomics-delfi-shortlong-ratio">cfDNA
@@ -12883,7 +12996,10 @@ adds</a></p>
 <p><strong>Beware.</strong> Library preparation must retain true
 fragment ends; size selection or end trimming distorts the ratio.
 Pre-analytical handling of plasma changes the fragment length
-distribution.</p>
+distribution. The ratio is a measured summary, not a law reading. It is
+not normalized for coverage per bin, and the firm and loose split uses
+the same fragments as other fragment readings, so the two are not
+independent.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b23"></a></p>
 <h3 id="nucleosome-footprint-at-open-chromatin-cfdna-coverage-griffin-style">Nucleosome
@@ -13258,7 +13374,7 @@ largest share of a sample&#39;s methylation mixture and the uncertainty on
 that share, so that downstream readings are attributed to the right
 layout.</p>
 <p><strong>Equation.</strong>
-<code>top cell = argmax_g f_g, with its 5-95 % interval</code><br />
+<code>top cell = argmax_g f_g, with its 90 % interval (5th to 95th percentile)</code><br />
 <em>Symbols:</em> f_g = estimated fractional contribution of cell type g
 in the deconvolution; argmax_g = the cell-type index with the largest
 f_g; top cell = the identified dominant cell type; 5-95% interval = the
@@ -13429,7 +13545,11 @@ markers and cell types in the reference. <a href="#prior-deconvolution">what thi
 can carry unmethylated alleles at sites the atlas calls held; exclude
 them. Short cfDNA fragments carry few calls at maintained methylated
 sites, so runs of three are rare and depth-limited. A count beyond the
-expectation is an exceedance to re-check, not a call.</p>
+expectation is an exceedance to re-check, not a call. A run of unwritten
+calls at sites every atlas cell holds is counted as loss; an unnamed
+cell that leaves these sites unmethylated, a correlated loss on one
+molecule, and a conversion or alignment failure can all give the same
+run, and they are not separated against each other.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b29"></a></p>
 <h3 id="each-cell-against-the-persons-own-other-cells-organ-specific-departure">Each
@@ -14905,7 +15025,12 @@ efficiencies in mouse ES cells (Arand et al. 2012). <a href="#prior-maintenance"
 opportunities per firm unit and widens the band; incomplete bisulfite
 conversion adds false unmethylated calls that read as extra maintenance
 error; units missing the atlas&#39;s domain-looseness layer cannot be
-scored.</p>
+scored. The ratio is defined given the law&#39;s expected count through the
+counter. Its firm window 0.05 to 0.30 lies below l* = 1/e = 0.368, the
+domain looseness where ln(x/l*) = 0; the reading at l* is therefore
+carried by the law&#39;s form outside the window, not measured there.
+Opportunities are counted per unit given the counter (conditional), not
+as marginal isolated-loss counts.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-d01"></a></p>
 <h3 id="stray-writing-rate-at-unmethylated-cpgs-11d">Stray writing rate
@@ -15003,7 +15128,14 @@ this adds</a></p>
 <p><strong>Beware.</strong> Stray rates are small, so depth and
 bisulfite non-conversion (which reads as false methylation at bare CpGs)
 dominate the reading; a cell type without its own kappa in the atlas
-dictionary falls back to the pooled value (flagged).</p>
+dictionary falls back to the pooled value (flagged). The meter is an
+empirical residual read at islands bare in every atlas type and is
+subtracted (observed minus meter). Under one-sided independent false
+calls the exact relation is observed = s + q - s q, so s = (observed -
+q)/(1 - q); the subtraction differs from it by a relative amount about q
+(well under 2 % at the conversion rates intake accepts). The meter also
+contains any true writing at those islands, which is removed with it;
+false negatives (marks missed) are not modeled.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-e01"></a></p>
 <h3 id="normalized-methylation-entropy-at-cell-identity-cpgs">Normalized
@@ -15115,7 +15247,11 @@ lost, or an unmethylated site fully written) returns toward zero entropy
 and lowers this ratio; such a site is a departure from the law that this
 reading alone does not show, and it is read by the readings that count
 departures from the law&#39;s state (runs of lost marks at sites every cell
-holds; stray writing at CpG islands no cell marks).</p>
+holds; stray writing at CpG islands no cell marks). The entropy ratio is
+a statistic, not a prediction. A finite number of reads biases each
+site&#39;s entropy (shallow sites read more mixed than they are), and this
+bias is not computed in the same way for the reference and the sample,
+especially near the depth threshold.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c02"></a></p>
 <h3 id="maintenance-error-rate-raw-interior-lone-losses-on-held-reads">Maintenance
@@ -15330,7 +15466,11 @@ conversion correction, Fu et al. 2010). <a href="#prior-de_novo">what
 this adds</a></p>
 <p><strong>Beware.</strong> The intercept rests on rare stray calls, so
 low depth and non-conversion move it; the unmethylated-side amount must
-be available for the cell type read.</p>
+be available for the cell type read. The per-sample reading ln D = a_b +
+n_b is a fitted line at the reference, a different estimator from the
+law&#39;s formula, which rests on the offset, the template slope and the
+energy budget; sample-specific covariance between intercept and slope is
+not reported.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-e02"></a></p>
 <h3 id="methylation-entropy-ratio-by-genomic-compartment">Methylation
@@ -15645,7 +15785,9 @@ measures are known to depend on the methylation level itself. <a href="#prior-en
 shrinks apparent headroom; for a deconvolved component, a cell type
 missing from the atlas or weak deconvolution misassigns entropy; a cell
 type without its own kappa in the atlas dictionary falls back to the
-pooled value (flagged).</p>
+pooled value (flagged). Headroom falls as the read entropy rises. The
+ratio is undefined when the reference entropy is itself one bit (H_ref =
+H_max).</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c04"></a></p>
 <h3 id="retention-energy-per-methylated-cpg">Retention energy per
@@ -15748,7 +15890,10 @@ correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT
 efficiencies in mouse ES cells (Arand et al. 2012). <a href="#prior-maintenance">what this adds</a></p>
 <p><strong>Beware.</strong> Because the reading is a logarithm of the
 error, any false isolated losses from incomplete conversion or read-end
-artifacts lower the apparent hold energy.</p>
+artifacts lower the apparent hold energy. The energy is a logarithm of
+an error rate given the model, so it diverges as the error approaches
+zero or one and is not a direct physical measurement; it is reported
+with an interval from the error rate&#39;s counting uncertainty.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-d04"></a></p>
 <h3 id="response-of-the-unmethylated-side-to-domain-looseness-kappa">Response
@@ -15854,7 +15999,7 @@ movement of the entropy ratio into percentage points of methylation
 loss, linking the entropy axis to the methylation-level axis used
 elsewhere.</p>
 <p><strong>Equation.</strong>
-<code>d(entropy ratio) / d(1 % loss)</code><br />
+<code>sensitivity = (E_loss - E) / E, where E is the expected entropy at the sample&#39;s own calls and E_loss the same with every held CpG&#39;s level lowered by 0.01 (one percentage point)</code><br />
 <em>Symbols:</em> entropy ratio = measured methylation entropy (how
 mixed the CpG methylation states are, epipolymorphism) expressed as a
 ratio to its reference level; %loss = percentage-point drop in
@@ -15943,7 +16088,9 @@ methylation entropy (Xie et al. 2011), epipolymorphism (Landan et al.
 measures are known to depend on the methylation level itself. <a href="#prior-entropy">what this adds</a></p>
 <p><strong>Beware.</strong> The slope is read off one atlas table built
 from sequencing counts, so it applies to the cell types and depths that
-table covers.</p>
+table covers. The 1 % is one percentage point of level at held CpGs, and
+the change is relative to the expected entropy at the law, which also
+moves with depth.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c05"></a></p>
 <h3 id="thermodynamic-efficiency-of-the-methylation-hold-phi">Thermodynamic
@@ -16114,7 +16261,11 @@ conversion correction, Fu et al. 2010). <a href="#prior-de_novo">what
 this adds</a></p>
 <p><strong>Beware.</strong> Read from the bare-side decoding of rare
 events, so it is noisy at low depth; non-conversion strays add to the
-counts it is inverted from.</p>
+counts it is inverted from. The share is implied by reading link 3
+backwards from the same counts, so it cannot independently test that
+link; values outside 0 to 1 occur and are reported as they are, not
+clipped. A separate measurement of removal is needed before this share
+can be called measured.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-e05"></a></p>
 <h3 id="island-and-pmd-regions-entropy-level-change">Island and PMD
@@ -16217,7 +16368,10 @@ a mitotic clock (Zhou et al. 2018). <a href="#prior-pmd">what this
 adds</a></p>
 <p><strong>Beware.</strong> PMD calls need adequate depth over large
 domains; array data cover PMDs sparsely, so region calls from arrays are
-incomplete.</p>
+incomplete. The island and domain contrasts are measured. Any number of
+coins inferred from them comes from inverting the law&#39;s model, not from
+a measurement of ATP turnover; that inverse exists only for levels up to
+one half and is poorly conditioned at small levels.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c06"></a></p>
 <h3 id="atp-cost-per-restore-coins-paid-per-mark-restored">ATP cost per
@@ -16575,7 +16729,11 @@ conversion correction, Fu et al. 2010). <a href="#prior-de_novo">what
 this adds</a></p>
 <p><strong>Beware.</strong> Off-array islands can only be read by
 bisulfite sequencing; island CpGs at low depth give few calls, and
-non-conversion reads as stray methylation.</p>
+non-conversion reads as stray methylation. The islands read here must
+not be the islands used for the conversion meter (row <a href="#row-k04">Conversion correction to the reference&#39;s scale
+(to_ref)</a>), or the meter would remove the signal; a standardized
+residual needs the reference&#39;s own uncertainty, and its errors should be
+estimated with blocks by donor, batch and region, not by site.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c08"></a></p>
 <h3 id="hold-alarm-steady-state-maintenance-error-vs-reference-in-sigma">Hold
@@ -16742,7 +16900,10 @@ cited by Laird et al. 2004; daughter de novo rate about 0.07 after
 conversion correction, Fu et al. 2010). <a href="#prior-de_novo">what
 this adds</a></p>
 <p><strong>Beware.</strong> A cell type without its own kappa in the
-atlas dictionary falls back to the pooled value (flagged).</p>
+atlas dictionary falls back to the pooled value (flagged). This is a
+transformation of D under IAM&#39;s identification. Averaging Q over sites
+differs from transforming the mean D, and the reading states which it
+reports.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c09"></a></p>
 <h3 id="steady-state-maintenance-error-by-molecule-length-and-by-cpg-distance">Steady-state
@@ -16823,7 +16984,9 @@ correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT
 efficiencies in mouse ES cells (Arand et al. 2012). <a href="#prior-maintenance">what this adds</a></p>
 <p><strong>Beware.</strong> Incomplete bisulfite conversion and mapping
 bias near read ends show up here first; short cfDNA fragments limit the
-length range that can be checked.</p>
+length range that can be checked. Strata by length, distance and domain
+change the number of opportunities; the binomial variance assumes sites
+are alike and independent, which they are not across domains.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c10"></a></p>
 <h3 id="loss-over-dispersion-across-molecules">Loss over-dispersion
@@ -17338,7 +17501,11 @@ at solo-WCGW CpGs accumulates with cell division and age and is used as
 a mitotic clock (Zhou et al. 2018). <a href="#prior-pmd">what this
 adds</a></p>
 <p><strong>Beware.</strong> PMD calls need enough depth across large
-domains to be read from the molecules.</p>
+domains to be read from the molecules. This L (share of 2,000-CpG tiles
+below 0.70 mean level) is one definition; the share of base pairs in
+PMDs, the share of loose sites and the share of mixed molecules are
+different quantities, and predictions that use L are not compared across
+those definitions.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c15"></a></p>
 <h3 id="uxm-read-fractions">U/X/M read fractions</h3>
@@ -17510,7 +17677,10 @@ correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT
 efficiencies in mouse ES cells (Arand et al. 2012). <a href="#prior-maintenance">what this adds</a></p>
 <p><strong>Beware.</strong> Not every sample covers all 163 clock CpGs
 after quality filtering (the tolerance is plus or minus 25 sites), so
-the split rests on fewer sites in thin samples.</p>
+the split rests on fewer sites in thin samples. The 163 sites are those
+of epiTOC2 (Teschendorff, Genome Medicine 2020); counting held and gain
+errors around them is a regional comparison, not epiTOC2&#39;s division-rate
+estimate, and it does not reproduce that estimate.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c17"></a></p>
 <h3 id="late--vs-early-replication-hypomethylation">Late- vs
@@ -17711,7 +17881,11 @@ correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT
 efficiencies in mouse ES cells (Arand et al. 2012). <a href="#prior-maintenance">what this adds</a></p>
 <p><strong>Beware.</strong> A cell type missing from the atlas leaves
 part of the mixture unscored; deconvolution shares with wide uncertainty
-carry straight into the expectation.</p>
+carry straight into the expectation. Weighting each cell&#39;s law error by
+its share f_g is exact only when every cell type contributes held calls
+in proportion to its share; when cells differ in held calls per
+molecule, the weight is f_g o_g / sum_h f_h o_h, with o_g each type&#39;s
+held opportunities per molecule.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c20"></a></p>
 <h3 id="retention-energy-per-cpg-map-kt">Retention energy per CpG (map,
@@ -17786,7 +17960,11 @@ DNA in vitro; mean failure of maintenance 0.024 per site after
 correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT
 efficiencies in mouse ES cells (Arand et al. 2012). <a href="#prior-maintenance">what this adds</a></p>
 <p><strong>Beware.</strong> Units with few opportunities give wide
-bands; conversion artifacts lower the energy locally.</p>
+bands; conversion artifacts lower the energy locally. The energy is the
+logit of an empirical error, valid only for values strictly between 0
+and 1; at a unit with zero or all errors it is bounded by its counting
+interval, not given a value. The mean of unit energies differs from the
+energy of the pooled error.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="sec-sphere"></a></p>
@@ -18002,7 +18180,10 @@ Mathematical Society, 1945. References: Rao, Bull. Calcutta Math. Soc.
 <p><strong>Beware.</strong> The expected angle depends on the depth
 model, so uneven coverage across units must be modeled correctly; the
 reference here is depth-matched, not the law (the law&#39;s angle is a
-separate reading).</p>
+separate reading). The reading is the root mean square of the per-unit
+angles, which differs from one angle between normalized whole-sample
+vectors; its null distribution and the definition of a changed region
+are not given.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-f02"></a></p>
 <h3 id="regions-changed-on-the-information-sphere">Regions changed on
@@ -18158,7 +18339,10 @@ Calcutta Math. Soc. 35, 99 (1943).</p>
 shallow samples can only show large departures; a cell type without its
 own kappa in the atlas dictionary falls back to the pooled value
 (flagged); the predicted split uses the sample&#39;s own cell shares, so a
-cell type missing from the atlas biases it.</p>
+cell type missing from the atlas biases it. Once the angle is defined,
+its cosine and square carry no new information; the alarm is its ratio
+to the counting angle, whose null distribution is not given, and it is
+undefined when the counting angle is zero.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-f04"></a></p>
 <h3 id="state-fidelity-to-the-law-cos2">State fidelity to the law
@@ -18391,7 +18575,8 @@ attainable in the estimation of statistical parameters&quot;; R. A. Fisher,
 Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).</p>
 <p><strong>Beware.</strong> These are context, never a score; a cell
 type missing from the atlas makes the angle to the atlas uninformative
-for that cell.</p>
+for that cell. The angles are unsigned: they say how far, not in which
+direction.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-f07"></a></p>
 <h3 id="held-versus-lost-methylation-balance-per-cpg-unit-per-tissue-job-whole-methylome">Held-versus-lost
@@ -18604,7 +18789,11 @@ on the sphere). References: Rao, Bull. Calcutta Math. Soc. 37, 81
 <p><strong>Beware.</strong> At low depth counting noise alone produces
 an angle, so read it against the counting floor; a cell type without its
 own kappa in the atlas dictionary falls back to the pooled value
-(flagged).</p>
+(flagged). The angle on the sphere, the Fisher distance (twice the
+angle) and the fidelity (the squared cosine) are three expressions of
+one quantity, not three measurements; any further decomposition into
+phases needs a stated order, phase convention and normalization and
+identifies no physical phase by itself.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-t16"></a></p>
 <h3 id="methylation-entropy-shannon-entropy">Methylation entropy
@@ -19250,7 +19439,11 @@ methylation entropy (Xie et al. 2011), epipolymorphism (Landan et al.
 measures are known to depend on the methylation level itself. <a href="#prior-entropy">what this adds</a></p>
 <p><strong>Beware.</strong> Low-coverage regions break runs and pull
 clustering toward chance; the random-arrangement baseline is set for
-10-CpG blocks, so other block sizes need their own baseline.</p>
+10-CpG blocks, so other block sizes need their own baseline. For
+independent z scores of equal variance the ratio c is 1; the 1.0103
+divisor is the measured value of c under random arrangement of the
+sample&#39;s own departures, and its uncertainty is not stated. The
+3-standard-deviation cut is a rule, not a derived threshold.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-g02"></a></p>
 <h3 id="epimutation-load-stochastic-epigenetic-mutations-sem-load">Epimutation
@@ -19514,7 +19707,10 @@ Complex Cosmic Microwave Background Data Sets&#39;. References: Lister et
 al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.</p>
 <p><strong>Beware.</strong> The coverage mask (low-coverage and
 blacklisted regions) couples scales and must be corrected; sparse array
-coverage leaves large masked areas.</p>
+coverage leaves large masked areas. The spectrum depends on how the
+genome is laid out as a map. Its null must preserve local genomic
+structure and the mask; whether the block shuffle does so, and error
+control for regions chosen after looking, are not shown.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-g05"></a></p>
 <h3 id="differentially-methylated-blocks-genome-globe-on-xy-separately">Differentially
@@ -19794,7 +19990,11 @@ side</a>.</p>
 <p><strong>Credit.</strong> References: Lister et al., Nature 462,
 315-322 (2009), doi:10.1038/nature08514.</p>
 <p><strong>Beware.</strong> Labels depend on the genome build and
-annotation set used, which must match the sample&#39;s alignment.</p>
+annotation set used, which must match the sample&#39;s alignment. Gene,
+promoter and island labels need fixed annotation releases; any
+enrichment test on them needs the eligible background, and nearby sites
+are correlated. A call threshold is not a detection limit unless its
+power is stated.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-g09"></a></p>
 <h3 id="array-blind-regions">Array-blind regions</h3>
@@ -20312,7 +20512,11 @@ Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
 References: Lister et al., Nature 462, 315-322 (2009),
 doi:10.1038/nature08514.</p>
 <p><strong>Beware.</strong> The result depends on the excursion
-threshold and on masked low-coverage regions breaking patches apart.</p>
+threshold and on masked low-coverage regions breaking patches apart. The
+functionals depend on the chosen genome-to-sphere layout: equal pixel
+areas do not preserve genomic distance. Repeating with altered
+chromosome order and orientation, and comparing with direct genomic
+statistics, is not done.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-g16"></a></p>
 <h3 id="large-scale-tilt-of-the-departure-map-monopole-dipole">Large-scale
@@ -20770,7 +20974,12 @@ Controlling the false discovery rate: a practical and powerful approach
 to multiple testing, J. R. Stat. Soc. B 57:289-300</p>
 <p><strong>Beware.</strong> Neighboring CpGs are correlated, so called
 places cluster and a count of places overstates the number of
-independent changes; low depth limits which places can be called.</p>
+independent changes; low depth limits which places can be called. The
+Benjamini-Hochberg procedure controls the false-discovery rate under
+independence or positive dependence among tests; with correlated
+neighboring sites this is assumed, not shown. Paired readings from one
+person share person, reference and technical sources and are not
+independent because the visits differ.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-t21"></a></p>
 <h3 id="mitotic-clock-cpgs-epitoc2">Mitotic clock CpGs (epiTOC2)</h3>
@@ -21276,7 +21485,11 @@ doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal
 <p><strong>Beware.</strong> The EPIC v2 route through SeSAMe has no
 planted check yet. A declared platform that does not match the IDAT
 header is refused. Arrays near the 80% reference-CpG coverage threshold
-carry fewer atlas markers.</p>
+carry fewer atlas markers. The checks are rules. Background and dye
+correction are those of methylprep (noob, then nonlinear dye-bias
+correction; row <a href="#row-k22">Array dye bias, background and
+probe-type normalization</a>); the manifests, thresholds and tested
+software versions are those named in the code and the inputs list.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-r02"></a></p>
 <h3 id="noob-background-and-dye-bias-calibration-snp-probe-array-noise-read">noob
@@ -21411,13 +21624,13 @@ that admits or blocks a sample&#39;s methylation calls from entering the
 chain&quot;}</p>
 <p><strong>What it does.</strong> This is an array-platform quality
 gate: SNP genotyping control probes on the methylation array should
-cluster tightly at 0, 0.5, and 1 (DNA methylation beta-value calls for
-homozygous-unmethylated, heterozygous, and homozygous-methylated
-alleles), and any blur around those three points is read out as a noise
-index. The gate compares that noise against the spread seen on the
-laboratory&#39;s own reference arrays and blocks downstream CpG methylation
-calls, deconvolution, or entropy/epipolymorphism scoring on any array
-that fails it.</p>
+cluster tightly at 0, 0.5, and 1 (the genotype of each SNP: one allele
+on both copies, one of each, or the other allele on both copies), and
+any blur around those three points is read out as a noise index. The
+gate compares that noise against the spread seen on the laboratory&#39;s own
+reference arrays and blocks downstream CpG methylation calls,
+deconvolution, or entropy/epipolymorphism scoring on any array that
+fails it.</p>
 <p><strong>IAM&#39;s Law used.</strong> none: this is a meter reading from
 the array platform&#39;s built-in SNP control probes (background-noise QC),
 not a reading of IAM&#39;s Law</p>
@@ -21479,7 +21692,10 @@ Law has no term for array hybridization noise, so it cannot supply this
 number.</p>
 <p><strong>Beware.</strong> The gate&#39;s acceptable range comes from the
 laboratory&#39;s own reference-array batch, so a laboratory with few
-reference arrays has a less certain gate.</p>
+reference arrays has a less certain gate. The clusters at 0, 0.5 and 1
+are genotypes (allele balance), not methylation states. The noise
+threshold comes from the laboratory&#39;s own reference arrays, not from the
+array&#39;s own controls.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-r05"></a></p>
 <h3 id="reference-methylome-for-arrays-iam-atlas-v21-79-types-how-the-array-route-uses-it">Reference
@@ -21769,7 +21985,9 @@ map</a>; <a href="#res-array-clustering-c">Clustering ratio</a>; <a href="#res-a
 315-322 (2009), doi:10.1038/nature08514.</p>
 <p><strong>Beware.</strong> Array probes are sparse and unevenly spaced,
 so neighbor definitions and the power to see clustering vary across the
-genome.</p>
+genome. Array coverage is a non-random mask; it must be carried through
+the clustering baseline, and a fitted line used here needs its residual
+and prediction errors and a test outside the source batches.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-r09"></a></p>
 <h3 id="array-globe-of-per-cpg-departure-from-atlas">Array globe of
@@ -22173,7 +22391,11 @@ k_B T) and the cell&#39;s own layout.</p>
 355-364 (2023), doi:10.1038/s41586-022-05580-6.</p>
 <p><strong>Beware.</strong> Arrays have few probes per island for many
 islands and no read-level information, so pooled island levels are
-coarser than sequencing.</p>
+coarser than sequencing. Pooled intensities carry no fragment order, no
+joint strand status and no isolated-loss conditioning, so the
+per-molecule readings cannot be made on arrays; what survives is
+level-based, and recovery against paired sequencing of the same samples
+is not shown.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-r13"></a></p>
 <h3 id="array-self-tare-the-arrays-own-fixed-sites-put-its-levels-on-the-reference-arrays-scale">Array
@@ -22431,8 +22653,8 @@ is seen that a single-sample operating-range check cannot show.</p>
 <p><strong>Equation.</strong>
 <code>d = ln(later) - ln(earlier); |d| &gt; WITHIN_PERSON_HALFWIDTH(sqrt(se1^2 + se2^2), W, 1)</code></p>
 <p><strong>What it does.</strong> This is the person acting as their own
-reference: a later cfDNA/methylation reading is subtracted from that
-same person&#39;s earlier reading instead of being set against a cohort
+reference: the same person&#39;s earlier cfDNA/methylation reading is
+subtracted from the later one instead of being set against a cohort
 reference range. It is the serial-sampling analog of subtracting a
 baseline frame to see what changed (field_ref: difference imaging),
 applied here to track departure in held-CpG fraction, stray methylation,
@@ -22477,7 +22699,9 @@ doi:10.1002/j.1538-7305.1948.tb01338.x.</p>
 <p><strong>Beware.</strong> Both samples must go through the same chain,
 laboratory and counting rules; a change smaller than the two counting
 bands combined is not a measured move, and low-depth cfDNA widens those
-bands.</p>
+bands. The two readings&#39; covariance (same person, same reference,
+possibly the same run) is not propagated; the band uses the two standard
+errors as if independent.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-i02"></a></p>
 <h3 id="group-shift-two-groups-of-one-series">Group shift (two groups of
@@ -22584,7 +22808,10 @@ Student&#39;s problem when several different population variances are
 involved&#39; - unequal-variance t-test used here</p>
 <p><strong>Beware.</strong> As a comparison, its answer moves with the
 reference group chosen, unlike the per-person reading on the law&#39;s
-gauge; small groups give little power.</p>
+gauge; small groups give little power. When both groups are divided by
+the same reference median the normalization cancels in the Welch
+statistic; it matters only when the groups use different reference
+estimates, whose joint uncertainty then has to be carried.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-t08"></a></p>
 <h3 id="blind-analysis-and-pre-registration">Blind analysis and
@@ -22645,6 +22872,10 @@ seen, including validation on never-seen samples.</p>
 <p><strong>Credit.</strong> Klein J.R. &amp; Roodman A. (2005) Annu.
 Rev. Nucl. Part. Sci. 55:141-163, doi
 10.1146/annurev.nucl.55.090704.151521</p>
+<p><strong>Beware.</strong> Blindness is a procedure: what counts is the
+record (sealed test files with their hashes, the order of unmasking, any
+amendments, every result). Recovery on synthetic samples is not the same
+as transfer to a new platform or donor population.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-t09"></a></p>
 <h3 id="end-to-end-simulation-inject-and-recover">End-to-end simulation
@@ -22791,7 +23022,9 @@ below the sorted-cell route on never-used libraries, a uniform method
 offset. The offset comes from the mix weights used on a sorted library
 and disappears when the library&#39;s own type is used, but a library-level
 scatter of about +-0.18 remains, and only 2 of 12 libraries met the
-written prediction.</p>
+written prediction. Limits of agreement and proportional bias are not
+given; a per-unit ratio needs a nonzero reference of the same dimension,
+and jackknife blocks must match the unit being compared.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-t17"></a></p>
 <h3 id="measurement-uncertainty-gum">Measurement uncertainty (GUM)</h3>
