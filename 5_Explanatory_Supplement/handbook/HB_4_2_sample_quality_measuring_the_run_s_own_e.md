@@ -878,7 +878,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Purpose.** Measures the sample's own overdispersion of methylation calls from two independent halves of its reads, so every Deconvolver fit, jackknife error and sampler uses the scatter actually present in that run rather than an assumed inflation factor.
 
-**Equation.** `phi = sum_over_units [ (p_a - p_b)^2 ] / sum_over_units [ p(1-p) * (1/n_a + 1/n_b) ], summed over CpG units with >= 10 calls in each half, pooled-level bias subtracted exactly`
+**Equation.** `phi = sum_over_units [ (p_a - p_b)^2 ] / sum_over_units [ p(1-p) * (1/n_a + 1/n_b) ], summed over CpG units with >= 10 calls in each half, and the pooled level's own bias removed: the pooled level comes from the same calls, so E[p(1-p) as read] = p(1-p)(1 - phi/N) with N = n_a + n_b, which at phi = 1 is the finite-sample correction N/(N-1); phi is the fixed point of this relation, floored at 1`
 
 **What it does.** Because a methylation level comes from finitely many DNA molecule copies, not from an idealized binomial draw, splitting a sample's reads in half and comparing the two halves' calls reveals extra scatter beyond counting noise. Phi captures that real excess variance for the meter as it is actually running in that sample, rather than assuming a single fixed inflation factor for every run. Every Deconvolver fit, jackknife error bar, sampler and filter that reports a methylation level's uncertainty depends on this number being the sample's own, not a borrowed nameplate value.
 
@@ -902,7 +902,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Credit.** Plain-words: read-half overdispersion statistic for methylation call counts. Borrowed method: quasi-likelihood overdispersion (dispersion parameter), credit McCullagh & Nelder, Generalized Linear Models, 1989.
 
-**Beware.** On known-answer tests, the measurement met the bar at phi 1.0 and 2.5, but read 0.7% high at phi 1.5, which did not meet the bar. Units require at least 10 calls in each half, so low-depth cfDNA samples supply fewer units.
+**Beware.** On known-answer tests, the measurement met the bar at phi 1.0 and 2.5, but read 0.7% high at phi 1.5, which did not meet the bar. Units require at least 10 calls in each half, so low-depth cfDNA samples supply fewer units. The two halves are random splits of the same library's reads, so phi measures technical overdispersion of the counting (copies, within-unit heterogeneity, meter noise); it is not a comparison of independent biological replicates. The correction (1 - phi/N) is exact for phi = 1 and a first-order form above it, which may be why the known answer at phi 1.5 read 0.7 % high; that check is open.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
