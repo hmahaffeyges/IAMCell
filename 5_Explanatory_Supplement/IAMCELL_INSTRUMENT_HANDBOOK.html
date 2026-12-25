@@ -2270,7 +2270,7 @@ settings and run details beside them.</p>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit c091d8420
+<p>Counted from the instrument&#39;s code and outputs at commit dc28c6610
 each time the documents are built.</p>
 <table>
 <thead>
@@ -23602,6 +23602,26 @@ normal operating range with its operating limits; a reading beyond a
 limit is an exceedance. The derivation in full: long form 1e.6 (the
 reference point), 1e.15 (the operating range), 1e.16 (the person&#39;s
 sixth), 1e.19 (the law at every CpG).</p>
+<p><strong>An analogy from electronics</strong> (for orientation only;
+nothing in IAMCell&#39;s readings depends on it). A transistor switches by
+pushing charge over a barrier against thermal kicks at its own
+temperature. That sets the textbook limit of about 60 mV per decade at
+room temperature, and it is why supply voltages stopped falling: the end
+of Dennard scaling. Progress since has come from new mechanisms and new
+architecture, not from pushing one switch harder. The methylome meets
+the same kind of limit. One ATP pushes one methyl mark with M = 20.94
+thermal kicks, and the lower fixed point 1/(1 + e^M) is the least error
+that one coin can buy. The cell does not run at that limit. It runs each
+site at a cheap working error, the law&#39;s steady-state maintenance error
+0.04454, and builds its reliability from architecture: a paid restore
+that puts back about 21 marks for each one lost; a partner strand that
+carries the template for every restore; three states per CpG pair (both
+strands marked, one, or neither) rather than on or off, which is also
+where the person&#39;s one-sixth share of the operating width comes from;
+and identity carried by domains of many sites rather than by any single
+site. Every IAMCell reading is a per-site rate, so no reading falls
+below the lower fixed point; the reliability the architecture adds
+belongs to the cell as a whole, not to any one site.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="band"></a></p>
 <h2 id="63-the-operating-range-how-the-middle-band-is-set">6.3 The
