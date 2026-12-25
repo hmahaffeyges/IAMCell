@@ -8,7 +8,7 @@
 
 **Every cell keeps a record on its DNA, and keeping it costs energy.** Small chemical tags, methyl groups, sit on the DNA and tell each cell what it is. The tags are always being lost and always being rewritten, and every rewrite is paid for with the cell's fuel, ATP.
 
-**IAM's Law says what that record must look like.** Physics already knows that keeping a bit of information costs a minimum amount of energy, set by temperature. IAM's Law applies that rule to the cell: the price is paid at body temperature, with one ATP as the coin. From those two measured quantities alone come **nine equations of state**: how well a kept tag must hold, how often it slips, what holding it costs, and the lowest and highest values any reading can take. Nothing is fitted to biological data.
+**IAM's Law says what that record must look like.** Physics already knows that keeping a bit of information costs a minimum amount of energy, set by temperature. IAM's Law applies that rule to the cell: the price is paid at body temperature, with one ATP as one ATP. From those two measured quantities alone come **nine equations of state**: how well a kept tag must hold, how often it slips, what holding it costs, and the lowest and highest values any reading can take. Nothing is fitted to biological data.
 
 **So the methylome can be measured, like temperature.** Because the law fixes the scale, a sample gets a reading on a gauge:
 - **1** is where a well-kept record sits.
@@ -35,18 +35,92 @@ That's exactly how a computer's memory works. Each bit in a memory chip leaks aw
 
 In 1961, Rolf Landauer at IBM showed that settling one bit of information always costs at least *k*<sub>B</sub>*T* ln 2 of energy, where *T* is the temperature. Chip designers live by this limit.
 
-**IAM's Law** says where and how a living cell pays that price: on its own DNA, at its own temperature (310 K, body temperature), with its own coin (one ATP). One ATP is worth 20.94 "thermal kicks" at body temperature. That number, **M**, is the starting point for everything else.
+**IAM's Law** says where and how a living cell pays that price: on its own DNA, at its own temperature (310 K, body temperature), with the energy of one ATP. Divide one ATP's energy by the thermal energy at body temperature and you get **M** = 20.94. Every equation of state starts from that one number (section 4).
 
 Two measured inputs go in: the energy of one ATP and body temperature. Everything that follows is derived from them, the way the gas laws follow from a few constants.
 
-## 4. The nine equations of state
+## 4. M, the Mach of the methylome
+
+Everything IAMCell expects of a cell's record, before it looks at any data, starts from a single dimensionless number, **M**. Both physicists and biologists tend to misread it the first time, each in a different way, so this section explains what it is and what it is not before anything is built on it.
+
+### What M is
+
+$$M = \frac{\Delta G_{\mathrm{ATP}}}{R\,T} = \frac{\Delta G_{\mathrm{ATP}}}{N_A\,k_B\,T} = \frac{54{,}000\ \mathrm{J/mol}}{8.314462\ \mathrm{J/(mol\,K)} \times 310.15\ \mathrm{K}} = 20.94$$
+
+M is a ratio of two energies, so it has no units.
+
+- **The numerator, ΔG<sub>ATP</sub>**, is the free energy released by hydrolyzing one ATP *inside a living cell*, about 54 kJ/mol. ATP is the energy supply that every enzyme in the cell draws on to do ordering work, including the enzymes that write methyl marks back onto DNA.
+- **The denominator, RT** (or k<sub>B</sub>T per molecule), is the size of one random thermal kick at the cell's own temperature, 37 °C (310.15 K). Thermal kicks are what knock a record toward disorder.
+
+So M answers one question: **how many times larger is the energy one ATP can put into keeping order than the thermal noise working to undo it?** For a human cell the answer is 20.94. One unit of ordering energy stands about 21 thermal kicks above the noise. That margin of fidelity over the noise floor is what lets a cell keep a record at all.
+
+M plays the role for the methylome that the Mach number plays for flight. A Mach number divides an aircraft's speed by the speed of sound in the air around it, which is set by that air's temperature. It has no units, the same value means the same regime at any altitude, and the regime it names decides which physics applies. M divides the cell's ordering energy by the thermal energy of the cell's own surroundings. Like Mach, it is read against the medium's own temperature, and its value decides how faithfully a record can be kept there.
+
+Two measured physical quantities go in, and nothing is fitted to biological data. Every human cell type has the same M, because every human cell has the same energy supply and the same temperature. Cell types differ in what they write (their layout), not in M.
+
+Because the denominator is the body's own temperature, M belongs to the organism, not to ATP alone. A dog runs at about 38.5 °C (311.65 K); with the same ATP its M is 20.84, a little lower than a human's 20.94, because the same energy stands fewer thermal kicks above a warmer bath. Mach works the same way: the same speed in warmer air is a lower Mach number.
+
+### Three things, not two
+
+Three different things are involved, and keeping them apart prevents most misreadings:
+
+| | What it is | In the cell |
+|---|---|---|
+| **The noise** | what erases the record | thermal kicks at body temperature, RT |
+| **The power that resists the noise** | what pays to write the record and keep it written | one ATP, ΔG<sub>ATP</sub> |
+| **The record itself** | the information being protected | the methylation pattern, which differs by cell type |
+
+M is the ratio of the first two. It is not the information; it measures how strongly that information can be held against the noise. The third item, the record, is what IAMCell reads in each sample.
+
+### Why everything follows from M
+
+Landauer showed that settling one bit of a record costs at least k<sub>B</sub>T ln 2 at the temperature where it is kept. M expresses the cell's energy supply in those same thermal units, so the rest of IAM's Law is arithmetic on M and the cell's own layout:
+
+| Equation of state | From M | Value |
+|---|---|---|
+| The floor: the least error any record held by one ATP can have | 1 / (1 + e<sup>M</sup>) | about 8 × 10<sup>−10</sup> per site |
+| The drive of one restore: one methyl transfer uses one SAM, made from one ATP with both phosphate bonds spent | W = 2M | 41.88 thermal kicks |
+| The hold: restores per loss under the slow-write rule at W = 2M | g/f | 21.45 |
+| The law's maintenance error per site | 1 / (1 + g/f) | 0.04454 (a held level of 95.55 %) |
+| The energy holding each mark | ln(g/f) | 3.07 thermal kicks |
+| The share of each ATP that ends up as hold | ln(g/f) / M | 0.146 (measured 0.147) |
+
+Change M and every line of the table changes with it. That is why the gauge has a fixed reference point that no group of control samples sets. The floor is the left end of every gauge: readings to the left of 1 move toward it, toward fewer errors and a more faithful record, and no reading can pass it. The right end is the ceiling, where every identity site sits at a coin flip.
+
+### What M is not
+
+**It is not metabolism or a metabolic rate.** Basal metabolic rate is a flow: energy per unit time, which rises with exercise and falls with rest. M is energy divided by energy, with no time in it. A cell frozen at one instant would still have M = 20.94. Metabolism is how fast fuel is burned; M is how far above the noise each unit of ordering work stands.
+
+**It is not a difference.** M does not mean "20.94 more than the noise". It means 20.94 *times* the noise. As a ratio it compares directly across systems of any size and at any temperature; a difference in joules would not.
+
+**It is not the hold odds, 21.45.** A second number close to M appears in every derivation: g/f = 21.45, the number of times a lost mark is restored for each time it is lost. It is computed from M (the slow-write rule at W = 2M), and for large M it sits almost exactly half a unit above it (g/f ≈ M + ½), which is why the two look alike. M is the margin of one ATP over the noise; 21.45 is what that margin buys at a maintained site.
+
+**It is not a count of ATP molecules or a currency.** M does not say how many ATPs a cell spends, or how much a mark costs in ATP. It is the size of one ATP's energy expressed in units of thermal noise.
+
+**It is not the textbook standard free energy of ATP.** The standard value, about −30.5 kJ/mol, applies at 1 M concentrations that no cell has. Inside a cell, ATP, ADP and phosphate are held far from equilibrium, and the measured free energy is roughly 50 to 60 kJ/mol. Using the standard value would give M ≈ 11.8 and every prediction would be wrong.
+
+**It is not a count of bits.** M is measured in thermal kicks (k<sub>B</sub>T), not in Landauer bits (k<sub>B</sub>T ln 2). In bits, one ATP is worth 30.2 settlings of a binary record at the minimum cost.
+
+**It does not change with how the energy is counted.** ΔG<sub>ATP</sub>/RT per mole and ΔG<sub>ATP</sub>/k<sub>B</sub>T per molecule are the same number, because the units cancel either way.
+
+**It is not tuned.** No value of M was chosen to make the readings come out right. It is fixed by two measured quantities before any sample is read.
+
+### How well M is known
+
+Body temperature is known to a fraction of a percent. The in-cell free energy of ATP varies between tissues and conditions; the measured band of 53.5 to 61.7 kJ/mol corresponds to M between 20.75 and 23.93. IAMCell uses 54 kJ/mol (Nelson and Cox, *Lehninger Principles of Biochemistry*).
+
+### The same ratio outside the cell
+
+The ratio itself is not specific to biology. Any system that keeps a record against thermal noise has an M: the energy it spends on one ordering act divided by the thermal energy at its own temperature. A memory chip pays switching energy against room temperature, and a quantum processor lowers its denominator by running near absolute zero. IAMCell evaluates M once, for the human cell, and everything IAMCell computes follows from that value.
+
+## 5. The nine equations of state
 
 An equation of state says how a system must behave given its basic conditions. For a gas, it links pressure, volume and temperature. For the methylome, IAM's Law gives nine:
 
 | # | Equation of state | Value | What it tells you |
 |---|---|---|---|
-| 1 | **The coin** | M = 20.94 | One currency for every push in the cell: how much one ATP is worth against the heat around it. |
-| 2 | **The floor** | about 1 error in a billion | The best a record could ever be kept with one coin: the left end of every gauge. |
+| 1 | **M** | 20.94 | The energy of one ATP divided by the thermal energy at body temperature: how far the cell's ordering work stands above the noise (section 4). |
+| 2 | **The floor** | about 1 error in a billion | The best a record could ever be kept with one ATP: the left end of every gauge. |
 | 3 | **The hold** | 95.55 % | What a maintained spot must read in any healthy cell: tags slip about 4.45 % of the time and are put back about 21.5 times per loss. |
 | 4 | **The price of fidelity** | 3.07 thermal kicks per tag | The energy holding each tag: 14.6 % of every ATP becomes fidelity, the rest leaves as heat. |
 | 5 | **The neighborhood** | 1/e = 0.368 | Every spot gets its own expected level from how loosely held its surroundings are, and loosely held regions begin at a constant, not at a threshold someone chose. |
@@ -57,7 +131,7 @@ An equation of state says how a system must behave given its basic conditions. F
 
 Each one is derived in full, with a script that recomputes it, in the repository's reference scale.
 
-## 5. Comparing versus measuring: the thermometer
+## 6. Comparing versus measuring: the thermometer
 
 Picture checking for a fever without a thermometer. All you can do is touch foreheads and compare. Is this one warmer than the others? It depends on whose foreheads you picked.
 
@@ -66,7 +140,7 @@ That is how methylation research works today: a sample is compared with controls
 ```
    floor ............... 1, a well-kept record ............... ceiling
    the least error one                                   every identity spot
-   coin can buy                                          at a coin flip
+   ATP can buy                                          at a coin flip
         <---- less writing          |          more writing ---->
 ```
 
@@ -77,7 +151,7 @@ A single sample gets a reading: how far it sits from 1 and how far from the ceil
 - **To the left:** fewer errors, less writing, toward the floor.
 - **To the right:** more writing, more disorder, toward the ceiling. Tumors and cancer cells sit here. They don't fall apart; they write more, filling their record while keeping their identity.
 
-## 6. What changes for the field
+## 7. What changes for the field
 
 Methylation research has leaned on statistics for good reasons. Measuring the record destroys it, so each sample is one frozen snapshot. Most samples grind many cell types together. A single cell yields very little to read. And the cell's own machinery is noisy, so even identical cells differ.
 
@@ -92,7 +166,7 @@ Those limits stay. What changes is what a reading is compared against:
 
 The field found, correctly, that the methylome is a probability distribution. IAM's Law says **which** distribution. The statistics turn out to be physics.
 
-## 7. Running a cell is like running a power grid
+## 8. Running a cell is like running a power grid
 
 A power grid and a cell solve the same problem: keep a system running steadily, all the time, while losses happen everywhere and have to be made up as they occur.
 
@@ -105,7 +179,7 @@ A power grid and a cell solve the same problem: keep a system running steadily, 
 
 An operator watches a grid against its ratings, not against the neighbor's grid. IAMCell watches a cell's record the same way: against its physical ratings, not against a control group.
 
-## 8. What this makes possible
+## 9. What this makes possible
 
 **One sample, read on its own.** No control group to choose, so the answer doesn't move with the controls.
 
@@ -121,7 +195,7 @@ An operator watches a grid against its ratings, not against the neighbor's grid.
 
 **Questions nobody has asked yet.** Every new measuring instrument, from the microscope to the telescope, showed things its builders never imagined.
 
-## 9. What IAMCell is made of
+## 10. What IAMCell is made of
 
 Four parts, each with its own permanent public record so anyone can cite it, download it and check it:
 
@@ -132,13 +206,13 @@ Four parts, each with its own permanent public record so anyone can cite it, dow
 
 **What it reads:** Illumina methylation arrays (450K, EPIC, EPIC v2) and bisulfite or enzymatic (EM-seq) sequencing, including RRBS and cell-free DNA from blood plasma. Over the past year it has been built and tested on public data from many laboratories: purified cell types and tissues, whole blood, tumors with matched normal tissue, plasma, and cells whose maintenance machinery was blocked by a drug.
 
-## 10. Where it comes from
+## 11. Where it comes from
 
 IAMCell stands on others' work and credits it gladly. From **methylation research**: the atlas measurements, the chemistry for reading tags, and sorting a mixed sample against reference cell types. From **cosmology**: the tools built to pull a faint signal out of a noisy sky, such as dividing a sphere into equal pixels, split-half noise maps, masks and end-to-end simulations. From **electrical engineering and metrology**: supply, losses, ratings, and the rule that every number carries its uncertainty.
 
 **What's new here:** IAM's Law and its nine equations of state; a fixed scale with a floor, a reference point and a ceiling; the law's level at every spot of the atlas; reading one sample without controls; measuring each cell type found in blood on the law; and one calibration number per laboratory.
 
-## 11. Where to go next
+## 12. Where to go next
 
 - **The book**, *IAM's Law and Order*, for the full physics: https://hmahaffeyges.github.io/IAM-Validation/read/
 - **The reference scale** (folder 2) for the equations of state and the scripts that recompute them.
@@ -153,7 +227,7 @@ Everything is open: the law, the code and the data. Read it, run it, try to brea
 
 - **CpG:** a spot on the DNA where C is followed by G; where the tags sit.
 - **Methylome:** the full set of tags on a cell's DNA.
-- **ATP:** the energy molecule every cell runs on; IAM's Law's coin.
+- **ATP:** the energy molecule every cell runs on; IAM's Law's ATP.
 - **Equation of state:** a law that says how a system must behave given its basic conditions.
 - **Deconvolution:** working out which cell types a mixed sample came from.
 - **Metrology:** the science of measurement.

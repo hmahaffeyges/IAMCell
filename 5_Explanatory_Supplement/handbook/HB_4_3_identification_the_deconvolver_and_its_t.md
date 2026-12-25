@@ -831,7 +831,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Other inputs.** x, the domain looseness around each CpG (atlas v3 layer); L, the sample's PMD fraction (loose share); L_ref, the cell type's own layout PMD fraction (atlas dictionary)
 
-**Derivation.** Derived in the long form: 1e.8 (The domain law: why each cell type sits where it does); 1e.11 (D rises with the cell's loose share: one coin budget). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
+**Derivation.** Derived in the long form: 1e.8 (The domain law: why each cell type sits where it does); 1e.11 (D rises with the cell's loose share: one ATP budget). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
 **What it produces.** [The fragment channel](HB_6_everything_iamcell_reports.md#res-fragment-channel); [Anomalous molecules, scored first](HB_6_everything_iamcell_reports.md#res-fragment-channel-anomalous).
 
@@ -856,7 +856,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Equation.** `EM per cell X over molecules at X's unique held runs: P(y) = pi_X prod Bern(y; 1 - eps_X) + (1 - pi_X) sum_o w_o prod Bern(y; level_o,i law); A_X = eps_X / mean_i T_lab eps(x_i, L_X)  (the laboratory's term inside the expectation, on held calls)`
 
-**What it does.** After the Deconvolver identifies the cells present, the molecules at each cell's unique runs are separated by a mixture fit, and the cell's own maintenance error is divided by the law's reference error at its own PMD fraction and domain looseness (after the laboratory's term). 1 is the reference point; above 1 is more writing; far left is the floor, the most faithful record one coin can buy (no reading falls below it). This is IAMCell's answer in plasma: each cell scored on the law, with no reference samples.
+**What it does.** After the Deconvolver identifies the cells present, the molecules at each cell's unique runs are separated by a mixture fit, and the cell's own maintenance error is divided by the law's reference error at its own PMD fraction and domain looseness (after the laboratory's term). 1 is the reference point; above 1 is more writing; far left is the floor, the most faithful record one ATP can buy (no reading falls below it). This is IAMCell's answer in plasma: each cell scored on the law, with no reference samples.
 
 **IAM's Law used.** Calls **Maintenance error rate on the law (control-free)** (`A_CONTROL_FREE`); **Reference maintenance error at one CpG** (`EPS_DOMAIN`).
 
@@ -1357,7 +1357,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **What it does.** This is the loss side of scoring: at CpGs the atlas calls methylated in every cell type, a run of unwritten calls on one fragment is a run of lost marks. Lost marks at maintained sites are more writing on the cell's surface, toward the full surface, not a loss of identity, so they read right of the reference point. Counting these runs per million fragments and placing the law's eps_law-based expectation beside them lets a reviewer see whether a fragment's runs of lost marks at constitutively maintained methylated sites exceed what the law's steady-state maintenance error alone would produce, which is the first flag for epipolymorphism or entropy above the operating range at these loci.
 
-**IAM's Law used.** Calls **The coin in thermal kicks** (`M`); **Work per maintenance restore** (`W`); **Restores per loss (maintenance odds)** (`G_OVER_F`); **Reference maintenance error per methylated CpG** (`EPS_LAW`); **Reference maintenance error at one CpG** (`EPS_DOMAIN`).
+**IAM's Law used.** Calls **One ATP in thermal kicks** (`M`); **Work per maintenance restore** (`W`); **Restores per loss (maintenance odds)** (`G_OVER_F`); **Reference maintenance error per methylated CpG** (`EPS_LAW`); **Reference maintenance error at one CpG** (`EPS_DOMAIN`).
 
 **How it works.** On the .pat route, at autosomal CpGs that every atlas cell classes held (allelic and imprinted sites are never classed held). pat_pass finds, on each molecule, stretches of at least 3 consecutive called all-held CpGs; observed = molecules with three consecutive unwritten calls inside such a stretch. Expected = the sum over those molecules of P(at least one run of 3 unwritten calls), computed exactly by a run-length recursion with each CpG's per-call loss q for each present cell (q = T x EPS_DOMAIN(x, L), x and L that cell's own), mixed by the Deconvolver's shares. Output fragment_channel.loss_runs: observed and expected per million, ratio and error, and state: within counting (k = 2, Poisson on the expectation) or exceedance above or below. Resolution: molecule, summed per sample.
 
@@ -1371,7 +1371,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Other inputs.** x, the domain looseness around each CpG (atlas v3 layer); L, the sample's PMD fraction (loose share)
 
-**Derivation.** Derived in the long form: 1e.1 (The two measured inputs and the cell's drive M); 1e.4 (The price of one restore: two coins); 1e.5 (The slow-write rule: how much a paid restore holds); 1e.6 (The reference point: the maintained hold, from M alone); 1e.8 (The domain law: why each cell type sits where it does). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
+**Derivation.** Derived in the long form: 1e.1 (The two measured inputs and the cell's drive M); 1e.4 (The price of one restore: two ATP equivalents); 1e.5 (The slow-write rule: how much a paid restore holds); 1e.6 (The reference point: the maintained hold, from M alone); 1e.8 (The domain law: why each cell type sits where it does). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
 **What it produces.** [Loss runs on molecules](HB_6_everything_iamcell_reports.md#res-fragment-channel-loss-runs).
 

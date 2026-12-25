@@ -22,12 +22,12 @@ Every reading on the law is a ratio: what the sample shows over what the law exp
 <a id="refpoint"></a>
 ## 6.2 How the reference point 1 is set, step by step
 
-No control sample sets the 1. **Where the 1 comes from.** A methylated CpG is a paid hold: each restore is pushed by one ATP coin, M = ΔG_ATP / k_BT = 20.94 thermal kicks at the cell's temperature, applied as the slow-write rule at x = 2M. The hold's restore-to-loss odds are g/f = 21.45, so the energy held per mark is E_hold = k_BT ln(g/f) = 3.066 k_BT and the error it allows is ε = 1 / (1 + g/f) = 0.04454: about one maintained methylated site in 22.5 lost at any moment, the share of each coin delivered as hold φ = E_hold / M = 0.1464. This is derived from M alone, nothing fitted to methylation data (long form 1e.6). Measured beside it, before the derivation existed: 3.08 k_BT and φ = 0.147 across 56 purified cell types (153 libraries). Read blind on a laboratory never read before (54 libraries of sorted blood, each type's bar written first by the GUM at k = 2), the type readings sit at a median 0.997 of it. On the atlas laboratory's own held-only molecules, read through the counter's exact expectation, the laboratory's term is 1 (0.992, 95 % 0.975 to 1.013). The same 1 then applies to every CpG of every cell type: the atlas gives each type's identity (which CpGs it holds, keeps unmethylated or keeps loose, measured on purified cells), and the law gives each CpG's reference level at that type's own layout (long form 1e.19).
+No control sample sets the 1. **Where the 1 comes from.** A methylated CpG is a paid hold: each restore is pushed by one ATP, M = ΔG_ATP / k_BT = 20.94 thermal kicks at the cell's temperature, applied as the slow-write rule at x = 2M. The hold's restore-to-loss odds are g/f = 21.45, so the energy held per mark is E_hold = k_BT ln(g/f) = 3.066 k_BT and the error it allows is ε = 1 / (1 + g/f) = 0.04454: about one maintained methylated site in 22.5 lost at any moment, the share of each ATP delivered as hold φ = E_hold / M = 0.1464. This is derived from M alone, nothing fitted to methylation data (long form 1e.6). Measured beside it, before the derivation existed: 3.08 k_BT and φ = 0.147 across 56 purified cell types (153 libraries). Read blind on a laboratory never read before (54 libraries of sorted blood, each type's bar written first by the GUM at k = 2), the type readings sit at a median 0.997 of it. On the atlas laboratory's own held-only molecules, read through the counter's exact expectation, the laboratory's term is 1 (0.992, 95 % 0.975 to 1.013). The same 1 then applies to every CpG of every cell type: the atlas gives each type's identity (which CpGs it holds, keeps unmethylated or keeps loose, measured on purified cells), and the law gives each CpG's reference level at that type's own layout (long form 1e.19).
 
 For every reading on IAM's Law the chain then computes what the law expects for this sample, at its own CpGs, from its own molecules, in its own cell shares, and divides what the sample shows by that expectation. A sample that writes exactly as the law gives reads 1 by construction. Five steps, run in this order by the one button:
 
 1. **Identify first.** The Deconvolver calls which cells are present and in what share, after the masks, the calibration line, the noise weighting and the confirmation of every called cell (each must be needed: its share at its own unmethylated runs). Only confirmed cells are scored; the sample's shares s_c enter every expectation below.
-2. **The law's level at every CpG.** For each cell type c, Atlas_IAMCell v3 carries the law's level at every one of its 28.2 million CpGs, derived from one ATP coin (M = ΔG_ATP / k_BT = 20.94) and the cell's own layout: a held CpG at 1 − ε(x, L), with ε(x, L) = 1 / (1 + exp(E_hold − Q_cell (1 − L) ln(x / l*))), E_hold = 3.066 kT, Q_cell = 0.3489, l* = 1/e, x the CpG's domain looseness and L the cell's loose share; an unmethylated CpG at the writer's selection error 1 / (1 + D). At l* the steady-state maintenance error is the law's 0.04454 per site. The sample's expected level is e_i = Σ_c s_c level_c,i.
+2. **The law's level at every CpG.** For each cell type c, Atlas_IAMCell v3 carries the law's level at every one of its 28.2 million CpGs, derived from one ATP (M = ΔG_ATP / k_BT = 20.94) and the cell's own layout: a held CpG at 1 − ε(x, L), with ε(x, L) = 1 / (1 + exp(E_hold − Q_cell (1 − L) ln(x / l*))), E_hold = 3.066 kT, Q_cell = 0.3489, l* = 1/e, x the CpG's domain looseness and L the cell's loose share; an unmethylated CpG at the writer's selection error 1 / (1 + D). At l* the steady-state maintenance error is the law's 0.04454 per site. The sample's expected level is e_i = Σ_c s_c level_c,i.
 3. **Through the same counter.** The expectation is passed through exactly the rule that counts the sample (the counter's exact expectation, stage_law_sphere.expect_v3): for each of the sample's own qualifying molecules, at its own CpGs, length and neighbors, the law's expected number of isolated losses. The laboratory's term T enters here, on held calls only (q = T ε); for the atlas laboratory T = 1. Nothing is fitted.
 4. **The reading is counted over expected.** Maintenance error rate (hold against the law) = counted isolated losses / the law's expected isolated losses, on the same molecules. Each reading on the law is built the same way (table below). If the sample writes at the law's level, numerator and denominator are the same quantity and the reading is 1.
 5. **Its uncertainty from its own counts.** The standard error comes from the sample's own counts: for the maintenance error, se(ln ε) = 1 / √(N_opp ε), N_opp the sample's own held-error opportunities (a lower bound, since losses on one molecule are not independent), widened by the copy overdispersion read from its two random read halves. At an atlas library's full depth (55 million opportunities) it is 0.0006; at the intake floor (100,000 opportunities) 0.015.
@@ -42,7 +42,7 @@ For every reading on IAM's Law the chain then computes what the law expects for 
 | Restore balance Q | (1 + lost/held) / 3 counted | Q_cell = (1 + 1/(g/f)) / 3 = 0.3489 | printed beside the law's value |
 | Angle to the law (the Sphere) | the Fisher–Rao angle between the sample's state and the law's expected state | 0 (on the law); the counting floor at this depth is printed beside | an angle, not a ratio |
 
-**The band around 1** is then set as an operating limit, at coverage k = 2 (the Guide to the Expression of Uncertainty in Measurement): half-width in ln = 2 √(u² + W²), u = SE / reading, the sample's own relative uncertainty from step 5, and W the person-to-person width, measured once by role on the atlas's purified libraries: 0.040 in ln on the methylated side (49 purity-cleaned libraries in 14 cell types, one number for every type) and 0.080 in ln of D on the unmethylated side (purified libraries at purity 0.85 or more). W is the only measured input of the band; the 1 itself is derived. W is how far one person's library of a cell type sits from its type's middle (per type 0.013 to 0.079, one number for every type at this depth of data). It was checked against every other cause and each was closed: it is not counting noise, not the library's own meter (conversion, held and unmethylated calls), not the type's loose share, coupling or steady-state maintenance error, not age or sex, and not a shared ATP coin per person. It is measured once, as an engineer measures a fleet's normal operating variation around its design point: a property of the people the scale is used on, not a gap in the law (long form 1e.15).
+**The band around 1** is then set as an operating limit, at coverage k = 2 (the Guide to the Expression of Uncertainty in Measurement): half-width in ln = 2 √(u² + W²), u = SE / reading, the sample's own relative uncertainty from step 5, and W the person-to-person width, measured once by role on the atlas's purified libraries: 0.040 in ln on the methylated side (49 purity-cleaned libraries in 14 cell types, one number for every type) and 0.080 in ln of D on the unmethylated side (purified libraries at purity 0.85 or more). W is the only measured input of the band; the 1 itself is derived. W is how far one person's library of a cell type sits from its type's middle (per type 0.013 to 0.079, one number for every type at this depth of data). It was checked against every other cause and each was closed: it is not counting noise, not the library's own meter (conversion, held and unmethylated calls), not the type's loose share, coupling or steady-state maintenance error, not age or sex, and not a shared ATP per person. It is measured once, as an engineer measures a fleet's normal operating variation around its design point: a property of the people the scale is used on, not a gap in the law (long form 1e.15).
 
 **The person's sixth.** One sixth of the person-to-person variance (PERSON_SHARE = 1/6) is the person's own offset, the same in all of their cell types; it is derived from the dyad's three states (no tag, one tag, two tags: variance 1/6), fixed before any data were read, and it met its bars on the deep atlas (31 persons, 93 libraries): methylated side +0.178 (+0.044 to +0.338), unmethylated side +0.184 (+0.025 to +0.354), both consistent with 1/6; on a second laboratory (12 persons) its methylated side is consistent too. Its uses:
 
@@ -55,7 +55,7 @@ A reading outside its band is an exceedance: re-checked and monitored, never a d
 
 **Terms** (long form 1h.112, 1h.114): the 1 is the reference point; the floor 1/(1 + e^M) is the lower fixed point and the full surface (a coin flip at every identity CpG) the upper fixed point; the law's expected value at a CpG is its reference level; around 1, the normal operating range with its operating limits; a reading beyond a limit is an exceedance. The derivation in full: long form 1e.6 (the reference point), 1e.15 (the operating range), 1e.16 (the person's sixth), 1e.19 (the law at every CpG).
 
-**An analogy from electronics** (for orientation only; nothing in IAMCell's readings depends on it). A transistor switches by pushing charge over a barrier against thermal kicks at its own temperature. That sets the textbook limit of about 60 mV per decade at room temperature, and it is why supply voltages stopped falling: the end of Dennard scaling. Progress since has come from new mechanisms and new architecture, not from pushing one switch harder. The methylome meets the same kind of limit. One ATP pushes one methyl mark with M = 20.94 thermal kicks, and the lower fixed point 1/(1 + e^M) is the least error that one coin can buy. The cell does not run at that limit. It runs each site at a cheap working error, the law's steady-state maintenance error 0.04454, and builds its reliability from architecture: a paid restore that puts back about 21 marks for each one lost; a partner strand that carries the template for every restore; three states per CpG pair (both strands marked, one, or neither) rather than on or off, which is also where the person's one-sixth share of the operating width comes from; and identity carried by domains of many sites rather than by any single site. Every IAMCell reading is a per-site rate, so no reading falls below the lower fixed point; the reliability the architecture adds belongs to the cell as a whole, not to any one site.
+**An analogy from electronics** (for orientation only; nothing in IAMCell's readings depends on it). A transistor switches by pushing charge over a barrier against thermal kicks at its own temperature. That sets the textbook limit of about 60 mV per decade at room temperature, and it is why supply voltages stopped falling: the end of Dennard scaling. Progress since has come from new mechanisms and new architecture, not from pushing one switch harder. The methylome meets the same kind of limit. One ATP pushes one methyl mark with M = 20.94 thermal kicks, and the lower fixed point 1/(1 + e^M) is the least error that one ATP can buy. The cell does not run at that limit. It runs each site at a cheap working error, the law's steady-state maintenance error 0.04454, and builds its reliability from architecture: a paid restore that puts back about 21 marks for each one lost; a partner strand that carries the template for every restore; three states per CpG pair (both strands marked, one, or neither) rather than on or off, which is also where the person's one-sixth share of the operating width comes from; and identity carried by domains of many sites rather than by any single site. Every IAMCell reading is a per-site rate, so no reading falls below the lower fixed point; the reliability the architecture adds belongs to the cell as a whole, not to any one site.
 
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -1363,7 +1363,7 @@ The writer's selection at unmethylated CpGs read on the law: the de novo selecti
 
 **Computed by.** [Push lost per e-fold of domain looseness (drive slope)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07); [Stray writing rate at unmethylated CpGs (1/(1+D))](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01); [Writer selectivity (odds against writing an unmethylated site)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02); [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03); [Response of the unmethylated side to domain looseness (kappa)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d04); [Active demethylation share (TET share of losses, e)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05).
 
-**Equation (Drive slope against domain looseness).** `d(coins per restore)/d ln l_dom = -Q_cell / (M dE/dw at w = 2M) = -0.715`
+**Equation (Drive slope against domain looseness).** `d(ATP equivalents per restore)/d ln l_dom = -Q_cell / (M dE/dw at w = 2M) = -0.715`
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
@@ -1459,7 +1459,7 @@ The drive slope the law gives at this sample's loose share.
 
 **Computed by.** [Push lost per e-fold of domain looseness (drive slope)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07); [Stray writing rate at unmethylated CpGs (1/(1+D))](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01).
 
-**Equation (Drive slope against domain looseness).** `d(coins per restore)/d ln l_dom = -Q_cell / (M dE/dw at w = 2M) = -0.715`
+**Equation (Drive slope against domain looseness).** `d(ATP equivalents per restore)/d ln l_dom = -Q_cell / (M dE/dw at w = 2M) = -0.715`
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
@@ -1475,7 +1475,7 @@ Push lost per e-fold of looseness, read from the sample.
 
 **Computed by.** [Push lost per e-fold of domain looseness (drive slope)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07); [Stray writing rate at unmethylated CpGs (1/(1+D))](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01).
 
-**Equation (Drive slope against domain looseness).** `d(coins per restore)/d ln l_dom = -Q_cell / (M dE/dw at w = 2M) = -0.715`
+**Equation (Drive slope against domain looseness).** `d(ATP equivalents per restore)/d ln l_dom = -Q_cell / (M dE/dw at w = 2M) = -0.715`
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
@@ -1855,7 +1855,7 @@ Readings the run could not produce, with the reason.
 
 `law_sphere` · sequencing
 
-The sample read on IAM's Law at every unit of the genome: angle to the law, fidelity, power factor, held-versus-lost balance, hold against the law, kicks held, the efficiency phi and coins per restore, whole and by tissue family (F01-F08).
+The sample read on IAM's Law at every unit of the genome: angle to the law, fidelity, power factor, held-versus-lost balance, hold against the law, kicks held, the efficiency phi and ATP equivalents per restore, whole and by tissue family (F01-F08).
 
 **Computed by.** [Read depth (calls per CpG, per unit)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a04); [Split-half reproducibility (noise-corrected)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a10); [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16); [Per-cell de novo methylation rate in a mixture (bare score per cell)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17); [Sporadic de novo errors versus coordinated methylation blocks on one read](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b18); [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19); [PMD fraction (loose share L)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c14); [Stray writing rate at unmethylated CpGs (1/(1+D))](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01).
 
@@ -1955,7 +1955,7 @@ M, the law's steady-state maintenance error, E_hold and the floor this run read 
 
 
 <a id="res-law-sphere-law-m"></a>
-##### M, the coin in kT
+##### M, one ATP in kT
 
 `law_sphere.law.M` · sequencing
 
@@ -2047,11 +2047,11 @@ How far the atlas's level sits from the law's (F06).
 
 
 <a id="res-law-sphere-layers-coins-per-restore"></a>
-##### Coins per restore (per unit)
+##### ATP equivalents per restore (per unit)
 
 `law_sphere.layers.coins_per_restore` · sequencing
 
-ATP coins the sample's hold implies per restore.
+ATP equivalents the sample's hold implies per restore.
 
 **Computed by.** [State fidelity to the law (cos^2)](HB_4_5_the_information_sphere.md#row-f04); [Maintenance error rate at methylated CpGs (observed over the law)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01).
 
@@ -2125,7 +2125,7 @@ Retention energy the sample's steady-state maintenance error implies, in k_BT (E
 
 `law_sphere.layers.phi` · sequencing
 
-The share of each coin kept as hold, E/M (0.146 on the law).
+The share of each ATP kept as hold, E/M (0.146 on the law).
 
 **Computed by.** [State fidelity to the law (cos^2)](HB_4_5_the_information_sphere.md#row-f04); [Maintenance error rate at methylated CpGs (observed over the law)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01).
 
@@ -2159,7 +2159,7 @@ Retention energy per methylated CpG, pixel by pixel, in k_BT (E_hold on the law)
 
 Every Sphere reading over all units together.
 
-**Computed by.** [Read depth (calls per CpG, per unit)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a04); [Retention energy per methylated CpG](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04); [Thermodynamic efficiency of the methylation hold (phi)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05); [ATP cost per restore (coins paid per mark restored)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06); [Hold alarm (steady-state maintenance error vs reference, in sigma)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c08); [Stray writing rate at unmethylated CpGs (1/(1+D))](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01); [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](HB_4_5_the_information_sphere.md#row-f01); [State fidelity to the law (cos^2)](HB_4_5_the_information_sphere.md#row-f04); [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](HB_4_5_the_information_sphere.md#row-f05); [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle; Bhattacharyya 1943, Rao 1945)](HB_4_5_the_information_sphere.md#row-f06); [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](HB_4_5_the_information_sphere.md#row-f07).
+**Computed by.** [Read depth (calls per CpG, per unit)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a04); [Retention energy per methylated CpG](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04); [Thermodynamic efficiency of the methylation hold (phi)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05); [ATP cost per restore (ATP equivalents paid per mark restored)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06); [Hold alarm (steady-state maintenance error vs reference, in sigma)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c08); [Stray writing rate at unmethylated CpGs (1/(1+D))](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01); [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](HB_4_5_the_information_sphere.md#row-f01); [State fidelity to the law (cos^2)](HB_4_5_the_information_sphere.md#row-f04); [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](HB_4_5_the_information_sphere.md#row-f05); [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle; Bhattacharyya 1943, Rao 1945)](HB_4_5_the_information_sphere.md#row-f06); [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](HB_4_5_the_information_sphere.md#row-f07).
 
 **Equation (Read depth (calls per CpG, per unit)).** `depth = calls / CpG (and calls / Information Sphere unit)`
 
@@ -2219,13 +2219,13 @@ The angle to the law over the counting floor's angle; the hold alarm.
 
 
 <a id="res-law-sphere-whole-coins-per-restore"></a>
-##### Coins per restore
+##### ATP equivalents per restore
 
 `law_sphere.whole.coins_per_restore` · sequencing
 
 
 
-**Computed by.** [ATP cost per restore (coins paid per mark restored)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25).
+**Computed by.** [ATP cost per restore (ATP equivalents paid per mark restored)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25).
 
 **Equation (ATP cost per restore (energy per error correction)).** `c such that eps(c M) = eps_read (inverse of the slow-write rule)`
 
@@ -2403,7 +2403,7 @@ The same on every molecule, beside the held-only reading.
 
 `law_sphere.whole.phi` · sequencing
 
-The share of each coin kept as hold.
+The share of each ATP kept as hold.
 
 **Computed by.** [Thermodynamic efficiency of the methylation hold (phi)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05); [Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k25).
 
@@ -3315,19 +3315,19 @@ A second per-cell maintenance score from molecules; an option of the extras runn
 
 `sphere_inputs` · sequencing and arrays
 
-The per-type and per-region inputs the Sphere can take: the dyad triple, the copy lag, coin size by cell type, the donor pressure and the loose share (V01-V05, C14).
+The per-type and per-region inputs the Sphere can take: the dyad triple, the copy lag, ATP free energy by cell type, the donor pressure and the loose share (V01-V05, C14).
 
 **Computed by.** [Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)](HB_4_5_the_information_sphere.md#row-v01); [Methyl-donor pressure (SAM/SAH) by tissue](HB_4_5_the_information_sphere.md#row-v05); [PMD fraction (loose share L)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c14).
 
 
 <a id="res-sphere-inputs-coin-by-type"></a>
-##### Coin size by cell type
+##### ATP free energy by cell type
 
 `sphere_inputs.coin_by_type` · sequencing and arrays
 
 In-cell ATP free energy per cell type (V04).
 
-**Computed by.** [Coin size by cell type (ATP free energy per type)](HB_4_5_the_information_sphere.md#row-v04).
+**Computed by.** [ATP free energy by cell type (ATP free energy per type)](HB_4_5_the_information_sphere.md#row-v04).
 
 
 <a id="res-sphere-inputs-copy-lag"></a>

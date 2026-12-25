@@ -17,7 +17,7 @@ The same readings on methylation arrays.
 | [Array globe of per-CpG departure from atlas](#row-r09) | At each CpG probed on the methylation array, how far does the measured methylation level sit from its atlas reference, expressed in reference widths and summarized in blocks of ten consecutive sites? | STATISTICS |
 | [Fisher-Rao distance from the expected reference state (arrays)](#row-r10) | On a methylation array platform, which CpG site groups have moved away from the derived reference methylation level, measured as a distance in the natural geometry of probability rather than a flat difference? | DERIVED |
 | [Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law)](#row-r11) | Once a given methylation array's own hybridization line and probe noise are folded in, what held (methylated) and bare (unmethylated) CpG levels does IAM's Law predict, and how far off that predicted line — in angle — does the array's own island and shore readings actually fall? | MEASURED BY ROLE |
-| [Derived physics in the array readings (law levels through the array transfer, pooled sites)](#row-r12) | Once a methylation array's pooled-site (island) beta values are available, what law-domain levels — hold fraction, stray fraction, held-coin count — do they give for each island, without comparing to a control cohort? | DERIVED |
+| [Derived physics in the array readings (law levels through the array transfer, pooled sites)](#row-r12) | Once a methylation array's pooled-site (island) beta values are available, what law-domain levels — hold fraction, stray fraction, held-ATP count — do they give for each island, without comparing to a control cohort? | DERIVED |
 | [Array self-tare: the array's own fixed sites put its levels on the reference arrays' scale](#row-r13) | Does this array read its levels on the same scale as the reference arrays, and if not, what straight map per probe design brings it there, using only sites whose level is fixed in every cell type? | MEASURED |
 | [Foreign DNA template fit, arrays](#row-j03) | Does a template not in the atlas explain part of the sample? | statistics |
 
@@ -372,7 +372,7 @@ The same readings on methylation arrays.
 
 **Other inputs.** L, the sample's PMD fraction (loose share); L_ref, the cell type's own layout PMD fraction (atlas dictionary)
 
-**Derivation.** Derived in the long form: 1e.6 (The reference point: the maintained hold, from M alone); 1e.11 (D rises with the cell's loose share: one coin budget). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
+**Derivation.** Derived in the long form: 1e.6 (The reference point: the maintained hold, from M alone); 1e.11 (D rises with the cell's loose share: one ATP budget). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
 **Why it is measured, not derived.** The array's hybridization line (dye bias, probe design, island/shore chemistry) and its noise floor are a calibration of that particular instrument/platform/batch. IAM's Law supplies the expected held- and bare-site reference levels, but it cannot predict how a specific array's chemistry distorts or adds noise to those levels — that transfer has to be measured per platform.
 
@@ -391,13 +391,13 @@ The same readings on methylation arrays.
 
 **Read against.** DERIVED: Levels are derived through EPS_LAW and domain functions (EPS_DOMAIN, FLOOR/CEILING) rather than a control cohort. No planted check yet covers this.
 
-**Question.** Once a methylation array's pooled-site (island) beta values are available, what law-domain levels — hold fraction, stray fraction, held-coin count — do they give for each island, without comparing to a control cohort?
+**Question.** Once a methylation array's pooled-site (island) beta values are available, what law-domain levels — hold fraction, stray fraction, held-ATP count — do they give for each island, without comparing to a control cohort?
 
-**Purpose.** Plans to pool the array probes in each CpG island through the islands meter and read the law's domain levels (hold fraction, stray fraction, held-coin count) directly, placing array readings on the same operating range and exceedance scale as sequencing without a control cohort.
+**Purpose.** Plans to pool the array probes in each CpG island through the islands meter and read the law's domain levels (hold fraction, stray fraction, held-ATP count) directly, placing array readings on the same operating range and exceedance scale as sequencing without a control cohort.
 
 **Equation.** `all derived law values in the array readings via pooled sites and the islands meter`
 
-**What it does.** This row is the plan to carry IAM's Law all the way through the array platform: instead of comparing an EPIC or 450K beta value to a control distribution, pool the probes inside each CpG island with the islands meter and feed that pooled level into the law's domain functions to read off the hold fraction, the stray fraction, and the held-coin count directly. That would let an array reading, which is cheap and genome-wide but lower-resolution than bisulfite sequencing, be placed on the same operating range and exceedance scale as sequencing-based instruments. It matters because arrays dominate large-cohort epigenetic work, and right now their outputs sit outside the law chain.
+**What it does.** This row is the plan to carry IAM's Law all the way through the array platform: instead of comparing an EPIC or 450K beta value to a control distribution, pool the probes inside each CpG island with the islands meter and feed that pooled level into the law's domain functions to read off the hold fraction, the stray fraction, and the held-ATP count directly. That would let an array reading, which is cheap and genome-wide but lower-resolution than bisulfite sequencing, be placed on the same operating range and exceedance scale as sequencing-based instruments. It matters because arrays dominate large-cohort epigenetic work, and right now their outputs sit outside the law chain.
 
 **IAM's Law used.** Calls **Reference maintenance error at one CpG** (`EPS_DOMAIN`); **Reference retention energy at one CpG** (`E_DOMAIN`); **De novo selectivity at one CpG** (`LND_DOMAIN`); **Unmethylated-side amount** (`NB_BARE`); **Methylated-side amount** (`N_HELD`).
 

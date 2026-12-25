@@ -201,7 +201,7 @@ The whole sample is then read on IAM's Law as a summary line: the maintenance an
 - **C02** [Maintenance error rate (raw), interior lone losses on held reads](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c02): seen working
 - **C04** [Retention energy per methylated CpG](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04): seen working
 - **C05** [Thermodynamic efficiency of the methylation hold (phi)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05): seen working
-- **C06** [ATP cost per restore (coins paid per mark restored)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06): seen working
+- **C06** [ATP cost per restore (ATP equivalents paid per mark restored)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06): seen working
 - **C08** [Hold alarm (steady-state maintenance error vs reference, in sigma)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c08): seen working
 - **C09** [Steady-state maintenance error by molecule length and by CpG distance](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c09): seen working
 - **C10** [Loss over-dispersion across molecules](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10): seen working
@@ -255,7 +255,7 @@ The whole sample is then read on IAM's Law as a summary line: the maintenance an
 - **V01** [Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)](handbook/HB_4_5_the_information_sphere.md#row-v01): seen working
 - **V02** [Suddenness by region (where restores come in bursts rather than steadily)](handbook/HB_4_5_the_information_sphere.md#row-v02): feeds other readings (no output of its own)
 - **V03** [Copy-timing lag layer (the extra loss while the new strand waits for its marks)](handbook/HB_4_5_the_information_sphere.md#row-v03): seen working
-- **V04** [Coin size by cell type (ATP free energy per type)](handbook/HB_4_5_the_information_sphere.md#row-v04): seen working
+- **V04** [ATP free energy by cell type (ATP free energy per type)](handbook/HB_4_5_the_information_sphere.md#row-v04): seen working
 - **V05** [Methyl-donor pressure (SAM/SAH) by tissue](handbook/HB_4_5_the_information_sphere.md#row-v05): seen working
 
 ### Report
@@ -453,7 +453,7 @@ The whole sample is then read on IAM's Law as a summary line: the maintenance an
 - **C02** [Maintenance error rate (raw), interior lone losses on held reads](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c02): seen working
 - **C04** [Retention energy per methylated CpG](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04): seen working
 - **C05** [Thermodynamic efficiency of the methylation hold (phi)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05): seen working
-- **C06** [ATP cost per restore (coins paid per mark restored)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06): seen working
+- **C06** [ATP cost per restore (ATP equivalents paid per mark restored)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06): seen working
 - **C08** [Hold alarm (steady-state maintenance error vs reference, in sigma)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c08): seen working
 - **C09** [Steady-state maintenance error by molecule length and by CpG distance](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c09): seen working
 - **C10** [Loss over-dispersion across molecules](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10): seen working
@@ -507,7 +507,7 @@ The whole sample is then read on IAM's Law as a summary line: the maintenance an
 - **V01** [Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)](handbook/HB_4_5_the_information_sphere.md#row-v01): seen working
 - **V02** [Suddenness by region (where restores come in bursts rather than steadily)](handbook/HB_4_5_the_information_sphere.md#row-v02): feeds other readings (no output of its own)
 - **V03** [Copy-timing lag layer (the extra loss while the new strand waits for its marks)](handbook/HB_4_5_the_information_sphere.md#row-v03): seen working
-- **V04** [Coin size by cell type (ATP free energy per type)](handbook/HB_4_5_the_information_sphere.md#row-v04): seen working
+- **V04** [ATP free energy by cell type (ATP free energy per type)](handbook/HB_4_5_the_information_sphere.md#row-v04): seen working
 - **V05** [Methyl-donor pressure (SAM/SAH) by tissue](handbook/HB_4_5_the_information_sphere.md#row-v05): seen working
 
 ### Report
@@ -678,7 +678,7 @@ Each confirmed cell is scored on IAM's Law at its own layout, through the same m
 - **C02** [Maintenance error rate (raw), interior lone losses on held reads](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c02)
 - **C04** [Retention energy per methylated CpG](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04)
 - **C05** [Thermodynamic efficiency of the methylation hold (phi)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05)
-- **C06** [ATP cost per restore (coins paid per mark restored)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06)
+- **C06** [ATP cost per restore (ATP equivalents paid per mark restored)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06)
 - **C08** [Hold alarm (steady-state maintenance error vs reference, in sigma)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c08)
 - **C09** [Steady-state maintenance error by molecule length and by CpG distance](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c09)
 - **C10** [Loss over-dispersion across molecules](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10)
@@ -712,7 +712,7 @@ Each confirmed cell is scored on IAM's Law at its own layout, through the same m
 - **V01** [Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)](handbook/HB_4_5_the_information_sphere.md#row-v01)
 - **V02** [Suddenness by region (where restores come in bursts rather than steadily)](handbook/HB_4_5_the_information_sphere.md#row-v02)
 - **V03** [Copy-timing lag layer (the extra loss while the new strand waits for its marks)](handbook/HB_4_5_the_information_sphere.md#row-v03)
-- **V04** [Coin size by cell type (ATP free energy per type)](handbook/HB_4_5_the_information_sphere.md#row-v04)
+- **V04** [ATP free energy by cell type (ATP free energy per type)](handbook/HB_4_5_the_information_sphere.md#row-v04)
 - **V05** [Methyl-donor pressure (SAM/SAH) by tissue](handbook/HB_4_5_the_information_sphere.md#row-v05)
 
 ### Whole-sample and location
@@ -1017,7 +1017,7 @@ Each confirmed cell's methylation entropy reading against the array atlas, with 
 - **R12** [Derived physics in the array readings (law levels through the array transfer, pooled sites)](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r12): seen working
 - **F01** [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](handbook/HB_4_5_the_information_sphere.md#row-f01): seen working
 - **R05** [Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it](handbook/HB_4_7_the_array_route_450k_and_epic.md#row-r05): seen working
-- **V04** [Coin size by cell type (ATP free energy per type)](handbook/HB_4_5_the_information_sphere.md#row-v04): seen working
+- **V04** [ATP free energy by cell type (ATP free energy per type)](handbook/HB_4_5_the_information_sphere.md#row-v04): seen working
 - **C04** [Retention energy per methylated CpG](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04): seen working
 - **C14** [PMD fraction (loose share L)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c14): seen working
 - **E01** [Normalized methylation entropy at cell-identity CpGs](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01): seen working

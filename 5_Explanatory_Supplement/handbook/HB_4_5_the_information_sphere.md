@@ -21,7 +21,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 | [Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)](#row-v01) | What share of CpG pairs carry no, one or two methyl tags? | open |
 | [Suddenness by region (where restores come in bursts rather than steadily)](#row-v02) | Where in the genome are restores sudden rather than slow? | open |
 | [Copy-timing lag layer (the extra loss while the new strand waits for its marks)](#row-v03) | How much maintenance error comes from the lag after DNA copying? | open |
-| [Coin size by cell type (ATP free energy per type)](#row-v04) | Does a cell type run on a different coin size? | open |
+| [ATP free energy by cell type (ATP free energy per type)](#row-v04) | Does a cell type run on a different ATP free energy? | open |
 | [Methyl-donor pressure (SAM/SAH) by tissue](#row-v05) | Does the methyl donor's pressure differ by tissue enough to move the hold? | open |
 
 <a id="row-f01"></a>
@@ -166,7 +166,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py)
 
-**What it produces.** [Coins per restore (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-coins-per-restore); [State fidelity to the law (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-fidelity-law); [Kicks held (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-kicks-held); [Efficiency phi (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-phi); [State fidelity to the law](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-fidelity-law).
+**What it produces.** [ATP equivalents per restore (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-coins-per-restore); [State fidelity to the law (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-fidelity-law); [Kicks held (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-kicks-held); [Efficiency phi (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-phi); [State fidelity to the law](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-fidelity-law).
 
 **Credit.** Quantum state fidelity (Jozsa, 1994); equivalent to the Bhattacharyya coefficient / Hellinger affinity (Bhattacharyya, 1943). References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
@@ -230,7 +230,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What it does.** Two angles kept as context: the sample's angle to the atlas's measured levels, and the angle between the law's predicted levels and the atlas's measured levels (a check that the law tracks the data). The score is the angle to the law.
 
-**IAM's Law used.** Calls **The coin in thermal kicks** (`M`); **Reference maintenance error per methylated CpG** (`EPS_LAW`); **Restore balance (held plus lost)** (`Q_CELL`).
+**IAM's Law used.** Calls **One ATP in thermal kicks** (`M`); **Reference maintenance error per methylated CpG** (`EPS_LAW`); **Restore balance (held plus lost)** (`Q_CELL`).
 
 **Why it is built this way.** The score is the angle to the law; these two angles are kept as context and never scored. The angle to the atlas's counted level shows how far the sample sits from the measured reference libraries of the same cells, which helps a reader see drift toward another region. The angle between law and atlas is a running check that the law tracks the data: if the law's predicted point and the atlas's counted point drift apart in some region, the reader sees it in every sample without running a separate study. Both are measured, because the atlas levels are data from reference libraries; mixing them into the score would bring the reference libraries back in as controls.
 
@@ -308,9 +308,9 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **IAM's Law used.** none directly: this entry calls no law formula of its own. It is the repetition harness that, for each family j, feeds that family's loose share (L_j) and domain looseness (KAPPA_j) into each individual reading's own law functions (EPS_DOMAIN, LND_DOMAIN, STRAY_DOMAIN, N_HELD, and the other Information Sphere formulas), so the law_use for any one cell is whatever that underlying reading's row already states.
 
-**How it works.** Every Information Sphere summary is repeated on each region (job) of the atlas v3. expect_v3 assigns each pixel the region that most of its CpGs carry in the atlas v3 sites layer (up to 32 codes). reading_v3 then applies the same summary (summ) to the pixels of each region: rms angle to the law, its floor and alarm, fidelity and power factor; the pooled steady-state maintenance error with energy held per mark (ln of the odds), the share of each coin kept as hold (PHI_OF_ODDS) and the implied coins per restore (COINS_OF_PUSH, inverting ODDS_OF_PUSH); the maintenance error rate on the counter's exact expectation with its standard error; the halves agreement; and the angles to the atlas. Output: law_sphere.jobs.territory_<k>. A separate pair of tools (sweep and fit) varies one law-card input and finds the value that brings each region closest to the law, but only on the older reading.
+**How it works.** Every Information Sphere summary is repeated on each region (job) of the atlas v3. expect_v3 assigns each pixel the region that most of its CpGs carry in the atlas v3 sites layer (up to 32 codes). reading_v3 then applies the same summary (summ) to the pixels of each region: rms angle to the law, its floor and alarm, fidelity and power factor; the pooled steady-state maintenance error with energy held per mark (ln of the odds), the share of each ATP kept as hold (PHI_OF_ODDS) and the implied ATP equivalents per restore (COINS_OF_PUSH, inverting ODDS_OF_PUSH); the maintenance error rate on the counter's exact expectation with its standard error; the halves agreement; and the angles to the atlas. Output: law_sphere.jobs.territory_<k>. A separate pair of tools (sweep and fit) varies one law-card input and finds the value that brings each region closest to the law, but only on the older reading.
 
-**Why it is built this way.** The law is the same for every cell; cell types differ in their layout (which CpGs they hold, their domain looseness and loose share). Reading each region on its own shows whether a departure is general or confined to one tissue family, without any control group. The per-region summaries use exactly the whole-sample code so that the parts add up to the whole and can be compared with the law's values (E_HOLD = 3.066 kT per mark, PHI = 0.1464, 2 coins per restore, maintenance error rate 1).
+**Why it is built this way.** The law is the same for every cell; cell types differ in their layout (which CpGs they hold, their domain looseness and loose share). Reading each region on its own shows whether a departure is general or confined to one tissue family, without any control group. The per-region summaries use exactly the whole-sample code so that the parts add up to the whole and can be compared with the law's values (E_HOLD = 3.066 kT per mark, PHI = 0.1464, 2 ATP equivalents per restore, maintenance error rate 1).
 
 **The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F08](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f08).
 
@@ -438,13 +438,13 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What it does.** The law says a slow restore keeps the record (21.45 restores per loss) and a sudden one is a coin flip; regions where restores are sudden would show it. Needs both strands.
 
-**Why it is built this way.** The law says a slow restore keeps the record (21.45 restores per loss at two coins) and a sudden one is a coin flip. Where in the genome restores come in bursts is therefore a direct reading of where the cell writes at a loss: the same total steady-state maintenance error can come from a uniform slow restore or from slow restores in most places and sudden ones in a few. Only the dyad separates the two, because single-strand levels average them; both strands are needed.
+**Why it is built this way.** The law says a slow restore keeps the record (21.45 restores per loss at two ATP equivalents) and a sudden one is a coin flip. Where in the genome restores come in bursts is therefore a direct reading of where the cell writes at a loss: the same total steady-state maintenance error can come from a uniform slow restore or from slow restores in most places and sudden ones in a few. Only the dyad separates the two, because single-strand levels average them; both strands are needed.
 
 **How it was tested.** No planted check yet covers this. A check would plant regions at chosen pushes, draw hairpin molecules, and require the inverted push to read back within counting. No automated check yet guards this step: a change to its code would not make any check fail, so the step's output rests on code review and on the upstream checks named here until a planted check with a known answer is written and added to the chain's checks.
 
 **The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, V02](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-v02).
 
-**What is new against the field.** Maintenance kinetics and dyad-level persistence have been studied in the field from hairpin and time-course data. New, once built: regional suddenness read on the law's slow-write rule, in kicks and coins, from one sample. No claim is made until it is built. The difference would be that each region's suddenness is expressed as a push in kicks against the law's two coins per restore, a physical scale, rather than as a fitted rate constant per region.
+**What is new against the field.** Maintenance kinetics and dyad-level persistence have been studied in the field from hairpin and time-course data. New, once built: regional suddenness read on the law's slow-write rule, in kicks and ATP equivalents, from one sample. No claim is made until it is built. The difference would be that each region's suddenness is expressed as a push in kicks against the law's two ATP equivalents per restore, a physical scale, rather than as a fitted rate constant per region.
 
 **In power-system terms.** *Controlled vs uncontrolled close* (same equation). On the grid, an uncontrolled close onto a big capacitor burns half the energy in the transient while a slow ramp burns almost nothing; in the cell, a sudden restore is a coin flip with no record kept, while the cell's actual slow close at x = 2M keeps 21.45 restores per loss. 'Suddenness by region' is meant to tell which genomic regions are behaving like that sudden, bursty close rather than the slow, steady one.
 
@@ -486,31 +486,31 @@ How far the sample's whole methylation state sits from the law's predicted state
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="row-v04"></a>
-### Coin size by cell type (ATP free energy per type)
+### ATP free energy by cell type (ATP free energy per type)
 
 **Basis:** open
 
-**Question.** Does a cell type run on a different coin size?
+**Question.** Does a cell type run on a different ATP free energy?
 
-**Equation.** `M_type = DG_ATP(type) / (R T); every law value at the type's own coin`
+**Equation.** `M_type = DG_ATP(type) / (R T); every law value at the type's own ATP free energy`
 
 **What it does.** The law uses one measured constant for every cell; published ATP free energies span 53.5-61.7 kJ/mol across tissues (x1.14). A tool for per-type values exists (by_type); per-type data are limited. No planted check yet confirms this as a source of each type's own level on its own.
 
-**Why it is built this way.** If cell types differ in the size of their coin, each type's floor and steady-state maintenance error move with it, and a type-specific level could be physics rather than a calibration. Testing it from measured ATP free energies keeps the coin a measured input and everything downstream derived. The test as a source of each type's own level was run and did not meet its bar alone, so the single coin stays the default and this row stays open.
+**Why it is built this way.** If cell types differ in the free energy of their ATP, each type's floor and steady-state maintenance error move with it, and a type-specific level could be physics rather than a calibration. Testing it from measured ATP free energies keeps one ATP a measured input and everything downstream derived. The test as a source of each type's own level was run and did not meet its bar alone, so the single ATP stays the default and this row stays open.
 
-**How it was tested.** No planted check yet covers this step. An earlier test of per-type coins as the source of each type's own level did not establish this alone. The law module's equations are re-evaluated independently by the physics audit referenced in stage_law_constants.py. No automated check yet guards this step: a change to its code would not make any check fail, so the step's output rests on code review and on the upstream checks named here until a planted check with a known answer is written.
+**How it was tested.** No planted check yet covers this step. An earlier test of per-type ATP equivalents as the source of each type's own level did not establish this alone. The law module's equations are re-evaluated independently by the physics audit referenced in stage_law_constants.py. No automated check yet guards this step: a change to its code would not make any check fail, so the step's output rests on code review and on the upstream checks named here until a planted check with a known answer is written.
 
 **The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, V04](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-v04).
 
-**What is new against the field.** Tissue ATP free energies are published (the law module cites Lehninger and tissue measurements). New: a method to carry a type's own coin through every derived law value. No claim beyond the tool is made, because the test has not met its bar. If per-type data become available, the difference would be that a type's own level follows from its own measured coin through the derived law, instead of being calibrated per type; the test so far does not support that alone.
+**What is new against the field.** Tissue ATP free energies are published (the law module cites Lehninger and tissue measurements). New: a method to carry a type's own ATP free energy through every derived law value. No claim beyond the tool is made, because the test has not met its bar. If per-type data become available, the difference would be that a type's own level follows from its own measured ATP through the derived law, instead of being calibrated per type; the test so far does not support that alone.
 
-**In power-system terms.** *One ATP (the coin)* (analogy). One dispatched correction packet — here the packet size itself is read as varying from one cell type to another, rather than being a single fixed size.
+**In power-system terms.** *One ATP (one ATP)* (analogy). One dispatched correction packet — here the packet size itself is read as varying from one cell type to another, rather than being a single fixed size.
 
 **Other inputs.** DG_ATP by tissue (literature)
 
-**What it produces.** [Coin size by cell type](HB_6_everything_iamcell_reports.md#res-sphere-inputs-coin-by-type).
+**What it produces.** [ATP free energy by cell type](HB_6_everything_iamcell_reports.md#res-sphere-inputs-coin-by-type).
 
-**Credit.** IAM (this work). The coin is the ATP hydrolysis free energy under cellular conditions in units of RT.
+**Credit.** IAM (this work). One ATP is the ATP hydrolysis free energy under cellular conditions in units of RT.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -521,21 +521,21 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Question.** Does the methyl donor's pressure differ by tissue enough to move the hold?
 
-**Equation.** `SAM/SAH ratio; its free energy beside the two coins per restore`
+**Equation.** `SAM/SAH ratio; its free energy beside the two ATP equivalents per restore`
 
 **What it does.** One SAM costs two ATP equivalents (derived); the donor's own ratio could shift the price per restore by tissue. Sealed test written, not run.
 
-**How it works.** Not built. The reading would take the methyl donor's ratio SAM/SAH by tissue (published measurements; the enzymes making and clearing them, MAT2A and AHCY, as context) and compute its free energy per methyl transfer beside the two coins the law charges per restore (W = 2M; one SAM costs two ATP equivalents where adenylate kinase is at equilibrium, derived in the cell simulator). A tissue whose donor ratio shifts the price per restore would shift the push, and through the slow-write rule (ODDS_OF_PUSH) its steady-state maintenance error. A sealed test is written and not run.
+**How it works.** Not built. The reading would take the methyl donor's ratio SAM/SAH by tissue (published measurements; the enzymes making and clearing them, MAT2A and AHCY, as context) and compute its free energy per methyl transfer beside the two ATP equivalents the law charges per restore (W = 2M; one SAM costs two ATP equivalents where adenylate kinase is at equilibrium, derived in the cell simulator). A tissue whose donor ratio shifts the price per restore would shift the push, and through the slow-write rule (ODDS_OF_PUSH) its steady-state maintenance error. A sealed test is written and not run.
 
-**Why it is built this way.** The law prices a restore in coins; if the donor's own pressure differs between tissues, the effective price per restore differs, and the hold with it. Reading it from measured SAM/SAH keeps the donor a measured input and the consequence derived, so a tissue difference in steady-state maintenance error could be traced to chemistry rather than absorbed into a calibration. Its result would be read on the same gauge as every other reading.
+**Why it is built this way.** The law prices a restore in ATP equivalents; if the donor's own pressure differs between tissues, the effective price per restore differs, and the hold with it. Reading it from measured SAM/SAH keeps the donor a measured input and the consequence derived, so a tissue difference in steady-state maintenance error could be traced to chemistry rather than absorbed into a calibration. Its result would be read on the same gauge as every other reading.
 
 **How it was tested.** No planted check yet covers this step. A change to its code would not make any check fail, so the step's output rests on code review and on the upstream checks named here until a planted check with a known answer is written and added to the chain's checks.
 
-**How to change or replicate it.** SAM and SAH levels by tissue serve as inputs to a law function for the donor's free energy per transfer, which feeds into the push (stage_law_sphere.CARD coins or push by type). This requires running the sealed test and adding a planted check; no planted check yet covers this. Until a check is added and passed, this field stays open, and no reading from it appears in any bundle or report. Each new input must be entered as measured or derived, with its source given, before a stage reads it. The planted check must be written with its threshold set before it is run, and the function enters the chain only after the check passes. The law's constants live in stage_law_constants.py, computed from the law's measured inputs; changes are made there and the chain's checks are rerun.
+**How to change or replicate it.** SAM and SAH levels by tissue serve as inputs to a law function for the donor's free energy per transfer, which feeds into the push (stage_law_sphere.CARD ATP equivalents or push by type). This requires running the sealed test and adding a planted check; no planted check yet covers this. Until a check is added and passed, this field stays open, and no reading from it appears in any bundle or report. Each new input must be entered as measured or derived, with its source given, before a stage reads it. The planted check must be written with its threshold set before it is run, and the function enters the chain only after the check passes. The law's constants live in stage_law_constants.py, computed from the law's measured inputs; changes are made there and the chain's checks are rerun.
 
 **What is new against the field.** SAM/SAH ratios are measured in the field as a 'methylation index'. New, once built: the donor's pressure entered into the law's price per restore and read through to the steady-state maintenance error. No claim is made until it is run. The difference, once built, would be that a tissue's donor pressure enters as a change in the price per restore, so its effect on the steady-state maintenance error is predicted by the slow-write rule instead of being fitted.
 
-**In power-system terms.** *fuel supply pressure by plant (the energy each packet delivers)* (same job (link weak: for review)). The energy a plant delivers per unit of fuel depends on its fuel supply conditions, which differ by plant. The methyl donor's pressure could change the price per restore by tissue beside the two coins each restore costs (sealed test written, not run).
+**In power-system terms.** *fuel supply pressure by plant (the energy each packet delivers)* (same job (link weak: for review)). The energy a plant delivers per unit of fuel depends on its fuel supply conditions, which differ by plant. The methyl donor's pressure could change the price per restore by tissue beside the two ATP equivalents each restore costs (sealed test written, not run).
 
 **Other inputs.** SAM/SAH by tissue (MAT2A, AHCY; literature)
 

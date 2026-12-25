@@ -2,6 +2,8 @@
 
 # IAMCell: Physics of Informational Fidelity & Metrology in the Methylome
 
+### IAM's Law: Informational Actualization and the Mach of the Methylome
+
 > **New here?** Start with the [IAMCell Primer](5_Explanatory_Supplement/IAMCELL_PRIMER.md) ([as a web page](https://hmahaffeyges.github.io/IAMCell/5_Explanatory_Supplement/IAMCELL_PRIMER.html)): what IAMCell measures, how and why, in plain language for physicists, biologists, engineers and anyone curious. Terms are defined in the [glossary](5_Explanatory_Supplement/GLOSSARY.md).
 
 IAMCell measures DNA methylation as what it physically is: not a static mark, but a dynamic record whose fidelity is held against constant loss and paid for in real time, in ATP at the cell's own temperature, the way a powered circuit holds its state. Its error and its cost are set by thermodynamics, not described by statistics after the fact.
@@ -10,7 +12,7 @@ We offer the field a physically derived reference scale for DNA methylation: an 
 
 ## Why this matters
 
-**A record that has to be paid for.** Most of the field knows DNA methylation as marks that are written and then copied. Physics sees something more: a record that is lost continuously and restored continuously, paid for as it goes, the way computer memory is refreshed or a quantum bit is error-corrected. Landauer showed in 1961 that settling one bit costs at least *k*<sub>B</sub>*T* ln 2, and this was verified directly in 2012 (Bérut et al., *Nature* 483, 187). Jacobson showed in 1995 that the same thermodynamics, applied at horizons, yields Einstein's field equations as an equation of state (*Phys. Rev. Lett.* 75, 1260). IAM's Law, a candidate law of physics offered here for test, names the surface where the price is paid: for the cell, the chromatin at 310 K, with the coin of one ATP. *Established:* Landauer, Jacobson. *Candidate law:* IAM's Law. *Derived from it:* everything below.
+**A record that has to be paid for.** Most of the field knows DNA methylation as marks that are written and then copied. Physics sees something more: a record that is lost continuously and restored continuously, paid for as it goes, the way computer memory is refreshed or a quantum bit is error-corrected. Landauer showed in 1961 that settling one bit costs at least *k*<sub>B</sub>*T* ln 2, and this was verified directly in 2012 (Bérut et al., *Nature* 483, 187). Jacobson showed in 1995 that the same thermodynamics, applied at horizons, yields Einstein's field equations as an equation of state (*Phys. Rev. Lett.* 75, 1260). IAM's Law, a candidate law of physics offered here for test, names the surface where the price is paid: for the cell, the chromatin at 310 K, with one ATP of one ATP. *Established:* Landauer, Jacobson. *Candidate law:* IAM's Law. *Derived from it:* everything below.
 
 **From comparing to measuring.** Because the record's running cost is fixed by physics, so are the marks on its gauge: the floor, the reference point and the ceiling come from ATP and temperature, not from a control group. One sample, read cell type by cell type, gets a distance from the reference point and from the ceiling, with its uncertainty. The field's four hard limits remain: the chemistry destroys the sample, bulk samples average cells together, single cells give sparse data, and the cell's own machinery is noisy. What changes is the comparison: a frozen snapshot is read against a derived steady state, not against other people. The noisy spread the field has learned to describe statistically is predicted from the start (maintenance error rate 0.0445 per site, 21.45 restores per loss, 3.07 *k*<sub>B</sub>*T* per held mark). The predicted efficiency, 14.6 % of each ATP, met the 14.7 % measured in cells.
 
@@ -44,7 +46,7 @@ Current methods compare: a sample is read against control samples chosen for the
 | **Change within one person** | a sample compared with population ranges | the person's own share of variance (one sixth, from the double helix) cancels against the person's own cells and earlier samples | a person-specific width for change over time and for one organ against the person's other cells, narrower than between two different people (the person's sixth cancels) | width 0.096 to 0.088 on the planted check; false calls 4.3 %, planted organ caught 97.7 % |
 | **Where in the genome the methylation departs** | differentially methylated regions called between groups of samples | one sample read against the law at each place, by region family and along single molecules, each place named | places found in one sample without a comparison group, including regions arrays cannot see | planted windows: 10 of 10 called, none false |
 | **Whether one sample's maintenance is off** | a z-score against a matched control distribution | a z against the law's derived steady-state maintenance error, with the uncertainty from the sample's own molecules | an alarm for one sample with no control group | planted check: maintenance exact expectation reads 1.0002 ± 0.0046 on the law |
-| **What keeping the methylation costs** | maintenance fidelity as a probability per site; DNMT1 processivity measured in vitro | the share of each ATP kept as hold, and the ATP coins paid per restored mark, each against the law's reference (0.1464; two coins per restore) | a sample's maintenance stated in energy and bits, at the cell's own temperature | share of each ATP kept as hold: 0.1464 predicted, 0.1473 ± 0.0057 measured |
+| **What keeping the methylation costs** | maintenance fidelity as a probability per site; DNMT1 processivity measured in vitro | the share of each ATP kept as hold, and the ATP equivalents paid per restored mark, each against the law's reference (0.1464; two ATP equivalents per restore) | a sample's maintenance stated in energy and bits, at the cell's own temperature | share of each ATP kept as hold: 0.1464 predicted, 0.1473 ± 0.0057 measured |
 | **Whether losses cluster along a molecule** | correlation between neighboring CpGs and read-level disorder, against other samples | losses on maintained molecules counted in pairs and runs against the exact count independent losses give each molecule | clustered loss (one failed pass) told apart from scattered loss, in one sample | planted clustering at 1.5 times: 10 of 10 windows called, none false |
 | **Distance between methylation states** | differences in beta or M values against controls | the Fisher-Rao angle from the sample's state to the state the law predicts for its own cell mix, with a counting floor | a distance with a zero and a scale; on arrays, through the platform's measured transfer | a sample drawn on the law reads 1.004 ± 0.012 (arrays, planted) |
 | **Seeing the whole methylome at once** | linear genome browsers and circular plots | an equal-area map of the genome (HEALPix, from cosmic-microwave-background analysis), every region weighing the same | one sample's departures from the law compared pixel for pixel with the law or with the same person's earlier sample | built; the Globe's planted checks met |
@@ -79,13 +81,13 @@ IAMCell uses the field's words wherever the field has one. Where the idea is new
 
 | Term | Meaning | Field's nearest term |
 |---|---|---|
-| **the coin (M)** | the free energy of one ATP counted in units of k_BT at the cell's temperature: M = ΔG_ATP / (N_A k_B T) = 20.94. Every fixed point of the scale follows from it. | ATP free energy of hydrolysis, ΔG_ATP / RT |
+| **M** | the energy of one ATP divided by the thermal energy at the cell's temperature, M = ΔG_ATP / (N_A k_B T) = 20.94: a dimensionless margin of the cell's ordering work over the thermal noise that erases its record, the Mach of the methylome. Every fixed point of the scale follows from it. | none; built from the in-cell free energy of ATP hydrolysis, ΔG_ATP / RT |
 | **steady-state maintenance error (ε)** | the chance that a maintained methylated CpG reads unmethylated at steady state: the balance of losses against restores, ε = 1/(1 + g/f) = 0.04454, from M alone. | related to, but not the same as, the per-division maintenance (copy) error measured from hairpin bisulfite data |
 | **restore** | one maintenance event that puts back a lost methyl mark; it costs one SAM, two ATP-equivalents. | maintenance methylation (DNMT1-UHRF1) |
 | **restore balance (g/f)** | restores per loss at a site: 21.45 for a maintained site. | none (new) |
 | **domain looseness (l)** | a measured number for each domain: the share of its CpGs that are not maintained. A site's hold turns over at l* = 1/e, a constant of the law, not a fitted cutoff. | PMD (partially methylated domain), which the field calls by segmentation as a yes/no; the domains past 1/e are the field's PMDs |
 | **loose share (L)** | the share of a sample's or cell type's CpGs that sit in loose domains (past 1/e). | PMD fraction (from segmentation) |
-| **floor** | the least error a single ATP can buy, 1/(1 + e^M) ≈ 8 × 10⁻¹⁰: the most faithful record one coin can buy; no reading falls below it. | none (new) |
+| **floor** | the least error a single ATP can buy, 1/(1 + e^M) ≈ 8 × 10⁻¹⁰: the most faithful record one ATP can buy; no reading falls below it. | none (new) |
 | **reference point** | the value 1 on the scale: the level a maintained record must read, computed from M, not taken from control samples. | none; the field compares with control samples |
 | **ceiling (full surface)** | every identity site at a coin flip: the most writing a cell's record can carry. Right of the reference point means more writing. | none (new) |
 | **right and left of 1** | Right of 1 is the direction of rising entropy on the cell's surface: maintained marks lost and stray marks written at sites the cell keeps unmethylated, toward the full surface. Left is a tighter record than the law, toward the floor. Gain and loss name which way a methylation level moved; left and right name where that places the cell. | none; the field reports gain and loss (hyper- and hypomethylation) |
@@ -122,10 +124,10 @@ Counted from the chain's code at each release ([details in the Handbook](5_Expla
 
 DNA methylation is not a static record: it is a continuously paid operation, governed by the laws of thermodynamics and by a candidate law of physics, IAM's Law. From two exact SI constants, the cell's temperature and the free energy of one ATP, the law gives the equations of state of this paid record. In brief:
 
-- **The coin:** M = ΔG_ATP / (N_A k_B T) = 20.9405 thermal kicks per ATP at 310.15 K.
-- **The floor:** 1/(1 + e^M) = 8.047e-10, the best fidelity one coin can buy.
-- **The hold:** 21.45 restores per loss for a two-coin restore, so a maintained CpG holds 95.55 % (maintenance error rate 0.04454): the reference point.
-- **The price of fidelity:** 3.066 k_BT = 7.91 kJ/mol holds each mark, 14.6 % of each coin (measured 14.7 %); the other 85.4 % is dissipated as heat.
+- **M, the Mach of the methylome:** M = ΔG_ATP / (N_A k_B T) = 20.9405: the energy of one ATP over the thermal energy at 310.15 K, a dimensionless margin of the cell's ordering work over the noise.
+- **The floor:** 1/(1 + e^M) = 8.047e-10, the best fidelity one ATP can buy.
+- **The hold:** 21.45 restores per loss for a two-ATP restore, so a maintained CpG holds 95.55 % (maintenance error rate 0.04454): the reference point.
+- **The price of fidelity:** 3.066 k_BT = 7.91 kJ/mol holds each mark, 14.6 % of each ATP (measured 14.7 %); the other 85.4 % is dissipated as heat.
 - **The neighborhood:** a site's hold turns over at domain looseness (the share of a domain's CpGs not maintained; see Terms used here) 1/e = 0.3679.
 - **The unmethylated side:** ln D = 4.066 at the turning point; a stray mark at about 1 call in 59.
 - **The ceiling:** every identity site at a coin flip (1/2), the full surface.
@@ -140,7 +142,7 @@ DNA methylation is not a static record: it is a continuously paid operation, gov
 *The methylome is a continuously paid record: a live, driven system, like a power grid, in which every mark is restored against loss at a price set by the cell's energy. Knowing its equations of state lets you:*
 
 1. **Read one sample without a control group.** The reference point, floor and ceiling come from the free energy of ATP and the cell's temperature, so your answer does not move with the controls you happened to choose. The laboratory term and the operating widths are measured once on reference material, as a meter's calibration certificate, not chosen per study. *(the hold, the floor, the ceiling)*
-2. **Compare laboratories, platforms and years on one scale.** A laboratory enters as one measured term, the same for every cell type, so sequencing and arrays, your laboratory and another, meet on one physical scale. *(the coin; the laboratory term)*
+2. **Compare laboratories, platforms and years on one scale.** A laboratory enters as one measured term, the same for every cell type, so sequencing and arrays, your laboratory and another, meet on one physical scale. *(one ATP; the laboratory term)*
 3. **Score every cell in a blood draw, not just the mixture.** Each cell type found in plasma is read on the law at its own neighborhood, including cell types for which no reference cohort exists anywhere. *(the neighborhood, the unmethylated side)*
 4. **See direction, not just abnormality.** A reading is more writing (toward the ceiling) or less writing (toward the floor), with its distance from the reference point and its distance to the ceiling. *(the gauge)*
 5. **Ask why the methylome sits where it does, not only where.** Why a maintained site holds 95.5 %, why islands stay clear (a stray mark about 1 call in 59), why partially methylated domains begin at 1/e: segmentation thresholds become constants. *(the hold, the unmethylated side, the neighborhood)*
@@ -203,7 +205,7 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 
 ## IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit f6973fd8e each time the documents are built.
+Counted from the instrument's code and outputs at commit 53eaaa15b each time the documents are built.
 
 | | Count |
 |---|---:|
@@ -401,7 +403,7 @@ The standard approach is batch correction. In ComBat's model each CpG has its ow
 
 ### What IAMCell does
 
-The law's reference point is set by $M$, body temperature and the price of a coin, which are the same in every person. So when two laboratories disagree on the same cell type, the disagreement belongs to the instruments, not to the cells, and it is carried by one number per laboratory: its term.
+The law's reference point is set by $M$, body temperature and the price of one ATP, which are the same in every person. So when two laboratories disagree on the same cell type, the disagreement belongs to the instruments, not to the cells, and it is carried by one number per laboratory: its term.
 
 | | Field (batch correction) | IAMCell |
 |---|---|---|
@@ -424,14 +426,14 @@ A laboratory's term is read once, on its own reference libraries (purified cells
 
 Every number in this section is computed from the law module or from the cited source; none is typed by hand.
 
-### What one coin buys
+### What M sets
 
-- **The coin.** One ATP at body temperature is worth $M$ = 20.94 thermal kicks ($\Delta G_{\rm ATP}$ / $N_A k_B T$ at 310 K). Over the physiological range of ATP's free energy, 53.5 to 61.7 kJ/mol, $M$ runs from 20.75 to 23.93.
-- **The floor.** The best fidelity any single coin could buy is $1/(1+e^M)$ = 8.0e-10: about one error in 1.2 billion. No cell runs there; it is the physical limit, and no reading falls below it.
+- **M.** The energy of one ATP at body temperature is $M$ = 20.94 times the thermal energy ($\Delta G_{\rm ATP}$ / $N_A k_B T$ at 310 K). Over the physiological range of ATP's free energy, 53.5 to 61.7 kJ/mol, $M$ runs from 20.75 to 23.93.
+- **The floor.** The best fidelity any single ATP could buy is $1/(1+e^M)$ = 8.0e-10: about one error in 1.2 billion. No cell runs there; it is the physical limit, and no reading falls below it.
 - **The price of a restore.** Putting back one lost methyl mark costs one S-adenosylmethionine, which costs two ATP: 41.9 $k_BT$.
 - **The hold.** A push of that size restores a lost mark 21.45 times for every time it fails, so a maintained methylated CpG is methylated 95.55 % of the time, with a maintenance error of 0.04454. This is a prediction of the level from physics; nothing was fitted to methylation data.
 - **The energy holding each mark.** $\ln$ 21.45 = 3.066 $k_BT$ = 7.91 kJ/mol, or 4.42 Landauer units ($k_BT \ln 2$ each).
-- **Where the coin goes.** The hold keeps 14.6 % of each coin (measured: 14.7 %). The other 85.4 % leaves as heat: the running cost of keeping the record. A paid pump can keep at most one third of what it pays.
+- **Where one ATP goes.** The hold keeps 14.6 % of each ATP (measured: 14.7 %). The other 85.4 % leaves as heat: the running cost of keeping the record. A paid pump can keep at most one third of what it pays.
 
 ### The unmethylated side
 
@@ -642,7 +644,7 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 6. [Pooled response of the unmethylated side (`KAPPA_POOLED`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-kappa-pooled) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece KAPPA_POOLED`
 7. [Person-to-person width on the unmethylated side (`SD_PERSON_LND_BARE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-sd-person-lnd-bare) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece SD_PERSON_LND_BARE`
 8. [Person-to-person width, maintenance side (`SD_PERSON_LN_HELD`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-sd-person-ln-held) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece SD_PERSON_LN_HELD`
-9. [The coin in thermal kicks (`M`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-m) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece M`
+9. [One ATP in thermal kicks (`M`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-m) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece M`
 10. [Lower fixed point (the least error one ATP can buy) (`FLOOR`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-floor) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece FLOOR`
 11. [Work per maintenance restore (`W`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-w) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece W`
 12. [Restores per loss (maintenance odds) (`G_OVER_F`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-g-over-f) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece G_OVER_F`
@@ -658,12 +660,12 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 22. [Pump ceiling (`PUMP_CEILING`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-pump-ceiling) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece PUMP_CEILING`
 23. [Upper fixed point (the full surface) (`CEILING_EPS`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-ceiling-eps) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece CEILING_EPS`
 24. [Hold gained per extra kick of push (`DEDW_2M`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-dedw-2m) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DEDW_2M`
-25. [Hold gained per extra coin (`DE_DC`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-de-dc) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DE_DC`
-26. [Coins lost per e-fold of domain looseness (`DRIVE_COEF`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-drive-coef) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DRIVE_COEF`
+25. [Hold gained per extra ATP (`DE_DC`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-de-dc) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DE_DC`
+26. [ATP equivalents lost per e-fold of domain looseness (`DRIVE_COEF`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-drive-coef) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DRIVE_COEF`
 27. [Reference domain looseness (1/e) (`L_STAR`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-l-star) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece L_STAR`
 28. [Reference de novo selectivity (before the cell's own amount) (`LND_LEVEL`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-level) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece LND_LEVEL`
 29. [Maintenance error rate on the law (control-free) (`A_CONTROL_FREE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-a-control-free) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece A_CONTROL_FREE`
-30. [Coins per restore from the push (`COINS_OF_PUSH`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-coins-of-push) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece COINS_OF_PUSH`
+30. [ATP equivalents per restore from the push (`COINS_OF_PUSH`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-coins-of-push) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece COINS_OF_PUSH`
 31. [Push lost per e-fold of looseness at a sample's L (`DRIVE_SLOPE`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-drive-slope) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece DRIVE_SLOPE`
 32. [Reference maintenance error at one CpG (`EPS_DOMAIN`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece EPS_DOMAIN`
 33. [Reference retention energy at one CpG (`E_DOMAIN`)](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-domain) · calculate: `python3 2_reference_scale/IAMCell_equations.py --piece E_DOMAIN`
@@ -813,7 +815,7 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 121. [Thermodynamic efficiency of the methylation hold (phi)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c05)
 122. [Active demethylation share (TET share of losses, e)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05)
 123. [Island and PMD regions (entropy, level change)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e05)
-124. [ATP cost per restore (coins paid per mark restored)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06)
+124. [ATP cost per restore (ATP equivalents paid per mark restored)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c06)
 125. [Stray-traffic power (t)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d06)
 126. [Push lost per e-fold of domain looseness (drive slope)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07)
 127. [Stray hypermethylation at never-marked CpG islands (array and off-array)](5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07)
@@ -843,7 +845,7 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 151. [Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-v01)
 152. [Suddenness by region (where restores come in bursts rather than steadily)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-v02)
 153. [Copy-timing lag layer (the extra loss while the new strand waits for its marks)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-v03)
-154. [Coin size by cell type (ATP free energy per type)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-v04)
+154. [ATP free energy by cell type (ATP free energy per type)](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-v04)
 155. [Methyl-donor pressure (SAM/SAH) by tissue](5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-v05)
 156. [Spatial clustering of departures (entropy side, whole genome, own cell)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g01)
 157. [Epimutation load (stochastic epigenetic mutations, SEM load)](5_Explanatory_Supplement/handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g02)
@@ -1045,7 +1047,7 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 144. [Readings by tissue family](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-jobs)
 145. [The law's values used](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-law)
 146. [E_hold](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-law-e-hold)
-147. [M, the coin in kT](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-law-m)
+147. [M, one ATP in kT](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-law-m)
 148. [The law's steady-state maintenance error](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-law-eps-law)
 149. [The floor](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-law-floor)
 150. [Per-unit layers](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers)
@@ -1053,7 +1055,7 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 152. [Angle to the atlas (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-atlas)
 153. [Angle to the law (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-law)
 154. [Angle between law and atlas (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-angle-law-atlas)
-155. [Coins per restore (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-coins-per-restore)
+155. [ATP equivalents per restore (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-coins-per-restore)
 156. [State fidelity to the law (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-fidelity-law)
 157. [Held-versus-lost balance (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-held-lost-balance)
 158. [The law's balance (per unit)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-layers-held-lost-balance-law)
@@ -1068,7 +1070,7 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 167. [Angle to the atlas (rms)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-atlas-rms)
 168. [Angle between law and atlas (rms)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-law-atlas-rms)
 169. [Angle to the law (rms)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-angle-law-rms)
-170. [Coins per restore](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-coins-per-restore)
+170. [ATP equivalents per restore](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-coins-per-restore)
 171. [State fidelity to the law](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-fidelity-law)
 172. [Counting floor angle (rms)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-floor-rms)
 173. [Read halves agreement](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-law-sphere-whole-halves)
@@ -1163,7 +1165,7 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 262. [Never-marked islands off the array](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-never-marked-islands-off-array)
 263. [Second per-cell score (extras)](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-percell-b)
 264. [Inputs to the Information Sphere](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs)
-265. [Coin size by cell type](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-coin-by-type)
+265. [ATP free energy by cell type](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-coin-by-type)
 266. [Copy-timing lag](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-copy-lag)
 267. [Methyl-donor pressure](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-donor-pressure)
 268. [Dyad triple](5_Explanatory_Supplement/handbook/HB_6_everything_iamcell_reports.md#res-sphere-inputs-dyad-triple)

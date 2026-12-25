@@ -32,7 +32,7 @@ COSMIC_TELEMETRY = dict(   # the cosmic numbers the script prints beside the cel
 )
 
 # ---------------------------------------------------------------------------------------------------------------------------------
-# 0. TELEMETRY (GENERATED from the chain's law module, fingerprint b0180d9b492c93c2, itself generated from the IAM-Web law nodes):
+# 0. TELEMETRY (GENERATED from the chain's law module, fingerprint b2a9b6eab04ae6bc, itself generated from the IAM-Web law nodes):
 #    the measured inputs from outside, with their sources. These are the ONLY numbers the cell's derivation takes from outside.
 # ---------------------------------------------------------------------------------------------------------------------------------
 TELEMETRY = dict(
@@ -54,12 +54,12 @@ def law(DG_ATP=TELEMETRY["DG_ATP"][0], T=TELEMETRY["T_CELL"][0]):
     L = {k: v[0] for k, v in TELEMETRY.items() if k in ['ATLAS_TERM_LAW', 'DG_ATP', 'KAPPA_POOLED', 'K_B', 'N_A', 'SD_PERSON_LND_BARE', 'SD_PERSON_LN_HELD', 'T_CELL']}
     L["DG_ATP"], L["T_CELL"] = DG_ATP, T
     L['M'] = L['DG_ATP'] / (L['N_A'] * L['K_B'] * L['T_CELL'])   # [DERIVED] one ATP's drive in thermal kicks at the cell's temperature (book p1_02 (the M number))
-    L['FLOOR'] = 1 / (1 + math.exp(L['M']))   # [DERIVED] the least error one coin can buy against thermal kicks: a record held by the landscape alo
+    L['FLOOR'] = 1 / (1 + math.exp(L['M']))   # [DERIVED] the least error one ATP can buy against thermal kicks: a record held by the landscape alon
     L['W'] = 2 * L['M']   # [DERIVED] the work per restore: one methyl transfer, one SAM, two ATP equivalents (adenylate kinase 
     L['G_OVER_F'] = L['W'] / 2 / (1 - (1 - math.exp(-L['W'])) / L['W'])   # [DERIVED] restore-to-loss odds of a driven passage: undriven over driven first-passage time (the slo
     L['EPS_LAW'] = 1 / (1 + L['G_OVER_F'])   # [DERIVED] the law's steady-state maintenance error per site before active demethylation (TET) (book 
     L['E_HOLD'] = math.log(L['G_OVER_F'])   # [DERIVED] energy held per mark, the maintained hold (the reference point) (book p6_08 sec:middle_can
-    L['PHI'] = L['E_HOLD'] / L['M']   # [DERIVED] the share of each coin delivered as hold (book p6_08 sec:middle_candidate)
+    L['PHI'] = L['E_HOLD'] / L['M']   # [DERIVED] the share of each ATP delivered as hold (book p6_08 sec:middle_candidate)
     L['PHI_COMPACT'] = math.log(L['M']) / L['M']   # [DERIVED (approximation)] the strong-push compact form of PHI, within 1 %; printed beside PHI, never instead (book p
     L['Q_CELL'] = (1 + 1 / L['G_OVER_F']) / 3   # [DERIVED given the IAM identification] the restore balance for one restore, (1 + lost/held)/3 (book p4_15a)
     L['N_TYPICAL'] = 2 * L['PHI']   # [DERIVED given a measured input] the domain law's amount at the typical cell: both strands of a CpG pair are restored, each
@@ -69,8 +69,8 @@ def law(DG_ATP=TELEMETRY["DG_ATP"][0], T=TELEMETRY["T_CELL"][0]):
     L['PERSON_SHARE'] = L['PUMP_CEILING'] / 2   # [DERIVED] the share of the person-to-person variance that a person carries across all their cell typ
     L['CEILING_EPS'] = 1 / 2   # [DERIVED] the full surface: every identity site at a coin flip (book p6_06_gauge)
     L['DEDW_2M'] = 1 / L['W'] - (1 - math.exp(-L['W']) - L['W'] * math.exp(-L['W'])) / L['W'] ** 2 / (1 - (1 - math.exp(-L['W'])) / L['W'])   # [DERIVED] how much held energy one more kick of drive buys at the maintained hold (slope of the slow
-    L['DE_DC'] = L['M'] * L['DEDW_2M']   # [DERIVED] held energy per coin of drive at the maintained hold (0.488 kT per coin) (book p6_08 sec:i
-    L['DRIVE_COEF'] = L['Q_CELL'] / L['DE_DC']   # [DERIVED given the IAM identification] link 2, coins per restore lost per e-fold of domain looseness, per unit of (1 - L); a samp
+    L['DE_DC'] = L['M'] * L['DEDW_2M']   # [DERIVED] held energy per ATP of drive at the maintained hold (0.488 kT per ATP) (book p6_08 sec:iam
+    L['DRIVE_COEF'] = L['Q_CELL'] / L['DE_DC']   # [DERIVED given the IAM identification] link 2, ATP equivalents per restore lost per e-fold of domain looseness, per unit of (1 - 
     L['L_STAR'] = math.exp(-1)   # [DERIVED] the domain law's intercept, the stationary point of the looseness term n kT l ln l (E_hold
     L['LND_LEVEL'] = math.log(L['G_OVER_F']) + 1   # [DERIVED] the bare level at l* = 1/e less the sample's own bare amount, ln D(l*) - n_b; E_law from M
     return L
@@ -358,7 +358,7 @@ def run(dg=None):
     Ls, kap = EXAMPLES["L_TYPICAL"][0], EXAMPLES["KAPPA_EXAMPLE"][0]
     put("eps at l* (L 0.16)", float(eps_domain(L["L_STAR"], Ls, L)), "DERIVED", "1e.8: equals EPS_LAW at x = l*")
     put("n (domain amount) at L 0.16", L["Q_CELL"] * (1 - Ls), "DERIVED", "1e.8 step 3")
-    put("drive coefficient at L 0.16 (coins per e-fold)", -L["DRIVE_COEF"] * (1 - Ls), "DERIVED", "1e.9")
+    put("drive coefficient at L 0.16 (ATP equivalents per e-fold)", -L["DRIVE_COEF"] * (1 - Ls), "DERIVED", "1e.9")
     put("ln D at l*, typical cell (kappa 1, L 0.16)", float(lnD(L["L_STAR"], Ls, kap, L)), "DERIVED", "1e.10")
     D_typ = exp(float(lnD(L["L_STAR"], Ls, kap, L))); put("D at l*, typical cell", D_typ, "DERIVED", "1e.10")
     put("bare reference level 1/(1+D), typical cell", 1 / (1 + D_typ), "DERIVED", "1e.10")

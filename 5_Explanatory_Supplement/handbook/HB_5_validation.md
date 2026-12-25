@@ -311,9 +311,9 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **Equation.** `every law value evaluated at DG_ATP = 53.5 and 61.7 kJ/mol (DG_ATP_BAND); e.g. the reference steady-state maintenance error 0.045 to 0.039`
 
-**What it does.** The coin's size is a measured input with a published range. Evaluating every derived value at both ends of that range gives the gauge's own uncertainty from its one measured physical input, stated beside every reading as metrology requires (GUM, Type B).
+**What it does.** The free energy of one ATP is a measured input with a published range. Evaluating every derived value at both ends of that range gives the gauge's own uncertainty from its one measured physical input, stated beside every reading as metrology requires (GUM, Type B).
 
-**Why it is built this way.** The gauge has one measured physical input, the size of the coin, which is set by the cell's own ATP, ADP and phosphate concentrations and is published as a range. Every fixed point (the floor, the reference point, the ceiling's position in balance units) scales with it. Evaluating the whole law at both ends of the range states how much of a reading's distance from 1 could come from that input alone, which is the Type B uncertainty metrology asks for beside every reading. Using the same law() function guarantees the band is computed by the same equations as the central values.
+**Why it is built this way.** The gauge has one measured physical input, the free energy of the ATP, which is set by the cell's own ATP, ADP and phosphate concentrations and is published as a range. Every fixed point (the floor, the reference point, the ceiling's position in balance units) scales with it. Evaluating the whole law at both ends of the range states how much of a reading's distance from 1 could come from that input alone, which is the Type B uncertainty metrology asks for beside every reading. Using the same law() function guarantees the band is computed by the same equations as the central values.
 
 **The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, H10](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-h10).
 
@@ -414,7 +414,7 @@ Each input tested as a source of each cell type's own maintenance level, with th
 
 | Input | Value or range tested | Result | Evidence |
 |---|---|---|---|
-| Coin size (dG_ATP) | 53.5-61.7 kJ/mol | Does not set the level | not met alone; could carry up to ~40 % |
+| ATP free energy (dG_ATP) | 53.5-61.7 kJ/mol | Does not set the level | not met alone; could carry up to ~40 % |
 | Temperature | x1.003 per K | Does not set the level | not met; the spread would need ~134 K |
 | Cell division rate |  | Does not set the level | not met (null test 11-13) |
 | Age within a type | 19 libraries | Does not set the level | not met |
@@ -443,9 +443,9 @@ Each input tested as a source of each cell type's own maintenance level, with th
 | Clock sites (call-up count) |  | Partial evidence | weak, +0.32 |
 | Dense-over-sparse steady-state maintenance error (feeder slope) |  | Sets the level | +0.36; excess in dense places no program uses |
 | Open-chromatin held floor |  | Sets the level | the level follows the open-tile error +0.42 |
-| Delivery share (gentleness of restores) | counter by push | Sets part of the level | raw tracks the slope; self-referenced, no type above two coins, -0.86 vs A but largely by construction |
+| Delivery share (gentleness of restores) | counter by push | Sets part of the level | raw tracks the slope; self-referenced, no type above two ATP equivalents, -0.86 vs A but largely by construction |
 | Processive crew (recruitment saving) | cell simulator | Sets part of the level | viable in the simulator, no between-type support |
-| Whole held record offset (Information Sphere, atlas side) | 237,850 units | Sets the level | one cell-wide offset; its coin span mixes the slope |
+| Whole held record offset (Information Sphere, atlas side) | 237,850 units | Sets the level | one cell-wide offset; its ATP span mixes the slope |
 | 5hmC in neurons |  | Not assessable on these data | source unusable (11-19) |
 | Unused islands (written in no type) | island reference v0, 947 off-array | Does not set the level at the atlas's depth | no link, -0.15 (-0.36 to +0.09); strays 0.48x the writer's rate |
 
