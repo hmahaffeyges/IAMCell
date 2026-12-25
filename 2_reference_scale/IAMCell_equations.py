@@ -32,7 +32,7 @@ COSMIC_TELEMETRY = dict(   # the cosmic numbers the script prints beside the cel
 )
 
 # ---------------------------------------------------------------------------------------------------------------------------------
-# 0. TELEMETRY (GENERATED from the chain's law module, fingerprint 289cd9ed3357e9a7, itself generated from the IAM-Web law nodes):
+# 0. TELEMETRY (GENERATED from the chain's law module, fingerprint b0180d9b492c93c2, itself generated from the IAM-Web law nodes):
 #    the measured inputs from outside, with their sources. These are the ONLY numbers the cell's derivation takes from outside.
 # ---------------------------------------------------------------------------------------------------------------------------------
 TELEMETRY = dict(
