@@ -80,7 +80,7 @@ Which cells are present and in what share. Two Deconvolvers share one order (mas
 
 **In power-system terms.** *weighted least-squares state estimation* (same equation; no counterpart). Same mathematics, different quantities: the Deconvolver solves the cell shares by weighted least squares, each site weighted by its expected spread, exactly as a state estimator solves bus states from measurements weighted by their accuracy; the Deconvolver adds the constraint that no share is negative. The instrument's own grid_term and grid_plain for this input are not given, and no entry in the primer addresses a deconvolution mixture or cell-share quantity, so no grid counterpart can be honestly assigned here.
 
-**Other inputs.** reference dictionary mu_{g,i} (cell-type atlas/layout crossed with law held/bare levels, built upstream of this step); block-jackknife partition structure for error propagation; the sample's measured beta_i values from bisulfite sequencing
+**Other inputs.** reference dictionary mu_{g,i} (cell-type atlas/layout crossed with law held/bare levels, built upstream of this step); block-jackknife partition structure for error propagation; the sample's measured beta_i values from bisulfite sequencing Cell sets: the sequencing atlas has 74 columns (58 base cell types and 16 added so the Deconvolver can recognize them); the Deconvolver searches all 74; the laboratory term and the column calibration use 73, every column except megakaryocytes, which are identification only (never a reference) and have no library from the atlas laboratory.
 
 **In the chain.** [stage_deconv_tools.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_deconv_tools.py)
 

@@ -518,7 +518,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **In power-system terms.** *instrument transformer ratio correction factor* (same equation). Each CT or PT carries one ratio correction factor, found by testing against a reference standard and then applied to every reading through it. The laboratory term is one number per laboratory, measured by calibration and applied to every held reading from that laboratory, the same for every cell type it measures.
 
-**Other inputs.** the sample's observed maintenance error; T_lab, the laboratory's calibration term (measured by role)
+**Other inputs.** the sample's observed maintenance error; T_lab, the laboratory's calibration term (measured by role) Cell sets: the sequencing atlas has 74 columns (58 base cell types and 16 added so the Deconvolver can recognize them); the Deconvolver searches all 74; the laboratory term and the column calibration use 73, every column except megakaryocytes, which are identification only (never a reference) and have no library from the atlas laboratory. Scale: each reading is a ratio (counted over expected, 1 on the law); its uncertainty, the person-to-person width and the operating range are taken on the ln scale, so a reading at the edge of the range sits the same distance from 1 above and below in ln terms.
 
 **Derivation.** Derived in the long form: 1e.6 (The reference point: the maintained hold, from M alone); 1e.10 (The unwritten side: the writer's selection step D, from M); 1e.8 (The domain law: why each cell type sits where it does); 1e.14 (Each laboratory's term: measured by role, always). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
@@ -712,7 +712,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **In power-system terms.** *calibration record carried with every reading through a meter* (same job). A meter known to sit off its calibration carries a tag, and every reading through it carries the tag with the reason. An atlas column that sits off the law's reference for a stated reason (purity, donor condition, 5hmC) carries its calibration record into every result that names that cell type.
 
-**Other inputs.** each atlas library's maintenance reading on held-only molecules (read as its own cell type on Atlas_IAMCell v3); ATLAS_TERM_LAW (1); SD_PERSON_LN_HELD (0.04)
+**Other inputs.** each atlas library's maintenance reading on held-only molecules (read as its own cell type on Atlas_IAMCell v3); ATLAS_TERM_LAW (1); SD_PERSON_LN_HELD (0.04) Cell sets: the sequencing atlas has 74 columns (58 base cell types and 16 added so the Deconvolver can recognize them); the Deconvolver searches all 74; the laboratory term and the column calibration use 73, every column except megakaryocytes, which are identification only (never a reference) and have no library from the atlas laboratory.
 
 **Derivation.** Derived in the long form: 1e.1 (The two measured inputs and the cell's drive M); 1e.12 (Link 3: how the unwritten side answers its domain). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
