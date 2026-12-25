@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-e199163f165c9892; law module b0180d9b492c93c2). One of the four
+88def8b9b508d782; law module b0180d9b492c93c2). One of the four
 instrument documents, with the book, the SOP and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -4111,7 +4111,12 @@ for identification, flagged; 18 additional libraries added to the base
 atlas; Loyfer et al. Nature 2023 atlas (39 cell types, 205 libraries) as
 the source library set; megakaryocytes are an ordinary column of the
 atlas (one of the 74 types; a thin pool of 3 donors, purity noted), used
-mainly for identification.</p>
+mainly for identification. Cell sets: the sequencing atlas has 74
+columns (58 base cell types and 16 added so the Deconvolver can
+recognize them); the Deconvolver searches all 74; the laboratory term
+and the column calibration use 73, every column except megakaryocytes,
+which are identification only (never a reference) and have no library
+from the atlas laboratory.</p>
 <p><strong>Why it is measured, not derived.</strong> This is raw
 bisulfite-sequencing count data (methylated and total reads per CpG per
 cell type) pooled from a specific library set with a specific purity
@@ -8962,7 +8967,16 @@ number per laboratory, measured by calibration and applied to every held
 reading from that laboratory, the same for every cell type it
 measures.</p>
 <p><strong>Other inputs.</strong> the sample&#39;s observed maintenance
-error; T_lab, the laboratory&#39;s calibration term (measured by role)</p>
+error; T_lab, the laboratory&#39;s calibration term (measured by role) Cell
+sets: the sequencing atlas has 74 columns (58 base cell types and 16
+added so the Deconvolver can recognize them); the Deconvolver searches
+all 74; the laboratory term and the column calibration use 73, every
+column except megakaryocytes, which are identification only (never a
+reference) and have no library from the atlas laboratory. Scale: each
+reading is a ratio (counted over expected, 1 on the law); its
+uncertainty, the person-to-person width and the operating range are
+taken on the ln scale, so a reading at the edge of the range sits the
+same distance from 1 above and below in ln terms.</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.6 (The
 reference point: the maintained hold, from M alone); 1e.10 (The
 unwritten side: the writer&#39;s selection step D, from M); 1e.8 (The domain
@@ -9494,7 +9508,12 @@ off the law&#39;s reference for a stated reason (purity, donor condition,
 cell type.</p>
 <p><strong>Other inputs.</strong> each atlas library&#39;s maintenance
 reading on held-only molecules (read as its own cell type on
-Atlas_IAMCell v3); ATLAS_TERM_LAW (1); SD_PERSON_LN_HELD (0.04)</p>
+Atlas_IAMCell v3); ATLAS_TERM_LAW (1); SD_PERSON_LN_HELD (0.04) Cell
+sets: the sequencing atlas has 74 columns (58 base cell types and 16
+added so the Deconvolver can recognize them); the Deconvolver searches
+all 74; the laboratory term and the column calibration use 73, every
+column except megakaryocytes, which are identification only (never a
+reference) and have no library from the atlas laboratory.</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.1 (The two
 measured inputs and the cell&#39;s drive M); 1e.12 (Link 3: how the
 unwritten side answers its domain). Every number from M = ΔG_ATP/(N_A
@@ -10670,7 +10689,12 @@ here.</p>
 (cell-type atlas/layout crossed with law held/bare levels, built
 upstream of this step); block-jackknife partition structure for error
 propagation; the sample&#39;s measured beta_i values from bisulfite
-sequencing</p>
+sequencing Cell sets: the sequencing atlas has 74 columns (58 base cell
+types and 16 added so the Deconvolver can recognize them); the
+Deconvolver searches all 74; the laboratory term and the column
+calibration use 73, every column except megakaryocytes, which are
+identification only (never a reference) and have no library from the
+atlas laboratory.</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_deconv_tools.py">stage_deconv_tools.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-cell-shares">Cell-type composition (the Deconvolver&#39;s
 shares)</a>; <a href="#res-cell-shares-all-cell-fit">Fit with every
