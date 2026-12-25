@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the project's single record (fingerprint b4d570aa816e1408; law module b0180d9b492c93c2). One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the project's single record (fingerprint bc285a739eac7f35; law module b0180d9b492c93c2). One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 <a id="contents"></a>
 ## Contents
@@ -172,7 +172,7 @@
 - [4.3 Identification: the Deconvolver and its tools](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#sec-deconvolver)
 
 <details>
-<summary>&#9654; Show the 47 entries in 4.3</summary>
+<summary>&#9654; Show the 46 entries in 4.3</summary>
 
 - [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01)
 - [The comparison call on the sequencing atlas v3 (read beside the signed-off call)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b47)
@@ -193,7 +193,6 @@
 - [Sibling-pair markers](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14)
 - [Anomalous read detection, then tissue of origin (score first, identify after)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b15)
 - [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16)
-- [Per-cell maintenance and de novo readings by component separation](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b46)
 - [Per-cell de novo methylation rate in a mixture (bare score per cell)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17)
 - [Sporadic de novo errors versus coordinated methylation blocks on one read](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b18)
 - [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19)
@@ -1110,7 +1109,7 @@ IAM's Law prices every irreversible record at $k_BT \ln 2$ per bit, written on t
 <a id="numbers"></a>
 ### IAMCell by the numbers
 
-Counted from the chain's code and records each time this Handbook is built. **The code:** 117 modules; 1,495 functions (1,051 public, the rest internal helpers of their module), plus 167 small helpers defined inside other functions; 23,531 lines of code, 4,367 lines of documentation inside the code and 913 comment lines (blank lines not counted). **The checks:** 126 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 203 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)); 216 reference files, each with the instruments that read it. **What comes out:** 406 reportable results in all: 314 on the sequencing route and 152 on the array route (some on both); by kind 78 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
+Counted from the chain's code and records each time this Handbook is built. **The code:** 117 modules; 1,495 functions (1,051 public, the rest internal helpers of their module), plus 167 small helpers defined inside other functions; 23,531 lines of code, 4,367 lines of documentation inside the code and 913 comment lines (blank lines not counted). **The checks:** 126 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 202 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)); 216 reference files, each with the instruments that read it. **What comes out:** 406 reportable results in all: 314 on the sequencing route and 152 on the array route (some on both); by kind 78 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
 
 | Part of the chain | Modules | Functions | Public | Inner helpers | Lines of code | Lines of documentation | Comment lines |
 |---|---|---|---|---|---|---|---|
@@ -1123,11 +1122,11 @@ Counted from the chain's code and records each time this Handbook is built. **Th
 
 ### IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit 608f2b56c each time the documents are built.
+Counted from the instrument's code and outputs at commit 8f27ce618 each time the documents are built.
 
 | | Count |
 |---|---:|
-| Instruments and tools | 203 |
+| Instruments and tools | 202 |
 | Pieces of IAM's Law | 50 |
 | Reportable results | 406 |
 | &nbsp;&nbsp;&nbsp;On the sequencing route | 314 |

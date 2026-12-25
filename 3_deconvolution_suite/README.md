@@ -57,7 +57,7 @@ Current methods compare: a sample is read against control samples chosen for the
 
 ## Its instruments
 
-49 instruments, in the Handbook's sections. Each section opens with a click; each instrument links to its row in the Handbook.
+48 instruments, in the Handbook's sections. Each section opens with a click; each instrument links to its row in the Handbook.
 
 
 <details>
@@ -68,7 +68,7 @@ Current methods compare: a sample is read against control samples chosen for the
 </details>
 
 <details>
-<summary><b>Deconvolution toolkit</b> (47 instruments) &#9654;</summary>
+<summary><b>Deconvolution toolkit</b> (46 instruments) &#9654;</summary>
 
 - [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01) — in use
 - [The comparison call on the sequencing atlas v3 (read beside the signed-off call)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b47) — in use
@@ -89,7 +89,6 @@ Current methods compare: a sample is read against control samples chosen for the
 - [Sibling-pair markers](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14) — in use
 - [Anomalous read detection, then tissue of origin (score first, identify after)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b15) — in use
 - [Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16) — in use
-- [Per-cell maintenance and de novo readings by component separation](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b46) — in use
 - [Per-cell de novo methylation rate in a mixture (bare score per cell)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17) — in use
 - [Sporadic de novo errors versus coordinated methylation blocks on one read](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b18) — in use
 - [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19) — in use
@@ -132,7 +131,7 @@ Current methods compare: a sample is read against control samples chosen for the
 <details><summary><b>Show: Methods brought from cosmic-microwave-background analysis</b></summary>
 
 
-23 instruments in this release take their method from CMB analysis. Each is named as cosmologists name it; where DNA methylation already has a counterpart it is credited in the instrument's Handbook row.
+22 instruments in this release take their method from CMB analysis. Each is named as cosmologists name it; where DNA methylation already has a counterpart it is credited in the instrument's Handbook row.
 
 | Instrument | The CMB method | What it does here | In DNA methylation |
 |---|---|---|---|
@@ -144,7 +143,6 @@ Current methods compare: a sample is read against control samples chosen for the
 | [Platform calibration line (offset and gain of methylation levels)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07) | calibration on the orbital dipole | Converts a sequencing run's reported methylation level into the true methylated fraction through an offset and a gain, pinned on a channel blind to CpG and cell identity, so that maintenance, de novo or TET activity cannot confound the ... | Normalizing methylation levels across platforms and laboratories is established; normalization methods are benchmarked together with deconvolution (Nature Communications, 2024). |
 | [Joint unknown component (reference-free extra column in cfDNA deconvolution)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b10) | a free component for emission the model does not name | Adds one reference-free column to cfDNA deconvolution, solved jointly across many plasmas, so that DNA from a cell type the atlas lacks is captured as its own share and profile instead of biasing the shares of known types. | Learning unknown components jointly across samples is published: CelFiE estimates the methylation patterns and proportions of one or more unknown cell types across individuals (Caggiano et al. 2021); MetDecode learns unknown contributors ... |
 | [Methylation-level deconvolution with physics-based reference channels](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b13) | Commander: components with physical models | Deconvolves a mixed or cfDNA sample using two physics channels beside the methylation levels: the law's maintenance error at each cell's methylated CpGs and the law's stray level at its unmethylated CpGs, so the fit uses what each molecule ... | Every published deconvolution reference (MethAtlas, UXM, CelFiE, cfSort, MetDecode) is measured on sorted cells or tissues, and CelFiE re-estimates its reference from the samples. |
-| [Per-cell maintenance and de novo readings by component separation](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b46) | Commander (joint component separation) | Scores every cell the Deconvolver confirms, faint cells included, with two readings on IAM's Law each: its maintenance reading and its de novo reading, never pooled into one number for the sample. | Cell-type-specific methylation in bulk samples is estimated by learning levels across many samples (TCA, CellDMC) and by assigning reads to cells (CelFiE, UXM). |
 | [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19) | stacking | Stacks weak evidence across all of a candidate cell type's marker CpGs, each weighted by its precision, into one combined detection score for whether that cell's signature is present in a plasma mixture. | Stacking many faint signals with fixed weights is a cosmology practice (stacked maps, as in Planck analyses), and methylation deconvolution already pools markers into regions (UXM, CelFiE). |
 | [Identification preparation (masks, calibration line and read-half noise before the call)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31) | the Galactic mask, orbital-dipole calibration and half-ring noise (Planck's data processing) | Before any cell is named, which markers can be trusted, what is the sample's own gain and offset on the law's scale, and how noisy is each marker? |  |
 | [Candidate confirmation by its own evidence (reliability by injection, second method)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32) | matched filtering and Monte Carlo quality assessment (Planck's compact-source catalogs) | Is each cell the Deconvolver calls really present, or is it absorbing signal nothing else explains? |  |
