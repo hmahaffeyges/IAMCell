@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-2ff43ebefd00eb4d; law module b0180d9b492c93c2). One of the four
+b31cb19949888ce8; law module b0180d9b492c93c2). One of the four
 instrument documents, with the book, the SOP and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -2175,7 +2175,7 @@ molecule by molecule.</p>
 <p>Counted from the chain&#39;s code and records each time this Handbook is
 built. <strong>The code:</strong> 117 modules; 1,494 functions (1,050
 public, the rest internal helpers of their module), plus 167 small
-helpers defined inside other functions; 23,501 lines of code, 4,360
+helpers defined inside other functions; 23,501 lines of code, 4,362
 lines of documentation inside the code and 911 comment lines (blank
 lines not counted). <strong>The checks:</strong> 126 planted checks:
 each builds a sample whose right answer is known (cells at set shares, a
@@ -2214,7 +2214,7 @@ settings and run details beside them.</p>
 <td>687</td>
 <td>61</td>
 <td>11,981</td>
-<td>2,812</td>
+<td>2,814</td>
 <td>492</td>
 </tr>
 <tr>
@@ -2264,13 +2264,13 @@ settings and run details beside them.</p>
 <td><strong>1,050</strong></td>
 <td><strong>167</strong></td>
 <td><strong>23,501</strong></td>
-<td><strong>4,360</strong></td>
+<td><strong>4,362</strong></td>
 <td><strong>911</strong></td>
 </tr>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit 7b998cc5b
+<p>Counted from the instrument&#39;s code and outputs at commit 1299c7284
 each time the documents are built.</p>
 <table>
 <thead>
@@ -9443,13 +9443,14 @@ keeps unmethylated, and its donor-to-donor spread, so it can be carried
 as its own term and removed before bare-side scoring of cells in
 plasma.</p>
 <p><strong>Equation.</strong>
-<code>expected_stray_count_per_million = 1e6 * STRAY_DOMAIN(X, L, KAPPA)  [= 6 to 22 per million, from the one-step selection error]; observed_count_per_million = mean_K21 ± spread_K21 across N=33 plasma samples  [~10,000 per million]; excess = observed_count_per_million - expected_stray_count_per_million  (owned by no atlas cell); fragment_written_fraction = 0.43 (whole-fragment share of written CpGs on these fragments)</code></p>
+<code>Two comparisons at the CpGs every atlas cell keeps unmethylated (all-bare), each against the law. Per site: written_calls_per_million = 1e6 x written calls / calls, against law_stray_per_million = 1e6 x mean STRAY_DOMAIN(x, L, kappa) over the same calls (of order 10^4 per million at a typical layout). Per fragment: written fragments per million (fragments with at least 4 calls at all-bare CpGs, at least half of them written), against the law&#39;s expectation if every site strayed independently at its own STRAY_DOMAIN level (22 to 24 per million fragments in the deep plasma pd01). excess = observed - law expected, with its counting standard error; whole_fragment_written_share = the share of written calls that sit on fully written fragments.</code></p>
 <p><strong>What it does.</strong> This row flags a standing excess of
 plasma cfDNA fragments that come back fully methylated at CpG sites
 which every atlas cell&#39;s address keeps unmethylated — addresses with no
 owning cell type in the deconvolution atlas. The observed load, on the
-order of 10,000 per million, sits far above the 6-22 per million the
-one-step selection error predicts as ordinary writer&#39;s stray, so it
+order of 10,000 written fragments per million, sits far above the 22 to
+24 per million fragments that independent single-site strays (the
+writer&#39;s one-step selection error at each site) would produce, so it
 cannot be absorbed into bare-side stray accounting; it has to be
 measured and carried as its own background term, together with its
 spread across the 33 reference-control plasma donors, before any
@@ -9532,12 +9533,17 @@ protection score maps nucleosome footprints and informs tissue of origin
 detect cancer (DELFI, Cristiano et al. 2019); Griffin and related
 nucleosome-profiling tools. <a href="#prior-fragmentomics">what this
 adds</a></p>
-<p><strong>Beware.</strong> The observed background (about 10,000 per
-million) is roughly 500x the law&#39;s writer-stray expectation of 6-22 per
-million, so it is not counted as cell stray writing. Masking the
-megakaryocyte column does not remove it. EM-seq libraries carry it too,
-so it is not bisulfite chemistry. No atlas cell type owns these
-fragments, which points to a cell type missing from the atlas.</p>
+<p><strong>Beware.</strong> The per-fragment background is far above the
+law&#39;s independent-stray expectation: in the deep plasma pd01, 9,644 to
+10,812 written fragments per million (at the two all-bare unit sets)
+against 22 to 24 per million expected, roughly 400 to 500 times. Written
+calls clustered on whole fragments, not scattered single-site strays, so
+it is not counted as the writer&#39;s stray. Masking the megakaryocyte
+column does not remove it. EM-seq libraries carry it too, so it is not
+bisulfite chemistry. No atlas cell type owns these fragments, which
+points to a cell type missing from the atlas. The per-site rate and the
+per-fragment rate are different quantities and are reported
+separately.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-k22"></a></p>
 <h3 id="array-dye-bias-background-and-probe-type-normalization">Array
@@ -9554,7 +9560,7 @@ bias, optical background and the Type I/Type II probe-chemistry offset
 (noob plus probe-type normalization) before any beta value is computed,
 so array methylation levels sit on a common scale for later scoring.</p>
 <p><strong>Equation.</strong>
-<code>M_noob = max(M_raw - bg_M(channel), floor_offset); U_noob = max(U_raw - bg_U(channel), floor_offset); dye-bias scaling maps Red/Green channels onto a common reference using the array&#39;s own control probes; Type I / Type II probe-design normalization then aligns the two chemistries&#39; intensity distributions; beta_stage1 = M_noob / (M_noob + U_noob + offset)</code></p>
+<code>methylprep 1.7.1 run_pipeline, its default steps in order: infer_channel_switch (Type I probes read in the channel they actually emit in) -&gt; poobah (detection p-value from out-of-band intensities) -&gt; quality_mask (probes with a known design problem removed) -&gt; noob (each channel&#39;s intensity modeled as normal background, estimated from the out-of-band Type I signal, plus exponential signal; the corrected intensity is the expected signal given the observed one) -&gt; nonlinear dye-bias correction (red and green brought onto one scale using the sample&#39;s own intensities). beta = M / (M + U + offset). No Type I / Type II probe-design normalization is applied at this stage; the design difference is handled later by the self-tare (Stage T), which maps each design onto the reference scale using this array&#39;s own fixed-site anchors.</code></p>
 <p><strong>What it does.</strong> This is the instrument-calibration
 stage that sits before any CpG-level methylation value is trusted: raw
 IDAT intensities carry dye bias between the two fluorescent channels and
@@ -9641,13 +9647,16 @@ background and dye bias.</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_1_idat_calibration.py">stage_1_idat_calibration.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-epic-v2">EPIC v2
 through SeSAMe</a>.</p>
-<p><strong>Credit.</strong> noob (normal-exponential out-of-band)
-background and dye-bias correction plus probe-type normalization,
-implemented via pinned methylprep 1.7.1 and pinned manifests.
-References: Triche et al., Nucleic Acids Research 41, e90-e90 (2013),
-doi:10.1093/nar/gkt090. Dedeurwaerder S. et al. (2011) Epigenomics
-3:771, doi:10.2217/epi.11.105; Teschendorff A.E. et al. (2013)
-Bioinformatics 29:189, doi:10.1093/bioinformatics/bts680.</p>
+<p><strong>Credit.</strong> noob background correction: Triche et al.,
+Nucleic Acids Research 41, e90 (2013), doi:10.1093/nar/gkt090.
+Channel-switch inference, poobah, quality mask and nonlinear dye-bias
+correction as in SeSAMe: Zhou, Triche, Laird and Shen, Nucleic Acids
+Research 46, e123 (2018), doi:10.1093/nar/gky691; implemented here by
+pinned methylprep 1.7.1 with pinned manifests. Probe-design differences:
+Dedeurwaerder S. et al. (2011) Epigenomics 3:771,
+doi:10.2217/epi.11.105; Teschendorff A.E. et al. (2013) Bioinformatics
+29:189, doi:10.1093/bioinformatics/bts680 (the problem the self-tare
+addresses, not a method applied here).</p>
 <p><strong>Beware.</strong> EPIC v2 is processed through its own route.
 Uncorrected arrays place the methylated peak too low (the Type II
 compression), so confirm this stage has run before comparing levels.</p>
@@ -31604,9 +31613,8 @@ removed before bare-side scoring ...</td>
 <tr>
 <td><a href="#row-k22">Array dye bias, background and probe-type
 normalization</a></td>
-<td>noob (normal-exponential out-of-band) background and dye-bias
-correction plus probe-type normalization, implemented via pinned
-methylprep 1.7.1 and pinned manifests.</td>
+<td>noob background correction: Triche et al., Nucleic Acids Research
+41, e90 (2013), doi:10.1093/nar/gkt090.</td>
 <td>Corrects raw array IDAT intensities for dye bias, optical background
 and the Type I/Type II probe-chemistry offset (noob plus probe-type
 normalization) before any beta value is computed, so array methylation
