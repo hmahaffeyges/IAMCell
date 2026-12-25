@@ -93,7 +93,7 @@ The Deconvolver fits all the atlas cell types at once against the law's levels, 
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **B01** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01): seen working
+- **B01** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01): seen working
 - **B02** [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02): seen working
 - **B06** [Deconvolution goodness of fit (residual, unexplained signal)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b06): seen working
 - **B10** [Joint unknown component (reference-free extra column in cfDNA deconvolution)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b10): feeds other readings (no output of its own)
@@ -357,7 +357,7 @@ The Deconvolver fits all the atlas cell types at once against the law's levels, 
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **B01** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01): seen working
+- **B01** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01): seen working
 - **B02** [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02): seen working
 - **B06** [Deconvolution goodness of fit (residual, unexplained signal)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b06): seen working
 - **B10** [Joint unknown component (reference-free extra column in cfDNA deconvolution)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b10): feeds other readings (no output of its own)
@@ -607,7 +607,7 @@ The Deconvolver fits all the atlas cell types at once against the law's levels, 
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **B01** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01)
+- **B01** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01)
 - **B02** [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02)
 - **B06** [Deconvolution goodness of fit (residual, unexplained signal)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b06)
 - **B10** [Joint unknown component (reference-free extra column in cfDNA deconvolution)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b10)
@@ -837,7 +837,7 @@ The Deconvolver fits all the atlas cell types at once against the law's levels, 
 
 *Reads the sequencing atlas, Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs.*
 
-- **B01** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01)
+- **B01** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01)
 - **B02** [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02)
 - **B06** [Deconvolution goodness of fit (residual, unexplained signal)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b06)
 - **B10** [Joint unknown component (reference-free extra column in cfDNA deconvolution)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b10)
@@ -985,7 +985,7 @@ Identification in the same order as for sequencing, against the array atlas v2.1
 - **AT02** [Methylation state per CpG (methylated / unmethylated / intermediate)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at02): seen working
 - **AT05** [Biological variability per CpG (donor-to-donor)](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at05): seen working
 - **AT14** [Array probe coverage](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at14): seen working
-- **B01** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01): seen working
+- **B01** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01): seen working
 - **B05** [Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05): seen working
 - **B09** [Sample identity / purity check (declared cell type vs measured)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09): seen working
 - **B19** [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19): seen working

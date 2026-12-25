@@ -83,7 +83,7 @@ Half-width = 2 sqrt(SE^2 + W^2) in ln. For a well-read sample (SE 0.011) on the 
 <a id="results"></a>
 ## 6.4 Everything IAMCell reports
 
-Every result the chain writes for a sample: 404 results, each with its key in the run's bundle, the routes that produce it, and the instrument that computes it. Readings on IAM's Law are placed on the gauge (above); the others are reported with their own uncertainty and limits. Values each result records about how it was computed are listed under it. Every result is drawn from the chain's own output on sequencing and array runs and from its code for the BAM-only fragment readings; a check refuses the Handbook when a result the chain writes is missing here.
+Every result the chain writes for a sample: 406 results, each with its key in the run's bundle, the routes that produce it, and the instrument that computes it. Readings on IAM's Law are placed on the gauge (above); the others are reported with their own uncertainty and limits. Values each result records about how it was computed are listed under it. Every result is drawn from the chain's own output on sequencing and array runs and from its code for the BAM-only fragment readings; a check refuses the Handbook when a result the chain writes is missing here.
 
 
 <a id="res-kind-identification"></a>
@@ -93,11 +93,11 @@ Every result the chain writes for a sample: 404 results, each with its key in th
 
 | Stage | Sequencing (Atlas_IAMCell v3) | Arrays (IAM-Atlas v2.1) |
 |---|---|---|
-| **Reference** | Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs, with the law's level at every CpG ([The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Per-CpG methylation level, atlas layout (74 cell types)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at01)) | IAM-Atlas v2.1: 79 cell types at 813,951 array sites, posterior levels with their range and donor spread ([The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-r04); [IAM-Atlas v2.1: per-site level of 79 cell types (the array reference)](HB_3_the_reference_the_atlas_and_everything_t.md#row-av01)) |
+| **Reference** | Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs, with the law's level at every CpG ([The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Per-CpG methylation level, atlas layout (74 cell types)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at01)) | IAM-Atlas v2.1: 79 cell types at 813,951 array sites, posterior levels with their range and donor spread ([The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-r04); [IAM-Atlas v2.1: per-site level of 79 cell types (the array reference)](HB_3_the_reference_the_atlas_and_everything_t.md#row-av01)) |
 | **Masks before the call** | chrX, chrY, chrM and allelic-candidate CpGs set aside ([Identification preparation (masks, calibration line and read-half noise before the call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31); [Genome build and sex chromosomes](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k11)) | chrX, chrY and unplaced probes set aside ([Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41); [IAM-Atlas v2.1: sex-chromosome sites](HB_3_the_reference_the_atlas_and_everything_t.md#row-av07)) |
 | **Calibration line (offset and gain)** | Read on the atlas's all-held and all-bare CpGs; removes the plasma background and the false-mark offset ([Identification preparation (masks, calibration line and read-half noise before the call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31); [Platform calibration line (offset and gain of methylation levels)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07)) | Not applied: arrays read on the measured array atlas, whose levels already carry the platform; the forward array transfer (the array level predicted from the law's level) is the route that will give arrays the line ([Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41); [Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law)](HB_4_7_the_array_route_450k_and_epic.md#row-r11)) |
 | **Noise weighting** | Each marker weighted by its effective calls and the run's read-half overdispersion ([Identification preparation (masks, calibration line and read-half noise before the call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31); [Copy overdispersion (read-half phi)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24)) | Each probe weighted by the reference spread and donor spread; no reads on an array ([Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41); [IAM-Atlas v2.1: donor spread per site (the next person, not only the average)](HB_3_the_reference_the_atlas_and_everything_t.md#row-av03)) |
-| **The call** | Non-negative fit with the unknown-cell column; cells called at Benjamini-Hochberg 5 % and share at least 2 SE; the called cells refitted ([The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02); [Unknown cell type (reference-free deconvolution catch-all column)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21)) | The same call on IAM-Atlas v2.1, with its own unknown-cell column ([The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-r04); [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41)) |
+| **The call** | Non-negative fit with the unknown-cell column; cells called at Benjamini-Hochberg 5 % and share at least 2 SE; the called cells refitted ([The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02); [Unknown cell type (reference-free deconvolution catch-all column)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21)) | The same call on IAM-Atlas v2.1, with its own unknown-cell column ([The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-r04); [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41)) |
 | **Intervals** | Bootstrap of the whole procedure by genome blocks; the small-share bounded interval ([Small-share credible interval](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03); [Jackknife errors](HB_5_validation.md#row-t18)) | The same, with probes ordered by their CpG number ([Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41)) |
 | **Lineages** | Shares of lineages the markers cannot split ([Lineage-level fraction (cell types the reference cannot separate)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04)) | The same on arrays ([Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41)) |
 | **Matched filter and stacked signal** | One cell's signal nulling its relatives; birthmarks stacked with brilliance weights ([Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05); [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19)) | Matched combination on arrays (option); the birthmark stack at probes that carry an identifier ([Array composition (constrained internal linear combination)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-t33); [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41)) |
@@ -275,9 +275,9 @@ Whether the cell's own valleys (its unmethylated runs) show in the sample.
 
 `cell_shares` · sequencing and arrays
 
-Which cell types the sample holds and in what share, each with its 95 % interval, the cells called present and the unknown-cell share (B01, R04).
+Which cell types the sample holds and in what share, each with its 95 % interval, by the signed-off call (B01). Every share-dependent reading reads this block and no other.
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Dominant cell type and its share](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b27); [Candidate confirmation by its own evidence (reliability by injection, second method)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32); [Marker confidence map (where the named cells cannot explain the sample)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b33); [Marker halves: the call on two disjoint halves of the identifying CpGs](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35); [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Dominant cell type and its share](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b27); [Candidate confirmation by its own evidence (reliability by injection, second method)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32); [Marker confidence map (where the named cells cannot explain the sample)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b33); [Marker halves: the call on two disjoint halves of the identifying CpGs](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35); [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -293,7 +293,7 @@ Which cell types the sample holds and in what share, each with its 95 % interval
 
 The fit before the call: every atlas cell's share, kept beside the called fit.
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -305,7 +305,7 @@ The fit before the call: every atlas cell's share, kept beside the called fit.
 
 The array route's identification in Planck's order: masks, the call, the confirmation and the confidence map (B41).
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -317,7 +317,7 @@ The array route's identification in Planck's order: masks, the call, the confirm
 
 The share of DNA from the all-unmethylated background of plasma, when the calibration line measures it.
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -329,7 +329,7 @@ The share of DNA from the all-unmethylated background of plasma, when the calibr
 
 Every cell type with its share and standard error. The interval is the wider of the whole-procedure block bootstrap and the bounded posterior.
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Dominant cell type and its share](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b27).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Dominant cell type and its share](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b27).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -343,7 +343,7 @@ Every cell type with its share and standard error. The interval is the wider of 
 
 Cells called present (Benjamini-Hochberg 5 %, share at least 2 SE) and confirmed by their own stacked evidence.
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -355,7 +355,7 @@ Cells called present (Benjamini-Hochberg 5 %, share at least 2 SE) and confirmed
 
 Markers whose level the called cells, the unknown cell and the noise cannot explain: leads to an unnamed writer or the person's own departure (B33).
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -367,7 +367,7 @@ Markers whose level the called cells, the unknown cell and the noise cannot expl
 
 Each called cell's own stacked evidence, the marker halves, the second method, injection reliability and the banana interval (B32, B35).
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -381,7 +381,7 @@ Each called cell's own stacked evidence, the marker halves, the second method, i
 
 The bounded posterior of a small share and its trade-off with the unknown column.
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Small-share credible interval](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03); [Candidate confirmation by its own evidence (reliability by injection, second method)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Small-share credible interval](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03); [Candidate confirmation by its own evidence (reliability by injection, second method)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -393,7 +393,7 @@ The bounded posterior of a small share and its trade-off with the unknown column
 
 
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Marker halves: the call on two disjoint halves of the identifying CpGs](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Marker halves: the call on two disjoint halves of the identifying CpGs](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -405,7 +405,7 @@ The bounded posterior of a small share and its trade-off with the unknown column
 
 
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Lineage-level fraction (cell types the reference cannot separate)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Lineage-level fraction (cell types the reference cannot separate)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -417,7 +417,7 @@ The bounded posterior of a small share and its trade-off with the unknown column
 
 
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Candidate confirmation by its own evidence (reliability by injection, second method)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Candidate confirmation by its own evidence (reliability by injection, second method)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -429,7 +429,7 @@ The bounded posterior of a small share and its trade-off with the unknown column
 
 
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Candidate confirmation by its own evidence (reliability by injection, second method)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Candidate confirmation by its own evidence (reliability by injection, second method)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -441,7 +441,7 @@ The bounded posterior of a small share and its trade-off with the unknown column
 
 
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Candidate confirmation by its own evidence (reliability by injection, second method)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Candidate confirmation by its own evidence (reliability by injection, second method)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -453,7 +453,7 @@ The bounded posterior of a small share and its trade-off with the unknown column
 
 
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19); [Candidate confirmation by its own evidence (reliability by injection, second method)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19); [Candidate confirmation by its own evidence (reliability by injection, second method)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -467,7 +467,19 @@ The bounded posterior of a small share and its trade-off with the unknown column
 
 The signed-off array solver's shares on the same sample, printed beside the call for comparison.
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01).
+
+**Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
+
+
+<a id="res-cell-shares-needed-check"></a>
+##### Cells the needed test would have removed
+
+`cell_shares.needed_check` · sequencing · every sequencing run
+
+The cells the needed test against the sample's own stand-in would have dropped from the call, recorded beside the call; the signed-off call keeps every cell (B01).
+
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -479,7 +491,7 @@ The signed-off array solver's shares on the same sample, printed beside the call
 
 The reading's name in the bundle.
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -501,7 +513,7 @@ The cells dropped, the rule and the first call; the shares after the refit (B44)
 
 The share the unknown-cell column takes (the law's levels in the majority state at each marker).
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Unknown cell type (reference-free deconvolution catch-all column)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Unknown cell type (reference-free deconvolution catch-all column)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -630,6 +642,16 @@ Called cells whose scores are withheld, with the reason.
 **Equation (Cell-type composition from arrays).** `beta_i = sum f_g mu_g,i + e_i on IAM-Atlas v2.1 markers`
 
 
+<a id="res-cell-shares-v3"></a>
+#### The comparison call on the sequencing atlas v3
+
+`cell_shares_v3` · sequencing · every sequencing run
+
+The same sample identified on the sequencing atlas v3 reference (B47), printed beside the signed-off call for comparison; it feeds no reading.
+
+**Computed by.** [The comparison call on the sequencing atlas v3 (read beside the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b47).
+
+
 <a id="res-cells-found"></a>
 #### Cells found, each read on its own reference
 
@@ -659,7 +681,7 @@ Each cell the Deconvolver found, with each instrument's reading against that cel
 
 Each identification tool's reading for this sample: lineages, the matched filter, stacked signals, the second method, reliability, the banana interval, the shares above background (B03-B21).
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02); [Small-share credible interval](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03); [Lineage-level fraction (cell types the reference cannot separate)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04); [Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05); [Deconvolution goodness of fit (residual, unexplained signal)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b06).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02); [Small-share credible interval](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03); [Lineage-level fraction (cell types the reference cannot separate)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04); [Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05); [Deconvolution goodness of fit (residual, unexplained signal)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b06).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -677,7 +699,7 @@ Each identification tool's reading for this sample: lineages, the matched filter
 
 Each candidate cell's readings from every tool.
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Small-share credible interval](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03); [Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05); [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Small-share credible interval](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03); [Cell-type-specific matched filter (signal of one cell, nulling its close relatives)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05); [Stacked per-cell signal across marker CpGs (brilliance-weighted z)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19).
 
 **Equation (Cell-type composition (deconvolution, cell-type proportions)).** `levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g >= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type's layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built`
 
@@ -717,7 +739,7 @@ The laboratory's level scale a + b x level, fitted with the shares at units ever
 
 The laboratory's term as applied inside the tools' expected levels.
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02); [Small-share credible interval](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02); [Small-share credible interval](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03).
 
 
 <a id="res-deconv-tools-law-channel"></a>
@@ -753,7 +775,7 @@ Shares of whole lineages (cells that the markers cannot fully separate), each wi
 
 The run's extra scatter measured from its two random read halves, used in every interval (K24).
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02); [Small-share credible interval](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02); [Small-share credible interval](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03).
 
 
 <a id="res-deconv-tools-present"></a>
@@ -775,7 +797,7 @@ The cells the tools call present.
 
 Molecules confidently assigned (posterior at least 0.95, at least 3 marker CpGs) and molecules unlike any atlas cell.
 
-**Computed by.** [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02); [Small-share credible interval](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03).
+**Computed by.** [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01); [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02); [Small-share credible interval](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03).
 
 
 <a id="res-deconv-tools-unknown-cell"></a>
@@ -895,7 +917,7 @@ The masks applied to the markers, the calibration line (offset a, gain b) read o
 
 `label_check` · sequencing and arrays
 
-The declared specimen against the cells found; the label picks the route only (B09).
+The specimen as stated, compared with the cells found in the sample's own data (B09). The label never chooses a route, a tool, a reference or a reader; it is recorded and compared only.
 
 **Computed by.** [Sample identity / purity check (declared cell type vs measured)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09).
 
@@ -909,7 +931,7 @@ The declared specimen against the cells found; the label picks the route only (B
 
 `label_check.agrees` · sequencing and arrays
 
-Whether the declared specimen matches the cells the Deconvolver found (B09).
+Whether the stated specimen matches the cells the Deconvolver found (B09).
 
 **Computed by.** [Sample identity / purity check (declared cell type vs measured)](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09).
 

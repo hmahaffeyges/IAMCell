@@ -57,7 +57,7 @@ Current methods compare: a sample is read against control samples chosen for the
 
 ## Its instruments
 
-48 instruments, in the Handbook's sections. Each section opens with a click; each instrument links to its row in the Handbook.
+49 instruments, in the Handbook's sections. Each section opens with a click; each instrument links to its row in the Handbook.
 
 
 <details>
@@ -68,9 +68,10 @@ Current methods compare: a sample is read against control samples chosen for the
 </details>
 
 <details>
-<summary><b>Deconvolution toolkit</b> (46 instruments) &#9654;</summary>
+<summary><b>Deconvolution toolkit</b> (47 instruments) &#9654;</summary>
 
-- [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01) — in use
+- [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01) — in use
+- [The comparison call on the sequencing atlas v3 (read beside the signed-off call)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b47) — in use
 - [The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-r04) — in use
 - [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41) — in use
 - [Array composition (constrained internal linear combination)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-t33) — in use
@@ -173,12 +174,13 @@ Methods that do not come from cosmology: the methods of this work first, then ev
 |---|---|---|---|---|
 | **Balanced-ratio null channel (symmetrical components)** | electrical power engineering; gravitational-wave interferometry | splits the platform calibration between sequencing and arrays into a balanced part and a null part, the way a three-phase system is split into symmetrical components, so an offset or a gain cannot hide inside the cell shares | no use in DNA methylation found | Fortescue 1918 Trans. AIEE 37:1027; the LISA T (null) channel, Tinto, Estabrook & Armstrong 2002 Phys. Rev. D 65:082003 |
 
-25 instruments:
+26 instruments:
 
 | Instrument | Where its method comes from | What it does here |
 |---|---|---|
 | [Calibrated uncertainty of each share](../5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k20) | Block resampling for dependent data: Künsch, Annals of Statistics 17, 1217-1241 (1989); Efron and Tibshirani, An Introduction to the Bootstrap (1993). | Makes each cell type's share, its error and its 90% interval in a Deconvolver read come from the same called-cell refit, by block resampling over CpG blocks and posterior draws, so the interval stated for a plasma cell share is calibrated ... |
-| [The sequencing Deconvolver: cell-type composition from sequencing (Atlas_IAMCell v3)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01) | Reference-based deconvolution: MethAtlas/UXM/CelFiE. | Splits a mixed sample, such as plasma cfDNA, into the share of DNA from each cell type with an error on every share, so that a change in mixture is never read as a change in a cell's operating point. |
+| [The sequencing Deconvolver's call: cell-type composition from sequencing (the signed-off call)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01) | Reference-based deconvolution: MethAtlas/UXM/CelFiE. | Splits a mixed sample, such as plasma cfDNA, into the share of DNA from each cell type with an error on every share, so that a change in mixture is never read as a change in a cell's operating point. |
+| [The comparison call on the sequencing atlas v3 (read beside the signed-off call)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b47) | Reference-based deconvolution: MethAtlas/UXM/CelFiE. | Splits a mixed sample, such as plasma cfDNA, into the share of DNA from each cell type with an error on every share, so that a change in mixture is never read as a change in a cell's operating point. |
 | [The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-r04) | Houseman / EpiDISH NNLS. | Deconvolves a bulk array sample into the shares of each blood or atlas cell type at the atlas marker CpGs (non-negative least squares against reference profiles), answering which cells are present before each one is scored on IAM's Law. |
 | [Array composition (constrained internal linear combination)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-t33) | Delabrouille J., Cardoso J.-F., Le Jeune M., Betoule M., Fay G. & Guilloux F. | Separates an array sample into its component cell types by weighting probes to isolate each type (needlet internal linear combination), answering which cells are present before each is scored. |
 | [Cell-type detection call with false-discovery control (Benjamini-Hochberg q)](../5_Explanatory_Supplement/handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02) | Gross E. & Vitells O. | Decides which of the atlas's 74 searched cell types can be called present in a deconvolved sample, using a two-error bar per type and Benjamini-Hochberg false-discovery control so that types are not reported present by chance across a ... |
