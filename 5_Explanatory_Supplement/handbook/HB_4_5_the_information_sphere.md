@@ -57,7 +57,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Credit.** Fisher-Rao / Rao distance, information geometry: C. R. Rao, 'Information and accuracy attainable in the estimation of statistical parameters,' Bulletin of the Calcutta Mathematical Society, 1945. References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
-**Beware.** The expected angle depends on the depth model, so uneven coverage across units must be modeled correctly; the reference here is depth-matched, not the law (the law's angle is a separate reading). The reading is the root mean square of the per-unit angles, which differs from one angle between normalized whole-sample vectors; its null distribution and the definition of a changed region are not given.
+**Beware.** The expected angle depends on the depth model, so uneven coverage across units must be modeled correctly; the reference here is depth-matched, not the law (the law's angle is a separate reading). The reading is the root mean square of the per-unit angles, which differs from one angle between normalized whole-sample vectors; its null distribution and the definition of a changed region are not given. theta here is the Bhattacharyya angle; the Fisher-Rao geodesic distance on the simplex is 2 theta.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -131,7 +131,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Credit.** Fisher-Rao angle (information-geometry distance between probability distributions): C. R. Rao, 1945, 'Information and accuracy attainable in the estimation of statistical parameters,' Bulletin of the Calcutta Mathematical Society. References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
-**Beware.** The counting angle grows at low depth, so shallow samples can only show large departures; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged); the predicted split uses the sample's own cell shares, so a cell type missing from the atlas biases it. Once the angle is defined, its cosine and square carry no new information; the alarm is its ratio to the counting angle, whose null distribution is not given, and it is undefined when the counting angle is zero.
+**Beware.** The counting angle grows at low depth, so shallow samples can only show large departures; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged); the predicted split uses the sample's own cell shares, so a cell type missing from the atlas biases it. Once the angle is defined, its cosine and square carry no new information; the alarm is its ratio to the counting angle, whose null distribution is not given, and it is undefined when the counting angle is zero. The counting-floor angle's formula and the alarm's null distribution and threshold are not stated in this row, and the law side's own uncertainty (the ATP band, share errors) is not carried into the floor.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -170,7 +170,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Credit.** Quantum state fidelity (Jozsa, 1994); equivalent to the Bhattacharyya coefficient / Hellinger affinity (Bhattacharyya, 1943). References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
-**Beware.** Stray calls are rare, so depth and non-conversion drive the held-versus-stray split; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged).
+**Beware.** Stray calls are rare, so depth and non-conversion drive the held-versus-stray split; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged). cos^2 theta does not show which way a site moved; direction comes from the signed readings.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -285,7 +285,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What it produces.** [Readings by tissue family](HB_6_everything_iamcell_reports.md#res-law-sphere-jobs); [Per-unit layers](HB_6_everything_iamcell_reports.md#res-law-sphere-layers); [Held-versus-lost balance (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-held-lost-balance); [The law's balance (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-held-lost-balance-law); [Restore balance (held against lost)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance); [The law's restore balance](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance-law); [Its standard error](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance-se).
 
-**Beware.** Units with few held molecules give unstable ratios; incomplete conversion inflates the lost mass.
+**Beware.** Units with few held molecules give unstable ratios; incomplete conversion inflates the lost mass. Reading the (1 + lost/held)/3 form as the record's restore balance is IAM's identification; Q_cell = (1 + 1/G_OVER_F)/3 = 0.34887 follows from M. Exactly 1/3 is reached only when nothing is lost; at the law's floor it is 1/3 plus a term of order 1e-9.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -302,7 +302,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Equation.** `every Information Sphere reading repeated for 14 tissue families`
 
-**What it does.** Every Information Sphere reading repeated on each of 14 tissue families' own layouts, so maintenance and de novo behavior can be seen family by family. Cell types differ only by layout; the law is the same.
+**What it does.** Every Information Sphere reading repeated on each of 14 tissue families' own layouts, so maintenance and de novo behavior can be seen family by family. Cell types differ by their layout (loose share, domain looseness and the measured kappa); the law is the same. That no per-type constant is needed is IAM's premise, tested by each type's reading against the law at its own layout.
 
 **IAM's Law used.** none directly: this entry calls no law formula of its own. It is the repetition harness that, for each family j, feeds that family's loose share (L_j) and domain looseness (KAPPA_j) into each individual reading's own law functions (EPS_DOMAIN, LND_DOMAIN, STRAY_DOMAIN, N_HELD, and the other Information Sphere formulas), so the law_use for any one cell is whatever that underlying reading's row already states.
 

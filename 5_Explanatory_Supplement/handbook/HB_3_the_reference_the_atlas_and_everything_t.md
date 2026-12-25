@@ -1126,9 +1126,9 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **In the chain.** [stage_atlas_layers.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py)
 
-**Credit.** signal stacking (galaxy and CMB stacking)
+**Credit.** signal stacking (galaxy and CMB stacking) References: Stouffer et al., The American Soldier, Vol. 1 (1949); Liptak, Publications of the Mathematical Institute of the Hungarian Academy of Sciences 3, 171-197 (1958) (weighted Z).
 
-**Beware.** Cell types with few markers gain little from stacking. The stacked signal's null mean and spread are taken from the sample refitted without the cell; the weights are fixed from the atlas (brilliance), not optimized, and their own estimation error is not propagated. Absent long fragments simply contribute nothing; whether size bins compare across library protocols is not tested.
+**Beware.** Cell types with few markers gain little from stacking. The stacked signal's null mean and spread are taken from the sample refitted without the cell; the weights are fixed from the atlas (brilliance), not optimized, and their own estimation error is not propagated. Absent long fragments simply contribute nothing; whether size bins compare across library protocols is not tested. The weights are fixed atlas weights, not inverse-variance weights, so the stack is not the minimum-variance combination; the detection limit of S_X is not stated here.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 

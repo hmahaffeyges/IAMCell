@@ -53,7 +53,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Equation.** `A = sum_u k_u / sum_u o_u T_lab eps(x_u, L)  (the laboratory's term inside the expectation, on held calls),  eps(x, L) = 1 / (1 + exp(E_hold - Q_cell (1 - L) ln(x / l*))), over firm units with x in 0.05-0.30`
 
-**What it does.** The core held-side reading. For each firm unit the chain counts isolated losses (an unmethylated CpG between two methylated ones on a methylated molecule) and divides by what the law expects there: the reference error EPS_DOMAIN(x, L) times the laboratory's term. 1 is the reference point. No reference samples enter; one sample is enough.
+**What it does.** The core held-side reading. For each firm unit the chain counts isolated losses (an unmethylated CpG between two methylated ones on a methylated molecule) and divides by what the law expects there: the reference error EPS_DOMAIN(x, L) times the laboratory's term. 1 is the reference point. No control samples enter; one sample is enough, read through the laboratory's measured term (row [Laboratory term (instrument calibration to the law)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a11)).
 
 **IAM's Law used.** Calls **Maintenance error rate on the law (control-free)** (`A_CONTROL_FREE`); **Reference maintenance error at one CpG** (`EPS_DOMAIN`).
 
@@ -79,7 +79,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
-**Beware.** Low depth leaves few isolated-loss opportunities per firm unit and widens the band; incomplete bisulfite conversion adds false unmethylated calls that read as extra maintenance error; units missing the atlas's domain-looseness layer cannot be scored. The ratio is defined given the law's expected count through the counter. Its firm window 0.05 to 0.30 lies below l* = 1/e = 0.368, the domain looseness where ln(x/l*) = 0; the reading at l* is therefore carried by the law's form outside the window, not measured there. Opportunities are counted per unit given the counter (conditional), not as marginal isolated-loss counts.
+**Beware.** Low depth leaves few isolated-loss opportunities per firm unit and widens the band; incomplete bisulfite conversion adds false unmethylated calls that read as extra maintenance error; units missing the atlas's domain-looseness layer cannot be scored. The ratio is defined given the law's expected count through the counter. Its firm window 0.05 to 0.30 lies below l* = 1/e = 0.368, the domain looseness where ln(x/l*) = 0; the reading at l* is therefore carried by the law's form outside the window, not measured there. Opportunities are counted per unit given the counter (conditional), not as marginal isolated-loss counts. The firm window 0.05 to 0.30 is a chosen cut; how A moves with it is not reported.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -159,7 +159,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Prior art.** Read-level methylation heterogeneity: methylation entropy (Xie et al. 2011), epipolymorphism (Landan et al. 2012), proportion of discordant reads (Landau et al. 2014); these measures are known to depend on the methylation level itself. [what this adds](HB_A_annexes.md#prior-entropy)
 
-**Beware.** The expected entropy depends on the deconvolution shares, so a cell type missing from the atlas distorts it; low depth inflates per-CpG entropy; few identity markers for a cell type make its contribution noisy. Per-site entropy is largest at the coin flip, so a site that has flipped all the way (a maintained site fully lost, or an unmethylated site fully written) returns toward zero entropy and lowers this ratio; such a site is a departure from the law that this reading alone does not show, and it is read by the readings that count departures from the law's state (runs of lost marks at sites every cell holds; stray writing at CpG islands no cell marks). The entropy ratio is a statistic, not a prediction. A finite number of reads biases each site's entropy (shallow sites read more mixed than they are), and this bias is not computed in the same way for the reference and the sample, especially near the depth threshold.
+**Beware.** The expected entropy depends on the deconvolution shares, so a cell type missing from the atlas distorts it; low depth inflates per-CpG entropy; few identity markers for a cell type make its contribution noisy. Per-site entropy is largest at the coin flip, so a site that has flipped all the way (a maintained site fully lost, or an unmethylated site fully written) returns toward zero entropy and lowers this ratio; such a site is a departure from the law that this reading alone does not show, and it is read by the readings that count departures from the law's state (runs of lost marks at sites every cell holds; stray writing at CpG islands no cell marks). The entropy ratio is a statistic, not a prediction. A finite number of reads biases each site's entropy (shallow sites read more mixed than they are), and this bias is not computed in the same way for the reference and the sample, especially near the depth threshold. H(beta_i) is the binary entropy of each site's mean level, not the read-pattern entropy of Xie 2011 or the epipolymorphism of Landan 2012; the two measure different things.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -328,7 +328,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Prior art.** De novo methylation efficiency at unmethylated CpGs estimated from hairpin data (about 0.05 per site per generation in partially methylated islands, Riggs and colleagues as cited by Laird et al. 2004; daughter de novo rate about 0.07 after conversion correction, Fu et al. 2010). [what this adds](HB_A_annexes.md#prior-de_novo)
 
-**Beware.** Counting noise from rare stray calls dominates at low depth; bisulfite non-conversion inflates stray writing and pushes the score positive.
+**Beware.** Counting noise from rare stray calls dominates at low depth; bisulfite non-conversion inflates stray writing and pushes the score positive. The operating range carries the counting and person widths only; the uncertainty of the law's reference (kappa, the ATP free-energy band, L_ref) is not added.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -367,7 +367,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Prior art.** Read-level methylation heterogeneity: methylation entropy (Xie et al. 2011), epipolymorphism (Landan et al. 2012), proportion of discordant reads (Landau et al. 2014); these measures are known to depend on the methylation level itself. [what this adds](HB_A_annexes.md#prior-entropy)
 
-**Beware.** Low depth inflates measured entropy and shrinks apparent headroom; for a deconvolved component, a cell type missing from the atlas or weak deconvolution misassigns entropy; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged). Headroom falls as the read entropy rises. The ratio is undefined when the reference entropy is itself one bit (H_ref = H_max).
+**Beware.** Low depth inflates measured entropy and shrinks apparent headroom; for a deconvolved component, a cell type missing from the atlas or weak deconvolution misassigns entropy; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged). Headroom falls as the read entropy rises. The ratio is undefined when the reference entropy is itself one bit (H_ref = H_max). H_ref is the reference point's entropy (0.2627 bits at the law's steady-state maintenance error); headroom is undefined if H_ref reaches 1 bit.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -410,7 +410,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
-**Beware.** Because the reading is a logarithm of the error, any false isolated losses from incomplete conversion or read-end artifacts lower the apparent hold energy. The energy is a logarithm of an error rate given the model, so it diverges as the error approaches zero or one and is not a direct physical measurement; it is reported with an interval from the error rate's counting uncertainty.
+**Beware.** Because the reading is a logarithm of the error, any false isolated losses from incomplete conversion or read-end artifacts lower the apparent hold energy. The energy is a logarithm of an error rate given the model, so it diverges as the error approaches zero or one and is not a direct physical measurement; it is reported with an interval from the error rate's counting uncertainty. Reading the error odds as a held energy, E/kT = ln((1 - eps)/eps), applies the two-state Boltzmann form to a driven, ATP-paid hold; this is IAM's identification (the slow-write rule's steady state), not an equilibrium result.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -791,7 +791,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Prior art.** De novo methylation efficiency at unmethylated CpGs estimated from hairpin data (about 0.05 per site per generation in partially methylated islands, Riggs and colleagues as cited by Laird et al. 2004; daughter de novo rate about 0.07 after conversion correction, Fu et al. 2010). [what this adds](HB_A_annexes.md#prior-de_novo)
 
-**Beware.** Off-array islands can only be read by bisulfite sequencing; island CpGs at low depth give few calls, and non-conversion reads as stray methylation. The islands read here must not be the islands used for the conversion meter (row [Conversion correction to the reference's scale (to_ref)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k04)), or the meter would remove the signal; a standardized residual needs the reference's own uncertainty, and its errors should be estimated with blocks by donor, batch and region, not by site.
+**Beware.** Off-array islands can only be read by bisulfite sequencing; island CpGs at low depth give few calls, and non-conversion reads as stray methylation. The islands read here must not be the islands used for the conversion meter (row [Conversion correction to the reference's scale (to_ref)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k04)), or the meter would remove the signal; a standardized residual needs the reference's own uncertainty, and its errors should be estimated with blocks by donor, batch and region, not by site. u here is the measured stray rate divided by the law's bare level 1/(1 + D) (about 0.0126 for a typical cell); off-array islands are read only on sequencing.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -834,7 +834,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
-**Beware.** Jackknife spread is only as good as the number of independent sites resampled, so thin coverage widens it; conversion and read-end artifacts shift the steady-state maintenance error itself.
+**Beware.** Jackknife spread is only as good as the number of independent sites resampled, so thin coverage widens it; conversion and read-end artifacts shift the steady-state maintenance error itself. eps_ref is derived from M given the measured ATP free energy, whose band moves it from 0.0393 to 0.0449; the z uses the jackknife error only, without the person width or that band.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -921,7 +921,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Purpose.** Tests whether methylation losses are spread across molecules more unevenly than independent binomial loss would give, which separates uniform per-site error from heterogeneous molecules or mixed cell populations.
 
-**Equation.** `D = var(losses per molecule) / binomial var`
+**Equation.** `dispersion = var(losses per molecule) / binomial var (not the odds D)`
 
 **What it does.** This row asks whether demethylation/loss events are clumped onto some molecules and spared on others, beyond what independent per-site dropout would give. A D near 1 says losses look like ordinary binomial noise; D well above 1 says molecules differ systematically, consistent with mixed subpopulations or heterogeneous erasure rather than uniform per-site error, which matters for reading epipolymorphism and mixed-ancestry signals from bisulfite sequencing reads.
 
@@ -993,7 +993,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
-**Beware.** Needs reads carrying several adjacent CpGs, so short fragments and low depth thin it; partially converted reads create correlated false losses.
+**Beware.** Needs reads carrying several adjacent CpGs, so short fragments and low depth thin it; partially converted reads create correlated false losses. A single marginal P(lost)^2 assumes equal loss rates at the two sites; uneven rates between sites or molecules (mixtures) raise the ratio above 1 without any coupling.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -1034,7 +1034,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
-**Beware.** Long runs need long reads with many CpGs, so short cfDNA fragments under-count them; partially converted reads produce artificial runs.
+**Beware.** Long runs need long reads with many CpGs, so short cfDNA fragments under-count them; partially converted reads produce artificial runs. The expected run counts assume independent losses at one rate; uneven rates between sites or molecules alone produce extra long runs.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -1077,7 +1077,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
-**Beware.** Loose tiles sit largely in PMDs, which arrays cover poorly and which need depth; tiles with few opportunities give unstable error rates.
+**Beware.** Loose tiles sit largely in PMDs, which arrays cover poorly and which need depth; tiles with few opportunities give unstable error rates. How a tile is classed firm or loose is set by the domain-looseness row ([PMDs and HMDs (loose and highly methylated domains)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at11)), not by the error counted here.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -1120,7 +1120,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Prior art.** Partially methylated domains first described in IMR90 fibroblasts (Lister et al. 2009); PMD hypomethylation at solo-WCGW CpGs accumulates with cell division and age and is used as a mitotic clock (Zhou et al. 2018). [what this adds](HB_A_annexes.md#prior-pmd)
 
-**Beware.** PMD calls need enough depth across large domains to be read from the molecules. This L (share of 2,000-CpG tiles below 0.70 mean level) is one definition; the share of base pairs in PMDs, the share of loose sites and the share of mixed molecules are different quantities, and predictions that use L are not compared across those definitions.
+**Beware.** PMD calls need enough depth across large domains to be read from the molecules. This L (share of 2,000-CpG tiles below 0.70 mean level) is one definition; the share of base pairs in PMDs, the share of loose sites and the share of mixed molecules are different quantities, and predictions that use L are not compared across those definitions. The 2,000-CpG tile and the 0.70 cutoff are chosen settings; how the law's references move with them is not reported.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -1200,7 +1200,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
-**Beware.** Not every sample covers all 163 clock CpGs after quality filtering (the tolerance is plus or minus 25 sites), so the split rests on fewer sites in thin samples. The 163 sites are those of epiTOC2 (Teschendorff, Genome Medicine 2020); counting held and gain errors around them is a regional comparison, not epiTOC2's division-rate estimate, and it does not reproduce that estimate.
+**Beware.** Not every sample covers all 163 clock CpGs after quality filtering (the tolerance is plus or minus 25 sites), so the split rests on fewer sites in thin samples. The 163 sites are those of epiTOC2 (Teschendorff, Genome Medicine 2020); counting held and gain errors around them is a regional comparison, not epiTOC2's division-rate estimate, and it does not reproduce that estimate. Reading the clock sites' gains as surviving de novo strays is IAM's identification; epiTOC2 itself is the published method.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -1294,7 +1294,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Purpose.** Will lay out the retention energy unit by unit along the genome, with its counting band beside the law's reference at each unit's domain looseness, as a map of where the hold is strong or weak.
 
-**Equation.** `E_u = kT ln((1 - eps_u)/eps_u) at every unit u, with its counting band`
+**Equation.** `E_u/kT = ln((1 - eps_u)/eps_u) at every unit u, with its counting band`
 
 **What it does.** The retention energy reading laid out unit by unit: E_u = kT ln((1 - eps_u)/eps_u) from each unit's own maintenance error, with its counting band, beside the law's reference at that unit's domain looseness. A map of where the hold is strong and where it is weak.
 
@@ -1316,7 +1316,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
-**Beware.** Units with few opportunities give wide bands; conversion artifacts lower the energy locally. The energy is the logit of an empirical error, valid only for values strictly between 0 and 1; at a unit with zero or all errors it is bounded by its counting interval, not given a value. The mean of unit energies differs from the energy of the pooled error.
+**Beware.** Units with few opportunities give wide bands; conversion artifacts lower the energy locally. The energy is the logit of an empirical error, valid only for values strictly between 0 and 1; at a unit with zero or all errors it is bounded by its counting interval, not given a value. The mean of unit energies differs from the energy of the pooled error. Reading the error odds as a held energy, E/kT = ln((1 - eps)/eps), applies the two-state Boltzmann form to a driven, ATP-paid hold; this is IAM's identification (the slow-write rule's steady state), not an equilibrium result. Reading the error odds as a held energy, E/kT = ln((1 - eps)/eps), applies the two-state Boltzmann form to a driven, ATP-paid hold; this is IAM's identification (the slow-write rule's steady state), not an equilibrium result.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 

@@ -201,7 +201,7 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 
 ## IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit 2b0e49310 each time the documents are built.
+Counted from the instrument's code and outputs at commit a9b01632e each time the documents are built.
 
 | | Count |
 |---|---:|

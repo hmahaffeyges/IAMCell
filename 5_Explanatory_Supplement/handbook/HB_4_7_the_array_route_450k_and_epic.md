@@ -74,7 +74,7 @@ The same readings on methylation arrays.
 
 **Purpose.** Converts raw IDAT fluorescence into per-CpG beta values by removing background (noob) and dye bias and rescaling the probe designs, and reads the array's own noise floor from its SNP genotyping probes, so every later array reading starts from corrected beta values.
 
-**Equation.** `noob background and dye-bias; beta = M / (M + U + 100); self-tare II`
+**Equation.** `noob background and dye-bias; beta = I_meth / (I_meth + I_unmeth + 100); then the run's own tare (Stage T)`
 
 **What it does.** This step turns raw IDAT fluorescence into the beta value used everywhere downstream as the per-CpG methylation read-out, by stripping background signal (noob) and correcting the systematic dye bias between probe designs before rescaling to the array's own layout. The SNP probes are genotype controls rather than CpG sites, so their scatter is read as a direct estimate of this array's intrinsic noise floor, not as any methylation signal. Everything that follows — maintenance methylation by DNMT1, de novo methylation by DNMT3A/B, entropy or epipolymorphism statistics, deconvolution of cfDNA — depends on beta values that have already passed through this correction, so it has to be settled first and is strictly a fluorescence-to-beta conversion, not a biological measurement.
 
@@ -216,7 +216,7 @@ The same readings on methylation arrays.
 
 **Prior art.** Read-level methylation heterogeneity: methylation entropy (Xie et al. 2011), epipolymorphism (Landan et al. 2012), proportion of discordant reads (Landau et al. 2014); these measures are known to depend on the methylation level itself. [what this adds](HB_A_annexes.md#prior-entropy)
 
-**Beware.** Arrays read methylation fraction differently from bisulfite sequencing, so array and sequencing entropy ratios are not interchangeable; few identity CpGs on the array for a cell type widen the reading.
+**Beware.** Arrays read methylation fraction differently from bisulfite sequencing, so array and sequencing entropy ratios are not interchangeable; few identity CpGs on the array for a cell type widen the reading. The array transfer is a measured per-platform calibration, so the reference here is derived given that measured transfer.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -335,7 +335,7 @@ The same readings on methylation arrays.
 
 **Credit.** Fisher-Rao distance in information geometry: C. R. Rao (1945), building on R. A. Fisher's information metric. References: Kang et al., Genome Biology 18, 53 (2017), doi:10.1186/s13059-017-1191-5; Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6. References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
-**Beware.** Arrays report an averaged beta per probe with no read-level information, so the distance cannot separate within-molecule structure; site groups with few probes give unstable distances.
+**Beware.** Arrays report an averaged beta per probe with no read-level information, so the distance cannot separate within-molecule structure; site groups with few probes give unstable distances. A distance shows displacement only; it does not say which enzyme moved it.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 

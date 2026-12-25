@@ -105,7 +105,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Credit.** References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Gentilini et al., Aging 7, 568-578 (2015), doi:10.18632/aging.100792.
 
-**Beware.** The share depends on the per-site spread used for the z-scores, and low depth inflates extreme values at thinly covered sites.
+**Beware.** The share depends on the per-site spread used for the z-scores, and low depth inflates extreme values at thinly covered sites. For Gaussian z the share beyond 3 is 0.27 %; overdispersed counts raise that baseline.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -122,7 +122,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Equation.** `C = sum_b (k_b - eps_b o_b)^2 / sum_b eps_b (1 - eps_b) o_b, eps_b = eps(x_b, L)`
 
-**What it does.** This instrument asks whether maintenance methylation error — the held-but-wrong CpG calls left behind by DNMT1 maintenance copying — is spread evenly across the genome the way independent coin-flip (binomial) noise would predict, or whether it clusters into particular 1,000-CpG regions, as seen in partially methylated domains. It compares each region's observed held count k_b against the error level the law assigns that region (eps_b), and sums the squared mismatches scaled by the binomial variance each region should have. A value near 1 says the region-to-region spread matches sampling noise around the law's own hold-error expectation; a value well above 1 flags true biological clustering of maintenance error, relevant to epipolymorphism and entropy readings taken from bisulfite sequencing data.
+**What it does.** This instrument asks whether maintenance methylation error — the lost marks at held CpGs (unmethylated calls where the cell keeps the mark) left by DNMT1 maintenance copying — is spread evenly across the genome the way independent coin-flip (binomial) noise would predict, or whether it clusters into particular 1,000-CpG regions, as seen in partially methylated domains. It compares each region's observed held count k_b against the error level the law assigns that region (eps_b), and sums the squared mismatches scaled by the binomial variance each region should have. A value near 1 says the region-to-region spread matches sampling noise around the law's own hold-error expectation; a value well above 1 flags true biological clustering of maintenance error, relevant to epipolymorphism and entropy readings taken from bisulfite sequencing data.
 
 **IAM's Law used.** Calls **Reference maintenance error at one CpG** (`EPS_DOMAIN`).
 
@@ -182,7 +182,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Credit.** pseudo-C_l / MASTER algorithm: Hivon, E., Gorski, K.M., Netterfield, C.B., Crill, B.P., Prunet, S., Hansen, F. 2002, ApJ, 567, 2, 'MASTER of the Cosmic Microwave Background Anisotropy Power Spectrum: A Fast Method for Statistical Analysis of Large and Complex Cosmic Microwave Background Data Sets'. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
-**Beware.** The coverage mask (low-coverage and blacklisted regions) couples scales and must be corrected; sparse array coverage leaves large masked areas. The spectrum depends on how the genome is laid out as a map. Its null must preserve local genomic structure and the mask; whether the block shuffle does so, and error control for regions chosen after looking, are not shown.
+**Beware.** The coverage mask (low-coverage and blacklisted regions) couples scales and must be corrected; sparse array coverage leaves large masked areas. The spectrum depends on how the genome is laid out as a map. Its null must preserve local genomic structure and the mask; whether the block shuffle does so, and error control for regions chosen after looking, are not shown. The genome is one-dimensional; the spectrum is of the departure map as laid out on the sphere, so it depends on that layout.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -219,7 +219,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Credit.** References: Benjamini et al., Journal of the Royal Statistical Society Series B: Statistical Methodology 57, 289-300 (1995), doi:10.1111/j.2517-6161.1995.tb02031.x; Benjamini et al., The Annals of Statistics 29, 1165-1188 (2001), doi:10.1214/aos/1013699998.
 
-**Beware.** X and Y must be read separately because of dosage and X inactivation, which differ between female and male samples; thin coverage leaves blocks unable to clear the line.
+**Beware.** X and Y must be read separately because of dosage and X inactivation, which differ between female and male samples; thin coverage leaves blocks unable to clear the line. The family-wise method and its level are not stated in this row.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -501,7 +501,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Credit.** References: Benjamini et al., Journal of the Royal Statistical Society Series B: Statistical Methodology 57, 289-300 (1995), doi:10.1111/j.2517-6161.1995.tb02031.x; Benjamini et al., The Annals of Statistics 29, 1165-1188 (2001), doi:10.1214/aos/1013699998.
 
-**Beware.** Low depth leaves many sites unable to clear the allowance.
+**Beware.** Low depth leaves many sites unable to clear the allowance. The allowance is not given as a formula in this row.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -582,7 +582,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Credit.** References: Gorski et al., The Astrophysical Journal 622, 759-771 (2005), doi:10.1086/427976.
 
-**Beware.** The dipole follows chrX, so female and male samples differ by X inactivation alone; read sex-chromosome structure separately.
+**Beware.** The dipole follows chrX, so female and male samples differ by X inactivation alone; read sex-chromosome structure separately. The multipoles depend on how the chromosomes are laid out on the sphere; invariance under reordering is not shown.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
