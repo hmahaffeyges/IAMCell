@@ -2,6 +2,8 @@
 
 # IAMCell: Physics of Informational Fidelity & Metrology in the Methylome
 
+> **New here?** Start with the [IAMCell Primer](5_Explanatory_Supplement/IAMCELL_PRIMER.md) ([as a web page](https://hmahaffeyges.github.io/IAMCell/5_Explanatory_Supplement/IAMCELL_PRIMER.html)): what IAMCell measures, how and why, in plain language for physicists, biologists, engineers and anyone curious. Terms are defined in the [glossary](5_Explanatory_Supplement/GLOSSARY.md).
+
 IAMCell measures DNA methylation as what it physically is: not a static mark, but a dynamic record whose fidelity is held against constant loss and paid for in real time, in ATP at the cell's own temperature, the way a powered circuit holds its state. Its error and its cost are set by thermodynamics, not described by statistics after the fact.
 
 We offer the field a physically derived reference scale for DNA methylation: an energy scale in units of k_BT whose fixed points (a lower bound, a reference point and an upper bound) are computed from the free energy of ATP hydrolysis and the cell's temperature, not set from control samples. Its values are traceable to the SI's defining constants and stated with their uncertainty, and each laboratory enters only through a measured calibration term. The scale follows from a candidate physical law, the foundation of the Informational Actualization Model; we call its application a physical metrology of the methylome. Most research focuses on location; ours focuses on performance. Where the field asks what and where, we ask how and why. Instead of only looking for answers in what has already been recorded, we are asking questions no one has asked before.
