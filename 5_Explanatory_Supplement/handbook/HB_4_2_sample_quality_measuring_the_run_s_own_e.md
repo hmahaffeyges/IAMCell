@@ -184,6 +184,8 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **What it produces.** [The Information Sphere](HB_6_everything_iamcell_reports.md#res-law-sphere); [Chromosomes read](HB_6_everything_iamcell_reports.md#res-law-sphere-chromosomes); [E_hold](HB_6_everything_iamcell_reports.md#res-law-sphere-law-e-hold); [Depth (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-depth); [The reference used](HB_6_everything_iamcell_reports.md#res-reference); [Depth and coverage of the run](HB_6_everything_iamcell_reports.md#res-sequencing-values); [Atlas CpGs](HB_6_everything_iamcell_reports.md#res-sequencing-values-atlas-sites); [Median calls per CpG](HB_6_everything_iamcell_reports.md#res-sequencing-values-calls-per-site-median); [10th percentile of calls per CpG](HB_6_everything_iamcell_reports.md#res-sequencing-values-calls-per-site-p10); [Genome coverage](HB_6_everything_iamcell_reports.md#res-sequencing-values-genome-coverage); [CpGs with a call](HB_6_everything_iamcell_reports.md#res-sequencing-values-sites-with-any-call); [CpGs with a value](HB_6_everything_iamcell_reports.md#res-sequencing-values-sites-with-value).
 
+**Credit.** Standard sequencing coverage. References: Ziller et al., Nature Methods 12, 230-232 (2015), PMID 25362363 (coverage for whole-genome bisulfite sequencing).
+
 **Beware.** Units with few calls give unstable methylation fractions; cfDNA depth is often low, so check depth per unit before reading a score.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -218,6 +220,8 @@ Before any biology is read, the chain measures how this run distorts the numbers
 **Why it is measured, not derived.** it is a calibration of a particular laboratory's bisulfite conversion chemistry (non-conversion background), which varies protocol to protocol and cannot be produced from M = DG_ATP/(N_A k_B T) or the cell's layout; it must be read off the sample and the atlas's own libraries
 
 **In the chain.** [stage_conv_corr.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_conv_corr.py)
+
+**Credit.** IAM (this work). The non-conversion estimate follows standard conversion QC: BCREval, BMC Bioinformatics (2019), doi:10.1186/s12859-019-3334-z.
 
 **Beware.** With 1 % planted non-conversion and no correction, the islands region, the clock's gain, unused-island strays and the Information Sphere's writes moved by x1.6 to x2.8, while molecule-only readings held within 3 %; that is why the correction is applied. Intake accepts conversion down to 98%, so up to twice that shift is possible. The correction models one error only: unconverted unmethylated cytosines read as methylated (a one-direction error). It does not model over-conversion of methylated cytosines, position-specific errors or CpH methylation, which are separate quantities; a two-direction error model is not tested. For the site levels, q_s comes from a true non-conversion count (unconverted non-CpG cytosines or an unmethylated spike-in) and is not applied when the input carries none (a .pat file carries none). One path still differs: the Information Sphere's writes correction takes its sample rate from marks at islands no reference cell writes, which assumes those islands are truly unwritten and so would remove part of the stray writing that row [Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)](#row-k21) reads; this is open work (WRITES-CONV-ISLAND-Q). The map is linear: it sends a reading equal to the sample's own rate q_s to q_ref and a reading of 1 to 1, which assumes non-conversion adds to every reading as one offset in one direction.
 
@@ -333,7 +337,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **What it produces.** [Maintenance error rate (whole sample)](HB_6_everything_iamcell_reports.md#res-maintenance); [The run's false-call meter](HB_6_everything_iamcell_reports.md#res-maintenance-count-meter); [Steady-state maintenance error](HB_6_everything_iamcell_reports.md#res-maintenance-held-err); [Steady-state maintenance errors counted](HB_6_everything_iamcell_reports.md#res-maintenance-held-errors-counted); [The law's expected steady-state maintenance error](HB_6_everything_iamcell_reports.md#res-maintenance-law-expected-held-error); [Measured steady-state maintenance error](HB_6_everything_iamcell_reports.md#res-maintenance-measured-held-error); [Mixture check for maintenance](HB_6_everything_iamcell_reports.md#res-maintenance-mixture); [Operating range half-width](HB_6_everything_iamcell_reports.md#res-maintenance-operating-halfwidth-ln); [Per cell](HB_6_everything_iamcell_reports.md#res-maintenance-per-cell); [Error on the log scale](HB_6_everything_iamcell_reports.md#res-maintenance-se-ln); [Single-layout reading](HB_6_everything_iamcell_reports.md#res-maintenance-single-layout-reading); [Islands steady-state maintenance error and gain (islands meter)](HB_6_everything_iamcell_reports.md#res-maintenance-sites-islands); [Stray writing at never-marked islands](HB_6_everything_iamcell_reports.md#res-never-marked-islands); [Islands meter beside](HB_6_everything_iamcell_reports.md#res-never-marked-islands-meter-beside); [The reference used](HB_6_everything_iamcell_reports.md#res-reference); [The Locator: places that depart, at full resolution](HB_6_everything_iamcell_reports.md#res-where); [Pixels tested](HB_6_everything_iamcell_reports.md#res-where-pixels); [Variant check of each place](HB_6_everything_iamcell_reports.md#res-where-variant-check).
 
-**Credit.** BCREval; lambda spike-in non-conversion control (credited)
+**Credit.** Conversion QC as in BCREval, BMC Bioinformatics (2019), doi:10.1186/s12859-019-3334-z; unmethylated lambda spike-in as a non-conversion control.
 
 **Beware.** A cell type missing from the atlas could methylate an island the atlas treats as never methylated. The meter reads planted non-conversion correctly. Its correction applies to levels; readings that count gains moved up to x2.77 when read without it. No planted check yet covers this correction. The calibration line (slope 1.01, intercept 0.0001) comes from planted non-conversion, not from a physical lambda spike-in; its interval and the number of planted points are not stated here.
 
@@ -368,6 +372,8 @@ Before any biology is read, the chain measures how this run distorts the numbers
 **Other inputs.** PILEUP_X = 10 (c11, fixed rule threshold); the sample's own median calls-per-unit (computed per sequencing sample, not a law constant)
 
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py)
+
+**Credit.** Masking of anomalous high-signal regions: Amemiya, Kundaje and Boyle, Scientific Reports 9, 9354 (2019), PMID 31249361 (the ENCODE Blacklist); IAM's mask is computed from each sample's own depth.
 
 **Beware.** Repeat-rich and collapsed regions are masked, so CpGs there are not read; in very low-depth cfDNA libraries the median depth is small and the mask threshold sits low. The tenfold threshold is fixed in the code; how the readings move with it (for example at 5x and 20x) is not reported. Calls stacked at one unit are counted as reads, not as distinct source molecules, and the mask does not separate position bias from fragment length or sequence context. A shipped, frozen mask list for the reference genome is not used: the mask is computed from each sample's own depth.
 
@@ -598,6 +604,8 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py)
 
+**Credit.** Poisson counting statistics (NIST/SEMATECH e-Handbook of Statistical Methods, section 1.3.5.2); weighted least squares for the bare-side fit.
+
 **Beware.** The counting band is 0.0006 at full atlas depth but 0.015 at the intake floor, up to 13% of the person-to-person variance. This is a lower bound because losses on the same molecule are not independent.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -747,6 +755,8 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 **Other inputs.** block jackknife resampling over CpG blocks; posterior sampler draws from the called-cell refit; known-mixture ground truth used to check interval coverage; code change at restricting the refit to called cells
 
 **In the chain.** [stage_deconv_tools.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_deconv_tools.py)
+
+**Credit.** Block resampling for dependent data: Künsch, Annals of Statistics 17, 1217-1241 (1989); Efron and Tibshirani, An Introduction to the Bootstrap (1993).
 
 **Beware.** On the ten-cell plasma known mixture, the headline shares are within about 0.005-0.007 mean absolute error down to 7.3 M molecules, but granulocytes read 0.015-0.021 low and hepatocytes read 0.014 high. Intervals borrowed from the all-cell fit did not cover the true values for monocytes and colon.
 

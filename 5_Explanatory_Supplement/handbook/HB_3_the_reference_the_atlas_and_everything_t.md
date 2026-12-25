@@ -112,7 +112,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **In the chain.** the atlas build code (published with the atlas)
 
-**Credit.** Loyfer et al. Nature 2023 atlas (39 cell types, 205 libraries): levels per CpG
+**Credit.** Atlas libraries: Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6 (39 cell types, 205 libraries); levels per CpG.
 
 **Beware.** Libraries below purity 0.85 are excluded. A downstream coefficient is set by library purity rather than by the choice of library list, so purity must be checked before any library is added. The megakaryocyte column is a thin pool of single cells from 3 donors. The level m/n treats the calls within a cell type as independent and of equal probability; a CpG with no calls is left empty, not filled. Spread between libraries and donors is carried by the noise maps ([Biological variability per CpG (donor-to-donor)](#row-at05), [Covariance of person differences along the genome](#row-at08)), not by the level, and the level has no prior. This row does not report the atlas's held-out classification error.
 
@@ -149,6 +149,8 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Derivation.** Derived in the long form: 1e.1 (The two measured inputs and the cell's drive M); 1e.5 (The slow-write rule: how much a paid restore holds); 1e.6 (The reference point: the maintained hold, from M alone); 1e.10 (The unwritten side: the writer's selection step D, from M). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
+**Credit.** IAM (this work). A per-CpG likelihood classifier with three states.
+
 **Beware.** CpGs with fewer than 10 pooled reads, or without a 3-nat margin between states, are left unclassed, so low-depth regions lose coverage. Allele-specific and imprinted sites sit near one half and call loose unless they are masked first. The bare level here uses LND_LEVEL alone (P_B = 0.016859), not the law's bare level at l* with the sample's bare amount (ln D = LND_LEVEL + n_b, 1/(1 + D) = 0.0126 at kappa 1 and L 0.16); how many calls this choice moves is not reported. p_loose = 1/2, the 3-nat margin and the 10-read minimum are chosen settings, and the classifier's misclassification rates on planted data are not reported.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -183,6 +185,8 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 **Derivation.** Derived in the long form: 1e.6 (The reference point: the maintained hold, from M alone); 1e.7 (the restore balance of one restore, and the pump's ceiling); 1e.8 (The domain law: why each cell type sits where it does); 1e.10 (The unwritten side: the writer's selection step D, from M); 1e.12 (Link 3: how the unwritten side answers its domain). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
 **In the chain.** the atlas build code (published with the atlas)
+
+**Credit.** IAM (this work). Levels from IAM's Law at the cell's own layout; the layout is read from the atlas libraries of Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6.
 
 **Beware.** Reference level is defined on held molecules, which the laboratory term calibrates; on molecules every atlas cell type reads 0.96-1.19 against it. Pooled per-CpG levels of one class are a different quantity: the class boundary puts low CpGs into the held class and high ones into the unmethylated class, so a per-CpG ratio does not test the law. Cells without their own kappa use the pooled value and are flagged. No planted check yet covers the per-CpG ratio against the law. Changes to the law's constants are made in stage_law_constants.py, computed from the law's measured inputs, and the chain's checks are rerun. What each level rests on, separately: the held level is computed from the law given the cell's measured domain looseness x and loose share L; the unmethylated-side level needs, in addition, the cell's measured response kappa (the pooled value, flagged, for a cell without its own); the loose level is the measured layout itself and is never presented as a prediction. The bare equation is written at L = L_ref; the chain's LND_LAW adds ln((1 - L_ref)/(1 - L)) when a sample's loose share differs from its cell's layout share. As x goes to 0 the steady-state maintenance error goes to 0 and ln D grows without bound; the code applies no floor there, and the readings that fit the law use units with x in 0.05 to 0.30 (row [Maintenance error rate at methylated CpGs (observed over the law)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01)). Reading the hold as DNMT1 maintenance and writes as DNMT3A/B de novo methylation is IAM's identification, not derived in this row.
 
@@ -225,7 +229,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **What it produces.** [The Locator: places that depart, at full resolution](HB_6_everything_iamcell_reports.md#res-where); [Pixels tested](HB_6_everything_iamcell_reports.md#res-where-pixels); [Variant check of each place](HB_6_everything_iamcell_reports.md#res-where-variant-check).
 
-**Credit.** Credited to this work; methods are documented in the sections where they are used.
+**Credit.** IAM (this work).
 
 **Beware.** After the single term, 45 of 57 columns sit within 10% of the law; 13 are flagged, including erythrocyte progenitors (low purity), cortical neurons (5hmC and purity), and naive CD4 and CD8 T cells (one library each). The term measured on the level side (1.046) differs from the error-side term (1.128), so the term must match the quantity being read. The inversion holds only for levels inside 0 to 1. Donor weighting, unequal call counts between libraries and the uncertainty of the term itself are not stated, nor how a negative variance estimate is handled; estimates from split halves of the same libraries share reads and are not independent. The form divides the departure from full methylation by one factor with no additive offset; it assumes the laboratory scales the steady-state maintenance error, as the counter's expectation does (row [Laboratory term (instrument calibration to the law)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a11)).
 
@@ -432,7 +436,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **What it produces.** [Atlas layers applied to this sample](HB_6_everything_iamcell_reports.md#res-atlas-layers); [Unmethylated runs of the present cells](HB_6_everything_iamcell_reports.md#res-atlas-layers-bare-runs); [Loose and highly methylated domains](HB_6_everything_iamcell_reports.md#res-atlas-layers-loose-firm-domains); [Library purity rule](HB_6_everything_iamcell_reports.md#res-atlas-layers-purity-rule).
 
-**Credit.** marker selection by effect size (Loyfer; credited); denominator from the atlas noise maps (person and counting separated; Planck half-mission practice) and the sensitivity-at-a-given-depth form of observational astronomy
+**Credit.** Marker selection by effect size as in Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6; denominator from the atlas noise maps (IAM).
 
 **Beware.** Informativeness depends on depth: the counting term grows at shallow coverage and lowers every CpG's weight. Brilliance depends on which cell types the atlas holds and on their labels: a CpG unique among the 74 types need not be unique against a cell type the atlas lacks. The highest-contrast CpGs are chosen from the same data they are scored on, so their contrast is biased upward, and uniqueness outside the atlas's own libraries is not tested.
 
@@ -471,7 +475,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Why it is measured, not derived.** a property of the cell type's layout in the reference libraries (which CpGs it keeps methylated, unmethylated or loose), read from data; the law gives the levels, not the layout
 
-**Credit.** Loyfer et al. 2023 unmethylated markers (credited)
+**Credit.** Unmethylated markers as in Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6.
 
 **Beware.** Close relatives share most of their layout and may have few CpGs unique to one cell. A cell type missing from the atlas has no markers here.
 
@@ -510,7 +514,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **In the chain.** the atlas build code (published with the atlas)
 
-**Credit.** PMD callers (Lister 2011, Zhou 2018; credited)
+**Credit.** PMD calling: Lister et al., Nature 462, 315-322 (2009), PMID 19829295; Zhou et al., Nature Genetics 50, 591-602 (2018), PMID 29610480. The domain looseness x and l* = 1/e are IAM's.
 
 **Prior art.** Partially methylated domains first described in IMR90 fibroblasts (Lister et al. 2009); PMD hypomethylation at solo-WCGW CpGs accumulates with cell division and age and is used as a mitotic clock (Zhou et al. 2018). [what this adds](HB_A_annexes.md#prior-pmd)
 
@@ -589,7 +593,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Why it is measured, not derived.** the island/shore/shelf/open-sea boundaries are a fact of the genome annotation (UCSC islands) and an annotation convention for distance bands, not a quantity IAM's Law produces; the >= 50-cell minimum and the all-agree rule for the ALL-BARE set are a rule of the data format (atlas build convention) for when a reference region is called reliable, not a law-derived performance score.
 
-**Credit.** UCSC CpG island annotation
+**Credit.** CpG island definition: Gardiner-Garden and Frommer, Journal of Molecular Biology 196, 261-282 (1987), PMID 3656447; UCSC Genome Browser CpG island track.
 
 **Beware.** The every-cell-unmethylated set needs at least 50 classed cells at a CpG, so poorly covered CpGs drop out of it.
 
@@ -636,7 +640,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **What it produces.** [CpGs this array can report](HB_6_everything_iamcell_reports.md#res-array-visibility-n-cpgs); [Probes placed on a CpG](HB_6_everything_iamcell_reports.md#res-array-visibility-probes-keyed); [Probes with a value](HB_6_everything_iamcell_reports.md#res-array-visibility-probes-with-value); [CpGs set aside before any reading](HB_6_everything_iamcell_reports.md#res-set-aside); [Set-aside mask](HB_6_everything_iamcell_reports.md#res-set-aside--aside); [Set aside, by reason](HB_6_everything_iamcell_reports.md#res-set-aside-by-bit); [Calls set aside](HB_6_everything_iamcell_reports.md#res-set-aside-calls-total); [CpGs left out](HB_6_everything_iamcell_reports.md#res-set-aside-cpgs-left-out); [Reasons applied](HB_6_everything_iamcell_reports.md#res-set-aside-set-aside-from-readings).
 
-**Credit.** Illumina manifests (HM450K, EPIC)
+**Credit.** Illumina HM450K and EPIC manifests; probe annotation: Zhou, Laird and Shen, Nucleic Acids Research 45, e22 (2017), PMID 27924034.
 
 **Beware.** Array data cover only the manufacturer's probe set; readings at array-blind sites cannot be made from array samples.
 
@@ -720,7 +724,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **What it produces.** [Atlas layers applied to this sample](HB_6_everything_iamcell_reports.md#res-atlas-layers); [CpGs set aside before any reading](HB_6_everything_iamcell_reports.md#res-set-aside); [Set-aside mask](HB_6_everything_iamcell_reports.md#res-set-aside--aside); [Set aside, by reason](HB_6_everything_iamcell_reports.md#res-set-aside-by-bit); [Calls set aside](HB_6_everything_iamcell_reports.md#res-set-aside-calls-total); [CpGs left out](HB_6_everything_iamcell_reports.md#res-set-aside-cpgs-left-out); [Reasons applied](HB_6_everything_iamcell_reports.md#res-set-aside-set-aside-from-readings).
 
-**Credit.** blacklists, imprinting lists (field)
+**Credit.** Amemiya, Kundaje and Boyle, Scientific Reports 9, 9354 (2019), PMID 31249361 (the ENCODE Blacklist); published imprinting lists.
 
 **Beware.** An allele-specific site the mask misses will read as a coin flip; the mask must be applied before any reading.
 
@@ -842,7 +846,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_percell_law.py), the atlas build code (published with the atlas)
 
-**Credit.** none
+**Credit.** IAM (this work).
 
 **Beware.** Cell types without their own kappa use the pooled value, which is flagged. Each cell's unique runs and the other cells' levels there are compiled from the atlas's own libraries; masks estimated on separate samples, and how many cell types keep unique runs after them, are not reported. Reading X against the other cells' law levels assumes the law holds for every other cell there; a wrong background level moves X's reading, and that sensitivity is not reported.
 
@@ -885,7 +889,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **What it produces.** [Atlas layers applied to this sample](HB_6_everything_iamcell_reports.md#res-atlas-layers).
 
-**Credit.** batch maps
+**Credit.** IAM (this work).
 
 **Beware.** A regional pattern, rather than a uniform shift, would need a per-region calibration. d is a per-CpG level difference while the person widths are kept on log scales (SD_PERSON_LN_HELD, SD_PERSON_LND_BARE); how the person variance is carried onto the level scale is not stated in this row.
 
@@ -928,7 +932,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Other inputs.** atlas levels, noise maps, covariance
 
-**Credit.** end-to-end simulation (inject and recover)
+**Credit.** IAM (this work). End-to-end simulation: plant a known answer, then recover it.
 
 **Beware.** The synthetic samples are made from the atlas's own cell types and noise maps, so recovery of a cell type missing from the atlas is not tested this way. The synthetic samples follow the chain's own generator, so recovery here shows recovery under that generator only. Misspecified generators (extra cell types, correlated molecules, batch shifts) are not tested.
 
@@ -1087,7 +1091,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **What it produces.** [Each cell scored on IAM's Law](HB_6_everything_iamcell_reports.md#res-each-cell); [Island excess per cell](HB_6_everything_iamcell_reports.md#res-each-cell-island-excess); [Cells not detected for scoring](HB_6_everything_iamcell_reports.md#res-each-cell-not-detected); [Cells separated on the law](HB_6_everything_iamcell_reports.md#res-each-cell-separated).
 
-**Credit.** none (performance readings per cell type are IAM's)
+**Credit.** IAM (this work). Performance readings per cell type are IAM's.
 
 **Beware.** Libraries that fail the purity rule are excluded (149 of 156 kept).
 
@@ -1370,7 +1374,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Other inputs.** the fit (AV01)
 
-**Credit.** Gelman and Rubin 1992
+**Credit.** Gelman and Rubin, Statistical Science 7, 457-472 (1992).
 
 **Beware.** R-hat certifies the sampler, not the sources.
 
@@ -1409,7 +1413,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Other inputs.** the Illumina manifests; the public Infinium annotation (zhou-lab/InfiniumAnnotationV1) for GRCh38
 
-**Credit.** Illumina manifests; Zhou et al. Infinium annotation
+**Credit.** Illumina manifests; Zhou, Laird and Shen, Nucleic Acids Research 45, e22 (2017), PMID 27924034.
 
 **Beware.** Probes the annotation does not place have no key.
 
@@ -1489,6 +1493,8 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Other inputs.** the manifests (checksums stored)
 
+**Credit.** IAM-Atlas v2.1 (this work); probe positions from the Illumina HM450K and EPIC manifests.
+
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="row-av08"></a>
@@ -1526,7 +1532,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Why it is measured, not derived.** How a platform's chemistry distorts a level is a property of the platform, not of the law.
 
-**Credit.** Deming regression
+**Credit.** Deming regression (errors in both variables): Deming, Statistical Adjustment of Data, Wiley (1943).
 
 **Beware.** A straight line misses the S-shape by up to 0.08 at the low end; the forward platform response carries the curve.
 
@@ -1562,6 +1568,8 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 **Other inputs.** 152 reference sequencing inputs of the atlas
 
 **Why it is measured, not derived.** The region readings are measured readings without a law level.
+
+**Credit.** IAM-Atlas v2.1 (this work); 2.5th to 97.5th percentile band over the reference sequencing libraries.
 
 **Beware.** A measured band, not a law level.
 
@@ -1603,6 +1611,8 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 **Other inputs.** AV02 on AV06
 
 **In the chain.** `atlas/tools/noise_maps_v21.py`
+
+**Credit.** IAM-Atlas v2.1 (this work); posterior spreads from the atlas fit.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 

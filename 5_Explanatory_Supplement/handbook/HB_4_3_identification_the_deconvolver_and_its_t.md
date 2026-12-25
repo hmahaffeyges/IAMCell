@@ -578,6 +578,8 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **What it produces.** [Atlas cell named for the sample](HB_6_everything_iamcell_reports.md#res-atlas-cell); [Cells found, each read on its own reference](HB_6_everything_iamcell_reports.md#res-cells-found); [Cells found and their instruments](HB_6_everything_iamcell_reports.md#res-cells-found-cells); [Label check](HB_6_everything_iamcell_reports.md#res-label-check); [Label agrees with the cells found](HB_6_everything_iamcell_reports.md#res-label-check-agrees); [Cell named in the label](HB_6_everything_iamcell_reports.md#res-label-check-claimed-cell); [Cells found against the label](HB_6_everything_iamcell_reports.md#res-label-check-found).
 
+**Credit.** IAM (this work). Uses the deconvolution shares of row B01; the declared cell type is only recorded and compared, never used to choose a route.
+
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
 **Beware.** A declared cell type missing from the atlas will always show as a mismatch. Close siblings can agree at the family level and disagree at the type level; read the family call as well as the type.
@@ -705,7 +707,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **What it produces.** [Shares on the law's channels](HB_6_everything_iamcell_reports.md#res-deconv-tools-law-channel).
 
-**Credit.** This work; methods are credited within the relevant sections of this entry.
+**Credit.** IAM (this work).
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
@@ -919,6 +921,8 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 **In the chain.** [stage_percell_law.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_percell_law.py)
 
 **What it produces.** [Each cell's stray writing rate](HB_6_everything_iamcell_reports.md#res-each-cell-cells-bare); [The Information Sphere](HB_6_everything_iamcell_reports.md#res-law-sphere); [Second per-cell score (extras)](HB_6_everything_iamcell_reports.md#res-percell-b).
+
+**Credit.** IAM (this work). The mixture likelihood is solved by expectation-maximization (Dempster, Laird and Rubin, Journal of the Royal Statistical Society B 39, 1-38 (1977)); cell shares as in read-level deconvolution, Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6.
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
@@ -1640,7 +1644,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **What it produces.** [Cell-type composition (the Deconvolver's shares)](HB_6_everything_iamcell_reports.md#res-cell-shares); [Marker halves](HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-halves).
 
-**Credit.** This work; methods are credited within the relevant sections of this entry.
+**Credit.** IAM (this work).
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
@@ -1740,7 +1744,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **What it produces.** [Confirmation across evidence families](HB_6_everything_iamcell_reports.md#res-candidate-witnesses); [Laboratory split witness](HB_6_everything_iamcell_reports.md#res-candidate-witnesses-laboratory-split); [Cells not confirmed](HB_6_everything_iamcell_reports.md#res-candidate-witnesses-not-confirmed); [Reliability by injection](HB_6_everything_iamcell_reports.md#res-candidate-witnesses-reliability-by-injection); [Restore-balance witness](HB_6_everything_iamcell_reports.md#res-candidate-witnesses-restore-balance); [Sphere with-and-without witness](HB_6_everything_iamcell_reports.md#res-candidate-witnesses-sphere); [Valley witness](HB_6_everything_iamcell_reports.md#res-candidate-witnesses-valleys).
 
-**Credit.** This work; methods are credited within the relevant sections of this entry.
+**Credit.** IAM (this work).
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
@@ -1790,7 +1794,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **What it produces.** [Confirmation across evidence families](HB_6_everything_iamcell_reports.md#res-candidate-witnesses); [Each cell confirmed](HB_6_everything_iamcell_reports.md#res-candidate-witnesses-cells-confirmed).
 
-**Credit.** This work; methods are credited within the relevant sections of this entry.
+**Credit.** IAM (this work).
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
@@ -1831,6 +1835,8 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 **Other inputs.** each called cell's unmethylated-side reading at its own runs (each cell on the law), the call's shares and intervals; on arrays the probe levels and the atlas levels
 
 **What it produces.** [Is each called cell needed? (arrays)](HB_6_everything_iamcell_reports.md#res-array-needed); [Array's own fixed-probe line](HB_6_everything_iamcell_reports.md#res-array-needed-line); [Is each called cell needed? (sequencing)](HB_6_everything_iamcell_reports.md#res-candidate-witnesses-needed); [Refit without cells not needed](HB_6_everything_iamcell_reports.md#res-cell-shares-refit); [Stand-in null (in-sample)](HB_6_everything_iamcell_reports.md#res-each-cell-standin-null).
+
+**Credit.** IAM (this work). Overdispersion phi from row K24.
 
 **Beware.** A true cell at a share near its error can fall 2 SE short by chance (about 2.5 % per cell); a cell with fewer than 30 molecules at its own runs is not tested.
 
@@ -1878,7 +1884,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **What it produces.** [Identification side by side](HB_6_everything_iamcell_reports.md#res-identification-compare); [Identification side by side](HB_6_everything_iamcell_reports.md#res-identification-compare-cells).
 
-**Credit.** This work; methods are credited within the relevant sections of this entry.
+**Credit.** IAM (this work).
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
@@ -1928,7 +1934,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **What it produces.** [Every flagged place, side by side](HB_6_everything_iamcell_reports.md#res-where-compare); [Places flagged by two or more readings](HB_6_everything_iamcell_reports.md#res-where-compare-places-flagged-by-two-or-more); [Readings without places](HB_6_everything_iamcell_reports.md#res-where-compare-unplaced).
 
-**Credit.** This work; methods are credited within the relevant sections of this entry.
+**Credit.** IAM (this work).
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 

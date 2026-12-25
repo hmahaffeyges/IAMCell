@@ -406,7 +406,7 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **What it produces.** [The Globe: where on the genome the sample departs from the law](HB_6_everything_iamcell_reports.md#res-globe); [Each region's angle over its floor](HB_6_everything_iamcell_reports.md#res-globe-territories-territories); [Retention energy (kicks held), kT](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-kicks-held); [Maintenance error rate (whole sample)](HB_6_everything_iamcell_reports.md#res-maintenance); [The Locator: places that depart, at full resolution](HB_6_everything_iamcell_reports.md#res-where).
 
-**Credit.** Landauer's bound (energy per bit), Landauer 1961
+**Credit.** Landauer, IBM Journal of Research and Development 5, 183-191 (1961), doi:10.1147/rd.53.0183.
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
@@ -447,6 +447,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 **In the chain.** [stage_bare_side.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py)
 
 **What it produces.** [IAM's Law on the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side); [Response of the unmethylated side](HB_6_everything_iamcell_reports.md#res-bare-side-kappa).
+
+**Credit.** IAM (this work). kappa is IAM's response coefficient; no field counterpart.
 
 **Prior art.** De novo methylation efficiency at unmethylated CpGs estimated from hairpin data (about 0.05 per site per generation in partially methylated islands, Riggs and colleagues as cited by Laird et al. 2004; daughter de novo rate about 0.07 after conversion correction, Fu et al. 2010). [what this adds](HB_A_annexes.md#prior-de_novo)
 
@@ -532,6 +534,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py)
 
 **What it produces.** [Efficiency phi](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-phi); [The Locator: places that depart, at full resolution](HB_6_everything_iamcell_reports.md#res-where).
+
+**Credit.** IAM (this work). The field measures the efficiency of ATP-driven machines directly: Yasuda et al., Cell 93, 1117-1124 (1998), PMID 9657145.
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
@@ -709,6 +713,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **What it produces.** [Stray power t](HB_6_everything_iamcell_reports.md#res-bare-side-t).
 
+**Credit.** IAM (this work).
+
 **Prior art.** De novo methylation efficiency at unmethylated CpGs estimated from hairpin data (about 0.05 per site per generation in partially methylated islands, Riggs and colleagues as cited by Laird et al. 2004; daughter de novo rate about 0.07 after conversion correction, Fu et al. 2010). [what this adds](HB_A_annexes.md#prior-de_novo)
 
 **Beware.** Built from coincidences of two rare event types, so it needs depth; non-conversion strays scatter at random and dilute the traffic.
@@ -789,6 +795,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **What it produces.** [Stray writing at never-marked islands](HB_6_everything_iamcell_reports.md#res-never-marked-islands); [Stray writing at never-marked islands](HB_6_everything_iamcell_reports.md#res-never-marked-islands-all); [Islands meter beside](HB_6_everything_iamcell_reports.md#res-never-marked-islands-meter-beside); [Never-marked islands off the array](HB_6_everything_iamcell_reports.md#res-never-marked-islands-off-array).
 
+**Credit.** CpG island hypermethylation in cancer (CIMP): Toyota et al., PNAS 96, 8681-8686 (1999), PMID 10411935; the comparison with the law's bare level is IAM's.
+
 **Prior art.** De novo methylation efficiency at unmethylated CpGs estimated from hairpin data (about 0.05 per site per generation in partially methylated islands, Riggs and colleagues as cited by Laird et al. 2004; daughter de novo rate about 0.07 after conversion correction, Fu et al. 2010). [what this adds](HB_A_annexes.md#prior-de_novo)
 
 **Beware.** Off-array islands can only be read by bisulfite sequencing; island CpGs at low depth give few calls, and non-conversion reads as stray methylation. The islands read here must not be the islands used for the conversion meter (row [Conversion correction to the reference's scale (to_ref)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k04)), or the meter would remove the signal; a standardized residual needs the reference's own uncertainty, and its errors should be estimated with blocks by donor, batch and region, not by site. u here is the measured stray rate divided by the law's bare level 1/(1 + D) (about 0.0126 for a typical cell); off-array islands are read only on sequencing.
@@ -832,6 +840,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **What it produces.** [Per-unit layers](HB_6_everything_iamcell_reports.md#res-law-sphere-layers); [Alarm over the counting floor (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-alarm-law); [Alarm over the counting floor](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-alarm-law).
 
+**Credit.** IAM (this work). Jackknife standard error: Efron and Tibshirani, An Introduction to the Bootstrap, Chapman & Hall (1993).
+
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
 **Beware.** Jackknife spread is only as good as the number of independent sites resampled, so thin coverage widens it; conversion and read-end artifacts shift the steady-state maintenance error itself. eps_ref is derived from M given the measured ATP free energy, whose band moves it from 0.0393 to 0.0449; the z uses the jackknife error only, without the person width or that band.
@@ -866,6 +876,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 **Other inputs.** kappa = (1 - e) + t of the cell (atlas dictionary; the pooled value only for a cell without its own, flagged); L, the sample's PMD fraction (loose share); n_b, the unmethylated-side amount
 
 **Derivation.** Derived in the long form: 1e.7 (the restore balance of one restore, and the pump's ceiling); 1e.10 (The unwritten side: the writer's selection step D, from M); 1e.12 (Link 3: how the unwritten side answers its domain); 1e.8 (The domain law: why each cell type sits where it does); 1e.13 (the restore balance at unwritten sites). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
+
+**Credit.** IAM (this work). The (1 + lost/held)/3 restore balance is IAM's identification.
 
 **Prior art.** De novo methylation efficiency at unmethylated CpGs estimated from hairpin data (about 0.05 per site per generation in partially methylated islands, Riggs and colleagues as cited by Laird et al. 2004; daughter de novo rate about 0.07 after conversion correction, Fu et al. 2010). [what this adds](HB_A_annexes.md#prior-de_novo)
 
@@ -903,6 +915,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 **In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py)
 
 **What it produces.** [Steady-state maintenance error by CpG distance](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-by-distance); [Steady-state maintenance error by molecule length](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-by-length); [Steady-state maintenance error, length bias removed](HB_6_everything_iamcell_reports.md#res-maintenance-count-held-err-length).
+
+**Credit.** M-bias by read position: Hansen et al., Genome Biology 13, R83 (2012), PMID 23034175; the length and distance split is IAM's.
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
@@ -1031,6 +1045,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 **In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py)
 
 **What it produces.** [Excess of runs of 2](HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-run-excess-2); [Excess of runs of 3 or more](HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-run-excess-3); [Loss-run ratio](HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-run-ratio); [Loss runs counted](HB_6_everything_iamcell_reports.md#res-maintenance-count-loss-runs).
+
+**Credit.** Processive versus distributive maintenance from hairpin-bisulfite data: Laird et al., PNAS 101, 204-209 (2004), PMID 14673087; the run counting on molecules is IAM's.
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
@@ -1277,6 +1293,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 
 **What it produces.** [Whole-sample maintenance in a mixture](HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture); [Whole-sample maintenance in a mixture](HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-beside); [Each cell's part](HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-each-cell); [Steady-state maintenance error (mixture)](HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-held-error); [The law's steady-state maintenance error (mixture)](HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-law-held-error); [Maintenance error rate (mixture)](HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-maintenance-error-rate); [Its standard error](HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-maintenance-error-rate-se); [Operating range half-width (mixture)](HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-operating-halfwidth-ln); [Operating range (mixture)](HB_6_everything_iamcell_reports.md#res-maintenance-in-mixture-operating-range).
 
+**Credit.** IAM (this work). Shares from row B01; opportunity weights as stated in the row.
+
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 
 **Beware.** A cell type missing from the atlas leaves part of the mixture unscored; deconvolution shares with wide uncertainty carry straight into the expectation. Weighting each cell's law error by its share f_g is exact only when every cell type contributes held calls in proportion to its share; when cells differ in held calls per molecule, the weight is f_g o_g / sum_h f_h o_h, with o_g each type's held opportunities per molecule.
@@ -1313,6 +1331,8 @@ Each sample's methylated side (maintenance, DNMT1), unmethylated side (de novo s
 **Derivation.** Derived in the long form: 1e.6 (The reference point: the maintained hold, from M alone); 1e.7 (the restore balance of one restore, and the pump's ceiling); 1e.8 (The domain law: why each cell type sits where it does). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
 **What it produces.** [Retention energy per pixel](HB_6_everything_iamcell_reports.md#res-law-sphere-retention-energy).
+
+**Credit.** IAM (this work). Error odds read as energy in kT, as in energetic discrimination: Sartori and Pigolotti, Physical Review Letters 110, 188101 (2013), doi:10.1103/PhysRevLett.110.188101.
 
 **Prior art.** Maintenance (DNMT1) fidelity measured by hairpin-bisulfite sequencing: about 0.96 per site per cell division at the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated DNA in vitro; mean failure of maintenance 0.024 per site after correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT efficiencies in mouse ES cells (Arand et al. 2012). [what this adds](HB_A_annexes.md#prior-maintenance)
 

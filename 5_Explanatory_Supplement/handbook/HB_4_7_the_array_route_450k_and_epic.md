@@ -136,6 +136,8 @@ The same readings on methylation arrays.
 
 **Why it is measured, not derived.** The noise index is a property of this particular array platform and this particular laboratory's reference-array batch — probe hybridization noise and batch-to-batch spread are instrument/laboratory calibration facts, not a cell-biology quantity that follows from M = DG_ATP/(N_A k_B T); IAM's Law has no term for array hybridization noise, so it cannot supply this number.
 
+**Credit.** SNP probes as genotype and sample-quality controls: Heiss and Just, Clinical Epigenetics 10, 73 (2018), PMID 29881472.
+
 **Beware.** The gate's acceptable range comes from the laboratory's own reference-array batch, so a laboratory with few reference arrays has a less certain gate. The clusters at 0, 0.5 and 1 are genotypes (allele balance), not methylation states. The noise threshold comes from the laboratory's own reference arrays, not from the array's own controls.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -174,6 +176,8 @@ The same readings on methylation arrays.
 **Why it is measured, not derived.** These per-site, per-type beta values and their person-to-person and lab-to-lab spread come from real array measurements pooled across many donors and studies; IAM's Law derives the reference point and operating range from M and a cell's layout, but it cannot generate the empirical array ruler itself or the between-person/between-lab variation around it — that is a property of the sample population and a calibration of the array platform/laboratory.
 
 **What it produces.** [The reference used](HB_6_everything_iamcell_reports.md#res-reference); [Sequencing atlas used](HB_6_everything_iamcell_reports.md#res-reference-atlas-v3); [Calibration terms used](HB_6_everything_iamcell_reports.md#res-reference-calibrated-terms); [Reference files checked](HB_6_everything_iamcell_reports.md#res-reference-files-checked); [Atlas columns on the law](HB_6_everything_iamcell_reports.md#res-reference-law-calibration); [References refused](HB_6_everything_iamcell_reports.md#res-reference-refused).
+
+**Credit.** IAM-Atlas v2.1 (this work), built from 21 public array sources listed in the atlas's inputs and references.
 
 **Beware.** Types built from few donors or a single source carry less certain reference levels; any cell type not among the 79 cannot be identified from arrays.
 
@@ -462,6 +466,8 @@ The same readings on methylation arrays.
 **Why it is measured, not derived.** The reference anchors belong to the reference arrays' laboratory and platform; they are a calibration, not a property of the cell.
 
 **What it produces.** [Methylation entropy self-tare](HB_6_everything_iamcell_reports.md#res-metaa-atlas-selftare); [Self-tare II (alias)](HB_6_everything_iamcell_reports.md#res-selftare-ii).
+
+**Credit.** IAM (this work). Field comparison for within-array probe-type normalization: Teschendorff et al., Bioinformatics 29, 189-196 (2013), PMID 23175756 (BMIQ).
 
 **Beware.** Assumes a straight map per design between the fixed-low and fixed-high anchors; a curved response between them is not corrected (the forward array transfer is the route for that). The fixed sites come from blood purified groups (GSE110554), so a tissue that methylates one of them would move its anchor slightly.
 

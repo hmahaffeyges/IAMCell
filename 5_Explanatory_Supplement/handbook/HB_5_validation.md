@@ -358,6 +358,8 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **What it produces.** [Report safeguards](HB_6_everything_iamcell_reports.md#res-report-safeguards); [Claim scan](HB_6_everything_iamcell_reports.md#res-report-safeguards-claim-scan); [Red flags](HB_6_everything_iamcell_reports.md#res-report-safeguards-red-flags).
 
+**Credit.** IAM (this work).
+
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="row-s03"></a>
@@ -395,6 +397,8 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 **Other inputs.** the bundle; the allowed-wording list
 
 **In the chain.** [report_v3.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/report_v3.py)
+
+**Credit.** IAM (this work). Uncertainty bands follow the Guide to the Expression of Uncertainty in Measurement (JCGM 100:2008).
 
 **Beware.** The report shows what the bundle holds; a result the chain does not write on a route is shown as not assessed with its reason, and the showcase runs are the test that every result is written on at least one route.
 

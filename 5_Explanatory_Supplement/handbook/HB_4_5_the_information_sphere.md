@@ -285,6 +285,8 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What it produces.** [Readings by tissue family](HB_6_everything_iamcell_reports.md#res-law-sphere-jobs); [Per-unit layers](HB_6_everything_iamcell_reports.md#res-law-sphere-layers); [Held-versus-lost balance (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-held-lost-balance); [The law's balance (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-held-lost-balance-law); [Restore balance (held against lost)](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance); [The law's restore balance](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance-law); [Its standard error](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-held-lost-balance-se).
 
+**Credit.** IAM (this work). The (1 + lost/held)/3 restore balance is IAM's identification.
+
 **Beware.** Units with few held molecules give unstable ratios; incomplete conversion inflates the lost mass. Reading the (1 + lost/held)/3 form as the record's restore balance is IAM's identification; Q_cell = (1 + 1/G_OVER_F)/3 = 0.34887 follows from M. Exactly 1/3 is reached only when nothing is lost; at the law's floor it is 1/3 plus a term of order 1e-9.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -321,6 +323,8 @@ How far the sample's whole methylation state sits from the law's predicted state
 **In the chain.** [stage_law_sphere.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py)
 
 **What it produces.** [Readings by tissue family](HB_6_everything_iamcell_reports.md#res-law-sphere-jobs); [Hold against the law (per unit)](HB_6_everything_iamcell_reports.md#res-law-sphere-layers-hold-vs-law); [Hold against the law, whole sample](HB_6_everything_iamcell_reports.md#res-law-sphere-whole-hold-vs-law).
+
+**Credit.** IAM (this work).
 
 **Beware.** A tissue family missing from the atlas, or with thin reference data for its layout, cannot be read on its own layout.
 
@@ -419,6 +423,8 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What it produces.** [Inputs to the Information Sphere](HB_6_everything_iamcell_reports.md#res-sphere-inputs); [Dyad triple](HB_6_everything_iamcell_reports.md#res-sphere-inputs-dyad-triple).
 
+**Credit.** Double-stranded (hairpin) methylation dyads: Laird et al., PNAS 101, 204-209 (2004), PMID 14673087; Arand et al., PLoS Genetics 8, e1002750 (2012), PMID 22761581.
+
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="row-v02"></a>
@@ -443,6 +449,8 @@ How far the sample's whole methylation state sits from the law's predicted state
 **In power-system terms.** *Controlled vs uncontrolled close* (same equation). On the grid, an uncontrolled close onto a big capacitor burns half the energy in the transient while a slow ramp burns almost nothing; in the cell, a sudden restore is a coin flip with no record kept, while the cell's actual slow close at x = 2M keeps 21.45 restores per loss. 'Suddenness by region' is meant to tell which genomic regions are behaving like that sudden, bursty close rather than the slow, steady one.
 
 **Other inputs.** hairpin-bisulfite reads
+
+**Credit.** IAM (this work).
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -502,6 +510,8 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What it produces.** [Coin size by cell type](HB_6_everything_iamcell_reports.md#res-sphere-inputs-coin-by-type).
 
+**Credit.** IAM (this work). The coin is the ATP hydrolysis free energy under cellular conditions in units of RT.
+
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
 <a id="row-v05"></a>
@@ -530,6 +540,8 @@ How far the sample's whole methylation state sits from the law's predicted state
 **Other inputs.** SAM/SAH by tissue (MAT2A, AHCY; literature)
 
 **What it produces.** [Inputs to the Information Sphere](HB_6_everything_iamcell_reports.md#res-sphere-inputs); [Methyl-donor pressure](HB_6_everything_iamcell_reports.md#res-sphere-inputs-donor-pressure).
+
+**Credit.** IAM (this work).
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
