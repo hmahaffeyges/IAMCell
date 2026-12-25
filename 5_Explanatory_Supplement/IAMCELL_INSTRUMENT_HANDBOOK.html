@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-bc285a739eac7f35; law module b0180d9b492c93c2). One of the four
+ffa3f4fc82ef2bd7; law module b0180d9b492c93c2). One of the four
 instrument documents, with the book, the SOP and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -259,7 +259,7 @@ order</a></strong></p>
 errors first</a></li>
 </ul>
 <details>
-<summary>▶ Show the 24 entries in 4.2</summary>
+<summary>▶ Show the 25 entries in 4.2</summary>
 
 <ul>
 <li><a href="#row-a01">Sample intake checks (file, genome build,
@@ -285,6 +285,7 @@ law)</a></li>
 <li><a href="#row-a13">Reference integrity and provenance</a></li>
 <li><a href="#row-k15">CpG-density standardization</a></li>
 <li><a href="#row-k17">Atlas column calibration flag</a></li>
+<li><a href="#row-k18">Library purity rule for coefficients</a></li>
 <li><a href="#row-k20">Calibrated uncertainty of each share</a></li>
 <li><a href="#row-k21">Plasma all-bare-site background (fully written
 fragments, unowned by any atlas cell)</a></li>
@@ -2190,7 +2191,7 @@ each builds a sample whose right answer is known (cells at set shares, a
 steady-state maintenance error set on the law, a planted departure),
 runs the chain&#39;s own functions on it and passes only if the chain
 recovers the answer within its stated error; the chain is not released
-while any fails. <strong>What is described:</strong> 202 instruments and
+while any fails. <strong>What is described:</strong> 203 instruments and
 tools; 50 pieces of IAM&#39;s Law. <strong>What goes in:</strong> 90 options
 of the one button and 5 routes into it (listed in <a href="#sec-accepts">What IAMCell accepts</a>); 216 reference files, each
 with the instruments that read it. <strong>What comes out:</strong> 406
@@ -2278,7 +2279,7 @@ settings and run details beside them.</p>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit 6e3e77eb8
+<p>Counted from the instrument&#39;s code and outputs at commit 34b39e1f6
 each time the documents are built.</p>
 <table>
 <thead>
@@ -2290,7 +2291,7 @@ each time the documents are built.</p>
 <tbody>
 <tr>
 <td>Instruments and tools</td>
-<td style="text-align: right;">202</td>
+<td style="text-align: right;">203</td>
 </tr>
 <tr>
 <td>Pieces of IAM&#39;s Law</td>
@@ -6086,7 +6087,8 @@ know its cell.</p>
 <p><strong>What it does.</strong> The CpGs every cell keeps methylated.
 Each call there is unmethylated with probability T eps_law, so they read
 the maintenance error of whatever DNA is present without needing to know
-its cell.</p>
+its cell. In the sequencing atlas v3 they are the 2,247,053 CpGs that
+every classed atlas cell holds (at least 50 classed cells).</p>
 <p><strong>IAM&#39;s Law used.</strong> Calls <strong>Reference maintenance
 error per methylated CpG</strong> (<code>EPS_LAW</code>).</p>
 <p><strong>Why it is built this way.</strong> At CpGs every cell keeps
@@ -7625,6 +7627,13 @@ level for reasons such as purity, donor condition, or 5hmC content, and
 does that flag travel forward into any reading that names that atlas
 cell?</td>
 <td>MEASURED</td>
+</tr>
+<tr>
+<td><a href="#row-k18">Library purity rule for coefficients</a></td>
+<td>How pure must a nominally &#39;purified&#39; library be, in terms of the
+fraction belonging to the target cell type, before its data can be used
+to calibrate a coefficient read across that type&#39;s libraries?</td>
+<td>RULE</td>
 </tr>
 <tr>
 <td><a href="#row-k20">Calibrated uncertainty of each share</a></td>
@@ -9555,6 +9564,82 @@ epithelium, prostate smooth muscle), so their flag carries a wide u. A
 flag records that a column sits off the law; its cause (purity, donor
 condition, 5hmC) is a separate reading of the column&#39;s own
 libraries.</p>
+<p><a href="#contents">Back to contents</a></p>
+<p><a id="row-k18"></a></p>
+<h3 id="library-purity-rule-for-coefficients">Library purity rule for
+coefficients</h3>
+<p><strong>Basis:</strong> RULE</p>
+<p><strong>Read against.</strong> STATISTICS: Purity cutoff is a
+calibration/data-quality convention, not derived from IAM Law
+pieces.</p>
+<p><strong>Question.</strong> How pure must a nominally &#39;purified&#39;
+library be, in terms of the fraction belonging to the target cell type,
+before its data can be used to calibrate a coefficient read across that
+type&#39;s libraries?</p>
+<p><strong>Purpose.</strong> Admits only libraries at purity 0.85 or
+above into any coefficient read across a cell type&#39;s atlas libraries,
+and names those left out, so the reference carries the cell type&#39;s own
+value rather than one diluted by other cells.</p>
+<p><strong>Equation.</strong>
+<code>libraries used for a coefficient = { atlas libraries in use with purity &gt;= 0.85 }</code><br />
+<em>Symbols:</em> purity = the fraction of a nominally purified
+library&#39;s cells that belong to its named cell type, as the atlas&#39;s
+library table lists it; 0.85 = PURITY_MIN, the bar (a rule).</p>
+<p><strong>What it does.</strong> Cells of other types sitting inside a
+nominally purified library pull any coefficient read across that type&#39;s
+libraries toward a blend instead of the single-type value. The worked
+case: a slope that should read 1 read 0.67 until the libraries below
+purity 0.85 were removed (20 libraries of the atlas list sat at purity
+0.48 to 0.85). So every coefficient IAMCell reads across a cell type&#39;s
+atlas libraries uses only the libraries at purity 0.85 or above, and the
+libraries left out are named in the record.</p>
+<p><strong>IAM&#39;s Law used.</strong> none: this is a library-composition
+quality-control rule for assembling clean reference tables, not a
+Information Sphere computation; IAM&#39;s Law supplies the reference level
+and operating range once a clean, single-cell-type coefficient is in
+hand, but it cannot tell you whether a given library is
+cross-contaminated with other cell types.</p>
+<p><strong>Why it is built this way.</strong> The law has no way to know
+whether a nominally purified library holds other cells, so purity is a
+measurement rule, not a law value. A contaminated library&#39;s coefficient
+is a mixture of the target type&#39;s and the contaminant&#39;s, weighted by
+their cell fractions, so a coefficient read across such libraries drifts
+from the single-type value as purity falls. Leaving the impure libraries
+out, and naming them, keeps the reference coefficient that of the cell
+type itself.</p>
+<p><strong>How it was tested.</strong> Planted check W_PURITY: (a) a
+table of six libraries at purity 0.95, 0.90, 0.85, 0.849, none and 0.99
+(the last not in use) keeps the first three and names the two left out;
+(b) a table with no purity column records NOT_CHECKED and keeps all five
+in use; (c) on a planted atlas the fingerprint&#39;s type point is read from
+the three pure libraries only (A = 1 exactly, four libraries left out);
+(d) the person-variance source uses a type&#39;s own donor halves from kept
+libraries and names a borrowed source otherwise; (e) a full read records
+the rule as applied.</p>
+<p><strong>The code.</strong> How the code carries this out, how it is
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k18">the
+Decoder, K18</a>.</p>
+<p><strong>What is new against the field.</strong> The field already
+screens purified reference libraries for cross-contamination before
+using them in reference-based methylation deconvolution. What this row
+adds is one stated bar applied everywhere a coefficient is read across a
+cell type&#39;s libraries, with every library left out named in the sample&#39;s
+own record.</p>
+<p><strong>In power-system terms.</strong> <em>test results corrected to
+rated conditions</em> (same job). Equipment is calibrated only on test
+results taken under clean, defined conditions. Only libraries of high
+purity calibrate a coefficient, so it is the cell type&#39;s own value.</p>
+<p><strong>Other inputs.</strong> the atlas&#39;s library table
+(libraries.csv: library, cell type, purity, in use); PURITY_MIN =
+0.85</p>
+<p><strong>Credit.</strong> IAM (this work). Leaving out the impure
+libraries is treated as a foreground cut, as cosmology masks
+contaminated sky before it calibrates.</p>
+<p><strong>Beware.</strong> The bar 0.85 is a rule chosen from the
+measured dilution, not derived. Even above it a residual contamination
+remains, so a coefficient read at purity 0.85 to 0.90 can sit slightly
+below the single-type value. Each library&#39;s purity is itself an estimate
+whose uncertainty is not carried into the coefficient.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-k20"></a></p>
 <h3 id="calibrated-uncertainty-of-each-share">Calibrated uncertainty of
@@ -13028,7 +13113,13 @@ axes. If it does not, the naming, a contamination or a real departure is
 flagged for re-check, never diagnosed. One person width from the law
 module, not a per-type spread from a cohort, keeps the gauge free of
 control samples. E_hold, phi and l* are one held number shown three
-ways, so the check uses only two axes: held and bare.</p>
+ways, so the check uses only two axes: held and bare. Named by the law,
+the second naming channel: every atlas type&#39;s point on the same two
+axes; the types whose points hold the cell inside the range on both
+axes, and the nearest types by the joint distance. It is a list, never a
+call: from eight readings it names the exact type 46 % of the time,
+against 2.5 % by chance; a cell read in a mixture carries two
+readings.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b20">the
 Decoder, B20</a>.</p>
@@ -19810,7 +19901,9 @@ the &#39;sky&#39; is the methylome and the outliers are candidate epimutations.
 A high share flags a sample with unusually many extreme, isolated CpG
 departures, which is read in the field as elevated sporadic de
 novo/maintenance error rather than a shift in the overall reference
-level.</p>
+level. The load is printed in each direction beside the share the law&#39;s
+null allows there, at most 0.00135 per direction (the one-sided
+three-sigma tail).</p>
 <p><strong>IAM&#39;s Law used.</strong> none: this is a statistical
 outlier-clustering count (a three-sigma threshold applied to per-unit
 z-scores against the sample&#39;s own comparison distribution), not a
@@ -32101,7 +32194,7 @@ from the same DNA. The readings also test whether nucleosome positioning
 follows the domain&#39;s looseness; every fragment reading is checked on
 planted data with a known answer. With a methylation-only file the
 channel says it needs the BAM and gives no number.</p>
-<p><strong>In this database (112 rows):</strong> <a href="#row-a01">A01</a>, <a href="#row-a02">A02</a>, <a href="#row-a03">A03</a>, <a href="#row-a04">A04</a>, <a href="#row-k04">K04</a>, <a href="#row-a05">A05</a>, <a href="#row-a06">A06</a>, <a href="#row-a07">A07</a>, <a href="#row-k07">K07</a>, <a href="#row-a08">A08</a>, <a href="#row-k09">K09</a>, <a href="#row-a10">A10</a>, <a href="#row-a11">A11</a>, <a href="#row-k11">K11</a>, <a href="#row-k12">K12</a>, <a href="#row-a13">A13</a>, <a href="#row-k15">K15</a>, <a href="#row-k21">K21</a>, <a href="#row-k22">K22</a>, <a href="#row-k23">K23</a>, <a href="#row-k24">K24</a>, <a href="#row-k25">K25</a>, <a href="#row-c01">C01</a>, <a href="#row-d01">D01</a>, <a href="#row-e01">E01</a>, <a href="#row-c02">C02</a>, <a href="#row-d02">D02</a>, <a href="#row-e02">E02</a>, <a href="#row-d03">D03</a>, <a href="#row-e03">E03</a>, <a href="#row-c04">C04</a>, <a href="#row-d04">D04</a>, <a href="#row-e04">E04</a>, <a href="#row-c05">C05</a>, <a href="#row-d05">D05</a>, <a href="#row-e05">E05</a>, <a href="#row-c06">C06</a>, <a href="#row-d06">D06</a>, <a href="#row-c07">C07</a>, <a href="#row-d07">D07</a>, <a href="#row-c08">C08</a>, <a href="#row-d08">D08</a>, <a href="#row-c09">C09</a>, <a href="#row-c10">C10</a>, <a href="#row-c11">C11</a>, <a href="#row-c12">C12</a>, <a href="#row-c13">C13</a>, <a href="#row-c14">C14</a>, <a href="#row-c15">C15</a>, <a href="#row-c16">C16</a>, <a href="#row-c17">C17</a>, <a href="#row-c18">C18</a>, <a href="#row-c20">C20</a>, <a href="#row-f01">F01</a>, <a href="#row-f02">F02</a>, <a href="#row-f03">F03</a>, <a href="#row-f04">F04</a>, <a href="#row-f05">F05</a>, <a href="#row-f06">F06</a>, <a href="#row-f07">F07</a>, <a href="#row-f08">F08</a>, <a href="#row-t12">T12</a>, <a href="#row-t16">T16</a>, <a href="#row-v01">V01</a>, <a href="#row-v02">V02</a>, <a href="#row-v03">V03</a>, <a href="#row-v04">V04</a>, <a href="#row-v05">V05</a>, <a href="#row-g01">G01</a>, <a href="#row-g02">G02</a>, <a href="#row-g03">G03</a>, <a href="#row-g04">G04</a>, <a href="#row-g05">G05</a>, <a href="#row-g07">G07</a>, <a href="#row-g08">G08</a>, <a href="#row-g09">G09</a>, <a href="#row-g10">G10</a>, <a href="#row-g12">G12</a>, <a href="#row-g13">G13</a>, <a href="#row-g14">G14</a>, <a href="#row-g15">G15</a>, <a href="#row-g16">G16</a>, <a href="#row-t02">T02</a>, <a href="#row-t04">T04</a>, <a href="#row-t05">T05</a>, <a href="#row-t06">T06</a>, <a href="#row-t11">T11</a>, <a href="#row-t20">T20</a>, <a href="#row-t21">T21</a>, <a href="#row-t22">T22</a>, <a href="#row-t32">T32</a>, <a href="#row-t34">T34</a>, <a href="#row-t35">T35</a>, <a href="#row-r01">R01</a>, <a href="#row-r02">R02</a>, <a href="#row-r03">R03</a>, <a href="#row-r06">R06</a>, <a href="#row-r07">R07</a>, <a href="#row-r09">R09</a>, <a href="#row-r10">R10</a>, <a href="#row-r11">R11</a>, <a href="#row-r12">R12</a>, <a href="#row-r13">R13</a>, <a href="#row-i01">I01</a>, <a href="#row-i02">I02</a>, <a href="#row-t08">T08</a>, <a href="#row-t09">T09</a>, <a href="#row-t10">T10</a>, <a href="#row-t17">T17</a>, <a href="#row-t18">T18</a>, <a href="#row-s02">S02</a>, <a href="#row-s03">S03</a>.</p>
+<p><strong>In this database (113 rows):</strong> <a href="#row-a01">A01</a>, <a href="#row-a02">A02</a>, <a href="#row-a03">A03</a>, <a href="#row-a04">A04</a>, <a href="#row-k04">K04</a>, <a href="#row-a05">A05</a>, <a href="#row-a06">A06</a>, <a href="#row-a07">A07</a>, <a href="#row-k07">K07</a>, <a href="#row-a08">A08</a>, <a href="#row-k09">K09</a>, <a href="#row-a10">A10</a>, <a href="#row-a11">A11</a>, <a href="#row-k11">K11</a>, <a href="#row-k12">K12</a>, <a href="#row-a13">A13</a>, <a href="#row-k15">K15</a>, <a href="#row-k18">K18</a>, <a href="#row-k21">K21</a>, <a href="#row-k22">K22</a>, <a href="#row-k23">K23</a>, <a href="#row-k24">K24</a>, <a href="#row-k25">K25</a>, <a href="#row-c01">C01</a>, <a href="#row-d01">D01</a>, <a href="#row-e01">E01</a>, <a href="#row-c02">C02</a>, <a href="#row-d02">D02</a>, <a href="#row-e02">E02</a>, <a href="#row-d03">D03</a>, <a href="#row-e03">E03</a>, <a href="#row-c04">C04</a>, <a href="#row-d04">D04</a>, <a href="#row-e04">E04</a>, <a href="#row-c05">C05</a>, <a href="#row-d05">D05</a>, <a href="#row-e05">E05</a>, <a href="#row-c06">C06</a>, <a href="#row-d06">D06</a>, <a href="#row-c07">C07</a>, <a href="#row-d07">D07</a>, <a href="#row-c08">C08</a>, <a href="#row-d08">D08</a>, <a href="#row-c09">C09</a>, <a href="#row-c10">C10</a>, <a href="#row-c11">C11</a>, <a href="#row-c12">C12</a>, <a href="#row-c13">C13</a>, <a href="#row-c14">C14</a>, <a href="#row-c15">C15</a>, <a href="#row-c16">C16</a>, <a href="#row-c17">C17</a>, <a href="#row-c18">C18</a>, <a href="#row-c20">C20</a>, <a href="#row-f01">F01</a>, <a href="#row-f02">F02</a>, <a href="#row-f03">F03</a>, <a href="#row-f04">F04</a>, <a href="#row-f05">F05</a>, <a href="#row-f06">F06</a>, <a href="#row-f07">F07</a>, <a href="#row-f08">F08</a>, <a href="#row-t12">T12</a>, <a href="#row-t16">T16</a>, <a href="#row-v01">V01</a>, <a href="#row-v02">V02</a>, <a href="#row-v03">V03</a>, <a href="#row-v04">V04</a>, <a href="#row-v05">V05</a>, <a href="#row-g01">G01</a>, <a href="#row-g02">G02</a>, <a href="#row-g03">G03</a>, <a href="#row-g04">G04</a>, <a href="#row-g05">G05</a>, <a href="#row-g07">G07</a>, <a href="#row-g08">G08</a>, <a href="#row-g09">G09</a>, <a href="#row-g10">G10</a>, <a href="#row-g12">G12</a>, <a href="#row-g13">G13</a>, <a href="#row-g14">G14</a>, <a href="#row-g15">G15</a>, <a href="#row-g16">G16</a>, <a href="#row-t02">T02</a>, <a href="#row-t04">T04</a>, <a href="#row-t05">T05</a>, <a href="#row-t06">T06</a>, <a href="#row-t11">T11</a>, <a href="#row-t20">T20</a>, <a href="#row-t21">T21</a>, <a href="#row-t22">T22</a>, <a href="#row-t32">T32</a>, <a href="#row-t34">T34</a>, <a href="#row-t35">T35</a>, <a href="#row-r01">R01</a>, <a href="#row-r02">R02</a>, <a href="#row-r03">R03</a>, <a href="#row-r06">R06</a>, <a href="#row-r07">R07</a>, <a href="#row-r09">R09</a>, <a href="#row-r10">R10</a>, <a href="#row-r11">R11</a>, <a href="#row-r12">R12</a>, <a href="#row-r13">R13</a>, <a href="#row-i01">I01</a>, <a href="#row-i02">I02</a>, <a href="#row-t08">T08</a>, <a href="#row-t09">T09</a>, <a href="#row-t10">T10</a>, <a href="#row-t17">T17</a>, <a href="#row-t18">T18</a>, <a href="#row-s02">S02</a>, <a href="#row-s03">S03</a>.</p>
 <p><strong>Methods and data credited.</strong> Methods from
 cosmic-microwave-background analysis, named as their field names them:
 <strong>HEALPix</strong> equal-area pixelization (Górski K.M. et al.
@@ -32480,7 +32573,7 @@ Genome Med 12:56 (epiTOC2)</td>
 </tr>
 </tbody>
 </table>
-<p>98 instruments:</p>
+<p>99 instruments:</p>
 <table>
 <thead>
 <tr>
@@ -32645,6 +32738,14 @@ doi:10.1038/s41586-019-1272-6.</td>
 CpG-density class onto one fixed standard mixture, so the shift that
 comes only from short cfDNA fragments landing in denser CpG stretches is
 removed before a plasma reading is ...</td>
+</tr>
+<tr>
+<td><a href="#row-k18">Library purity rule for coefficients</a></td>
+<td>IAM (this work).</td>
+<td>Admits only libraries at purity 0.85 or above into any coefficient
+read across a cell type&#39;s atlas libraries, and names those left out, so
+the reference carries the cell type&#39;s own value rather than one diluted
+by other cells.</td>
 </tr>
 <tr>
 <td><a href="#row-k21">Plasma all-bare-site background (fully written
@@ -33850,8 +33951,8 @@ zero (redshift).</td>
 <p>Everything IAMCell offers, one line each, in the order it appears in
 this Handbook. Each line links to its place.</p>
 <p><a id="index-instruments"></a></p>
-<h2 id="i1-the-instruments-and-tools-202">I.1 The instruments and tools
-(202)</h2>
+<h2 id="i1-the-instruments-and-tools-203">I.1 The instruments and tools
+(203)</h2>
 <ol type="1">
 <li><a href="#row-at01">Per-CpG methylation level, atlas layout (74 cell
 types)</a></li>
@@ -33936,6 +34037,7 @@ law)</a></li>
 <li><a href="#row-a13">Reference integrity and provenance</a></li>
 <li><a href="#row-k15">CpG-density standardization</a></li>
 <li><a href="#row-k17">Atlas column calibration flag</a></li>
+<li><a href="#row-k18">Library purity rule for coefficients</a></li>
 <li><a href="#row-k20">Calibrated uncertainty of each share</a></li>
 <li><a href="#row-k21">Plasma all-bare-site background (fully written
 fragments, unowned by any atlas cell)</a></li>
