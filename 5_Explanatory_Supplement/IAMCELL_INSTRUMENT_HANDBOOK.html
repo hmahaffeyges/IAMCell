@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-31e13d78b22a0637; law module b0180d9b492c93c2). One of the four
+f9b14a3dd0cafbe9; law module b0180d9b492c93c2). One of the four
 instrument documents, with the book, the SOP and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -2270,7 +2270,7 @@ settings and run details beside them.</p>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit 2b0e49310
+<p>Counted from the instrument&#39;s code and outputs at commit a9b01632e
 each time the documents are built.</p>
 <table>
 <thead>
@@ -6330,14 +6330,19 @@ informativeness, so a cell present at a small share becomes visible.</p>
 brilliance (<a href="#row-at09">Marker informativeness per CpG
 (brilliance)</a>)</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py">stage_atlas_layers.py</a></p>
-<p><strong>Credit.</strong> signal stacking (galaxy and CMB
-stacking)</p>
+<p><strong>Credit.</strong> signal stacking (galaxy and CMB stacking)
+References: Stouffer et al., The American Soldier, Vol. 1 (1949);
+Liptak, Publications of the Mathematical Institute of the Hungarian
+Academy of Sciences 3, 171-197 (1958) (weighted Z).</p>
 <p><strong>Beware.</strong> Cell types with few markers gain little from
 stacking. The stacked signal&#39;s null mean and spread are taken from the
 sample refitted without the cell; the weights are fixed from the atlas
 (brilliance), not optimized, and their own estimation error is not
 propagated. Absent long fragments simply contribute nothing; whether
-size bins compare across library protocols is not tested.</p>
+size bins compare across library protocols is not tested. The weights
+are fixed atlas weights, not inverse-variance weights, so the stack is
+not the minimum-variance combination; the detection limit of S_X is not
+stated here.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-at28"></a></p>
 <h3 id="fragment-channel-size-footprint-fuzziness">Fragment channel:
@@ -10634,7 +10639,8 @@ work). References: Caggiano et al., Nature Communications 12, 2717
 (2021), doi:10.1038/s41467-021-22901-x; Moss et al., Nature
 Communications 9, 5068 (2018), doi:10.1038/s41467-018-07466-6; Sun et
 al., Proceedings of the National Academy of Sciences 112, (2015),
-doi:10.1073/pnas.1508736112.</p>
+doi:10.1073/pnas.1508736112. References: Moss et al., Nature
+Communications 9, 5068 (2018), doi:10.1038/s41467-018-07466-6.</p>
 <p><strong>Prior art.</strong> Reference-atlas deconvolution of plasma
 cfDNA: the plasma methylation profile is modeled as a linear combination
 of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25
@@ -10655,7 +10661,13 @@ The marker matrix&#39;s rank after masks is not reported per sample. The
 rule for reporting only a lineage sum when its members cannot be
 separated is applied case by case (for example kidney glomerular
 epithelium in <a href="#row-b03">Small-share credible interval</a>), not
-as one frozen rule.</p>
+as one frozen rule. With the shares summing to 1 the fit is least
+squares on the simplex, not plain non-negative least squares; the
+jackknife&#39;s blocks and its behavior for a type at zero share are not
+stated here. When the reference levels come from the law, the shares and
+the law readings that use them are not independent; that deconvolution
+with the atlas&#39;s measured levels gives the same shares within error is
+the check.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-r04"></a></p>
 <h3 id="the-array-deconvolver-cell-type-composition-from-arrays-iam-atlas-v21">The
@@ -11169,7 +11181,10 @@ from one joint fit and can be negatively correlated where two cells
 share markers, so that condition is not guaranteed here. The
 Benjamini-Yekutieli procedure, valid under any dependence, is stricter
 by the factor H_74 = sum of 1/i for i up to 74 = 4.89, and is the check
-entered in the sealed test plan.</p>
+entered in the sealed test plan. Shares near zero do not have Gaussian
+errors, so f/se does not give calibrated p-values for
+Benjamini-Hochberg; the false-call rate on known mixtures is the
+check.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b03"></a></p>
 <h3 id="small-share-credible-interval">Small-share credible
@@ -11489,7 +11504,10 @@ background component separation.</p>
 verdict</a>; <a href="#res-deconv-tools">The Deconvolver&#39;s tools</a>; <a href="#res-deconv-tools-cells">Per-cell tool readings</a>.</p>
 <p><strong>Credit.</strong> Constrained internal linear combination for
 CMB component separation: Remazeilles, Delabrouille &amp; Cardoso, MNRAS
-410, 2481 (2011); method originally applied to WMAP maps</p>
+410, 2481 (2011); method originally applied to WMAP maps References:
+Remazeilles, Delabrouille and Cardoso, Monthly Notices of the Royal
+Astronomical Society 410, 2481-2487 (2011),
+doi:10.1111/j.1365-2966.2010.17624.x.</p>
 <p><strong>Prior art.</strong> Reference-atlas deconvolution of plasma
 cfDNA: the plasma methylation profile is modeled as a linear combination
 of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25
@@ -11603,7 +11621,10 @@ Low depth lowers the power to see the orthogonal part. The split into a
 span part and an orthogonal part is an identity, so its use rests on the
 noise model: the residuals are standardized by their own variance, not
 fully whitened, and the degrees of freedom under the share constraints
-(non-negative, summing to one) are counted, not calibrated.</p>
+(non-negative, summing to one) are counted, not calibrated. The reduced
+chi-square needs the overdispersion of methylation counts (row <a href="#row-k24">Copy overdispersion (read-half phi)</a>) and the degrees
+of freedom lost where a share is held at zero; neither is stated
+here.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b07"></a></p>
 <h3 id="platform-calibration-line-offset-and-gain-of-methylation-levels">Platform
@@ -11721,7 +11742,9 @@ markers and cell types in the reference. <a href="#prior-deconvolution">what thi
 offset; check conversion on every run. If the identity-blind channel
 carries few readings on a run, the offset and gain are poorly pinned.
 The fit is checked on a synthetic known-answer set, so confirm it on the
-run&#39;s own channel.</p>
+run&#39;s own channel. Because the line is read as a meter and never
+applied, it is not combined with the laboratory term (row <a href="#row-a11">Laboratory term (instrument calibration to the
+law)</a>).</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b09"></a></p>
 <h3 id="sample-identity--purity-check-declared-cell-type-vs-measured">Sample
@@ -11923,8 +11946,10 @@ of a missing type. Recovery weakens at a 5% hidden share with only 12
 samples; the tool needs many plasmas solved together. An unknown column
 solved jointly is not unique by itself: it can trade with a mixture of
 itself and a known column while the shares compensate, so it needs
-anchors (sites it cannot hold) and bounds, and its rank must be
-checked.</p>
+anchors (sites it cannot hold) and bounds, and its rank must be checked.
+The product f_su u is fixed only up to scale unless u is bounded between
+0 and 1 and the shares sum to 1; recovery of a type deliberately left
+out of the atlas is not reported.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b12"></a></p>
 <h3 id="read-level-cell-of-origin-assignment-each-cfdna-fragments-cell">Read-level
@@ -12407,7 +12432,9 @@ mixture likelihood is a statistical model: that a cell&#39;s error and its
 share can be told apart, and that calls on one molecule are independent
 given its origin, are assumptions, not consequences of the site levels.
 Shares here are molecule fractions, not DNA-mass fractions. Recovery at
-low abundance with an unnamed cell present is not measured.</p>
+low abundance with an unnamed cell present is not measured. Above 1
+means more steady-state maintenance error than the law gives; the gauge
+reads that as more writing, which is IAM&#39;s identification.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b46"></a></p>
 <h3 id="per-cell-maintenance-and-de-novo-readings-by-component-separation">Per-cell
@@ -12694,7 +12721,14 @@ assumes every CpG on the read has the same independent rate; with
 unequal rates the count follows a Poisson-binomial, which is wider. A
 count beyond the tail says nothing about whether the marks sit together
 on the read; a spatial test, conversion errors and a correction for
-testing many reads are needed before calling a block coordinated.</p>
+testing many reads are needed before calling a block coordinated. The
+binomial null uses one rate 1/(1 + D) for every site of a molecule; with
+site-dependent D the count is Poisson-binomial, and bisulfite
+non-conversion and sequencing error (0.2-1 %, the same order as 0.0126)
+add methylated calls the null does not carry unless the meter is
+subtracted first. A fixed 1e-3 tail over millions of fragments flags
+blocks by chance; the false-block rate on unmixed reference libraries is
+the check.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b19"></a></p>
 <h3 id="stacked-per-cell-signal-across-marker-cpgs-brilliance-weighted-z">Stacked
@@ -12882,7 +12916,11 @@ markers and cell types in the reference. <a href="#prior-deconvolution">what thi
 <p><strong>Beware.</strong> Spread estimates are less reliable for a
 cell type with few reference donors. A cell missing from the atlas will
 be assigned to a neighbor and may appear far from it. The law readings
-are set by the cell type and name the cell well above chance.</p>
+are set by the cell type and name the cell well above chance. The
+distance&#39;s metric (Euclidean or with the A-B covariance) and whether the
+type&#39;s own width or the pooled widths (0.04 held, 0.080 bare) are used
+are not stated in this row; low-coverage cells need their metering
+variance added.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b21"></a></p>
 <h3 id="unknown-cell-type-reference-free-deconvolution-catch-all-column">Unknown
@@ -12960,7 +12998,9 @@ constrained at low depth. The pooled cell value is used when no
 cell-specific value exists and is flagged. Because the unknown column&#39;s
 layout is solved in the sample it is used on, it can absorb a real
 discrepancy; whether it recovers a known cell type deliberately left out
-of the atlas (held-out type, held-out markers) is not tested.</p>
+of the atlas (held-out type, held-out markers) is not tested. Row <a href="#row-b10">Joint unknown component (reference-free extra column in
+cfDNA deconvolution)</a>&#39;s unknown column is unconstrained; this
+column&#39;s levels are fixed by the law and only its layout is solved.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b22"></a></p>
 <h3 id="cfdna-fragment-size-profile-fragmentomics-delfi-shortlong-ratio">cfDNA
@@ -13227,7 +13267,10 @@ nucleosome-profiling tools. <a href="#prior-fragmentomics">what this
 adds</a></p>
 <p><strong>Beware.</strong> The reading depends on the platform&#39;s
 fragment-end resolution and on enough fragments per domain. Library
-preparation that alters fragment ends blurs the phasing.</p>
+preparation that alters fragment ends blurs the phasing. 10.4 bp is the
+DNA helical repeat (the rotational phasing of fragment ends), not the
+nucleosome repeat of about 165 to 200 bp; x is the measured domain
+looseness.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b25"></a></p>
 <h3 id="fragmentomics-versus-methylation-discordance-per-cell">Fragmentomics
@@ -13407,7 +13450,8 @@ markers and cell types in the reference. <a href="#prior-deconvolution">what thi
 <p><strong>Beware.</strong> The threshold of 0.12 sits just above the
 largest second-lineage share seen in clean sorted samples (0.112),
 leaving little margin. The result depends on how lineages are grouped in
-the atlas.</p>
+the atlas. The 0.112 maximum comes from the sorted atlas libraries; the
+false-alarm rate on new sorted samples is not reported.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b27"></a></p>
 <h3 id="dominant-cell-type-and-its-share">Dominant cell type and its
@@ -13598,7 +13642,14 @@ expectation is an exceedance to re-check, not a call. A run of unwritten
 calls at sites every atlas cell holds is counted as loss; an unnamed
 cell that leaves these sites unmethylated, a correlated loss on one
 molecule, and a conversion or alignment failure can all give the same
-run, and they are not separated against each other.</p>
+run, and they are not separated against each other. The expectation
+treats calls as independent at T_lab eps_law, while the law&#39;s eps is
+defined for isolated losses between held neighbors; the run expectation
+is therefore a premise, not derived. Reading lost marks at maintained
+sites as more writing (right of the reference point) is IAM&#39;s gauge
+identification: a maintained methylated site moving toward a coin flip
+adds written entropy; in the field&#39;s terms these runs are methylation
+loss.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b29"></a></p>
 <h3 id="each-cell-against-the-persons-own-other-cells-organ-specific-departure">Each
@@ -14969,8 +15020,10 @@ from the reference point of 1.</p>
 firm unit the chain counts isolated losses (an unmethylated CpG between
 two methylated ones on a methylated molecule) and divides by what the
 law expects there: the reference error EPS_DOMAIN(x, L) times the
-laboratory&#39;s term. 1 is the reference point. No reference samples enter;
-one sample is enough.</p>
+laboratory&#39;s term. 1 is the reference point. No control samples enter;
+one sample is enough, read through the laboratory&#39;s measured term (row
+<a href="#row-a11">Laboratory term (instrument calibration to the
+law)</a>).</p>
 <p><strong>IAM&#39;s Law used.</strong> Calls <strong>Maintenance error rate
 on the law (control-free)</strong> (<code>A_CONTROL_FREE</code>);
 <strong>Reference maintenance error at one CpG</strong>
@@ -15079,7 +15132,8 @@ counter. Its firm window 0.05 to 0.30 lies below l* = 1/e = 0.368, the
 domain looseness where ln(x/l*) = 0; the reading at l* is therefore
 carried by the law&#39;s form outside the window, not measured there.
 Opportunities are counted per unit given the counter (conditional), not
-as marginal isolated-loss counts.</p>
+as marginal isolated-loss counts. The firm window 0.05 to 0.30 is a
+chosen cut; how A moves with it is not reported.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-d01"></a></p>
 <h3 id="stray-writing-rate-at-unmethylated-cpgs-11d">Stray writing rate
@@ -15300,7 +15354,9 @@ holds; stray writing at CpG islands no cell marks). The entropy ratio is
 a statistic, not a prediction. A finite number of reads biases each
 site&#39;s entropy (shallow sites read more mixed than they are), and this
 bias is not computed in the same way for the reference and the sample,
-especially near the depth threshold.</p>
+especially near the depth threshold. H(beta_i) is the binary entropy of
+each site&#39;s mean level, not the read-pattern entropy of Xie 2011 or the
+epipolymorphism of Landan 2012; the two measure different things.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c02"></a></p>
 <h3 id="maintenance-error-rate-raw-interior-lone-losses-on-held-reads">Maintenance
@@ -15733,7 +15789,9 @@ conversion correction, Fu et al. 2010). <a href="#prior-de_novo">what
 this adds</a></p>
 <p><strong>Beware.</strong> Counting noise from rare stray calls
 dominates at low depth; bisulfite non-conversion inflates stray writing
-and pushes the score positive.</p>
+and pushes the score positive. The operating range carries the counting
+and person widths only; the uncertainty of the law&#39;s reference (kappa,
+the ATP free-energy band, L_ref) is not added.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-e03"></a></p>
 <h3 id="distance-to-maximum-entropy-headroom">Distance to maximum
@@ -15836,7 +15894,9 @@ missing from the atlas or weak deconvolution misassigns entropy; a cell
 type without its own kappa in the atlas dictionary falls back to the
 pooled value (flagged). Headroom falls as the read entropy rises. The
 ratio is undefined when the reference entropy is itself one bit (H_ref =
-H_max).</p>
+H_max). H_ref is the reference point&#39;s entropy (0.2627 bits at the law&#39;s
+steady-state maintenance error); headroom is undefined if H_ref reaches
+1 bit.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c04"></a></p>
 <h3 id="retention-energy-per-methylated-cpg">Retention energy per
@@ -15942,7 +16002,11 @@ error, any false isolated losses from incomplete conversion or read-end
 artifacts lower the apparent hold energy. The energy is a logarithm of
 an error rate given the model, so it diverges as the error approaches
 zero or one and is not a direct physical measurement; it is reported
-with an interval from the error rate&#39;s counting uncertainty.</p>
+with an interval from the error rate&#39;s counting uncertainty. Reading the
+error odds as a held energy, E/kT = ln((1 - eps)/eps), applies the
+two-state Boltzmann form to a driven, ATP-paid hold; this is IAM&#39;s
+identification (the slow-write rule&#39;s steady state), not an equilibrium
+result.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-d04"></a></p>
 <h3 id="response-of-the-unmethylated-side-to-domain-looseness-kappa">Response
@@ -16782,7 +16846,10 @@ non-conversion reads as stray methylation. The islands read here must
 not be the islands used for the conversion meter (row <a href="#row-k04">Conversion correction to the reference&#39;s scale
 (to_ref)</a>), or the meter would remove the signal; a standardized
 residual needs the reference&#39;s own uncertainty, and its errors should be
-estimated with blocks by donor, batch and region, not by site.</p>
+estimated with blocks by donor, batch and region, not by site. u here is
+the measured stray rate divided by the law&#39;s bare level 1/(1 + D) (about
+0.0126 for a typical cell); off-array islands are read only on
+sequencing.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c08"></a></p>
 <h3 id="hold-alarm-steady-state-maintenance-error-vs-reference-in-sigma">Hold
@@ -16879,7 +16946,9 @@ efficiencies in mouse ES cells (Arand et al. 2012). <a href="#prior-maintenance"
 <p><strong>Beware.</strong> Jackknife spread is only as good as the
 number of independent sites resampled, so thin coverage widens it;
 conversion and read-end artifacts shift the steady-state maintenance
-error itself.</p>
+error itself. eps_ref is derived from M given the measured ATP free
+energy, whose band moves it from 0.0393 to 0.0449; the z uses the
+jackknife error only, without the person width or that band.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-d08"></a></p>
 <h3 id="restore-balance-of-the-unmethylated-record">Restore balance of
@@ -17051,7 +17120,7 @@ across molecules more unevenly than independent binomial loss would
 give, which separates uniform per-site error from heterogeneous
 molecules or mixed cell populations.</p>
 <p><strong>Equation.</strong>
-<code>D = var(losses per molecule) / binomial var</code></p>
+<code>dispersion = var(losses per molecule) / binomial var (not the odds D)</code></p>
 <p><strong>What it does.</strong> This row asks whether
 demethylation/loss events are clumped onto some molecules and spared on
 others, beyond what independent per-site dropout would give. A D near 1
@@ -17254,7 +17323,9 @@ correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT
 efficiencies in mouse ES cells (Arand et al. 2012). <a href="#prior-maintenance">what this adds</a></p>
 <p><strong>Beware.</strong> Needs reads carrying several adjacent CpGs,
 so short fragments and low depth thin it; partially converted reads
-create correlated false losses.</p>
+create correlated false losses. A single marginal P(lost)^2 assumes
+equal loss rates at the two sites; uneven rates between sites or
+molecules (mixtures) raise the ratio above 1 without any coupling.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c12"></a></p>
 <h3 id="run-lengths-of-consecutive-losses-processive-vs-distributive">Run
@@ -17360,7 +17431,9 @@ correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT
 efficiencies in mouse ES cells (Arand et al. 2012). <a href="#prior-maintenance">what this adds</a></p>
 <p><strong>Beware.</strong> Long runs need long reads with many CpGs, so
 short cfDNA fragments under-count them; partially converted reads
-produce artificial runs.</p>
+produce artificial runs. The expected run counts assume independent
+losses at one rate; uneven rates between sites or molecules alone
+produce extra long runs.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c13"></a></p>
 <h3 id="error-in-firm-vs-loose-intermediate-tiles">Error in firm vs
@@ -17460,7 +17533,9 @@ correcting bisulfite conversion error (Fu et al. 2010); dyad-level DNMT
 efficiencies in mouse ES cells (Arand et al. 2012). <a href="#prior-maintenance">what this adds</a></p>
 <p><strong>Beware.</strong> Loose tiles sit largely in PMDs, which
 arrays cover poorly and which need depth; tiles with few opportunities
-give unstable error rates.</p>
+give unstable error rates. How a tile is classed firm or loose is set by
+the domain-looseness row (<a href="#row-at11">PMDs and HMDs (loose and
+highly methylated domains)</a>), not by the error counted here.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c14"></a></p>
 <h3 id="pmd-fraction-loose-share-l">PMD fraction (loose share L)</h3>
@@ -17554,7 +17629,8 @@ domains to be read from the molecules. This L (share of 2,000-CpG tiles
 below 0.70 mean level) is one definition; the share of base pairs in
 PMDs, the share of loose sites and the share of mixed molecules are
 different quantities, and predictions that use L are not compared across
-those definitions.</p>
+those definitions. The 2,000-CpG tile and the 0.70 cutoff are chosen
+settings; how the law&#39;s references move with them is not reported.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c15"></a></p>
 <h3 id="uxm-read-fractions">U/X/M read fractions</h3>
@@ -17729,7 +17805,9 @@ after quality filtering (the tolerance is plus or minus 25 sites), so
 the split rests on fewer sites in thin samples. The 163 sites are those
 of epiTOC2 (Teschendorff, Genome Medicine 2020); counting held and gain
 errors around them is a regional comparison, not epiTOC2&#39;s division-rate
-estimate, and it does not reproduce that estimate.</p>
+estimate, and it does not reproduce that estimate. Reading the clock
+sites&#39; gains as surviving de novo strays is IAM&#39;s identification;
+epiTOC2 itself is the published method.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c17"></a></p>
 <h3 id="late--vs-early-replication-hypomethylation">Late- vs
@@ -17950,7 +18028,7 @@ unit along the genome, with its counting band beside the law&#39;s reference
 at each unit&#39;s domain looseness, as a map of where the hold is strong or
 weak.</p>
 <p><strong>Equation.</strong>
-<code>E_u = kT ln((1 - eps_u)/eps_u) at every unit u, with its counting band</code></p>
+<code>E_u/kT = ln((1 - eps_u)/eps_u) at every unit u, with its counting band</code></p>
 <p><strong>What it does.</strong> The retention energy reading laid out
 unit by unit: E_u = kT ln((1 - eps_u)/eps_u) from each unit&#39;s own
 maintenance error, with its counting band, beside the law&#39;s reference at
@@ -18013,7 +18091,13 @@ bands; conversion artifacts lower the energy locally. The energy is the
 logit of an empirical error, valid only for values strictly between 0
 and 1; at a unit with zero or all errors it is bounded by its counting
 interval, not given a value. The mean of unit energies differs from the
-energy of the pooled error.</p>
+energy of the pooled error. Reading the error odds as a held energy,
+E/kT = ln((1 - eps)/eps), applies the two-state Boltzmann form to a
+driven, ATP-paid hold; this is IAM&#39;s identification (the slow-write
+rule&#39;s steady state), not an equilibrium result. Reading the error odds
+as a held energy, E/kT = ln((1 - eps)/eps), applies the two-state
+Boltzmann form to a driven, ATP-paid hold; this is IAM&#39;s identification
+(the slow-write rule&#39;s steady state), not an equilibrium result.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="sec-sphere"></a></p>
@@ -18232,7 +18316,8 @@ reference here is depth-matched, not the law (the law&#39;s angle is a
 separate reading). The reading is the root mean square of the per-unit
 angles, which differs from one angle between normalized whole-sample
 vectors; its null distribution and the definition of a changed region
-are not given.</p>
+are not given. theta here is the Bhattacharyya angle; the Fisher-Rao
+geodesic distance on the simplex is 2 theta.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-f02"></a></p>
 <h3 id="regions-changed-on-the-information-sphere">Regions changed on
@@ -18391,7 +18476,10 @@ own kappa in the atlas dictionary falls back to the pooled value
 cell type missing from the atlas biases it. Once the angle is defined,
 its cosine and square carry no new information; the alarm is its ratio
 to the counting angle, whose null distribution is not given, and it is
-undefined when the counting angle is zero.</p>
+undefined when the counting angle is zero. The counting-floor angle&#39;s
+formula and the alarm&#39;s null distribution and threshold are not stated
+in this row, and the law side&#39;s own uncertainty (the ATP band, share
+errors) is not carried into the floor.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-f04"></a></p>
 <h3 id="state-fidelity-to-the-law-cos2">State fidelity to the law
@@ -18474,7 +18562,8 @@ Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35,
 <p><strong>Beware.</strong> Stray calls are rare, so depth and
 non-conversion drive the held-versus-stray split; a cell type without
 its own kappa in the atlas dictionary falls back to the pooled value
-(flagged).</p>
+(flagged). cos^2 theta does not show which way a site moved; direction
+comes from the signed readings.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-f05"></a></p>
 <h3 id="overlap-with-the-laws-predicted-state-power-factor-bhattacharyya-coefficient">Overlap
@@ -18685,7 +18774,11 @@ against lost)</a>; <a href="#res-law-sphere-whole-held-lost-balance-law">The law
 balance</a>; <a href="#res-law-sphere-whole-held-lost-balance-se">Its
 standard error</a>.</p>
 <p><strong>Beware.</strong> Units with few held molecules give unstable
-ratios; incomplete conversion inflates the lost mass.</p>
+ratios; incomplete conversion inflates the lost mass. Reading the (1 +
+lost/held)/3 form as the record&#39;s restore balance is IAM&#39;s
+identification; Q_cell = (1 + 1/G_OVER_F)/3 = 0.34887 follows from M.
+Exactly 1/3 is reached only when nothing is lost; at the law&#39;s floor it
+is 1/3 plus a term of order 1e-9.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-f08"></a></p>
 <h3 id="information-sphere-readings-per-tissue-family-jobs">Information
@@ -18703,8 +18796,10 @@ behavior can be seen family by family under one law.</p>
 <code>every Information Sphere reading repeated for 14 tissue families</code></p>
 <p><strong>What it does.</strong> Every Information Sphere reading
 repeated on each of 14 tissue families&#39; own layouts, so maintenance and
-de novo behavior can be seen family by family. Cell types differ only by
-layout; the law is the same.</p>
+de novo behavior can be seen family by family. Cell types differ by
+their layout (loose share, domain looseness and the measured kappa); the
+law is the same. That no per-type constant is needed is IAM&#39;s premise,
+tested by each type&#39;s reading against the law at its own layout.</p>
 <p><strong>IAM&#39;s Law used.</strong> none directly: this entry calls no
 law formula of its own. It is the repetition harness that, for each
 family j, feeds that family&#39;s loose share (L_j) and domain looseness
@@ -19568,7 +19663,8 @@ doi:10.1002/j.1538-7305.1948.tb01338.x. References: Gentilini et al.,
 Aging 7, 568-578 (2015), doi:10.18632/aging.100792.</p>
 <p><strong>Beware.</strong> The share depends on the per-site spread
 used for the z-scores, and low depth inflates extreme values at thinly
-covered sites.</p>
+covered sites. For Gaussian z the share beyond 3 is 0.27 %;
+overdispersed counts raise that baseline.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-g03"></a></p>
 <h3 id="overdispersion-of-maintenance-error-between-regions">Overdispersion
@@ -19586,9 +19682,10 @@ clustering from sampling noise.</p>
 <p><strong>Equation.</strong>
 <code>C = sum_b (k_b - eps_b o_b)^2 / sum_b eps_b (1 - eps_b) o_b, eps_b = eps(x_b, L)</code></p>
 <p><strong>What it does.</strong> This instrument asks whether
-maintenance methylation error — the held-but-wrong CpG calls left behind
-by DNMT1 maintenance copying — is spread evenly across the genome the
-way independent coin-flip (binomial) noise would predict, or whether it
+maintenance methylation error — the lost marks at held CpGs
+(unmethylated calls where the cell keeps the mark) left by DNMT1
+maintenance copying — is spread evenly across the genome the way
+independent coin-flip (binomial) noise would predict, or whether it
 clusters into particular 1,000-CpG regions, as seen in partially
 methylated domains. It compares each region&#39;s observed held count k_b
 against the error level the law assigns that region (eps_b), and sums
@@ -19759,7 +19856,9 @@ blacklisted regions) couples scales and must be corrected; sparse array
 coverage leaves large masked areas. The spectrum depends on how the
 genome is laid out as a map. Its null must preserve local genomic
 structure and the mask; whether the block shuffle does so, and error
-control for regions chosen after looking, are not shown.</p>
+control for regions chosen after looking, are not shown. The genome is
+one-dimensional; the spectrum is of the departure map as laid out on the
+sphere, so it depends on that layout.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-g05"></a></p>
 <h3 id="differentially-methylated-blocks-genome-globe-on-xy-separately">Differentially
@@ -19845,7 +19944,8 @@ Annals of Statistics 29, 1165-1188 (2001),
 doi:10.1214/aos/1013699998.</p>
 <p><strong>Beware.</strong> X and Y must be read separately because of
 dosage and X inactivation, which differ between female and male samples;
-thin coverage leaves blocks unable to clear the line.</p>
+thin coverage leaves blocks unable to clear the line. The family-wise
+method and its level are not stated in this row.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-g07"></a></p>
 <h3 id="differentially-methylated-places-dmrs-fdr-controlled-with-lossgain-direction">Differentially
@@ -20460,7 +20560,7 @@ Royal Statistical Society Series B: Statistical Methodology 57, 289-300
 Annals of Statistics 29, 1165-1188 (2001),
 doi:10.1214/aos/1013699998.</p>
 <p><strong>Beware.</strong> Low depth leaves many sites unable to clear
-the allowance.</p>
+the allowance. The allowance is not given as a formula in this row.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-g15"></a></p>
 <h3 id="morphology-of-methylation-departure-regions-minkowski-functionals">Morphology
@@ -20651,7 +20751,8 @@ the map (monopole and dipole)</a>.</p>
 Journal 622, 759-771 (2005), doi:10.1086/427976.</p>
 <p><strong>Beware.</strong> The dipole follows chrX, so female and male
 samples differ by X inactivation alone; read sex-chromosome structure
-separately.</p>
+separately. The multipoles depend on how the chromosomes are laid out on
+the sphere; invariance under reordering is not shown.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-t02"></a></p>
 <h3 id="equal-area-genome-map-healpix-pixelization">Equal-area genome
@@ -21557,7 +21658,7 @@ probe designs, and reads the array&#39;s own noise floor from its SNP
 genotyping probes, so every later array reading starts from corrected
 beta values.</p>
 <p><strong>Equation.</strong>
-<code>noob background and dye-bias; beta = M / (M + U + 100); self-tare II</code></p>
+<code>noob background and dye-bias; beta = I_meth / (I_meth + I_unmeth + 100); then the run&#39;s own tare (Stage T)</code></p>
 <p><strong>What it does.</strong> This step turns raw IDAT fluorescence
 into the beta value used everywhere downstream as the per-CpG
 methylation read-out, by stripping background signal (noob) and
@@ -21935,7 +22036,9 @@ measures are known to depend on the methylation level itself. <a href="#prior-en
 <p><strong>Beware.</strong> Arrays read methylation fraction differently
 from bisulfite sequencing, so array and sequencing entropy ratios are
 not interchangeable; few identity CpGs on the array for a cell type
-widen the reading.</p>
+widen the reading. The array transfer is a measured per-platform
+calibration, so the reference here is derived given that measured
+transfer.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-r07"></a></p>
 <h3 id="spatial-clustering-of-departures-arrays">Spatial clustering of
@@ -22248,7 +22351,8 @@ Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35,
 <p><strong>Beware.</strong> Arrays report an averaged beta per probe
 with no read-level information, so the distance cannot separate
 within-molecule structure; site groups with few probes give unstable
-distances.</p>
+distances. A distance shows displacement only; it does not say which
+enzyme moved it.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-r11"></a></p>
 <h3 id="array-transfer-projection-of-the-law-held-site-level-1--eps-bare-site-level-11d-angle-to-the-law">Array-transfer
