@@ -32,12 +32,9 @@ You do not set anything. If you repeat a reading from the same raw reads, expect
 <a id="run-inputs_references"></a>
 #### What the chain can read, and every file it reads
 
-Everything the chain can read is listed in one generated document, `sop/INPUTS_AND_REFERENCES.md`, built from the same tables as this SOP. It has four parts:
+Every input the one button takes is printed by `python3 MethylPhys_Interface/run_sample.py --help`, generated from the same table on the project record as this Handbook: sample data (IDAT pairs, beta tables, molecule files, aligned reads, coverage files, GEO samples), information about the sample, an earlier sample of the same person, outputs, run controls, measurements by role, and the builders.
 
-1. **The inputs of the one button.** Every option, grouped: sample data (IDAT pairs, beta tables, molecule files, aligned reads, coverage files, GEO samples), information about the sample, an earlier sample of the same person, outputs, run controls, measurements by role, and the builders. For each sample-data option it gives what the chain does with it, what it cannot give, and whether it has run end to end on the branch. The help text the one button prints at the terminal is generated from the same table.
-2. **The specimen routes.** Every specimen word goes through the intake's own functions when the document is built, so the list is the code's.
-3. **The routes into the one button.** These are the workflows that carry raw data to it: aligning FASTQ files from SRA, published per-CpG tables, GEO molecule files, IDAT folders, and whole-genome runs on cloud machines.
-4. **Every reference file.** The releases outside the repository are listed with their source, how each is fetched and how it is checked: the sequencing atlas the sequencing atlas v3, the aligner index release with its CpG dictionary, the CpG positions, the Illumina manifests, methylprep, SeSAMe, the UCSC annotation and the hg38 lift. Every file in the chain's reference folders and the array atlas is listed with its size, sha256, what is inside, and the chain files that name it.
+Every reference file the chain reads is listed with its sha256 in `reference_manifest.json`; the one button checks them before it reads a sample and refuses the sample when a file differs. The sequencing atlas v3 is checked against its published checksums the same way. Part 3 of this Handbook describes each reference and how it was built.
 
 A commit is refused if an option is missing from that table, if its help text differs, or if a reference file was added or changed without its row.
 

@@ -969,9 +969,9 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **In power-system terms.** *none* (none). No grid counterpart: this is a data-packaging and deposit rule (files, chunks, hashes), not a reading of the system.
 
-**Other inputs.** Tier thresholds (tier 0 under about 1 GB), row-group size of 250,000 CpG, one-column-per-cell convention, sha256 checksum per file, the atlas build code (published with the atlas), Zenodo deposit target, and documentation references (book chapter ch:atlasv3, SOP, Decoder section 21b).
+**Other inputs.** Tier thresholds (tier 0 under about 1 GB), row-group size of 250,000 CpG, one-column-per-cell convention, sha256 checksum per file, the atlas build code (published with the atlas), Zenodo deposit target, and documentation references (book chapter ch:atlasv3, Decoder section 21b).
 
-**Credit.** Zenodo v3 deposit; sha256 checksums listed; the atlas build code (published with the atlas); book chapter ch:atlasv3; SOP "The IAMCell atlas (v3)"; Decoder "21b. The IAMCell atlas (v3): how to rebuild every product".
+**Credit.** Zenodo v3 deposit; sha256 checksums listed; the atlas build code (published with the atlas); book chapter ch:atlasv3; Decoder "21b. The IAMCell atlas (v3): how to rebuild every product".
 
 **Beware.** Check each file's sha256 before reading.
 

@@ -14,7 +14,7 @@ A suite, in the field's word (as in wgbstools); a reference measurement procedur
 - **The Information Sphere**: each sample's distance from the law's predicted state on the sphere of methylation states (Fisher-Rao angle, overlap and fidelity), and its distance from the atlas.
 - **The Globe**: the genome on an equal-area map, each pixel against the law: changed places and blocks with false-discovery control, their clustering, scale spectrum, shapes and large-scale tilt, region families, and two samples of one person compared pixel by pixel.
 - **The Locator**: which places, genes and windows depart, with coupling and run lengths against independent sites at each CpG's own steady-state maintenance error.
-- **Statistics and reporting**: GUM uncertainty, jackknife errors, null tests, end-to-end simulation, within-person change between two samples, and the report, with the operator's procedures (SOP) and every function documented (Decoder).
+- **Statistics and reporting**: GUM uncertainty, jackknife errors, null tests, end-to-end simulation, within-person change between two samples, and the report, with how to run it (Handbook Part 7, Running IAMCell) and every function documented (Decoder).
 
 **What is new.** Each reading is a measurement against a physically derived reference point rather than a comparison with controls, so one sample suffices, cell by cell, and the answer does not move with the choice of controls.
 
