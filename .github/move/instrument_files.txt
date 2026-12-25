@@ -46,6 +46,7 @@ Biological_Physics/MethylPhys/chain/RUN_MANIFEST_and_README.md
 Biological_Physics/MethylPhys/chain/Runtime Matrices/Atlas_Law_Calibration/README.md
 Biological_Physics/MethylPhys/chain/Runtime Matrices/Atlas_Law_Calibration/atlas_law_calibration_v1.json
 Biological_Physics/MethylPhys/chain/Runtime Matrices/Atlas_Law_Calibration/atlas_law_calibration_v3.json
+Biological_Physics/MethylPhys/chain/Runtime Matrices/Atlas_Law_Calibration/atlas_law_calibration_v3_libraries.csv
 Biological_Physics/MethylPhys/chain/Runtime Matrices/Atlas_V21/sequencing_term_v1.json
 Biological_Physics/MethylPhys/chain/Runtime Matrices/Atlas_V21/sex_chromosome_sites_v21.json
 Biological_Physics/MethylPhys/chain/Runtime Matrices/Atlas_V21/sky_order_v21.npz
@@ -307,7 +308,13 @@ Biological_Physics/MethylPhys/chain/stage_within_person.py
 Biological_Physics/MethylPhys/chain/stage_witnesses.py
 Biological_Physics/MethylPhys/chain/toolkit_foreign_detection.py
 Biological_Physics/MethylPhys/chain/toolkit_surface_brightness.py
+Biological_Physics/MethylPhys/chain/tools/atlas_heldonly_reading.py
+Biological_Physics/MethylPhys/chain/tools/build_atlas_calibration.py
+Biological_Physics/MethylPhys/chain/tools/build_where_tables.py
+Biological_Physics/MethylPhys/chain/tools/chain_trace.py
+Biological_Physics/MethylPhys/chain/tools/geo_fetch_idats.py
 Biological_Physics/MethylPhys/chain/tools/plant_law_copy.py
+Biological_Physics/MethylPhys/chain/tools/run_checks.py
 Biological_Physics/MethylPhys/chain/trace_chain.py
 Biological_Physics/MethylPhys/chain/wire_check_entropy.py
 Biological_Physics/MethylPhys/chain/wire_checks.py
@@ -331,5 +338,3 @@ Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_blocks.py
 Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_gh.sh
 Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_samples.csv
 Biological_Physics/MethylPhys/manual/OM_v4_decoder.md
-Biological_Physics/MethylPhys/chain/Runtime Matrices/Atlas_Law_Calibration/atlas_law_calibration_v3_libraries.csv
-Biological_Physics/MethylPhys/chain/tools/atlas_heldonly_reading.py
