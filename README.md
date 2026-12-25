@@ -115,7 +115,7 @@ IAMCell uses the field's words wherever the field has one. Where the idea is new
 
 Counted from the chain's code at each release ([details in the Handbook](5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md#numbers)).
 
-- **The code:** 117 modules; 1,495 functions plus 167 inner helpers; 23,532 lines of code and 4,367 lines of in-code documentation; 126 planted checks, each a sample with a known answer the chain must recover.
+- **The code:** 117 modules; 1,496 functions plus 167 inner helpers; 23,542 lines of code and 4,371 lines of in-code documentation; 126 planted checks, each a sample with a known answer the chain must recover.
 - **What goes in:** 90 options of the one button, 5 routes into it, and 216 reference files, each linked to the instruments that read it.
 - **What comes out:** 406 reportable results, 314 on the sequencing route and 152 on the array route (some on both). By kind: 78 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options. Beside them, 263 settings and run details.
 - **What is described:** 203 instruments and tools; 50 pieces of IAM's Law.
@@ -205,7 +205,7 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 
 ## IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit fac5ede9a each time the documents are built.
+Counted from the instrument's code and outputs at commit 0c051d4f1 each time the documents are built.
 
 | | Count |
 |---|---:|
@@ -227,7 +227,7 @@ Counted from the instrument's code and outputs at commit fac5ede9a each time the
 | Settings and run details | 263 |
 | Modules | 117 |
 | Public functions | 1,051 |
-| Lines of code | 23,532 |
+| Lines of code | 23,542 |
 
 ## Published data (Zenodo)
 

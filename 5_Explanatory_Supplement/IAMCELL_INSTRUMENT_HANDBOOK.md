@@ -1209,20 +1209,20 @@ IAM's Law prices every irreversible record at $k_BT \ln 2$ per bit, written on t
 <a id="numbers"></a>
 ### IAMCell by the numbers
 
-Counted from the chain's code and records each time this Handbook is built. **The code:** 117 modules; 1,495 functions (1,051 public, the rest internal helpers of their module), plus 167 small helpers defined inside other functions; 23,532 lines of code, 4,367 lines of documentation inside the code and 913 comment lines (blank lines not counted). **The checks:** 126 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 203 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)); 216 reference files, each with the instruments that read it. **What comes out:** 406 reportable results in all: 314 on the sequencing route and 152 on the array route (some on both); by kind 78 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
+Counted from the chain's code and records each time this Handbook is built. **The code:** 117 modules; 1,496 functions (1,051 public, the rest internal helpers of their module), plus 167 small helpers defined inside other functions; 23,542 lines of code, 4,371 lines of documentation inside the code and 913 comment lines (blank lines not counted). **The checks:** 126 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 203 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)); 216 reference files, each with the instruments that read it. **What comes out:** 406 reportable results in all: 314 on the sequencing route and 152 on the array route (some on both); by kind 78 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
 
 | Part of the chain | Modules | Functions | Public | Inner helpers | Lines of code | Lines of documentation | Comment lines |
 |---|---|---|---|---|---|---|---|
 | the instruments (stage modules) | 63 | 892 | 688 | 61 | 11,992 | 2,819 | 492 |
 | the one button and the report | 14 | 220 | 117 | 35 | 5,235 | 405 | 225 |
-| the planted checks | 14 | 229 | 144 | 57 | 4,090 | 705 | 120 |
+| the planted checks | 14 | 230 | 144 | 57 | 4,100 | 709 | 120 |
 | the chain's tools | 9 | 30 | 13 | 3 | 370 | 57 | 9 |
 | other chain modules | 17 | 124 | 89 | 11 | 1,845 | 381 | 67 |
-| **Total** | **117** | **1,495** | **1,051** | **167** | **23,532** | **4,367** | **913** |
+| **Total** | **117** | **1,496** | **1,051** | **167** | **23,542** | **4,371** | **913** |
 
 ### IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit fac5ede9a each time the documents are built.
+Counted from the instrument's code and outputs at commit 0c051d4f1 each time the documents are built.
 
 | | Count |
 |---|---:|
@@ -1244,7 +1244,7 @@ Counted from the instrument's code and outputs at commit fac5ede9a each time the
 | Settings and run details | 263 |
 | Modules | 117 |
 | Public functions | 1,051 |
-| Lines of code | 23,532 |
+| Lines of code | 23,542 |
 
 ### Terms used here
 
