@@ -463,7 +463,7 @@ Methods that do not come from cosmology: the methods of this work first, then ev
 
 | File | Bytes | sha256 (first 16) | What is inside | Named in |
 |---|---|---|---|---|
-| cell_gauge_marks_v1.json | 5,095 | `a9f2bbd049b268a7` | JSON, keys: book, floor, normal, breach, full_surface, left_region, right_region, direction_entry, normal_by_instrument, reading, misreading, forbidden ... | report_v3.py, report_v4.py |
+| cell_gauge_marks_v1.json | 5,100 | `099b1315b8006729` | JSON, keys: book, floor, normal, breach, full_surface, left_region, right_region, direction_entry, normal_by_instrument, reading, misreading, forbidden ... | report_v3.py, report_v4.py |
 
 </details>
 
