@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-b31cb19949888ce8; law module b0180d9b492c93c2). One of the four
+fa6f9fce566539f5; law module b0180d9b492c93c2). One of the four
 instrument documents, with the book, the SOP and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -2270,7 +2270,7 @@ settings and run details beside them.</p>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit 1299c7284
+<p>Counted from the instrument&#39;s code and outputs at commit ecfb5d7f5
 each time the documents are built.</p>
 <table>
 <thead>
@@ -4301,7 +4301,12 @@ ratio does not test the law. Cells without their own kappa use the
 pooled value and are flagged. No planted check yet covers the per-CpG
 ratio against the law. Changes to the law&#39;s constants are made in
 stage_law_constants.py, computed from the law&#39;s measured inputs, and the
-chain&#39;s checks are rerun.</p>
+chain&#39;s checks are rerun. What each level rests on, separately: the held
+level is computed from the law given the cell&#39;s measured domain
+looseness x and loose share L; the unmethylated-side level needs, in
+addition, the cell&#39;s measured response kappa (the pooled value, flagged,
+for a cell without its own); the loose level is the measured layout
+itself and is never presented as a prediction.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-at04"></a></p>
 <h3 id="laboratory-term-calibration-of-the-held-cpg-methylation-level">Laboratory-term
@@ -9787,7 +9792,7 @@ methylation calls from two independent halves of its reads, so every
 Deconvolver fit, jackknife error and sampler uses the scatter actually
 present in that run rather than an assumed inflation factor.</p>
 <p><strong>Equation.</strong>
-<code>phi = sum_over_units [ (p_a - p_b)^2 ] / sum_over_units [ p(1-p) * (1/n_a + 1/n_b) ], summed over CpG units with &gt;= 10 calls in each half, pooled-level bias subtracted exactly</code></p>
+<code>phi = sum_over_units [ (p_a - p_b)^2 ] / sum_over_units [ p(1-p) * (1/n_a + 1/n_b) ], summed over CpG units with &gt;= 10 calls in each half, and the pooled level&#39;s own bias removed: the pooled level comes from the same calls, so E[p(1-p) as read] = p(1-p)(1 - phi/N) with N = n_a + n_b, which at phi = 1 is the finite-sample correction N/(N-1); phi is the fixed point of this relation, floored at 1</code></p>
 <p><strong>What it does.</strong> Because a methylation level comes from
 finitely many DNA molecule copies, not from an idealized binomial draw,
 splitting a sample&#39;s reads in half and comparing the two halves&#39; calls
@@ -9866,7 +9871,13 @@ Generalized Linear Models, 1989.</p>
 <p><strong>Beware.</strong> On known-answer tests, the measurement met
 the bar at phi 1.0 and 2.5, but read 0.7% high at phi 1.5, which did not
 meet the bar. Units require at least 10 calls in each half, so low-depth
-cfDNA samples supply fewer units.</p>
+cfDNA samples supply fewer units. The two halves are random splits of
+the same library&#39;s reads, so phi measures technical overdispersion of
+the counting (copies, within-unit heterogeneity, meter noise); it is not
+a comparison of independent biological replicates. The correction (1 -
+phi/N) is exact for phi = 1 and a first-order form above it, which may
+be why the known answer at phi 1.5 read 0.7 % high; that check is
+open.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-k25"></a></p>
 <h3 id="metering-uncertainty-of-every-whole-sample-reading-counting-and-genome-block-resampling">Metering
