@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the project's single record (fingerprint f557bd82641063d2; law module b0180d9b492c93c2). One of the four instrument documents, with the book, the SOP and the Decoder.*
+*Generated from the project's single record (fingerprint e199163f165c9892; law module b0180d9b492c93c2). One of the four instrument documents, with the book, the SOP and the Decoder.*
 
 <a id="contents"></a>
 ## Contents
@@ -1116,7 +1116,7 @@ Counted from the chain's code and records each time this Handbook is built. **Th
 
 ### IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit f6a6a9706 each time the documents are built.
+Counted from the instrument's code and outputs at commit 6af1ee7e4 each time the documents are built.
 
 | | Count |
 |---|---:|

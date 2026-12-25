@@ -444,7 +444,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **In power-system terms.** *topology processing (configuration known before states are estimated)* (same job). The estimator first builds the network's configuration from breaker statuses so a configuration difference is not read as a change of state. A common genetic variant that destroys or creates a CpG is a configuration difference in the DNA itself; the guard marks it so genetics is not read as a change in writing.
 
-**Other inputs.** common-variant CpG catalog packaged as Runtime Matrices/Variant_Mask/variant_cpg_mask_v1.npz; locator place coordinates from the atlas; no law constants are used in this check.
+**Other inputs.** common-variant CpG catalog packaged as Runtime Matrices/Variant_Mask/variant_cpg_mask_v1.npz; locator place coordinates from the atlas; no law constants are used in this check. The catalog: UCSC's hg19 table snp151Common (dbSNP build 151; UCSC's common set, variants with a minor allele frequency of at least 1 % that map to one place in the genome), single-base variants only (class 'single'); a CpG is masked when its C or its G is such a variant. Built by Runtime Matrices/Variant_Mask/build_variant_mask.py from snp151Common.txt.gz (hgdownload.soe.ucsc.edu/goldenPath/hg19/database/) and the hg19 CpG dictionary (CpG.bed.gz, 28,217,448 CpGs) of the repository's index release. Variants without frequency data and a person's own rare variants are not in the mask.
 
 **In the chain.** [stage_where.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_where.py), [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py)
 
