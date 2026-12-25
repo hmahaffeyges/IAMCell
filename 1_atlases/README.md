@@ -600,7 +600,7 @@ Methods that do not come from cosmology: the methods of this work first, then ev
 
 | File | Bytes | sha256 (first 16) | What is inside | Named in |
 |---|---|---|---|---|
-| report_text.json | 50,231 | `1a23550a372465d1` | JSON, keys: intro, sections, sequencing | report_v4.py |
+| report_text.json | 50,303 | `b682efe4b3d17cf0` | JSON, keys: intro, sections, sequencing | report_v4.py |
 
 </details>
 
