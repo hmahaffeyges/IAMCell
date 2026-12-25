@@ -45,7 +45,7 @@ Everything IAMCell expects of a cell's record, before it looks at any data, star
 
 ### What M is
 
-<p align="center"><b>M</b> = ΔG<sub>ATP</sub> / (R T) = 54,000 J/mol ÷ (8.314462 J/(mol·K) × 310.15 K) = <b>20.94</b></p>
+> **M** = ΔG<sub>ATP</sub> / (R T) = 54,000 J/mol ÷ (8.314462 J/(mol·K) × 310.15 K) = **20.94**
 
 M is a ratio of two energies, so it has no units.
 
