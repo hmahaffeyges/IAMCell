@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-13afc4877b286fcb; law module b2a9b6eab04ae6bc). One of the three
+6d72bef9b019f76f; law module b2a9b6eab04ae6bc). One of the three
 instrument documents, with the book and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -1577,12 +1577,13 @@ buy, the most faithful record a cell&#39;s fuel allows;</li>
 <li><strong>1, the reference point</strong>: the law&#39;s expected state
 for that cell type;</li>
 <li><strong>the ceiling</strong> on the right: the full surface, every
-identity site at a coin flip.</li>
+identity site at equal odds.</li>
 </ul>
 <p>A reading right of 1 means more writing than the reference point,
-toward the full surface. Tumors read there, and they keep their
-identity. A reading outside the operating range around 1 is an
-exceedance: it is re-checked and monitored, never a diagnosis.</p>
+toward the full surface (the direction of rising entropy on the cell&#39;s
+surface). Tumors read there, and they keep their identity. A reading
+outside the operating range around 1 is an exceedance: it is re-checked
+and monitored, never a diagnosis.</p>
 <h3 id="why-a-fixed-scale-matters">Why a fixed scale matters</h3>
 <p>No one reads a methylation level directly. Bisulfite chemistry, the
 sequencer, alignment and the counting rules all shift the numbers a
@@ -1862,7 +1863,7 @@ gauge has a fixed reference point that no group of control samples sets.
 The floor is the left end of every gauge: readings to the left of 1 move
 toward it, toward fewer errors and a more faithful record, and no
 reading can pass it. The right end is the ceiling, where every identity
-site sits at a coin flip.</p>
+site sits at equal odds.</p>
 <h3 id="what-m-is-not">What M is not</h3>
 <p><strong>It is not metabolism or a metabolic rate.</strong> Basal
 metabolic rate is a flow: energy per unit time, which rises with
@@ -1960,11 +1961,11 @@ layout</h2>
 <p>Every reading on IAMCell&#39;s gauge is a ratio: what the sample shows,
 divided by what IAM&#39;s Law says that same cell must show. A reading of 1
 is the law&#39;s point. Left of 1 is less writing on the cell&#39;s surface,
-down to the floor; right of 1 is more writing, up to the ceiling where
-every identity site is at a coin flip. This section explains exactly
-where the denominator, the 1, comes from, because it is the single most
-important difference between IAMCell and the way the field reads
-methylation today.</p>
+down to the floor; right of 1 is more writing, toward rising entropy, up
+to the ceiling where every identity site is at equal odds. This section
+explains exactly where the denominator, the 1, comes from, because it is
+the single most important difference between IAMCell and the way the
+field reads methylation today.</p>
 <h3 id="on-sequencing-the-1-always-comes-from-iams-law">On sequencing,
 the 1 always comes from IAM&#39;s Law</h3>
 <p>For every sequenced sample (whole-genome bisulfite or enzymatic
@@ -1995,7 +1996,8 @@ laboratory&#39;s term</td>
 layout</td>
 </tr>
 <tr>
-<td>Methylation entropy reading</td>
+<td>Methylation entropy reading (the whole sample, and each cell the
+Deconvolver finds)</td>
 <td>the atlas&#39;s law layer: the law&#39;s level at every CpG for every cell
 type, mixed in the sample&#39;s own cell shares</td>
 </tr>
@@ -2035,11 +2037,14 @@ person-to-person widths say how far a sample normally sits from 1 by
 chance and by who the person is. They set the width of the band, never
 the center.</li>
 <li><strong>Loose sites.</strong> At CpGs a cell type leaves loose
-(neither kept methylated nor kept clear), the law gives no single level,
-so the expected value there is the atlas&#39;s measured level. This is the
-one place a measured level enters an expected value, and it is confined
-to loose sites; the readings on the gauge are read at held and
-unmethylated sites.</li>
+(neither kept methylated nor kept clear), the law&#39;s level is ½, equal
+odds: such a site is restored without a sustained push (long form 1d).
+In the purified-cell atlas the CpGs classed as loose average 0.553
+instead (74 cell types; k = 2 interval 0.549 to 0.557), the same at
+every domain looseness, so the expected value there is the atlas&#39;s
+measured level. This is the one place a measured level enters an
+expected value, and it is confined to loose sites; the readings on the
+gauge are read at held and unmethylated sites.</li>
 <li><strong>Two comparison readings.</strong> The methylation-pattern
 distance from the depth-matched reference, and the angle to the
 reference atlas, are comparisons by design: they say how far a sample&#39;s
@@ -2119,15 +2124,15 @@ clear, the writer makes one selection step whose strength also comes
 from M: ln D = E_hold + 1 = 4.07 at the turning point, rising as the
 sample&#39;s loose share falls. That is why islands stay clear, with a stray
 mark about 1 call in 59 or fewer.</li>
-<li><strong>The ceiling.</strong> Every identity site at a coin flip:
-the full surface written. Right of the reference point means more
-writing; tumors sit there and keep their identity.</li>
+<li><strong>The ceiling.</strong> Every identity site at equal odds: the
+full surface written. Right of the reference point means more writing,
+toward rising entropy; tumors sit there and keep their identity.</li>
 <li><strong>The person.</strong> The double helix (no mark, one or two)
 gives one sixth of person-to-person variance, which a person carries
 across all their cells; it cancels when a person is compared with
 themself.</li>
 <li><strong>The restore balance.</strong> Held and lost marks at a site
-balance at 0.3489, between 1/3 (nothing lost) and 2/3 (a coin flip): one
+balance at 0.3489, between 1/3 (nothing lost) and 2/3 (equal odds): one
 number that says how a cell&#39;s record is being kept, read the way an
 operator reads the balance of a grid.</li>
 </ol>
@@ -2270,7 +2275,7 @@ quantity says about the cell</h2>
 <tbody>
 <tr>
 <td>Loose share L</td>
-<td>how much of its region runs near the coin flip (its partially
+<td>how much of its region runs near equal odds (its partially
 methylated domains)</td>
 <td><a href="#row-c14">C14</a></td>
 </tr>
@@ -2311,8 +2316,8 @@ meter is removed</td>
 </tr>
 <tr>
 <td>Restore balance</td>
-<td>how its restores stand against its losses: 1/3 a perfect hold, 2/3 a
-coin flip</td>
+<td>how its restores stand against its losses: 1/3 a perfect hold, 2/3
+equal odds</td>
 <td><a href="#row-f07">F07</a>, <a href="#row-d08">D08</a></td>
 </tr>
 <tr>
@@ -2427,8 +2432,8 @@ molecule by molecule.</p>
 <p>Counted from the chain&#39;s code and records each time this Handbook is
 built. <strong>The code:</strong> 117 modules; 1,496 functions (1,051
 public, the rest internal helpers of their module), plus 167 small
-helpers defined inside other functions; 23,542 lines of code, 4,371
-lines of documentation inside the code and 913 comment lines (blank
+helpers defined inside other functions; 23,565 lines of code, 4,374
+lines of documentation inside the code and 915 comment lines (blank
 lines not counted). <strong>The checks:</strong> 126 planted checks:
 each builds a sample whose right answer is known (cells at set shares, a
 steady-state maintenance error set on the law, a planted departure),
@@ -2465,9 +2470,9 @@ settings and run details beside them.</p>
 <td>892</td>
 <td>688</td>
 <td>61</td>
-<td>11,992</td>
-<td>2,819</td>
-<td>492</td>
+<td>12,013</td>
+<td>2,822</td>
+<td>494</td>
 </tr>
 <tr>
 <td>the one button and the report</td>
@@ -2485,7 +2490,7 @@ settings and run details beside them.</p>
 <td>230</td>
 <td>144</td>
 <td>57</td>
-<td>4,100</td>
+<td>4,102</td>
 <td>709</td>
 <td>120</td>
 </tr>
@@ -2515,14 +2520,14 @@ settings and run details beside them.</p>
 <td><strong>1,496</strong></td>
 <td><strong>1,051</strong></td>
 <td><strong>167</strong></td>
-<td><strong>23,542</strong></td>
-<td><strong>4,371</strong></td>
-<td><strong>913</strong></td>
+<td><strong>23,565</strong></td>
+<td><strong>4,374</strong></td>
+<td><strong>915</strong></td>
 </tr>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit 9faec810d
+<p>Counted from the instrument&#39;s code and outputs at commit 3dbc9e745
 each time the documents are built.</p>
 <table>
 <thead>
@@ -2606,7 +2611,7 @@ each time the documents are built.</p>
 </tr>
 <tr>
 <td>Lines of code</td>
-<td style="text-align: right;">23,542</td>
+<td style="text-align: right;">23,565</td>
 </tr>
 </tbody>
 </table>
@@ -2680,8 +2685,10 @@ computed from M, not taken from control samples.</td>
 </tr>
 <tr>
 <td><strong>ceiling (full surface)</strong></td>
-<td>every identity site at a coin flip: the most writing a cell&#39;s record
-can carry. Right of the reference point means more writing.</td>
+<td>every identity site at equal odds: the record saturated, at its most
+disorder (entropy). Right of the reference point is less fidelity:
+kept-methylated sites losing marks and kept-unmethylated sites gaining
+them both move a site right, toward equal odds.</td>
 <td>none (new)</td>
 </tr>
 <tr>
@@ -2693,6 +2700,14 @@ law, toward the floor. Gain and loss name which way a methylation level
 moved; left and right name where that places the cell.</td>
 <td>none; the field reports gain and loss (hyper- and
 hypomethylation)</td>
+</tr>
+<tr>
+<td><strong>equal odds</strong></td>
+<td>a site written either way equally often: level ½, the
+maximum-entropy state of a two-state site. It is the law&#39;s level for a
+site written without a sustained push, and the state of every identity
+site at the ceiling.</td>
+<td>50 % (intermediate) methylation; maximal methylation entropy</td>
 </tr>
 <tr>
 <td><strong>equations of state</strong></td>
@@ -2888,7 +2903,7 @@ practice.</p>
 that choice and has no zero and no units</td>
 <td>computed from the free energy of one ATP and body temperature: the
 floor 1/(1+e^M), the reference point 1, the ceiling (every identity site
-at a coin flip); the same for every study</td>
+at equal odds); the same for every study</td>
 <td>a reading that means the same thing in every laboratory and every
 study, with no shared controls</td>
 <td>maintained level 95.55 % predicted from M alone; share of each ATP
@@ -2946,7 +2961,7 @@ tissue</td>
 <td>fixed cutoffs chosen by convention (for example below 0.2
 unmethylated, above 0.8 methylated)</td>
 <td>three states with levels from the law (maintained 1 − ε,
-unmethylated 1/(1 + D), coin flip ½), chosen by likelihood at each
+unmethylated 1/(1 + D), equal odds ½), chosen by likelihood at each
 CpG</td>
 <td>a state call with a physical meaning and a probability, at
 single-CpG resolution</td>
@@ -3462,7 +3477,7 @@ plus lost) (<code>Q_CELL</code>)</h4>
 <code>Q_CELL = (1 + 1 / G_OVER_F) / 3</code> = 0.348871</p>
 <p><strong>What it means.</strong> The restore balance of a maintained
 record, (1 + losses/restores)/3 = 0.3489. It runs from 1/3 for a
-perfectly held record to 2/3 for a coin-flip write, and the law&#39;s
+perfectly held record to 2/3 for a equal-odds write, and the law&#39;s
 maintained hold sits just above 1/3. The Information Sphere reads it per
 unit of the genome.</p>
 <p><strong>Instruments that use it.</strong> <a href="#row-a10">Split-half reproducibility (noise-corrected)</a>; <a href="#row-k22">Array dye bias, background and probe-type
@@ -3502,8 +3517,8 @@ balance (1 + floor)/3.</p>
 sudden write (<code>BALANCE_AT_COIN_FLIP</code>)</h4>
 <p><strong>Equation.</strong> <code>BALANCE_AT_COIN_FLIP = 2 / 3</code>
 = 0.666667</p>
-<p><strong>What it means.</strong> 2/3: one restore per loss, a coin
-flip; the balance of the upper fixed point.</p>
+<p><strong>What it means.</strong> 2/3: one restore per loss, equal
+odds; the balance of the upper fixed point.</p>
 <p><a id="law-pump-ceiling"></a></p>
 <h4 id="pump-ceiling-pump_ceiling">Pump ceiling
 (<code>PUMP_CEILING</code>)</h4>
@@ -3517,7 +3532,7 @@ than spend. It also gives the person&#39;s sixth (PERSON_SHARE).</p>
 point (the full surface) (<code>CEILING_EPS</code>)</h4>
 <p><strong>Equation.</strong> <code>CEILING_EPS = 1 / 2</code> = 0.5</p>
 <p><strong>What it means.</strong> The right end of the gauge: every
-identity CpG at a coin flip (error 1/2), the full writing surface.
+identity CpG at equal odds (error 1/2), the full writing surface.
 Readings right of 1 mean more writing than the reference point, moving
 toward this ceiling. A tumor reads here and keeps its identity: it
 writes more, it does not lose who it is. On the entropy reading the full
@@ -3963,7 +3978,7 @@ partially methylated domains bounded at the law&#39;s <span class="math inline">
 than by a fitted segmentation; the law&#39;s level at that site and cell
 (the law layer); the noise maps that separate the person from the
 counting; masks for sex chromosomes and allele-linked CpGs, so an
-allelic ½ is never read as the coin flip; and the markers that separate
+allelic ½ is never read as equal odds; and the markers that separate
 each cell from its nearest relatives. The full inventory of layers is in
 the <a href="#sec-atlasfiles">atlases README</a>.</li>
 <li><strong>What is measured and what is derived.</strong> The layout
@@ -4436,7 +4451,7 @@ amount)</strong> (<code>LND_LEVEL</code>).</p>
 law&#39;s own states, so no cutoff is fitted to the data: held at the
 reference steady-state maintenance error derived from M through the
 slow-write rule, unmethylated at the writer&#39;s selection step D derived
-from M, loose at the full surface where a site is a coin flip. Fixed
+from M, loose at the full surface where a site is equal odds. Fixed
 cutoffs such as 0.2 and 0.8 put a site in a class by its level alone,
 ignoring how many calls support it; a likelihood margin in nats treats a
 CpG with 12 calls and one with 200 calls on the same footing of
@@ -5745,13 +5760,13 @@ reading?</p>
 <p><strong>Purpose.</strong> Sets aside CpGs that would mislead a
 reading: sex chromosomes, mitochondrial DNA, and sites near one half
 because of the two alleles (imprinting or allele-specific methylation),
-which the law would otherwise read as a coin flip.</p>
+which the law would otherwise read as equal odds.</p>
 <p><strong>Equation.</strong>
 <code>mask bits per CpG: 1 chrX, 2 chrY, 4 chrM, 8 allelic candidate (level 0.30-0.70 in &gt;= 90 % of cells), plus pile-up and variant masks</code></p>
 <p><strong>What it does.</strong> Flags CpGs that would mislead a
 reading: sex chromosomes, mitochondrial DNA, and sites that sit near 1/2
 because of the two alleles (genomic imprinting or allele-specific
-methylation), which the law would otherwise read as a coin flip.</p>
+methylation), which the law would otherwise read as equal odds.</p>
 <p><strong>IAM&#39;s Law used.</strong> protects the law&#39;s reading: an
 allelic 1/2 is a fact of the genome, not the upper fixed point</p>
 <p><strong>How it works.</strong> The completion builder writes mask
@@ -5767,14 +5782,14 @@ read them. The atlas-layer readings take the same record. Without the
 atlas, nothing is changed and the record says why.</p>
 <p><strong>Why it is built this way.</strong> An allele-specific or
 imprinted CpG sits near one half because one allele is methylated and
-the other is not; the law would read that as a site at the coin flip,
-the full surface, which is a statement about writing that is false
-there. Sex chromosomes carry a single copy in some cells and an
-inactivated copy in others, and mitochondrial DNA is not chromatin;
-their levels follow different rules. Setting them aside before reading
-protects the gauge: a reading right of 1 must come from writing, not
-from the genome&#39;s own structure. Recording the calls first keeps every
-data point and lets a researcher see what was set aside.</p>
+the other is not; the law would read that as a site at equal odds, the
+full surface, which is a statement about writing that is false there.
+Sex chromosomes carry a single copy in some cells and an inactivated
+copy in others, and mitochondrial DNA is not chromatin; their levels
+follow different rules. Setting them aside before reading protects the
+gauge: a reading right of 1 must come from writing, not from the
+genome&#39;s own structure. Recording the calls first keeps every data point
+and lets a researcher see what was set aside.</p>
 <p><strong>How it was tested.</strong> W_SET_ASIDE in
 wire_checks_decisions.py, on a synthetic atlas with mask bits, checks
 that the set-aside CpGs are zeroed in every count array and only they,
@@ -5805,7 +5820,7 @@ estimator for known non-standard configuration</em> (same job). Points
 whose reading reflects a known special configuration are set aside so
 the estimator does not misread them. Sex chromosomes, mitochondrial DNA
 and allelic sites, which read near one half by their two alleles, are
-set aside so the law does not read them as a coin flip.</p>
+set aside so the law does not read them as equal odds.</p>
 <p><strong>Other inputs.</strong> genome annotation; atlas levels</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py">stage_atlas_layers.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-atlas-layers">Atlas
@@ -5816,7 +5831,7 @@ mask</a>; <a href="#res-set-aside-by-bit">Set aside, by reason</a>; <a href="#re
 Reports 9, 9354 (2019), PMID 31249361 (the ENCODE Blacklist); published
 imprinting lists.</p>
 <p><strong>Beware.</strong> An allele-specific site the mask misses will
-read as a coin flip; the mask must be applied before any reading.</p>
+read as equal odds; the mask must be applied before any reading.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-at29"></a></p>
 <h3 id="problematic-regions-set-aside-encode-blacklist-v2">Problematic
@@ -12603,7 +12618,7 @@ were written together on one strand of one cell, so the whole pattern is
 evidence for one origin; averaging per CpG throws that away. The
 posteriors are used as weights, not calls: cfDNA fragments carry a
 median of 2 calls at a marker unit, so single fragments cannot be named
-one by one. The comparison with the coin flip uses the law&#39;s ceiling
+one by one. The comparison with equal odds uses the law&#39;s ceiling
 (CEILING_EPS = 1/2): a molecule unlike every atlas cell and nearer the
 full surface is counted, never assigned to a cell.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
@@ -12691,11 +12706,11 @@ levels are set by the law (M, the slow-write rule, the domain term
 around l* = 1/e) and by each cell&#39;s own layout, so the reference carries
 no one laboratory&#39;s counting noise and no donor set&#39;s quirks. The
 laboratory&#39;s term enters only on held molecules, where it is measured.
-Loose markers keep their measured level by role: the coin flip is the
-law&#39;s ceiling, not a cell&#39;s operating level. After the planted
-comparison showed the law-level reference identifies at least as well as
-the measured one, it became the main identification reference; the
-measured reference is read beside it on every sample.</p>
+Loose markers keep their measured level by role: equal odds is the law&#39;s
+ceiling, not a cell&#39;s operating level. After the planted comparison
+showed the law-level reference identifies at least as well as the
+measured one, it became the main identification reference; the measured
+reference is read beside it on every sample.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b13">the
 Decoder, B13</a>.</p>
@@ -12876,8 +12891,8 @@ fully written molecules with &gt;= 3 such calls against the law&#39;s
 expectation; the sample&#39;s excess carried as its own term), the per-cell
 stage&#39;s score_first (written calls and fully written molecules per
 million at all-bare CpGs, read before identification), and the count of
-molecules unlike every atlas cell and nearer the coin flip. Inputs named
-by the row: x, the sample&#39;s loose share L and each cell type&#39;s layout
+molecules unlike every atlas cell and nearer equal odds. Inputs named by
+the row: x, the sample&#39;s loose share L and each cell type&#39;s layout
 L_ref. The law&#39;s constants live in stage_law_constants.py, computed from
 the law&#39;s measured inputs; changes are made there and the chain&#39;s checks
 are rerun.</p>
@@ -13160,14 +13175,14 @@ score_first (written calls and fully written molecules per million at
 all-bare CpGs, read before identification); (3) uxm_on_law: each
 molecule&#39;s most likely state among the law&#39;s three levels at l* = 1/e
 and the sample&#39;s L (held; unmethylated stray level, kappa pooled and
-flagged; the coin flip), with shares U, M and X and their errors.
+flagged; equal odds), with shares U, M and X and their errors.
 Resolution: molecule.</p>
 <p><strong>Why it is built this way.</strong> Sporadic strays are
 independent per call at the law&#39;s stray level, so a molecule written at
 every all-bare CpG should be rare: the product of small levels. An
 excess over that expectation says coordinated writing on one molecule, a
 block. Comparing with the law&#39;s expectation, not a control, gives the
-zero. The coin-flip state is the full surface (CEILING_EPS = 1/2), so X
+zero. The equal-odds state is the full surface (CEILING_EPS = 1/2), so X
 counts molecules at the ceiling.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b18">the
@@ -14147,7 +14162,7 @@ treats calls as independent at T_lab eps_law, while the law&#39;s eps is
 defined for isolated losses between held neighbors; the run expectation
 is therefore a premise, not derived. Reading lost marks at maintained
 sites as more writing (right of the reference point) is IAM&#39;s gauge
-identification: a maintained methylated site moving toward a coin flip
+identification: a maintained methylated site moving toward equal odds
 adds written entropy; in the field&#39;s terms these runs are methylation
 loss.</p>
 <p><a href="#contents">Back to contents</a></p>
@@ -15316,7 +15331,7 @@ operating range?</td>
 <tr>
 <td><a href="#row-e03">Distance to maximum entropy (headroom)</a></td>
 <td>How much of the distance to the maximum possible methylation entropy
-— every CpG site at a coin flip — still separates a site&#39;s (or domain&#39;s,
+— every CpG site at equal odds — still separates a site&#39;s (or domain&#39;s,
 or deconvolved cell type&#39;s) measured entropy from the law-given
 reference level?</td>
 <td>DERIVED</td>
@@ -15751,13 +15766,13 @@ deconvolved cell-type mixture?</p>
 <p><strong>Purpose.</strong> Measures methylation entropy at a cell&#39;s
 identity CpGs over the entropy expected at the reference level for the
 sample&#39;s own deconvolved cell mixture, showing whether identity sites
-are being written toward a coin flip.</p>
+are being written toward equal odds.</p>
 <p><strong>Equation.</strong>
 <code>the entropy ratio = mean_i H(beta_i) / mean_i H(e_i), identity sites i; H(b) = -b log2 b - (1 - b) log2(1 - b); e_i = sum_g f_g mu_g,i (mu from the law x layout once the dictionary is built)</code></p>
 <p><strong>What it does.</strong> Methylation entropy at the CpGs that
 mark cell identity, over the entropy expected at the reference point for
 the sample&#39;s own cell mixture. Low entropy means each identity CpG sits
-near fully methylated or unmethylated; writing toward a coin flip raises
+near fully methylated or unmethylated; writing toward equal odds raises
 it. The expected entropy comes from the law&#39;s level at every CpG
 weighted by the Deconvolver&#39;s shares; on main the code still reads the
 older atlas levels, and the law&#39;s levels join with the wiring edit.</p>
@@ -15771,11 +15786,11 @@ exact binomial expectation at each CpG&#39;s own depth removes the counting
 bias of plug-in entropy (a few calls make even a fully held CpG look
 mixed), so 1 means the law at any depth. Identity CpGs are used because
 their reference level sits near a fixed point (held or unmethylated),
-where writing toward a coin flip shows most clearly; a CpG classed loose
+where writing toward equal odds shows most clearly; a CpG classed loose
 in some cell would mix layout with performance. Standard errors are
 summed per pixel because CpGs within a pixel share molecules. The gauge
 follows the law: 1 at the reference point, right of 1 more writing
-toward the full surface (every identity CpG at a coin flip, printed as
+toward the full surface (every identity CpG at equal odds, printed as
 ratio_at_full_surface), and the lower fixed point printed as
 ratio_at_floor.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
@@ -15841,10 +15856,10 @@ measures are known to depend on the methylation level itself. <a href="#prior-en
 <p><strong>Beware.</strong> The expected entropy depends on the
 deconvolution shares, so a cell type missing from the atlas distorts it;
 low depth inflates per-CpG entropy; few identity markers for a cell type
-make its contribution noisy. Per-site entropy is largest at the coin
-flip, so a site that has flipped all the way (a maintained site fully
-lost, or an unmethylated site fully written) returns toward zero entropy
-and lowers this ratio; such a site is a departure from the law that this
+make its contribution noisy. Per-site entropy is largest at equal odds,
+so a site that has flipped all the way (a maintained site fully lost, or
+an unmethylated site fully written) returns toward zero entropy and
+lowers this ratio; such a site is a departure from the law that this
 reading alone does not show, and it is read by the readings that count
 departures from the law&#39;s state (runs of lost marks at sites every cell
 holds; stray writing at CpG islands no cell marks). The entropy ratio is
@@ -16086,8 +16101,8 @@ compare to its own reference level separately within identity-defining
 CpGs, CpG islands, domains (PMDs), and the rest of the genome?</p>
 <p><strong>Purpose.</strong> Splits the methylation entropy ratio by
 compartment (identity CpGs, CpG islands, PMDs, the rest of the genome),
-so a reader can see where in the genome the writing toward a coin flip
-is concentrated.</p>
+so a reader can see where in the genome the writing toward equal odds is
+concentrated.</p>
 <p><strong>Equation.</strong>
 <code>the entropy ratio by compartment: identity, islands, domains, rest</code><br />
 <em>Symbols:</em> H_observed(c) = measured methylation entropy
@@ -16096,7 +16111,7 @@ H_reference(c) = that compartment&#39;s own reference entropy level; c =
 genomic compartment class: identity CpGs, CpG islands, domains (PMDs),
 or the remaining genome</p>
 <p><strong>What it does.</strong> Methylation entropy measures how close
-the methylation states are to a coin flip across sequencing reads at a
+the methylation states are to equal odds across sequencing reads at a
 locus, capturing epipolymorphism rather than a single average level.
 Taking this ratio separately for identity sites, CpG islands, domains
 (PMDs), and the rest of the genome shows whether maintenance methylation
@@ -16141,11 +16156,11 @@ single genome-wide ratio can average an excess in one compartment
 against a deficit in another and show nothing; reading identity CpGs,
 islands, partially methylated domains and the rest separately lets a
 change too weak to show genome-wide appear where it occurs. The upper
-fixed point used for headroom (CEILING_EPS, every identity site at a
-coin flip) is set by the law, not fitted; grouping ratio-estimator
-residuals by pixel rather than by CpG is required because CpGs on one
-pixel share molecules, so their counting errors are correlated and an
-ungrouped standard error would understate the true uncertainty.</p>
+fixed point used for headroom (CEILING_EPS, every identity site at equal
+odds) is set by the law, not fitted; grouping ratio-estimator residuals
+by pixel rather than by CpG is required because CpGs on one pixel share
+molecules, so their counting errors are correlated and an ungrouped
+standard error would understate the true uncertainty.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-e02">the
 Decoder, E02</a>.</p>
@@ -16170,8 +16185,8 @@ error.</p>
 out by zone</em> (same job). One per-unit reading is reported separately
 for each zone of the system, so the operator sees where the departure is
 concentrated. The entropy ratio is reported for identity CpGs, islands,
-domains and the rest of the genome, showing where writing toward the
-coin flip sits.</p>
+domains and the rest of the genome, showing where writing toward equal
+odds sits.</p>
 <p><strong>Other inputs.</strong> genomic compartment annotation
 (identity sites, CpG islands, domains/PMDs, rest) from the atlas;
 read-level bisulfite sequencing CpG calls; entropy formula eq:meanH</p>
@@ -16298,12 +16313,12 @@ entropy (headroom)</h3>
 entropy against law-given ceiling and reference entropy level (H_ref)
 from IAM&#39;s Law.</p>
 <p><strong>Question.</strong> How much of the distance to the maximum
-possible methylation entropy — every CpG site at a coin flip — still
+possible methylation entropy — every CpG site at equal odds — still
 separates a site&#39;s (or domain&#39;s, or deconvolved cell type&#39;s) measured
 entropy from the law-given reference level?</p>
 <p><strong>Purpose.</strong> Measures headroom: how much of the distance
-from the law-given reference entropy to the coin-flip ceiling (1 bit per
-CpG) is still left for a site, a domain, or a deconvolved cell
+from the law-given reference entropy to the equal-odds ceiling (1 bit
+per CpG) is still left for a site, a domain, or a deconvolved cell
 component.</p>
 <p><strong>Equation.</strong>
 <code>headroom = (H_max - H_read) / (H_max - H_ref), H_max = 1 bit per site</code></p>
@@ -16312,7 +16327,7 @@ a CpG site&#39;s methylation pattern is across sequencing reads — this is
 the field&#39;s borrowed use of information theory&#39;s measure of uncertainty
 (Shannon entropy, Claude Shannon, 1948) — reaching its peak of 1 bit per
 site only when methylated and unmethylated reads are equally likely, the
-coin-flip condition IAM&#39;s Law marks as the full surface, the
+equal-odds condition IAM&#39;s Law marks as the full surface, the
 system-collapse boundary. Headroom tells a reviewer how far a site, a
 domain, or a deconvolved plasma cell-type component still sits below
 that ceiling, scaled against the law&#39;s own reference level rather than a
@@ -16322,7 +16337,7 @@ instead of inferred by comparison.</p>
 error at one CpG</strong> (<code>EPS_DOMAIN</code>); <strong>Reference
 de novo stray level at one CpG</strong> (<code>STRAY_DOMAIN</code>).</p>
 <p><strong>Why it is built this way.</strong> The ceiling at 1 bit per
-site is not fitted: it is the entropy of a coin flip, which the law
+site is not fitted: it is the entropy of equal odds, which the law
 identifies with CEILING_EPS = 1/2, the full surface where every identity
 site has lost its distinguishing hold or bareness — the physics sets
 where maximum disorder sits, not a chosen cutoff. The reference entropy
@@ -16645,7 +16660,7 @@ methylation level are two axes of the same record; a reader needs to
 know how far the ratio moves for a given loss of held methylation in
 this sample, because that depends on the sample&#39;s own depth and cell
 mixture (the binomial entropy is steep near a fully held level and flat
-near a coin flip). Computing it from the law&#39;s expected entropy, rather
+near equal odds). Computing it from the law&#39;s expected entropy, rather
 than from a table built on reference libraries, keeps it tied to the
 derived reference point and makes it available for any sample. One
 percentage point is the step because the chain quotes level changes in
@@ -18160,7 +18175,7 @@ settings; how the law&#39;s references move with them is not reported.</p>
 <h3 id="uxm-read-fractions">U/X/M read fractions</h3>
 <p><strong>Basis:</strong> DERIVED</p>
 <p><strong>Read against.</strong> DERIVED: each molecule&#39;s most likely
-law state (unmethylated, held, or the coin flip),
+law state (unmethylated, held, or equal odds),
 stage_fragments.uxm_on_law; the 0.2/0.8 and 0.70 cut-offs are
 removed</p>
 <p><strong>Question.</strong> At a given locus, what share of sequenced
@@ -18192,7 +18207,7 @@ not a law reading</p>
 <p><strong>Why it is built this way.</strong> The field&#39;s U/X/M classes
 use fixed cut-offs on a molecule&#39;s methylated fraction. The law supplies
 the three natural states instead: a held mark at the law&#39;s per-call
-level, an unmethylated site at the law&#39;s stray level, and the coin flip
+level, an unmethylated site at the law&#39;s stray level, and equal odds
 that marks the full surface. Assigning each molecule by likelihood among
 those three uses its length properly (a short molecule is less certain)
 and needs no cut-off. The X share is then writing toward the full
@@ -18205,7 +18220,7 @@ states on a tiny atlas v3 and requires the law U/X/M shares to recover
 the planted state shares, and requires the old cut-off U/X/M keys to
 have left the bundle. The plant uses the same law states the reading
 uses, so the check confirms the assignment and the bookkeeping; a plant
-with a known share of coin-flip molecules among short molecules would
+with a known share of equal-odds molecules among short molecules would
 further show how the shares behave at plasma lengths.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c15">the
@@ -18947,7 +18962,7 @@ error at one CpG</strong> (<code>EPS_DOMAIN</code>); <strong>Reference
 de novo stray level at one CpG</strong> (<code>STRAY_DOMAIN</code>).</p>
 <p><strong>Why it is built this way.</strong> The angle is the natural
 distance between probability states: it is the same for a shift near 0,
-near 1 or near the coin flip once counting is accounted for, unlike a
+near 1 or near equal odds once counting is accounted for, unlike a
 difference in beta value, which compresses near the ends where held and
 unmethylated CpGs live. The reference is the law&#39;s predicted state,
 built from the law&#39;s levels (EPS_LAW, the stray level, EPS_LAB for the
@@ -19263,14 +19278,14 @@ tissue-specific job, and for the whole methylome?</p>
 <p><strong>Purpose.</strong> Reads the restore balance (1 + lost/held)/3
 per CpG unit, per tissue family and for the whole methylome against the
 law&#39;s reference at the operating push, between the one-third floor and
-the two-thirds coin flip.</p>
+the two-thirds equal odds.</p>
 <p><strong>Equation.</strong>
 <code>Q = (1 + lost/held)/3 per unit, per job, whole</code></p>
 <p><strong>What it does.</strong> The restore balance (1 + lost/held)/3
 read per unit, per tissue family and for the whole sample. The law&#39;s
 reference is Q_cell = 0.349 at the operating push; 1/3 is the floor
-(nothing lost) and 2/3 a sudden write (one restore per loss, the coin
-flip).</p>
+(nothing lost) and 2/3 a sudden write (one restore per loss, equal
+odds).</p>
 <p><strong>IAM&#39;s Law used.</strong> Calls <strong>Restore balance (held
 plus lost)</strong> (<code>Q_CELL</code>).</p>
 <p><strong>Why it is built this way.</strong> The balance places the
@@ -19278,8 +19293,8 @@ observed hold on a fixed scale set by the law alone: 1/3 at the floor,
 Q_CELL at the law&#39;s slow-write hold (odds G_OVER_F = 21.45 restores per
 loss), 2/3 at a sudden write. It is the same quantity as the
 steady-state maintenance error, re-expressed so that the floor, the
-reference point and the coin flip are evenly readable, and it is the
-form in which the same balance appears at other scales of the law. The
+reference point and equal odds are evenly readable, and it is the form
+in which the same balance appears at other scales of the law. The
 function must come from the law module rather than be typed in the
 stage, so that one source defines it; until it exists the reading is
 withheld rather than computed from an untracked formula.</p>
@@ -19288,12 +19303,13 @@ tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/bl
 Decoder, F07</a>.</p>
 <p><strong>What is new against the field.</strong> The held-versus-lost
 balance of a record, (1 + lost/held)/3, read on every unit of the genome
-against the law&#39;s own value: 1/3 is a fully held record, 2/3 a coin-flip
-write, and the law&#39;s maintained hold sits at Q_cell between them.</p>
+against the law&#39;s own value: 1/3 is a fully held record, 2/3 a
+equal-odds write, and the law&#39;s maintained hold sits at Q_cell between
+them.</p>
 <p><strong>In power-system terms.</strong> <em>zero-sequence against
 balanced split</em> (same equation). A three-phase reading split into
 its balanced and zero-sequence parts: a fully held record is the
-balanced end (1/3), a coin-flip write the other end (2/3). Treating the
+balanced end (1/3), a equal-odds write the other end (2/3). Treating the
 cell&#39;s record this way is a mapping, not a result.</p>
 <p><strong>Other inputs.</strong> the law&#39;s constants only (from M)</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.7 (the
@@ -19489,10 +19505,10 @@ readings rest.</p>
 <p><strong>What it does.</strong> Shannon entropy of the per-CpG
 methylation state, normalized; the basis of the entropy readings.</p>
 <p><strong>IAM&#39;s Law used.</strong> the upper fixed point (every
-identity CpG a coin flip) is its maximum</p>
+identity CpG equal odds) is its maximum</p>
 <p><strong>Why it is built this way.</strong> Entropy reads writing
 directly: a held CpG at the law&#39;s error and an unmethylated CpG at the
-law&#39;s stray level carry little entropy; every step toward the coin flip
+law&#39;s stray level carry little entropy; every step toward equal odds
 raises it, up to 1 bit at the full surface. Comparing with the law&#39;s
 expected entropy at the same calls removes the plug-in bias that makes
 any finite sample look more ordered than it is, so a ratio of 1 means
@@ -19510,7 +19526,7 @@ own cell mix at its own depth, with the full surface printed as the
 ceiling, so the reading has a reference point and an end.</p>
 <p><strong>In power-system terms.</strong> <em>none</em> (none). No grid
 counterpart: the grid does not measure the entropy of its status points;
-the nearest picture is the primer&#39;s coin flip, a point that gives the
+the nearest picture is the primer&#39;s equal odds, a point that gives the
 estimator nothing.</p>
 <p><strong>Credit.</strong> Shannon C.E. (1948) A Mathematical Theory of
 Communication, Bell System Technical Journal 27:379-423 and 623-656, doi
@@ -19596,11 +19612,11 @@ rather than slow?</p>
 <p><strong>Equation.</strong>
 <code>the slow-write rule&#39;s odds read region by region from half-methylated dyads</code></p>
 <p><strong>What it does.</strong> The law says a slow restore keeps the
-record (21.45 restores per loss) and a sudden one is a coin flip;
-regions where restores are sudden would show it. Needs both strands.</p>
+record (21.45 restores per loss) and a sudden one is equal odds; regions
+where restores are sudden would show it. Needs both strands.</p>
 <p><strong>Why it is built this way.</strong> The law says a slow
 restore keeps the record (21.45 restores per loss at two ATP
-equivalents) and a sudden one is a coin flip. Where in the genome
+equivalents) and a sudden one is equal odds. Where in the genome
 restores come in bursts is therefore a direct reading of where the cell
 writes at a loss: the same total steady-state maintenance error can come
 from a uniform slow restore or from slow restores in most places and
@@ -19627,11 +19643,11 @@ fitted rate constant per region.</p>
 <p><strong>In power-system terms.</strong> <em>Controlled vs
 uncontrolled close</em> (same equation). On the grid, an uncontrolled
 close onto a big capacitor burns half the energy in the transient while
-a slow ramp burns almost nothing; in the cell, a sudden restore is a
-coin flip with no record kept, while the cell&#39;s actual slow close at x =
-2M keeps 21.45 restores per loss. &#39;Suddenness by region&#39; is meant to
-tell which genomic regions are behaving like that sudden, bursty close
-rather than the slow, steady one.</p>
+a slow ramp burns almost nothing; in the cell, a sudden restore is equal
+odds with no record kept, while the cell&#39;s actual slow close at x = 2M
+keeps 21.45 restores per loss. &#39;Suddenness by region&#39; is meant to tell
+which genomic regions are behaving like that sudden, bursty close rather
+than the slow, steady one.</p>
 <p><strong>Other inputs.</strong> hairpin-bisulfite reads</p>
 <p><strong>Credit.</strong> IAM (this work).</p>
 <p><a href="#contents">Back to contents</a></p>
@@ -20061,7 +20077,7 @@ and the 1.0103 normalization are pure statistics, not law outputs.</p>
 <p><strong>How it works.</strong> Asks whether the sample&#39;s departures
 from the law sit in runs along the genome or are scattered.
 stage_globe_v3.departures gives each Information Sphere pixel read (at
-least 20 calls) a counting z on its own side of the coin flip: at held
+least 20 calls) a counting z on its own side of equal odds: at held
 pixels x = unmethylated calls with expected share 1 - e, at unmethylated
 pixels x = methylated calls with expected share e, z = (x - n
 s)/sqrt(phi n s (1 - s)), positive = more writing. The read pixels are
@@ -20233,7 +20249,7 @@ clustering from sampling noise.</p>
 maintenance methylation error — the lost marks at held CpGs
 (unmethylated calls where the cell keeps the mark) left by DNMT1
 maintenance copying — is spread evenly across the genome the way
-independent coin-flip (binomial) noise would predict, or whether it
+independent equal-odds (binomial) noise would predict, or whether it
 clusters into particular 1,000-CpG regions, as seen in partially
 methylated domains. It compares each region&#39;s observed held count k_b
 against the error level the law assigns that region (eps_b), and sums
@@ -20537,8 +20553,8 @@ called here.</p>
 <p><strong>How it works.</strong> The Locator&#39;s place reading
 (stage_where.read). On each Information Sphere pixel read (at least 20
 calls, finite expected point, not a depth pile-up), the side is set by
-the law&#39;s expected level e in the sample&#39;s own cell shares: e above the
-coin flip (with a defined steady-state maintenance error) is a held
+the law&#39;s expected level e in the sample&#39;s own cell shares: e above
+equal odds (with a defined steady-state maintenance error) is a held
 pixel, read on the loss side (x = unmethylated calls, expected share 1 -
 e); e below is an unmethylated pixel, read on the gain side (x =
 methylated calls, expected share e). Both are departures toward the full
@@ -22522,8 +22538,8 @@ same-run control.</p>
 <code>the entropy ratio on arrays (as E01), reference level from the law through the array transfer: the law&#39;s held level 1 - eps = 0.9555, carried through the array transfer</code></p>
 <p><strong>What it does.</strong> Methylation entropy (normalized
 methylation entropy, NME) measures how close the methylation states are
-to a coin flip across identity CpGs - high entropy means more identity
-CpGs written toward a coin flip (the upper fixed point) at the loci used
+to equal odds across identity CpGs - high entropy means more identity
+CpGs written toward equal odds (the upper fixed point) at the loci used
 to type the sample. Rather than comparing entropy to a same-run control
 tare, this row pulls the reference entropy level from IAM&#39;s Law and
 carries it through the array&#39;s transfer function so it lands on the same
@@ -22538,10 +22554,10 @@ not just copied across.</p>
 maintenance error per methylated CpG</strong>
 (<code>EPS_LAW</code>).</p>
 <p><strong>Why it is built this way.</strong> Entropy at identity sites
-reads writing: sites written toward the coin flip raise it toward the
-full surface (1 bit). Dividing by the entropy expected for the same cell
-mix puts the reference at 1 and the direction on the gauge. On arrays
-the reference is measured (purified arrays) because the array&#39;s transfer
+reads writing: sites written toward equal odds raise it toward the full
+surface (1 bit). Dividing by the entropy expected for the same cell mix
+puts the reference at 1 and the direction on the gauge. On arrays the
+reference is measured (purified arrays) because the array&#39;s transfer
 from true level to beta is a platform property; replacing it with the
 law&#39;s level through a measured array transfer is the open array-transfer
 work.</p>
@@ -23893,7 +23909,7 @@ unmethylated-side score is the cell&#39;s stray rate, less the sample&#39;s
 meter, over the law&#39;s stray level 1/(1 + D). On the gauge, the floor
 1/(1 + e^M) is far to the left, 1 is the law&#39;s reference point, and
 readings to the right mean more writing toward the full surface where
-every identity site is a coin flip. Shares are already fractions of the
+every identity site is equal odds. Shares are already fractions of the
 sample.</p>
 <p><strong>Why it is built this way.</strong> Dividing by the law&#39;s own
 reference makes every score dimensionless and comparable across
@@ -24366,8 +24382,8 @@ nothing reads below it.</li>
 <li><strong>1, the reference point</strong>: the law&#39;s expected state
 for that cell type, a maintenance error of 0.04454 at the reference
 looseness, each CpG at its own value (<a href="#law-eps-law">EPS_LAW</a>, <a href="#law-eps-domain">EPS_DOMAIN</a>).</li>
-<li><strong>The ceiling</strong> (right end): every identity CpG at a
-coin flip, the full writing surface (<a href="#law-ceiling-eps">CEILING_EPS</a>). On the entropy reading it sits
+<li><strong>The ceiling</strong> (right end): every identity CpG at
+equal odds, the full writing surface (<a href="#law-ceiling-eps">CEILING_EPS</a>). On the entropy reading it sits
 at 3.03; on the maintenance error rate at 0.5 / eps_pred(L), between
 6.68 and 12.42 depending on the sample&#39;s looseness.</li>
 </ul>
@@ -24472,7 +24488,7 @@ its molecules&#39; origin share fitted</td>
 read at l* = 1/e</td>
 <td>the law&#39;s D at this sample: ln D_law = LND_LAW(NB_BARE(κ, L), L,
 L_ref)</td>
-<td>read on the odds scale through FLOOR and the coin flip</td>
+<td>read on the odds scale through FLOOR and equal odds</td>
 </tr>
 <tr>
 <td>Each cell&#39;s unmethylated side</td>
@@ -24485,7 +24501,7 @@ L_ref)</td>
 <td>Σ H_i, each CpG&#39;s read entropy</td>
 <td>Σ E_i, the exact binomial expected entropy at the law&#39;s level and
 the CpG&#39;s own calls</td>
-<td>the same sum at the floor · at a coin flip at every identity CpG
+<td>the same sum at the floor · at equal odds at every identity CpG
 (3.03 for neutrophils; each cell type its own)</td>
 </tr>
 <tr>
@@ -24549,12 +24565,12 @@ person rather than one organ.</li>
 monitored, never a diagnosis. <strong>Which way is right.</strong> Right
 of 1 is the direction of rising entropy on the cell&#39;s surface:
 maintained marks lost and stray marks written at sites the cell keeps
-unmethylated each move a site toward the coin flip, and the surface
-toward the full surface, where every identity site carries one full bit.
-Left of 1 is a tighter record than the law, toward the floor. Gain and
-loss say which way a methylation level moved; left and right say where
-that places the cell, so lost marks and gained marks both read right.
-Per-site entropy is largest at the coin flip, so a site that has flipped
+unmethylated each move a site toward equal odds, and the surface toward
+the full surface, where every identity site carries one full bit. Left
+of 1 is a tighter record than the law, toward the floor. Gain and loss
+say which way a methylation level moved; left and right say where that
+places the cell, so lost marks and gained marks both read right.
+Per-site entropy is largest at equal odds, so a site that has flipped
 all the way (a maintained site fully lost, or an unmethylated site fully
 written) is a departure that per-site entropy does not show; it is read
 by the readings that count departures from the law&#39;s state, among them
@@ -24563,7 +24579,7 @@ islands no cell marks. A cell to the right keeps its identity: it is
 still recognized by its address.</p>
 <p><strong>Terms</strong> (long form 1h.112, 1h.114): the 1 is the
 reference point; the floor 1/(1 + e^M) is the lower fixed point and the
-full surface (a coin flip at every identity CpG) the upper fixed point;
+full surface (equal odds at every identity CpG) the upper fixed point;
 the law&#39;s expected value at a CpG is its reference level; around 1, the
 normal operating range with its operating limits; a reading beyond a
 limit is an exceedance. The derivation in full: long form 1e.6 (the
@@ -27527,7 +27543,7 @@ methylation entropy at cell-identity CpGs</a>.</p>
 <p><strong>Equation (Normalized methylation entropy at cell-identity
 CpGs).</strong>
 <code>the entropy ratio = mean_i H(beta_i) / mean_i H(e_i), identity sites i; H(b) = -b log2 b - (1 - b) log2(1 - b); e_i = sum_g f_g mu_g,i (mu from the law x layout once the dictionary is built)</code></p>
-<p><strong>Equation (Ceiling (coin flip at every identity
+<p><strong>Equation (Ceiling (equal odds at every identity
 site)).</strong>
 <code>every identity site at a coin flip: eps = 1/2, H = 1 bit</code></p>
 <p><a id="res-methylation-entropy-identity-ratio-se"></a></p>
@@ -28363,8 +28379,8 @@ related cell types, read per fragment).</strong>
 <h5 id="uxm-molecule-fractions-on-the-law">U/X/M molecule fractions on
 the law</h5>
 <p><code>fragment_channel.uxm</code> · sequencing</p>
-<p>Each molecule&#39;s most likely law state: bare, held, or the coin flip
-of the full surface.</p>
+<p>Each molecule&#39;s most likely law state: bare, held, or equal odds of
+the full surface.</p>
 <p><strong>Computed by.</strong> <a href="#row-c15">U/X/M read
 fractions</a>.</p>
 <p><strong>Equation (U/X/M read fractions).</strong>
@@ -29419,10 +29435,10 @@ molecule fractions: classified and law-state shares</h4>
 say how many molecules were assigned to each of the law&#39;s three states
 by their most likely state. The state shares (uxm.state_shares) correct
 those for the law&#39;s own misclassification at each molecule length, so
-they estimate how many molecules truly sit unmethylated, held, or at the
-coin flip. Report the state shares as the reading; the classified shares
-are kept for comparison with fragment-level tools that classify by
-thresholds.</p>
+they estimate how many molecules truly sit unmethylated, held, or at
+equal odds. Report the state shares as the reading; the classified
+shares are kept for comparison with fragment-level tools that classify
+by thresholds.</p>
 <p><a id="run-within_person"></a></p>
 <h4 id="within-the-person-each-cell-against-the-persons-own-cells-the-shared-offset-and-change-between-two-samples">Within
 the person: each cell against the person&#39;s own cells, the shared offset,
@@ -30361,8 +30377,8 @@ matched filter looks for.</td>
 <td>0</td>
 <td>Masks (sex chromosomes, chrM, allelic sites)</td>
 <td>the Galactic and point-source masks</td>
-<td>Why here: sites where a one-half level does not mean the law&#39;s coin
-flip would bias calibration. Why invented: the Galactic plane is too
+<td>Why here: sites where a one-half level does not mean the law&#39;s equal
+odds would bias calibration. Why invented: the Galactic plane is too
 bright to calibrate on and is masked first.</td>
 <td>genome annotation</td>
 <td><a href="#row-at16">AT16</a></td>
@@ -30770,7 +30786,7 @@ literature search, or derived here):</p>
 physics</strong>: three fixed lines computed from the free energy of one
 ATP and the cell&#39;s temperature: the floor 1/(1+e^M), the reference point
 1 (the steady-state maintenance error 0.04454 from M alone) and the
-ceiling (every identity site at a coin flip).</li>
+ceiling (every identity site at equal odds).</li>
 <li><strong>One sample measured on that scale, with no control
 samples</strong>: one sample, cell by cell, gets a distance from the
 reference point and a distance to the ceiling, each with its
@@ -30801,7 +30817,7 @@ cannot hide inside the cell shares.</li>
 <li><strong>Restore balance and its two fixed points (one third and two
 thirds)</strong>: every restore is read as a balance of what is held and
 what is lost, (1 + lost/held)/3: it sits at one third when nothing is
-lost and at two thirds at a coin flip, one restore per loss.</li>
+lost and at two thirds at equal odds, one restore per loss.</li>
 <li><strong>Reading the genome the arrays cannot see</strong>: the
 sequencing readings cover all 28.2 million CpGs; arrays read about 0.8
 million.</li>
@@ -30941,7 +30957,7 @@ segmentation;</li>
 <li>unmethylated regions and DNA methylation valleys, CpG-island region,
 array probe coverage, 167 bp fragment windows, and masks (sex
 chromosomes, allele-linked CpGs) so that an allelic ½ is never read as
-the coin flip;</li>
+equal odds;</li>
 <li>per-CpG noise maps that separate the person from the counting, the
 covariance of person differences along the genome, and each CpG&#39;s
 informativeness for each cell type at 10× and 30× depth;</li>
@@ -31078,7 +31094,7 @@ a counterpart it is credited in the instrument&#39;s Handbook row.</p>
 <td>Sets aside CpGs that would mislead a reading: sex chromosomes,
 mitochondrial DNA, and sites near one half because of the two alleles
 (imprinting or allele-specific methylation), which the law would
-otherwise read as a coin flip.</td>
+otherwise read as equal odds.</td>
 <td>Excluding sex chromosomes, blacklisted regions and imprinted or
 allele-specific sites is common practice (ENCODE blacklists; imprinting
 catalogs), credited.</td>
@@ -31543,7 +31559,7 @@ D), with ln D from M;</li>
 <li>the <strong>domain law</strong>: how the steady-state maintenance
 error grows with chromatin looseness, with the PMD boundary at l* =
 1/e;</li>
-<li>the <strong>upper bound</strong>: every identity CpG at a coin flip,
+<li>the <strong>upper bound</strong>: every identity CpG at equal odds,
 the full surface;</li>
 <li>the <strong>operating range</strong> around the reference point,
 from the sample&#39;s metering error and the measured person-to-person width
@@ -31580,11 +31596,11 @@ literature search, or derived here):</p>
 physics</strong>: three fixed lines computed from the free energy of one
 ATP and the cell&#39;s temperature: the floor 1/(1+e^M), the reference point
 1 (the steady-state maintenance error 0.04454 from M alone) and the
-ceiling (every identity site at a coin flip).</li>
+ceiling (every identity site at equal odds).</li>
 <li><strong>Restore balance and its two fixed points (one third and two
 thirds)</strong>: every restore is read as a balance of what is held and
 what is lost, (1 + lost/held)/3: it sits at one third when nothing is
-lost and at two thirds at a coin flip, one restore per loss.</li>
+lost and at two thirds at equal odds, one restore per loss.</li>
 </ul>
 <p><strong>New in form</strong> (the field has a counterpart, credited;
 what differs is ours):</p>
@@ -31618,7 +31634,7 @@ physics</strong></td>
 <td>three fixed lines computed from the free energy of one ATP and the
 cell&#39;s temperature: the floor 1/(1+e^M), the reference point 1 (the
 steady-state maintenance error 0.04454 from M alone) and the ceiling
-(every identity site at a coin flip). A reading is a position between
+(every identity site at equal odds). A reading is a position between
 fixed marks, traceable to the SI&#39;s defining constants and stated with
 its uncertainty</td>
 <td>every reading in the field is placed against reference or control
@@ -31646,7 +31662,7 @@ thirds)</strong></td>
 tags)</td>
 <td>every restore is read as a balance of what is held and what is lost,
 (1 + lost/held)/3: it sits at one third when nothing is lost and at two
-thirds at a coin flip, one restore per loss. The same balance sets how
+thirds at equal odds, one restore per loss. The same balance sets how
 strongly chromatin looseness lowers the hold, and the person&#39;s share 1/6
 = 1/2 x 1/3 follows from it</td>
 <td>new: derived here</td>
@@ -33059,8 +33075,8 @@ CpGs</a></td>
 <td>methylation entropy (Xie et al. 2011); NME (informME).</td>
 <td>Measures methylation entropy at a cell&#39;s identity CpGs over the
 entropy expected at the reference level for the sample&#39;s own deconvolved
-cell mixture, showing whether identity sites are being written toward a
-coin flip.</td>
+cell mixture, showing whether identity sites are being written toward
+equal odds.</td>
 </tr>
 <tr>
 <td><a href="#row-c02">Maintenance error rate (raw), interior lone
@@ -33091,7 +33107,7 @@ doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal
 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.</td>
 <td>Splits the methylation entropy ratio by compartment (identity CpGs,
 CpG islands, PMDs, the rest of the genome), so a reader can see where in
-the genome the writing toward a coin flip is concentrated.</td>
+the genome the writing toward equal odds is concentrated.</td>
 </tr>
 <tr>
 <td><a href="#row-d03">De novo methylation rate on IAM&#39;s Law (D_law / D,
@@ -33109,8 +33125,8 @@ an exceedance is a flag to ...</td>
 doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal
 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.</td>
 <td>Measures headroom: how much of the distance from the law-given
-reference entropy to the coin-flip ceiling (1 bit per CpG) is still left
-for a site, a domain, or a deconvolved cell component.</td>
+reference entropy to the equal-odds ceiling (1 bit per CpG) is still
+left for a site, a domain, or a deconvolved cell component.</td>
 </tr>
 <tr>
 <td><a href="#row-c04">Retention energy per methylated CpG</a></td>
@@ -33381,8 +33397,8 @@ unit, per tissue job, whole methylome)</a></td>
 <td>IAM (this work).</td>
 <td>Reads the restore balance (1 + lost/held)/3 per CpG unit, per tissue
 family and for the whole methylome against the law&#39;s reference at the
-operating push, between the one-third floor and the two-thirds coin
-flip.</td>
+operating push, between the one-third floor and the two-thirds equal
+odds.</td>
 </tr>
 <tr>
 <td><a href="#row-f08">Information Sphere readings per tissue family
@@ -33421,7 +33437,7 @@ from; reading the three states directly tests them.</td>
 bursts rather than steadily)</a></td>
 <td>IAM (this work).</td>
 <td>The law says a slow restore keeps the record (21.45 restores per
-loss) and a sudden one is a coin flip; regions where restores are sudden
+loss) and a sudden one is equal odds; regions where restores are sudden
 would show it.</td>
 </tr>
 <tr>
@@ -33796,7 +33812,7 @@ measures are known to depend on the methylation level itself.</p>
 <p><strong>IAMCell adds.</strong> The entropy is read against the
 entropy the law expects at each site (a derived reference), so the level
 dependence is removed by construction; the upper fixed point (every
-identity site at a coin flip) is derived.</p>
+identity site at equal odds) is derived.</p>
 <p><strong>Sources.</strong> Xie et al., Nucleic Acids Res 39:4099
 (2011); Landan et al., Nat Genet 44:1207 (2012); Landau et al., Cancer
 Cell (2014)</p>
@@ -33930,15 +33946,15 @@ power factor, and not the energy half of a sudden close.</td>
 <td>Controlled vs uncontrolled close</td>
 <td>Closing suddenly onto a large capacitor burns half the energy in the
 transient; a slow, ramped close burns almost none.</td>
-<td>A sudden write keeps one restore per loss (the coin-flip balance);
+<td>A sudden write keeps one restore per loss (the equal-odds balance);
 the cell&#39;s slow close at x = 2M keeps 21.45 restores per loss.</td>
 <td>same equation</td>
 </tr>
 <tr>
 <td>The full surface (right end of the gauge)</td>
-<td>Every point at a coin flip: no set point anywhere, and the state
+<td>Every point at equal odds: no set point anywhere, and the state
 estimator gets nothing from it.</td>
-<td>Every identity site at a coin flip: the full surface. Readings right
+<td>Every identity site at equal odds: the full surface. Readings right
 of 1 mean more writing, filling toward it. A tumor sits right of 1 as
 the cell&#39;s new writing surface; it has not lost its identity.</td>
 <td>analogy</td>
