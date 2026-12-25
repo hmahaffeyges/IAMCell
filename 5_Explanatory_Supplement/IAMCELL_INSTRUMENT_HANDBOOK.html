@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-f9b14a3dd0cafbe9; law module b0180d9b492c93c2). One of the four
+f557bd82641063d2; law module b0180d9b492c93c2). One of the four
 instrument documents, with the book, the SOP and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -4120,8 +4120,9 @@ not something IAM&#39;s Law predicts — the law reads reference levels and
 domain looseness off this layout, it does not generate the counts.</p>
 <p><strong>In the chain.</strong> the atlas build code (published with
 the atlas)</p>
-<p><strong>Credit.</strong> Loyfer et al. Nature 2023 atlas (39 cell
-types, 205 libraries): levels per CpG</p>
+<p><strong>Credit.</strong> Atlas libraries: Loyfer et al., Nature 613,
+355-364 (2023), doi:10.1038/s41586-022-05580-6 (39 cell types, 205
+libraries); levels per CpG.</p>
 <p><strong>Beware.</strong> Libraries below purity 0.85 are excluded. A
 downstream coefficient is set by library purity rather than by the
 choice of library list, so purity must be checked before any library is
@@ -4215,6 +4216,8 @@ much a paid restore holds); 1e.6 (The reference point: the maintained
 hold, from M alone); 1e.10 (The unwritten side: the writer&#39;s selection
 step D, from M). Every number from M = ΔG_ATP/(N_A k_B T) and the cell&#39;s
 own layout.</p>
+<p><strong>Credit.</strong> IAM (this work). A per-CpG likelihood
+classifier with three states.</p>
 <p><strong>Beware.</strong> CpGs with fewer than 10 pooled reads, or
 without a 3-nat margin between states, are left unclassed, so low-depth
 regions lose coverage. Allele-specific and imprinted sites sit near one
@@ -4304,6 +4307,10 @@ side answers its domain). Every number from M = ΔG_ATP/(N_A k_B T) and
 the cell&#39;s own layout.</p>
 <p><strong>In the chain.</strong> the atlas build code (published with
 the atlas)</p>
+<p><strong>Credit.</strong> IAM (this work). Levels from IAM&#39;s Law at
+the cell&#39;s own layout; the layout is read from the atlas libraries of
+Loyfer et al., Nature 613, 355-364 (2023),
+doi:10.1038/s41586-022-05580-6.</p>
 <p><strong>Beware.</strong> Reference level is defined on held
 molecules, which the laboratory term calibrates; on molecules every
 atlas cell type reads 0.96-1.19 against it. Pooled per-CpG levels of one
@@ -4419,8 +4426,7 @@ point must be measured, one term per laboratory.</p>
 the atlas)</p>
 <p><strong>What it produces.</strong> <a href="#res-where">The Locator:
 places that depart, at full resolution</a>; <a href="#res-where-pixels">Pixels tested</a>; <a href="#res-where-variant-check">Variant check of each place</a>.</p>
-<p><strong>Credit.</strong> Credited to this work; methods are
-documented in the sections where they are used.</p>
+<p><strong>Credit.</strong> IAM (this work).</p>
 <p><strong>Beware.</strong> After the single term, 45 of 57 columns sit
 within 10% of the law; 13 are flagged, including erythrocyte progenitors
 (low purity), cortical neurons (5hmC and purity), and naive CD4 and CD8
@@ -4939,10 +4945,9 @@ per CpG (donor-to-donor)</a>), counting noise (<a href="#row-at06">Read-half noi
 layers applied to this sample</a>; <a href="#res-atlas-layers-bare-runs">Unmethylated runs of the present
 cells</a>; <a href="#res-atlas-layers-loose-firm-domains">Loose and
 highly methylated domains</a>; <a href="#res-atlas-layers-purity-rule">Library purity rule</a>.</p>
-<p><strong>Credit.</strong> marker selection by effect size (Loyfer;
-credited); denominator from the atlas noise maps (person and counting
-separated; Planck half-mission practice) and the
-sensitivity-at-a-given-depth form of observational astronomy</p>
+<p><strong>Credit.</strong> Marker selection by effect size as in Loyfer
+et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6;
+denominator from the atlas noise maps (IAM).</p>
 <p><strong>Beware.</strong> Informativeness depends on depth: the
 counting term grows at shallow coverage and lowers every CpG&#39;s weight.
 Brilliance depends on which cell types the atlas holds and on their
@@ -5024,8 +5029,8 @@ intermediate)</a>)</p>
 cell type&#39;s layout in the reference libraries (which CpGs it keeps
 methylated, unmethylated or loose), read from data; the law gives the
 levels, not the layout</p>
-<p><strong>Credit.</strong> Loyfer et al. 2023 unmethylated markers
-(credited)</p>
+<p><strong>Credit.</strong> Unmethylated markers as in Loyfer et al.,
+Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6.</p>
 <p><strong>Beware.</strong> Close relatives share most of their layout
 and may have few CpGs unique to one cell. A cell type missing from the
 atlas has no markers here.</p>
@@ -5103,8 +5108,10 @@ side: the writer&#39;s selection step D, from M). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
 <p><strong>In the chain.</strong> the atlas build code (published with
 the atlas)</p>
-<p><strong>Credit.</strong> PMD callers (Lister 2011, Zhou 2018;
-credited)</p>
+<p><strong>Credit.</strong> PMD calling: Lister et al., Nature 462,
+315-322 (2009), PMID 19829295; Zhou et al., Nature Genetics 50, 591-602
+(2018), PMID 29610480. The domain looseness x and l* = 1/e are
+IAM&#39;s.</p>
 <p><strong>Prior art.</strong> Partially methylated domains first
 described in IMR90 fibroblasts (Lister et al. 2009); PMD hypomethylation
 at solo-WCGW CpGs accumulates with cell division and age and is used as
@@ -5280,7 +5287,9 @@ bands, not a quantity IAM&#39;s Law produces; the &gt;= 50-cell minimum and
 the all-agree rule for the ALL-BARE set are a rule of the data format
 (atlas build convention) for when a reference region is called reliable,
 not a law-derived performance score.</p>
-<p><strong>Credit.</strong> UCSC CpG island annotation</p>
+<p><strong>Credit.</strong> CpG island definition: Gardiner-Garden and
+Frommer, Journal of Molecular Biology 196, 261-282 (1987), PMID 3656447;
+UCSC Genome Browser CpG island track.</p>
 <p><strong>Beware.</strong> The every-cell-unmethylated set needs at
 least 50 classed cells at a CpG, so poorly covered CpGs drop out of
 it.</p>
@@ -5379,7 +5388,9 @@ scores methylation state at a site, it cannot tell you whether that site
 was ever printed onto a given array</p>
 <p><strong>What it produces.</strong> <a href="#res-array-visibility-n-cpgs">CpGs this array can report</a>; <a href="#res-array-visibility-probes-keyed">Probes placed on a CpG</a>; <a href="#res-array-visibility-probes-with-value">Probes with a value</a>;
 <a href="#res-set-aside">CpGs set aside before any reading</a>; <a href="#res-set-aside--aside">Set-aside mask</a>; <a href="#res-set-aside-by-bit">Set aside, by reason</a>; <a href="#res-set-aside-calls-total">Calls set aside</a>; <a href="#res-set-aside-cpgs-left-out">CpGs left out</a>; <a href="#res-set-aside-set-aside-from-readings">Reasons applied</a>.</p>
-<p><strong>Credit.</strong> Illumina manifests (HM450K, EPIC)</p>
+<p><strong>Credit.</strong> Illumina HM450K and EPIC manifests; probe
+annotation: Zhou, Laird and Shen, Nucleic Acids Research 45, e22 (2017),
+PMID 27924034.</p>
 <p><strong>Beware.</strong> Array data cover only the manufacturer&#39;s
 probe set; readings at array-blind sites cannot be made from array
 samples.</p>
@@ -5522,7 +5533,9 @@ set aside so the law does not read them as a coin flip.</p>
 layers applied to this sample</a>; <a href="#res-set-aside">CpGs set
 aside before any reading</a>; <a href="#res-set-aside--aside">Set-aside
 mask</a>; <a href="#res-set-aside-by-bit">Set aside, by reason</a>; <a href="#res-set-aside-calls-total">Calls set aside</a>; <a href="#res-set-aside-cpgs-left-out">CpGs left out</a>; <a href="#res-set-aside-set-aside-from-readings">Reasons applied</a>.</p>
-<p><strong>Credit.</strong> blacklists, imprinting lists (field)</p>
+<p><strong>Credit.</strong> Amemiya, Kundaje and Boyle, Scientific
+Reports 9, 9354 (2019), PMID 31249361 (the ENCODE Blacklist); published
+imprinting lists.</p>
 <p><strong>Beware.</strong> An allele-specific site the mask misses will
 read as a coin flip; the mask must be applied before any reading.</p>
 <p><a href="#contents">Back to contents</a></p>
@@ -5760,7 +5773,7 @@ side: the writer&#39;s selection step D, from M). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_percell_law.py">stage_percell_law.py</a>,
 the atlas build code (published with the atlas)</p>
-<p><strong>Credit.</strong> none</p>
+<p><strong>Credit.</strong> IAM (this work).</p>
 <p><strong>Beware.</strong> Cell types without their own kappa use the
 pooled value, which is flagged. Each cell&#39;s unique runs and the other
 cells&#39; levels there are compiled from the atlas&#39;s own libraries; masks
@@ -5848,7 +5861,7 @@ laboratories&#39; protocols, a calibration, not of the cell</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_atlas_layers.py">stage_atlas_layers.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-atlas-layers">Atlas
 layers applied to this sample</a>.</p>
-<p><strong>Credit.</strong> batch maps</p>
+<p><strong>Credit.</strong> IAM (this work).</p>
 <p><strong>Beware.</strong> A regional pattern, rather than a uniform
 shift, would need a per-region calibration. d is a per-CpG level
 difference while the person widths are kept on log scales
@@ -5935,8 +5948,8 @@ and scores, built from the atlas and its noise maps, is read through the
 whole chain to check recovery within uncertainty.</p>
 <p><strong>Other inputs.</strong> atlas levels, noise maps,
 covariance</p>
-<p><strong>Credit.</strong> end-to-end simulation (inject and
-recover)</p>
+<p><strong>Credit.</strong> IAM (this work). End-to-end simulation:
+plant a known answer, then recover it.</p>
 <p><strong>Beware.</strong> The synthetic samples are made from the
 atlas&#39;s own cell types and noise maps, so recovery of a cell type
 missing from the atlas is not tested this way. The synthetic samples
@@ -6266,8 +6279,8 @@ scored on IAM&#39;s Law</a>; <a href="#res-each-cell-island-excess">Island
 excess per cell</a>; <a href="#res-each-cell-not-detected">Cells not
 detected for scoring</a>; <a href="#res-each-cell-separated">Cells
 separated on the law</a>.</p>
-<p><strong>Credit.</strong> none (performance readings per cell type are
-IAM&#39;s)</p>
+<p><strong>Credit.</strong> IAM (this work). Performance readings per
+cell type are IAM&#39;s.</p>
 <p><strong>Beware.</strong> Libraries that fail the purity rule are
 excluded (149 of 156 kept).</p>
 <p><a href="#contents">Back to contents</a></p>
@@ -6701,7 +6714,8 @@ count at every atlas value; unmeasured sites masked, never imputed.</p>
 each telemetry point</em> (method). Every point carries a quality flag;
 a point that was never metered is shown as missing, never estimated.</p>
 <p><strong>Other inputs.</strong> the fit (AV01)</p>
-<p><strong>Credit.</strong> Gelman and Rubin 1992</p>
+<p><strong>Credit.</strong> Gelman and Rubin, Statistical Science 7,
+457-472 (1992).</p>
 <p><strong>Beware.</strong> R-hat certifies the sampler, not the
 sources.</p>
 <p><a href="#contents">Back to contents</a></p>
@@ -6740,8 +6754,8 @@ map</em> (method). Every telemetry point traced to the device it is
 labeled as.</p>
 <p><strong>Other inputs.</strong> the Illumina manifests; the public
 Infinium annotation (zhou-lab/InfiniumAnnotationV1) for GRCh38</p>
-<p><strong>Credit.</strong> Illumina manifests; Zhou et al. Infinium
-annotation</p>
+<p><strong>Credit.</strong> Illumina manifests; Zhou, Laird and Shen,
+Nucleic Acids Research 45, e22 (2017), PMID 27924034.</p>
 <p><strong>Beware.</strong> Probes the annotation does not place have no
 key.</p>
 <p><a href="#contents">Back to contents</a></p>
@@ -6821,6 +6835,8 @@ masked before the call.</p>
 telemetry from the estimator</em> (method). Points known to read
 something else are excluded before the state is solved.</p>
 <p><strong>Other inputs.</strong> the manifests (checksums stored)</p>
+<p><strong>Credit.</strong> IAM-Atlas v2.1 (this work); probe positions
+from the Illumina HM450K and EPIC manifests.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-av08"></a></p>
 <h3 id="iam-atlas-v21-the-measured-line-from-array-levels-to-sequencing-levels">IAM-Atlas
@@ -6859,7 +6875,8 @@ compared and the difference between them recorded.</p>
 <p><strong>Why it is measured, not derived.</strong> How a platform&#39;s
 chemistry distorts a level is a property of the platform, not of the
 law.</p>
-<p><strong>Credit.</strong> Deming regression</p>
+<p><strong>Credit.</strong> Deming regression (errors in both
+variables): Deming, Statistical Adjustment of Data, Wiley (1943).</p>
 <p><strong>Beware.</strong> A straight line misses the S-shape by up to
 0.08 at the low end; the forward platform response carries the
 curve.</p>
@@ -6894,6 +6911,8 @@ fleet in service.</p>
 atlas</p>
 <p><strong>Why it is measured, not derived.</strong> The region readings
 are measured readings without a law level.</p>
+<p><strong>Credit.</strong> IAM-Atlas v2.1 (this work); 2.5th to 97.5th
+percentile band over the reference sequencing libraries.</p>
 <p><strong>Beware.</strong> A measured band, not a law level.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-av10"></a></p>
@@ -6931,6 +6950,8 @@ where they are not.</p>
 <p><strong>Other inputs.</strong> AV02 on AV06</p>
 <p><strong>In the chain.</strong>
 <code>atlas/tools/noise_maps_v21.py</code></p>
+<p><strong>Credit.</strong> IAM-Atlas v2.1 (this work); posterior
+spreads from the atlas fit.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="sec-atlasfiles"></a></p>
@@ -7998,6 +8019,9 @@ CpG</a>; <a href="#res-sequencing-values-calls-per-site-p10">10th
 percentile of calls per CpG</a>; <a href="#res-sequencing-values-genome-coverage">Genome coverage</a>; <a href="#res-sequencing-values-sites-with-any-call">CpGs with a call</a>;
 <a href="#res-sequencing-values-sites-with-value">CpGs with a
 value</a>.</p>
+<p><strong>Credit.</strong> Standard sequencing coverage. References:
+Ziller et al., Nature Methods 12, 230-232 (2015), PMID 25362363
+(coverage for whole-genome bisulfite sequencing).</p>
 <p><strong>Beware.</strong> Units with few calls give unstable
 methylation fractions; cfDNA depth is often low, so check depth per unit
 before reading a score.</p>
@@ -8093,6 +8117,9 @@ of a particular laboratory&#39;s bisulfite conversion chemistry
 cannot be produced from M = DG_ATP/(N_A k_B T) or the cell&#39;s layout; it
 must be read off the sample and the atlas&#39;s own libraries</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_conv_corr.py">stage_conv_corr.py</a></p>
+<p><strong>Credit.</strong> IAM (this work). The non-conversion estimate
+follows standard conversion QC: BCREval, BMC Bioinformatics (2019),
+doi:10.1186/s12859-019-3334-z.</p>
 <p><strong>Beware.</strong> With 1 % planted non-conversion and no
 correction, the islands region, the clock&#39;s gain, unused-island strays
 and the Information Sphere&#39;s writes moved by x1.6 to x2.8, while
@@ -8426,8 +8453,9 @@ maintenance error and gain (islands meter)</a>; <a href="#res-never-marked-islan
 islands</a>; <a href="#res-never-marked-islands-meter-beside">Islands
 meter beside</a>; <a href="#res-reference">The reference used</a>; <a href="#res-where">The Locator: places that depart, at full
 resolution</a>; <a href="#res-where-pixels">Pixels tested</a>; <a href="#res-where-variant-check">Variant check of each place</a>.</p>
-<p><strong>Credit.</strong> BCREval; lambda spike-in non-conversion
-control (credited)</p>
+<p><strong>Credit.</strong> Conversion QC as in BCREval, BMC
+Bioinformatics (2019), doi:10.1186/s12859-019-3334-z; unmethylated
+lambda spike-in as a non-conversion control.</p>
 <p><strong>Beware.</strong> A cell type missing from the atlas could
 methylate an island the atlas treats as never methylated. The meter
 reads planted non-conversion correctly. Its correction applies to
@@ -8511,6 +8539,10 @@ metering.</p>
 threshold); the sample&#39;s own median calls-per-unit (computed per
 sequencing sample, not a law constant)</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
+<p><strong>Credit.</strong> Masking of anomalous high-signal regions:
+Amemiya, Kundaje and Boyle, Scientific Reports 9, 9354 (2019), PMID
+31249361 (the ENCODE Blacklist); IAM&#39;s mask is computed from each
+sample&#39;s own depth.</p>
 <p><strong>Beware.</strong> Repeat-rich and collapsed regions are
 masked, so CpGs there are not read; in very low-depth cfDNA libraries
 the median depth is small and the mask threshold sits low. The tenfold
@@ -9139,6 +9171,9 @@ fitted D_held and D_bare values from the sample&#39;s own held- and
 bare-side fits; no DG_ATP, M, or other law constants enter this band
 directly</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py">stage_bare_side.py</a></p>
+<p><strong>Credit.</strong> Poisson counting statistics (NIST/SEMATECH
+e-Handbook of Statistical Methods, section 1.3.5.2); weighted least
+squares for the bare-side fit.</p>
 <p><strong>Beware.</strong> The counting band is 0.0006 at full atlas
 depth but 0.015 at the intake floor, up to 13% of the person-to-person
 variance. This is a lower bound because losses on the same molecule are
@@ -9538,6 +9573,9 @@ blocks; posterior sampler draws from the called-cell refit;
 known-mixture ground truth used to check interval coverage; code change
 at restricting the refit to called cells</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_deconv_tools.py">stage_deconv_tools.py</a></p>
+<p><strong>Credit.</strong> Block resampling for dependent data: Künsch,
+Annals of Statistics 17, 1217-1241 (1989); Efron and Tibshirani, An
+Introduction to the Bootstrap (1993).</p>
 <p><strong>Beware.</strong> On the ten-cell plasma known mixture, the
 headline shares are within about 0.005-0.007 mean absolute error down to
 7.3 M molecules, but granulocytes read 0.015-0.021 low and hepatocytes
@@ -11819,6 +11857,9 @@ run_sample.py, 24 entries); no IAM law constants are called</p>
 <p><strong>What it produces.</strong> <a href="#res-atlas-cell">Atlas
 cell named for the sample</a>; <a href="#res-cells-found">Cells found,
 each read on its own reference</a>; <a href="#res-cells-found-cells">Cells found and their instruments</a>; <a href="#res-label-check">Label check</a>; <a href="#res-label-check-agrees">Label agrees with the cells found</a>; <a href="#res-label-check-claimed-cell">Cell named in the label</a>; <a href="#res-label-check-found">Cells found against the label</a>.</p>
+<p><strong>Credit.</strong> IAM (this work). Uses the deconvolution
+shares of row B01; the declared cell type is only recorded and compared,
+never used to choose a route.</p>
 <p><strong>Prior art.</strong> Reference-atlas deconvolution of plasma
 cfDNA: the plasma methylation profile is modeled as a linear combination
 of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25
@@ -12123,8 +12164,7 @@ side: the writer&#39;s selection step D, from M). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
 <p><strong>What it produces.</strong> <a href="#res-deconv-tools-law-channel">Shares on the law&#39;s
 channels</a>.</p>
-<p><strong>Credit.</strong> This work; methods are credited within the
-relevant sections of this entry.</p>
+<p><strong>Credit.</strong> IAM (this work).</p>
 <p><strong>Prior art.</strong> Reference-atlas deconvolution of plasma
 cfDNA: the plasma methylation profile is modeled as a linear combination
 of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25
@@ -12615,6 +12655,11 @@ unwritten side: the writer&#39;s selection step D, from M). Every number
 from M = ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_percell_law.py">stage_percell_law.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-each-cell-cells-bare">Each cell&#39;s stray writing rate</a>; <a href="#res-law-sphere">The Information Sphere</a>; <a href="#res-percell-b">Second per-cell score (extras)</a>.</p>
+<p><strong>Credit.</strong> IAM (this work). The mixture likelihood is
+solved by expectation-maximization (Dempster, Laird and Rubin, Journal
+of the Royal Statistical Society B 39, 1-38 (1977)); cell shares as in
+read-level deconvolution, Loyfer et al., Nature 613, 355-364 (2023),
+doi:10.1038/s41586-022-05580-6.</p>
 <p><strong>Prior art.</strong> Reference-atlas deconvolution of plasma
 cfDNA: the plasma methylation profile is modeled as a linear combination
 of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25
@@ -14099,8 +14144,7 @@ identifying CpGs.</p>
 <p><strong>What it produces.</strong> <a href="#res-cell-shares">Cell-type composition (the Deconvolver&#39;s
 shares)</a>; <a href="#res-cell-shares-confirmation-halves">Marker
 halves</a>.</p>
-<p><strong>Credit.</strong> This work; methods are credited within the
-relevant sections of this entry.</p>
+<p><strong>Credit.</strong> IAM (this work).</p>
 <p><strong>Prior art.</strong> Reference-atlas deconvolution of plasma
 cfDNA: the plasma methylation profile is modeled as a linear combination
 of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25
@@ -14279,8 +14323,7 @@ confirmed</a>; <a href="#res-candidate-witnesses-reliability-by-injection">Relia
 injection</a>; <a href="#res-candidate-witnesses-restore-balance">Restore-balance
 witness</a>; <a href="#res-candidate-witnesses-sphere">Sphere
 with-and-without witness</a>; <a href="#res-candidate-witnesses-valleys">Valley witness</a>.</p>
-<p><strong>Credit.</strong> This work; methods are credited within the
-relevant sections of this entry.</p>
+<p><strong>Credit.</strong> IAM (this work).</p>
 <p><strong>Prior art.</strong> Reference-atlas deconvolution of plasma
 cfDNA: the plasma methylation profile is modeled as a linear combination
 of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25
@@ -14361,8 +14404,7 @@ relays, not on one relay seen through two displays.</p>
 <p><strong>What it produces.</strong> <a href="#res-candidate-witnesses">Confirmation across evidence
 families</a>; <a href="#res-candidate-witnesses-cells-confirmed">Each
 cell confirmed</a>.</p>
-<p><strong>Credit.</strong> This work; methods are credited within the
-relevant sections of this entry.</p>
+<p><strong>Credit.</strong> IAM (this work).</p>
 <p><strong>Prior art.</strong> Reference-atlas deconvolution of plasma
 cfDNA: the plasma methylation profile is modeled as a linear combination
 of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25
@@ -14443,6 +14485,8 @@ each called cell needed? (arrays)</a>; <a href="#res-array-needed-line">Array&#3
 (sequencing)</a>; <a href="#res-cell-shares-refit">Refit without cells
 not needed</a>; <a href="#res-each-cell-standin-null">Stand-in null
 (in-sample)</a>.</p>
+<p><strong>Credit.</strong> IAM (this work). Overdispersion phi from row
+K24.</p>
 <p><strong>Beware.</strong> A true cell at a share near its error can
 fall 2 SE short by chance (about 2.5 % per cell); a cell with fewer than
 30 molecules at its own runs is not tested.</p>
@@ -14499,8 +14543,7 @@ atlas_layers.identifier_stack, candidate_witnesses</p>
 <p><strong>Derivation.</strong> No new law.</p>
 <p><strong>What it produces.</strong> <a href="#res-identification-compare">Identification side by side</a>; <a href="#res-identification-compare-cells">Identification side by
 side</a>.</p>
-<p><strong>Credit.</strong> This work; methods are credited within the
-relevant sections of this entry.</p>
+<p><strong>Credit.</strong> IAM (this work).</p>
 <p><strong>Prior art.</strong> Reference-atlas deconvolution of plasma
 cfDNA: the plasma methylation profile is modeled as a linear combination
 of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25
@@ -14574,8 +14617,7 @@ cell_shares.confidence_map; the gene library where_units_v2</p>
 <p><strong>What it produces.</strong> <a href="#res-where-compare">Every
 flagged place, side by side</a>; <a href="#res-where-compare-places-flagged-by-two-or-more">Places flagged
 by two or more readings</a>; <a href="#res-where-compare-unplaced">Readings without places</a>.</p>
-<p><strong>Credit.</strong> This work; methods are credited within the
-relevant sections of this entry.</p>
+<p><strong>Credit.</strong> IAM (this work).</p>
 <p><strong>Prior art.</strong> Reference-atlas deconvolution of plasma
 cfDNA: the plasma methylation profile is modeled as a linear combination
 of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25
@@ -15989,8 +16031,8 @@ floor</a>; <a href="#res-law-sphere-whole-kicks-held">Retention energy
 (kicks held), kT</a>; <a href="#res-maintenance">Maintenance error rate
 (whole sample)</a>; <a href="#res-where">The Locator: places that
 depart, at full resolution</a>.</p>
-<p><strong>Credit.</strong> Landauer&#39;s bound (energy per bit), Landauer
-1961</p>
+<p><strong>Credit.</strong> Landauer, IBM Journal of Research and
+Development 5, 183-191 (1961), doi:10.1147/rd.53.0183.</p>
 <p><strong>Prior art.</strong> Maintenance (DNMT1) fidelity measured by
 hairpin-bisulfite sequencing: about 0.96 per site per cell division at
 the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated
@@ -16088,6 +16130,8 @@ the writer&#39;s selection step D, from M). Every number from M =
 <p><strong>What it produces.</strong> <a href="#res-bare-side">IAM&#39;s Law
 on the unmethylated side</a>; <a href="#res-bare-side-kappa">Response of
 the unmethylated side</a>.</p>
+<p><strong>Credit.</strong> IAM (this work). kappa is IAM&#39;s response
+coefficient; no field counterpart.</p>
 <p><strong>Prior art.</strong> De novo methylation efficiency at
 unmethylated CpGs estimated from hairpin data (about 0.05 per site per
 generation in partially methylated islands, Riggs and colleagues as
@@ -16281,6 +16325,9 @@ reference point: the maintained hold, from M alone). Every number from M
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-law-sphere-whole-phi">Efficiency phi</a>; <a href="#res-where">The Locator: places that depart, at full
 resolution</a>.</p>
+<p><strong>Credit.</strong> IAM (this work). The field measures the
+efficiency of ATP-driven machines directly: Yasuda et al., Cell 93,
+1117-1124 (1998), PMID 9657145.</p>
 <p><strong>Prior art.</strong> Maintenance (DNMT1) fidelity measured by
 hairpin-bisulfite sequencing: about 0.96 per site per cell division at
 the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated
@@ -16657,6 +16704,7 @@ the form through which t acts (kappa), not its size in a given cell.</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py">stage_bare_side.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-bare-side-t">Stray
 power t</a>.</p>
+<p><strong>Credit.</strong> IAM (this work).</p>
 <p><strong>Prior art.</strong> De novo methylation efficiency at
 unmethylated CpGs estimated from hairpin data (about 0.05 per site per
 generation in partially methylated islands, Riggs and colleagues as
@@ -16834,6 +16882,9 @@ islands</a>; <a href="#res-never-marked-islands-all">Stray writing at
 never-marked islands</a>; <a href="#res-never-marked-islands-meter-beside">Islands meter beside</a>;
 <a href="#res-never-marked-islands-off-array">Never-marked islands off
 the array</a>.</p>
+<p><strong>Credit.</strong> CpG island hypermethylation in cancer
+(CIMP): Toyota et al., PNAS 96, 8681-8686 (1999), PMID 10411935; the
+comparison with the law&#39;s bare level is IAM&#39;s.</p>
 <p><strong>Prior art.</strong> De novo methylation efficiency at
 unmethylated CpGs estimated from hairpin data (about 0.05 per site per
 generation in partially methylated islands, Riggs and colleagues as
@@ -16937,6 +16988,9 @@ reference point: the maintained hold, from M alone). Every number from M
 <p><strong>What it produces.</strong> <a href="#res-law-sphere-layers">Per-unit layers</a>; <a href="#res-law-sphere-layers-alarm-law">Alarm over the counting floor
 (per unit)</a>; <a href="#res-law-sphere-whole-alarm-law">Alarm over the
 counting floor</a>.</p>
+<p><strong>Credit.</strong> IAM (this work). Jackknife standard error:
+Efron and Tibshirani, An Introduction to the Bootstrap, Chapman &amp;
+Hall (1993).</p>
 <p><strong>Prior art.</strong> Maintenance (DNMT1) fidelity measured by
 hairpin-bisulfite sequencing: about 0.96 per site per cell division at
 the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated
@@ -17011,6 +17065,8 @@ how the unwritten side answers its domain); 1e.8 (The domain law: why
 each cell type sits where it does); 1e.13 (the restore balance at
 unwritten sites). Every number from M = ΔG_ATP/(N_A k_B T) and the
 cell&#39;s own layout.</p>
+<p><strong>Credit.</strong> IAM (this work). The (1 + lost/held)/3
+restore balance is IAM&#39;s identification.</p>
 <p><strong>Prior art.</strong> De novo methylation efficiency at
 unmethylated CpGs estimated from hairpin data (about 0.05 per site per
 generation in partially methylated islands, Riggs and colleagues as
@@ -17094,6 +17150,9 @@ iam_a.count.held_by_length, held_by_distance</p>
 error by CpG distance</a>; <a href="#res-maintenance-count-held-by-length">Steady-state maintenance
 error by molecule length</a>; <a href="#res-maintenance-count-held-err-length">Steady-state maintenance
 error, length bias removed</a>.</p>
+<p><strong>Credit.</strong> M-bias by read position: Hansen et al.,
+Genome Biology 13, R83 (2012), PMID 23034175; the length and distance
+split is IAM&#39;s.</p>
 <p><strong>Prior art.</strong> Maintenance (DNMT1) fidelity measured by
 hairpin-bisulfite sequencing: about 0.96 per site per cell division at
 the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated
@@ -17423,6 +17482,9 @@ runs-test calculation (not a law constant); decoder stage_q2_selfref.py
 or more</a>; <a href="#res-maintenance-count-loss-run-ratio">Loss-run
 ratio</a>; <a href="#res-maintenance-count-loss-runs">Loss runs
 counted</a>.</p>
+<p><strong>Credit.</strong> Processive versus distributive maintenance
+from hairpin-bisulfite data: Laird et al., PNAS 101, 204-209 (2004),
+PMID 14673087; the run counting on molecules is IAM&#39;s.</p>
 <p><strong>Prior art.</strong> Maintenance (DNMT1) fidelity measured by
 hairpin-bisulfite sequencing: about 0.96 per site per cell division at
 the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated
@@ -18000,6 +18062,8 @@ error rate (mixture)</a>; <a href="#res-maintenance-in-mixture-maintenance-error
 standard error</a>; <a href="#res-maintenance-in-mixture-operating-halfwidth-ln">Operating
 range half-width (mixture)</a>; <a href="#res-maintenance-in-mixture-operating-range">Operating range
 (mixture)</a>.</p>
+<p><strong>Credit.</strong> IAM (this work). Shares from row B01;
+opportunity weights as stated in the row.</p>
 <p><strong>Prior art.</strong> Maintenance (DNMT1) fidelity measured by
 hairpin-bisulfite sequencing: about 0.96 per site per cell division at
 the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated
@@ -18080,6 +18144,10 @@ why each cell type sits where it does). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
 <p><strong>What it produces.</strong> <a href="#res-law-sphere-retention-energy">Retention energy per
 pixel</a>.</p>
+<p><strong>Credit.</strong> IAM (this work). Error odds read as energy
+in kT, as in energetic discrimination: Sartori and Pigolotti, Physical
+Review Letters 110, 188101 (2013),
+doi:10.1103/PhysRevLett.110.188101.</p>
 <p><strong>Prior art.</strong> Maintenance (DNMT1) fidelity measured by
 hairpin-bisulfite sequencing: about 0.96 per site per cell division at
 the FMR1 CpG island (Laird et al. 2004); DNMT1 95-96 % on hemimethylated
@@ -18773,6 +18841,8 @@ from M = ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
 against lost)</a>; <a href="#res-law-sphere-whole-held-lost-balance-law">The law&#39;s restore
 balance</a>; <a href="#res-law-sphere-whole-held-lost-balance-se">Its
 standard error</a>.</p>
+<p><strong>Credit.</strong> IAM (this work). The (1 + lost/held)/3
+restore balance is IAM&#39;s identification.</p>
 <p><strong>Beware.</strong> Units with few held molecules give unstable
 ratios; incomplete conversion inflates the lost mass. Reading the (1 +
 lost/held)/3 form as the record&#39;s restore balance is IAM&#39;s
@@ -18852,6 +18922,7 @@ the atlas/layout calibration, not generated here.</p>
 <p><strong>What it produces.</strong> <a href="#res-law-sphere-jobs">Readings by tissue family</a>; <a href="#res-law-sphere-layers-hold-vs-law">Hold against the law (per
 unit)</a>; <a href="#res-law-sphere-whole-hold-vs-law">Hold against the
 law, whole sample</a>.</p>
+<p><strong>Credit.</strong> IAM (this work).</p>
 <p><strong>Beware.</strong> A tissue family missing from the atlas, or
 with thin reference data for its layout, cannot be read on its own
 layout.</p>
@@ -19048,6 +19119,9 @@ a record.</p>
 <p><strong>Other inputs.</strong> hairpin-bisulfite reads (Laird 2004
 method)</p>
 <p><strong>What it produces.</strong> <a href="#res-sphere-inputs">Inputs to the Information Sphere</a>; <a href="#res-sphere-inputs-dyad-triple">Dyad triple</a>.</p>
+<p><strong>Credit.</strong> Double-stranded (hairpin) methylation dyads:
+Laird et al., PNAS 101, 204-209 (2004), PMID 14673087; Arand et al.,
+PLoS Genetics 8, e1002750 (2012), PMID 22761581.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-v02"></a></p>
 <h3 id="suddenness-by-region-where-restores-come-in-bursts-rather-than-steadily">Suddenness
@@ -19095,6 +19169,7 @@ coin flip with no record kept, while the cell&#39;s actual slow close at x =
 tell which genomic regions are behaving like that sudden, bursty close
 rather than the slow, steady one.</p>
 <p><strong>Other inputs.</strong> hairpin-bisulfite reads</p>
+<p><strong>Credit.</strong> IAM (this work).</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-v03"></a></p>
 <h3 id="copy-timing-lag-layer-the-extra-loss-while-the-new-strand-waits-for-its-marks">Copy-timing
@@ -19208,6 +19283,8 @@ itself is read as varying from one cell type to another, rather than
 being a single fixed size.</p>
 <p><strong>Other inputs.</strong> DG_ATP by tissue (literature)</p>
 <p><strong>What it produces.</strong> <a href="#res-sphere-inputs-coin-by-type">Coin size by cell type</a>.</p>
+<p><strong>Credit.</strong> IAM (this work). The coin is the ATP
+hydrolysis free energy under cellular conditions in units of RT.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-v05"></a></p>
 <h3 id="methyl-donor-pressure-samsah-by-tissue">Methyl-donor pressure
@@ -19271,6 +19348,7 @@ coins each restore costs (sealed test written, not run).</p>
 <p><strong>Other inputs.</strong> SAM/SAH by tissue (MAT2A, AHCY;
 literature)</p>
 <p><strong>What it produces.</strong> <a href="#res-sphere-inputs">Inputs to the Information Sphere</a>; <a href="#res-sphere-inputs-donor-pressure">Methyl-donor pressure</a>.</p>
+<p><strong>Credit.</strong> IAM (this work).</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="sec-globe"></a></p>
@@ -21840,6 +21918,9 @@ batch-to-batch spread are instrument/laboratory calibration facts, not a
 cell-biology quantity that follows from M = DG_ATP/(N_A k_B T); IAM&#39;s
 Law has no term for array hybridization noise, so it cannot supply this
 number.</p>
+<p><strong>Credit.</strong> SNP probes as genotype and sample-quality
+controls: Heiss and Just, Clinical Epigenetics 10, 73 (2018), PMID
+29881472.</p>
 <p><strong>Beware.</strong> The gate&#39;s acceptable range comes from the
 laboratory&#39;s own reference-array batch, so a laboratory with few
 reference arrays has a less certain gate. The clusters at 0, 0.5 and 1
@@ -21946,6 +22027,8 @@ used</a>; <a href="#res-reference-files-checked">Reference files
 checked</a>; <a href="#res-reference-law-calibration">Atlas columns on
 the law</a>; <a href="#res-reference-refused">References
 refused</a>.</p>
+<p><strong>Credit.</strong> IAM-Atlas v2.1 (this work), built from 21
+public array sources listed in the atlas&#39;s inputs and references.</p>
 <p><strong>Beware.</strong> Types built from few donors or a single
 source carry less certain reference levels; any cell type not among the
 79 cannot be identified from arrays.</p>
@@ -22628,6 +22711,9 @@ Matrices/Stage_T/selftare_typeII_EPIC_v1.json</p>
 anchors belong to the reference arrays&#39; laboratory and platform; they
 are a calibration, not a property of the cell.</p>
 <p><strong>What it produces.</strong> <a href="#res-metaa-atlas-selftare">Methylation entropy self-tare</a>; <a href="#res-selftare-ii">Self-tare II (alias)</a>.</p>
+<p><strong>Credit.</strong> IAM (this work). Field comparison for
+within-array probe-type normalization: Teschendorff et al.,
+Bioinformatics 29, 189-196 (2013), PMID 23175756 (BMIQ).</p>
 <p><strong>Beware.</strong> Assumes a straight map per design between
 the fixed-low and fixed-high anchors; a curved response between them is
 not corrected (the forward array transfer is the route for that). The
@@ -23481,6 +23567,7 @@ limits.</p>
 list</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/report_v3.py">report_v3.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-report-safeguards">Report safeguards</a>; <a href="#res-report-safeguards-claim-scan">Claim scan</a>; <a href="#res-report-safeguards-red-flags">Red flags</a>.</p>
+<p><strong>Credit.</strong> IAM (this work).</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-s03"></a></p>
 <h3 id="the-samples-results-report-every-result-in-its-place-with-its-gauge-and-operating-range">The
@@ -23554,6 +23641,9 @@ at once what is inside its limits and what has exceeded them.</p>
 <p><strong>Other inputs.</strong> the bundle; the allowed-wording
 list</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/interface/report_v3.py">report_v3.py</a></p>
+<p><strong>Credit.</strong> IAM (this work). Uncertainty bands follow
+the Guide to the Expression of Uncertainty in Measurement (JCGM
+100:2008).</p>
 <p><strong>Beware.</strong> The report shows what the bundle holds; a
 result the chain does not write on a route is shown as not assessed with
 its reason, and the showcase runs are the test that every result is
@@ -30377,7 +30467,7 @@ is new</td>
 </tr>
 </tbody>
 </table>
-<p>22 instruments:</p>
+<p>26 instruments:</p>
 <table>
 <thead>
 <tr>
@@ -30400,16 +30490,33 @@ atlas cell type.</td>
 <tr>
 <td><a href="#row-at01">Per-CpG methylation level, atlas layout (74 cell
 types)</a></td>
-<td>Loyfer et al. Nature 2023 atlas (39 cell types, 205 libraries):
-levels per CpG</td>
+<td>Atlas libraries: Loyfer et al., Nature 613, 355-364 (2023),
+doi:10.1038/s41586-022-05580-6 (39 cell types, 205 libraries); levels
+per CpG.</td>
 <td>This is the atlas itself: the per-CpG methylation level of each of
 74 reference cell types after library-purity cleaning.</td>
 </tr>
 <tr>
+<td><a href="#row-at02">Methylation state per CpG (methylated /
+unmethylated / intermediate)</a></td>
+<td>IAM (this work).</td>
+<td>Sorts every CpG in every reference cell into the law&#39;s three states
+(methylated and held, unmethylated, or loose) by comparing the read
+counts with the law&#39;s fixed levels, so that no cutoff is fitted per
+class.</td>
+</tr>
+<tr>
+<td><a href="#row-at03">Reference methylation level per CpG</a></td>
+<td>IAM (this work).</td>
+<td>Gives the methylation level each CpG should read at its reference
+point, computed from the cost of a hold and the domain looseness around
+the CpG rather than from a control cohort&#39;s mean, so that a single
+plasma or tissue read can be ...</td>
+</tr>
+<tr>
 <td><a href="#row-at04">Laboratory-term calibration of the held-CpG
 methylation level</a></td>
-<td>Credited to this work; methods are documented in the sections where
-they are used.</td>
+<td>IAM (this work).</td>
 <td>Divides each laboratory&#39;s departure from full methylation at held
 CpGs by that laboratory&#39;s own named term, so that readings are placed
 against the law&#39;s reference rather than against an averaged set of
@@ -30456,10 +30563,9 @@ use the real covariance instead of ...</td>
 <tr>
 <td><a href="#row-at09">Marker informativeness per CpG
 (brilliance)</a></td>
-<td>marker selection by effect size (Loyfer; credited); denominator from
-the atlas noise maps (person and counting separated; Planck half-mission
-practice) and the sensitivity-at-a-given-depth form of observational
-astronomy</td>
+<td>Marker selection by effect size as in Loyfer et al., Nature 613,
+355-364 (2023), doi:10.1038/s41586-022-05580-6; denominator from the
+atlas noise maps (IAM).</td>
 <td>Scores every CpG for every cell type by the gap between that cell
 and all others divided by person-to-person plus counting noise, so that
 the most informative CpGs carry the identification of each cell in a
@@ -30468,7 +30574,8 @@ mixture.</td>
 <tr>
 <td><a href="#row-at10">Cell-type-specific markers
 (identifiers)</a></td>
-<td>Loyfer et al. 2023 unmethylated markers (credited)</td>
+<td>Unmethylated markers as in Loyfer et al., Nature 613, 355-364
+(2023), doi:10.1038/s41586-022-05580-6.</td>
 <td>Finds the CpGs where exactly one cell type is methylated, or exactly
 one is unmethylated; these are the addresses the deconvolution and the
 per-cell scores read.</td>
@@ -30476,7 +30583,9 @@ per-cell scores read.</td>
 <tr>
 <td><a href="#row-at11">PMDs and HMDs (loose and highly methylated
 domains)</a></td>
-<td>PMD callers (Lister 2011, Zhou 2018; credited)</td>
+<td>PMD calling: Lister et al., Nature 462, 315-322 (2009), PMID
+19829295; Zhou et al., Nature Genetics 50, 591-602 (2018), PMID
+29610480.</td>
 <td>Gives each CpG its domain looseness (the share of loose CpGs around
 it) and marks domains looser than the law&#39;s reference looseness 1/e as
 PMDs; the law&#39;s domain term reads this value at every CpG.</td>
@@ -30491,14 +30600,17 @@ and its share in a mixture are read.</td>
 </tr>
 <tr>
 <td><a href="#row-at13">Genomic region (CpG island context)</a></td>
-<td>UCSC CpG island annotation</td>
+<td>CpG island definition: Gardiner-Garden and Frommer, Journal of
+Molecular Biology 196, 261-282 (1987), PMID 3656447; UCSC Genome Browser
+CpG island track.</td>
 <td>Places each CpG in its island, shore, shelf or open-sea region and
 marks the CpGs unmethylated in every classed cell, which form the
 reference set for the plasma background template.</td>
 </tr>
 <tr>
 <td><a href="#row-at14">Array probe coverage</a></td>
-<td>Illumina manifests (HM450K, EPIC)</td>
+<td>Illumina HM450K and EPIC manifests; probe annotation: Zhou, Laird
+and Shen, Nucleic Acids Research 45, e22 (2017), PMID 27924034.</td>
 <td>Records which CpGs the HM450K and EPIC arrays actually probe, so
 that a law reading absent on an array is known to be outside the
 manifest rather than missing from the reference level.</td>
@@ -30519,7 +30631,7 @@ before any cell&#39;s unmethylated-side score is read in plasma.</td>
 </tr>
 <tr>
 <td><a href="#row-at19">Per-cell reference</a></td>
-<td>none</td>
+<td>IAM (this work).</td>
 <td>Supplies, at the CpGs where only one cell type is unmethylated or
 methylated, the law&#39;s levels for every other cell, so that this cell&#39;s
 own maintenance error and de novo rate can be read inside a
@@ -30527,7 +30639,7 @@ mixture.</td>
 </tr>
 <tr>
 <td><a href="#row-at20">Laboratory-split map</a></td>
-<td>batch maps</td>
+<td>IAM (this work).</td>
 <td>Maps where a second laboratory&#39;s reading of the same cell type
 departs from the atlas beyond counting and person noise; a uniform shift
 is that laboratory&#39;s term, and a regional pattern would call for a
@@ -30562,7 +30674,7 @@ per-cell scores take each cell&#39;s L and kappa from here.</td>
 </tr>
 <tr>
 <td><a href="#row-at26">Law fingerprint per library</a></td>
-<td>none (performance readings per cell type are IAM&#39;s)</td>
+<td>IAM (this work).</td>
 <td>Reads each reference library on the law with the same chain that
 reads a sample, so that every atlas cell type has its own readings on
 the law&#39;s scale; tested, these readings are set by the cell type and
@@ -30575,6 +30687,24 @@ fuzziness</a></td>
 <td>Reads cfDNA fragmentomics beside methylation (the short-to-long
 ratio, the nucleosome footprint at open chromatin and the sharpness of
 nucleosome positioning), split by PMD and HMD.</td>
+</tr>
+<tr>
+<td><a href="#row-av09">IAM-Atlas v2.1: the reference band of the
+CpG-island and domain readings on sequencing</a></td>
+<td>IAM-Atlas v2.1 (this work); 2.5th to 97.5th percentile band over the
+reference sequencing libraries.</td>
+<td>The range the region readings of the atlas&#39;s reference sequencing
+inputs span, used as the measured band for those readings.</td>
+</tr>
+<tr>
+<td><a href="#row-r05">Reference methylome for arrays (IAM-Atlas v2.1,
+79 types): how the array route uses it</a></td>
+<td>IAM-Atlas v2.1 (this work), built from 21 public array sources
+listed in the atlas&#39;s inputs and references.</td>
+<td>Holds the array-platform reference methylome: the per-CpG
+methylation level for each of 79 cell and tissue types pooled from 21
+source studies, with its person-to-person and laboratory-to-laboratory
+spread, used to identify and deconvolve ...</td>
 </tr>
 </tbody>
 </table>
@@ -31191,7 +31321,7 @@ Tinto, Estabrook &amp; Armstrong 2002 Phys. Rev. D 65:082003</td>
 </tr>
 </tbody>
 </table>
-<p>22 instruments:</p>
+<p>25 instruments:</p>
 <table>
 <thead>
 <tr>
@@ -31201,6 +31331,16 @@ Tinto, Estabrook &amp; Armstrong 2002 Phys. Rev. D 65:082003</td>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><a href="#row-k20">Calibrated uncertainty of each share</a></td>
+<td>Block resampling for dependent data: Künsch, Annals of Statistics
+17, 1217-1241 (1989); Efron and Tibshirani, An Introduction to the
+Bootstrap (1993).</td>
+<td>Makes each cell type&#39;s share, its error and its 90% interval in a
+Deconvolver read come from the same called-cell refit, by block
+resampling over CpG blocks and posterior draws, so the interval stated
+for a plasma cell share is calibrated ...</td>
+</tr>
 <tr>
 <td><a href="#row-b01">The sequencing Deconvolver: cell-type composition
 from sequencing (Atlas_IAMCell v3)</a></td>
@@ -31247,6 +31387,15 @@ into the part inside the atlas span and the part outside it, so that a
 sample carrying a cell type, ...</td>
 </tr>
 <tr>
+<td><a href="#row-b09">Sample identity / purity check (declared cell
+type vs measured)</a></td>
+<td>IAM (this work).</td>
+<td>Compares the cell type declared on the sample sheet with the
+dominant type and family the Deconvolver finds, catching a mislabeled,
+swapped or contaminated sample before its readings are compared with any
+reference level.</td>
+</tr>
+<tr>
 <td><a href="#row-b12">Read-level cell-of-origin assignment (each cfDNA
 fragment&#39;s cell)</a></td>
 <td>UXM fragment-level deconvolution method (field_ref: UXM
@@ -31281,6 +31430,15 @@ mixture (maintenance error rate)</a></td>
 maintenance error by the law&#39;s reference error at its PMD fraction and
 domain looseness, giving a reading on the law&#39;s scale (1 the reference
 point, right of 1 more writing) ...</td>
+</tr>
+<tr>
+<td><a href="#row-b17">Per-cell de novo methylation rate in a mixture
+(bare score per cell)</a></td>
+<td>IAM (this work).</td>
+<td>Scores each cell type called in a plasma mixture on its de novo
+methylation at its own distinguishing CpG sites against the rate the law
+predicts for that cell&#39;s domain looseness, the unmethylated-side half of
+scoring each cell on its ...</td>
 </tr>
 <tr>
 <td><a href="#row-b18">Sporadic de novo errors versus coordinated
@@ -31879,7 +32037,7 @@ Genome Med 12:56 (epiTOC2)</td>
 </tr>
 </tbody>
 </table>
-<p>76 instruments:</p>
+<p>98 instruments:</p>
 <table>
 <thead>
 <tr>
@@ -31917,6 +32075,22 @@ per-CpG methylation calls on that chromosome are trusted for
 deconvolution and scoring.</td>
 </tr>
 <tr>
+<td><a href="#row-a04">Read depth (calls per CpG, per unit)</a></td>
+<td>Standard sequencing coverage.</td>
+<td>Counts the sequencing calls behind each CpG and behind each
+Information Sphere unit, so thin coverage is flagged before a unit is
+handed to IAM&#39;s Law for scoring.</td>
+</tr>
+<tr>
+<td><a href="#row-k04">Conversion correction to the reference&#39;s scale
+(to_ref)</a></td>
+<td>IAM (this work).</td>
+<td>Rescales a sample&#39;s unmethylated-site readings linearly onto the
+atlas&#39;s own non-conversion scale, so differences in bisulfite conversion
+between a laboratory and the atlas libraries do not bias deconvolution
+or level comparisons.</td>
+</tr>
+<tr>
 <td><a href="#row-a05">Bisulfite non-conversion rate (CpH, lambda
 spike-in)</a></td>
 <td>References: Lister et al., Nature 462, 315-322 (2009),
@@ -31936,11 +32110,23 @@ methylated CpG call.</td>
 </tr>
 <tr>
 <td><a href="#row-a07">Islands meter (library false-call floor)</a></td>
-<td>BCREval; lambda spike-in non-conversion control (credited)</td>
+<td>Conversion QC as in BCREval, BMC Bioinformatics (2019),
+doi:10.1186/s12859-019-3334-z; unmethylated lambda spike-in as a
+non-conversion control.</td>
 <td>Reads the library&#39;s own false-methylation floor at CpG islands that
 no atlas cell type methylates, so incomplete conversion, mapping error
 and DNA damage can be corrected before a sample is compared with the
 law&#39;s reference level.</td>
+</tr>
+<tr>
+<td><a href="#row-k07">Pile-up mask</a></td>
+<td>Masking of anomalous high-signal regions: Amemiya, Kundaje and
+Boyle, Scientific Reports 9, 9354 (2019), PMID 31249361 (the ENCODE
+Blacklist); IAM&#39;s mask is computed from each sample&#39;s own depth.</td>
+<td>Withholds from the metering set any unit whose calls run more than
+ten times the sample&#39;s own median depth, since such pile-ups come from
+repeats or collapsed regions and do not stand for a single CpG
+locus.</td>
 </tr>
 <tr>
 <td><a href="#row-a08">M-bias / read-end damage</a></td>
@@ -31988,6 +32174,16 @@ doi:10.1038/s41586-022-05580-6.</td>
 <td>Rejects any file not on hg19 and calls sex from X/Y ratios so that
 chrX and chrY CpGs are scored on their own tracks, never pooled with the
 autosomes or each other, ahead of every methylation reading.</td>
+</tr>
+<tr>
+<td><a href="#row-k12">Counting band</a></td>
+<td>Poisson counting statistics (NIST/SEMATECH e-Handbook of Statistical
+Methods, section 1.3.5.2); weighted least squares for the bare-side
+fit.</td>
+<td>Gives each reading the counting band that comes from a finite number
+of covered CpG opportunities, so a thin-coverage cfDNA read is never
+reported with the confidence of a deeply covered one and every score and
+deconvolution step carries ...</td>
 </tr>
 <tr>
 <td><a href="#row-a13">Reference integrity and provenance</a></td>
@@ -32125,10 +32321,20 @@ for a site, a domain, or a deconvolved cell component.</td>
 </tr>
 <tr>
 <td><a href="#row-c04">Retention energy per methylated CpG</a></td>
-<td>Landauer&#39;s bound (energy per bit), Landauer 1961</td>
+<td>Landauer, IBM Journal of Research and Development 5, 183-191 (1961),
+doi:10.1147/rd.53.0183.</td>
 <td>Expresses the sample&#39;s maintenance error as the energy, in kT,
 holding each methylated CpG, for direct comparison with the maintained
 hold IAM&#39;s Law derives from one ATP coin.</td>
+</tr>
+<tr>
+<td><a href="#row-d04">Response of the unmethylated side to domain
+looseness (kappa)</a></td>
+<td>IAM (this work). kappa is IAM&#39;s response coefficient; no field
+counterpart.</td>
+<td>Gives kappa, how strongly de novo selectivity at unmethylated CpGs
+responds to domain looseness, the term through which the law&#39;s stray
+level changes along the domain architecture.</td>
 </tr>
 <tr>
 <td><a href="#row-e04">Sensitivity: entropy shift per 1 % methylation
@@ -32139,6 +32345,14 @@ doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal
 <td>A conversion factor that translates a movement of the entropy ratio
 into percentage points of methylation loss, linking the entropy axis to
 the methylation-level axis used elsewhere.</td>
+</tr>
+<tr>
+<td><a href="#row-c05">Thermodynamic efficiency of the methylation hold
+(phi)</a></td>
+<td>IAM (this work).</td>
+<td>Expresses the sample&#39;s restore-to-loss odds as thermodynamic
+efficiency, the share of each ATP coin delivered as hold, against the
+law&#39;s derived reference and the one-third limit for a paid pump.</td>
 </tr>
 <tr>
 <td><a href="#row-d05">Active demethylation share (TET share of losses,
@@ -32168,6 +32382,13 @@ push per restore the sample&#39;s maintenance error implies, against the
 law&#39;s reference of two coins per restore.</td>
 </tr>
 <tr>
+<td><a href="#row-d06">Stray-traffic power (t)</a></td>
+<td>IAM (this work).</td>
+<td>Measures stray traffic: how strongly de novo strays at unmethylated
+CpGs cluster near nearby maintenance losses at fixed domain looseness, a
+term that enters the law through kappa.</td>
+</tr>
+<tr>
 <td><a href="#row-c07">Push lost per e-fold of domain looseness (drive
 slope)</a></td>
 <td>References: Lister et al., Nature 462, 315-322 (2009),
@@ -32175,6 +32396,43 @@ doi:10.1038/nature08514.</td>
 <td>States the law&#39;s link between domain architecture and maintenance:
 coins of push lost per e-fold of domain looseness, which is why CpGs in
 looser domains toward PMDs carry more maintenance error.</td>
+</tr>
+<tr>
+<td><a href="#row-d07">Stray hypermethylation at never-marked CpG
+islands (array and off-array)</a></td>
+<td>CpG island hypermethylation in cancer (CIMP): Toyota et al., PNAS
+96, 8681-8686 (1999), PMID 10411935; the comparison with the law&#39;s bare
+level is IAM&#39;s.</td>
+<td>Reads stray de novo writing at CpG islands that every reference cell
+type keeps unmethylated, including islands no array probes, against the
+law&#39;s bare level; a reading right of 1 is more writing than the
+reference point at CpGs no ...</td>
+</tr>
+<tr>
+<td><a href="#row-c08">Hold alarm (steady-state maintenance error vs
+reference, in sigma)</a></td>
+<td>IAM (this work).</td>
+<td>The hold alarm: converts the sample&#39;s steady-state maintenance error
+into a sigma distance from the law&#39;s reference held-error level, with
+the spread estimated by leave-one-out resampling of the sample&#39;s own
+sites.</td>
+</tr>
+<tr>
+<td><a href="#row-d08">Restore balance of the unmethylated
+record</a></td>
+<td>IAM (this work).</td>
+<td>Reads the restore balance (1 + lost/held)/3 on the unmethylated side
+from the sample&#39;s D, a consistency check that the unmethylated record
+sits just above one third as the law requires.</td>
+</tr>
+<tr>
+<td><a href="#row-c09">Steady-state maintenance error by molecule length
+and by CpG distance</a></td>
+<td>M-bias by read position: Hansen et al., Genome Biology 13, R83
+(2012), PMID 23034175; the length and distance split is IAM&#39;s.</td>
+<td>A check that the steady-state maintenance error reflects a genuine
+methylation error rather than an artifact of read position (M-bias),
+molecule length, or CpG spacing.</td>
 </tr>
 <tr>
 <td><a href="#row-c10">Loss over-dispersion across molecules</a></td>
@@ -32195,6 +32453,16 @@ input itself.</td>
 methylation together more often than independence predicts, separating
 spreading loss along a stretch of DNA from scattered single-site
 loss.</td>
+</tr>
+<tr>
+<td><a href="#row-c12">Run lengths of consecutive losses (processive vs
+distributive)</a></td>
+<td>Processive versus distributive maintenance from hairpin-bisulfite
+data: Laird et al., PNAS 101, 204-209 (2004), PMID 14673087; the run
+counting on molecules is IAM&#39;s.</td>
+<td>Separates losses that come in runs of adjacent CpGs (processive)
+from independent single losses (distributive) by comparing observed with
+expected run lengths.</td>
 </tr>
 <tr>
 <td><a href="#row-c13">Error in firm vs loose (intermediate)
@@ -32242,6 +32510,22 @@ doi:10.1073/pnas.0912402107.</td>
 early-replicating DNA, overall and by cell family, a summary line on
 where steady-state maintenance error concentrates; in a mixture the
 answer is each cell scored on the law.</td>
+</tr>
+<tr>
+<td><a href="#row-c18">Whole-sample maintenance error in a
+mixture</a></td>
+<td>IAM (this work).</td>
+<td>Checks that the whole-sample maintenance error of a cfDNA or bulk
+mixture equals the recombination of each deconvolved cell type&#39;s law
+reading by its share, a consistency line on top of the per-cell
+answer.</td>
+</tr>
+<tr>
+<td><a href="#row-c20">Retention energy per CpG (map, kT)</a></td>
+<td>IAM (this work).</td>
+<td>Will lay out the retention energy unit by unit along the genome,
+with its counting band beside the law&#39;s reference at each unit&#39;s domain
+looseness, as a map of where the hold is strong or weak.</td>
 </tr>
 <tr>
 <td><a href="#row-f01">Methylation-pattern distance from the
@@ -32298,6 +32582,23 @@ atlas&#39;s measured levels and the angle between the law&#39;s predicted levels
 and the atlas, a check that the law tracks the data.</td>
 </tr>
 <tr>
+<td><a href="#row-f07">Held-versus-lost methylation balance (per CpG
+unit, per tissue job, whole methylome)</a></td>
+<td>IAM (this work).</td>
+<td>Reads the restore balance (1 + lost/held)/3 per CpG unit, per tissue
+family and for the whole methylome against the law&#39;s reference at the
+operating push, between the one-third floor and the two-thirds coin
+flip.</td>
+</tr>
+<tr>
+<td><a href="#row-f08">Information Sphere readings per tissue family
+(Jobs)</a></td>
+<td>IAM (this work).</td>
+<td>Repeats every Information Sphere reading on each of 14 tissue
+families&#39; own layouts, so maintenance and de novo behavior can be seen
+family by family under one law.</td>
+</tr>
+<tr>
 <td><a href="#row-t12">Distance between methylation states (Fisher-Rao,
 Bhattacharyya)</a></td>
 <td>Rao C.R.</td>
@@ -32313,6 +32614,23 @@ law&#39;s predicted state.</td>
 normalized, on which all the methylation entropy readings rest.</td>
 </tr>
 <tr>
+<td><a href="#row-v01">Dyad triple per CpG pair: unmethylated,
+half-methylated, methylated (U, H, M)</a></td>
+<td>Double-stranded (hairpin) methylation dyads: Laird et al., PNAS 101,
+204-209 (2004), PMID 14673087; Arand et al., PLoS Genetics 8, e1002750
+(2012), PMID 22761581.</td>
+<td>The dyad is where the person&#39;s sixth and the restore balance come
+from; reading the three states directly tests them.</td>
+</tr>
+<tr>
+<td><a href="#row-v02">Suddenness by region (where restores come in
+bursts rather than steadily)</a></td>
+<td>IAM (this work).</td>
+<td>The law says a slow restore keeps the record (21.45 restores per
+loss) and a sudden one is a coin flip; regions where restores are sudden
+would show it.</td>
+</tr>
+<tr>
 <td><a href="#row-v03">Copy-timing lag layer (the extra loss while the
 new strand waits for its marks)</a></td>
 <td>References: Berman et al., Nature Genetics 44, 40-46 (2011),
@@ -32323,6 +32641,20 @@ doi:10.1073/pnas.0912402107.</td>
 <td>Late-copied DNA has less time to restore before the next round; this
 layer gives the expected extra loss by copy timing beside the law&#39;s
 steady-state maintenance error.</td>
+</tr>
+<tr>
+<td><a href="#row-v04">Coin size by cell type (ATP free energy per
+type)</a></td>
+<td>IAM (this work).</td>
+<td>The law uses one measured constant for every cell; published ATP
+free energies span 53.5-61.7 kJ/mol across tissues (x1.14).</td>
+</tr>
+<tr>
+<td><a href="#row-v05">Methyl-donor pressure (SAM/SAH) by
+tissue</a></td>
+<td>IAM (this work).</td>
+<td>One SAM costs two ATP equivalents (derived); the donor&#39;s own ratio
+could shift the price per restore by tissue.</td>
 </tr>
 <tr>
 <td><a href="#row-g01">Spatial clustering of departures (entropy side,
@@ -32497,6 +32829,15 @@ reads the array&#39;s own noise floor from its SNP genotyping probes, so
 every later array reading starts ...</td>
 </tr>
 <tr>
+<td><a href="#row-r03">Array noise index and gate</a></td>
+<td>SNP probes as genotype and sample-quality controls: Heiss and Just,
+Clinical Epigenetics 10, 73 (2018), PMID 29881472.</td>
+<td>Reads how far the array&#39;s SNP genotyping probes blur away from their
+three expected genotype clusters (0, 0.5, 1) and blocks deconvolution
+and scoring on any array whose noise exceeds the range seen on the
+laboratory&#39;s reference arrays.</td>
+</tr>
+<tr>
 <td><a href="#row-r06">Normalized methylation entropy at identity CpGs
 (arrays)</a></td>
 <td>References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011),
@@ -32592,6 +32933,13 @@ in measurement (GUM 1995 with minor corrections), BIPM</td>
 every verdict, with expanded uncertainty at coverage factor k = 2, so
 each result is judged against its bar within its stated
 uncertainty.</td>
+</tr>
+<tr>
+<td><a href="#row-s02">Report safeguards: claim scan, scope, red
+flags</a></td>
+<td>IAM (this work).</td>
+<td>Was in the earlier report (report_v3: claim scan, red flags, scope);
+the current report builder lacks it.</td>
 </tr>
 </tbody>
 </table>
