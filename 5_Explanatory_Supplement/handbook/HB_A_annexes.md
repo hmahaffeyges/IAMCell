@@ -872,4 +872,5 @@ The same quantities in a grid operator's terms. *same equation*: the mathematics
 | Local frequency reference | A substation's own clock. | The cell's thermal clock: k_BT/h at 37 °C, about 6.5 × 10¹² Hz. | analogy |
 | An island pulling out of step | A section losing synchronism until it trips off. | A collapsing star seen from outside: its clock rate falls toward zero (redshift). | analogy |
 
+
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)

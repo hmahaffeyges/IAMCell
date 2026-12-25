@@ -787,6 +787,10 @@
 </details>
 
 
+**[7. Running IAMCell](handbook/HB_7_running_iamcell.md#part-7)**
+
+- [7.1 Running IAMCell](handbook/HB_7_running_iamcell.md#sec-running)
+
 **[A. Annexes](handbook/HB_A_annexes.md#part-a)**
 
 - [A.1 Every input, option and route in detail](handbook/HB_A_annexes.md#sec-inputs-detail)
