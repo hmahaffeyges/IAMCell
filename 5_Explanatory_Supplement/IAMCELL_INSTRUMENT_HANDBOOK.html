@@ -1729,6 +1729,13 @@ not before anything is built on it.</p>
 \mathrm{J/mol}}{8.314462\ \mathrm{J/(mol\,K)} \times 310.15\ \mathrm{K}}
 = 20.94$$</span></p>
 <p>M is a ratio of two energies, so it has no units.</p>
+<p>Every term is a textbook quantity. ΔG<sub>ATP</sub> and body
+temperature were measured and published long before IAMCell existed, and
+the gas constant R only puts energy and temperature into the same units.
+Nothing in M is hidden or proprietary. What is new is not the
+ingredients but the recognition that their ratio fixes the state a kept
+record must hold, with the same form in physical systems that have
+nothing to do with biology (see the end of this section).</p>
 <ul>
 <li><strong>The numerator, ΔG<sub>ATP</sub></strong>, is the free energy
 released by hydrolyzing one ATP <em>inside a living cell</em>, about 54
@@ -1856,7 +1863,10 @@ metabolic rate is a flow: energy per unit time, which rises with
 exercise and falls with rest. M is energy divided by energy, with no
 time in it. A cell frozen at one instant would still have M = 20.94.
 Metabolism is how fast fuel is burned; M is how far above the noise each
-unit of ordering work stands.</p>
+unit of ordering work stands. Metabolism is a river&#39;s flow rate; M is
+the river&#39;s depth relative to the rocks. The tell is the units:
+metabolism has <em>per day</em> in it, and M has no time in it at
+all.</p>
 <p><strong>It is not a difference.</strong> M does not mean &quot;20.94 more
 than the noise&quot;. It means 20.94 <em>times</em> the noise. As a ratio it
 compares directly across systems of any size and at any temperature; a
@@ -1885,6 +1895,11 @@ cost.</p>
 <p><strong>It does not change with how the energy is counted.</strong>
 ΔG<sub>ATP</sub>/RT per mole and ΔG<sub>ATP</sub>/k<sub>B</sub>T per
 molecule are the same number, because the units cancel either way.</p>
+<p><strong>It is not a reading of the sample.</strong> M does not change
+when a cell drifts toward disease or age. Every human cell keeps the
+same M. What IAMCell measures is how far a cell&#39;s record sits from the
+state M fixes for it, on the gauge between the floor and the
+ceiling.</p>
 <p><strong>It is not tuned.</strong> No value of M was chosen to make
 the readings come out right. It is fixed by two measured quantities
 before any sample is read.</p>
@@ -1896,13 +1911,41 @@ IAMCell uses 54 kJ/mol (Nelson and Cox, <em>Lehninger Principles of
 Biochemistry</em>).</p>
 <h3 id="the-same-ratio-outside-the-cell">The same ratio outside the
 cell</h3>
-<p>The ratio itself is not specific to biology. Any system that keeps a
-record against thermal noise has an M: the energy it spends on one
-ordering act divided by the thermal energy at its own temperature. A
-memory chip pays switching energy against room temperature, and a
-quantum processor lowers its denominator by running near absolute zero.
-IAMCell evaluates M once, for the human cell, and everything IAMCell
-computes follows from that value.</p>
+<p>The ratio is not specific to biology. Any system that keeps a record
+against thermal noise has an M: the energy it spends on one ordering act
+divided by the thermal energy at its own temperature.</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>What it spends to keep order</th>
+<th>What it is measured against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A living cell</td>
+<td>the free energy of one ATP</td>
+<td>the thermal energy at 37 °C</td>
+</tr>
+<tr>
+<td>A computer chip</td>
+<td>the switching energy of one bit</td>
+<td>the thermal energy at the chip&#39;s temperature, with Landauer&#39;s
+minimum of k<sub>B</sub>T ln 2 per bit</td>
+</tr>
+<tr>
+<td>A quantum processor</td>
+<td>the energy of one operation</td>
+<td>the thermal energy near absolute zero: it is chilled to shrink the
+denominator so its fragile states survive</td>
+</tr>
+</tbody>
+</table>
+<p>Landauer&#39;s principle (1961), that settling one bit of a record has a
+minimum energy cost set by temperature, is established physics and is
+used every day in chip design. IAMCell evaluates M once, for the human
+cell, and everything IAMCell computes follows from that value.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="where_one"></a></p>
 <h2 id="16-where-the-1-comes-from-the-law-sets-the-level-the-atlas-gives-the-layout">1.6
@@ -2378,7 +2421,7 @@ molecule by molecule.</p>
 <p>Counted from the chain&#39;s code and records each time this Handbook is
 built. <strong>The code:</strong> 117 modules; 1,495 functions (1,051
 public, the rest internal helpers of their module), plus 167 small
-helpers defined inside other functions; 23,531 lines of code, 4,367
+helpers defined inside other functions; 23,532 lines of code, 4,367
 lines of documentation inside the code and 913 comment lines (blank
 lines not counted). <strong>The checks:</strong> 126 planted checks:
 each builds a sample whose right answer is known (cells at set shares, a
@@ -2436,7 +2479,7 @@ settings and run details beside them.</p>
 <td>229</td>
 <td>144</td>
 <td>57</td>
-<td>4,089</td>
+<td>4,090</td>
 <td>705</td>
 <td>120</td>
 </tr>
@@ -2466,14 +2509,14 @@ settings and run details beside them.</p>
 <td><strong>1,495</strong></td>
 <td><strong>1,051</strong></td>
 <td><strong>167</strong></td>
-<td><strong>23,531</strong></td>
+<td><strong>23,532</strong></td>
 <td><strong>4,367</strong></td>
 <td><strong>913</strong></td>
 </tr>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit 53eaaa15b
+<p>Counted from the instrument&#39;s code and outputs at commit fac5ede9a
 each time the documents are built.</p>
 <table>
 <thead>
@@ -2557,7 +2600,7 @@ each time the documents are built.</p>
 </tr>
 <tr>
 <td>Lines of code</td>
-<td style="text-align: right;">23,531</td>
+<td style="text-align: right;">23,532</td>
 </tr>
 </tbody>
 </table>
