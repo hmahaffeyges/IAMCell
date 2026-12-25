@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-b4d570aa816e1408; law module b0180d9b492c93c2). One of the four
+bc285a739eac7f35; law module b0180d9b492c93c2). One of the four
 instrument documents, with the book, the SOP and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -302,7 +302,7 @@ reading (counting, and genome-block resampling)</a></li>
 its tools</a></li>
 </ul>
 <details>
-<summary>▶ Show the 47 entries in 4.3</summary>
+<summary>▶ Show the 46 entries in 4.3</summary>
 
 <ul>
 <li><a href="#row-b01">The sequencing Deconvolver&#39;s call: cell-type
@@ -341,8 +341,6 @@ physics-based reference channels</a></li>
 (score first, identify after)</a></li>
 <li><a href="#row-b16">Per-cell maintenance methylation fidelity in a
 mixture (maintenance error rate)</a></li>
-<li><a href="#row-b46">Per-cell maintenance and de novo readings by
-component separation</a></li>
 <li><a href="#row-b17">Per-cell de novo methylation rate in a mixture
 (bare score per cell)</a></li>
 <li><a href="#row-b18">Sporadic de novo errors versus coordinated
@@ -2192,7 +2190,7 @@ each builds a sample whose right answer is known (cells at set shares, a
 steady-state maintenance error set on the law, a planted departure),
 runs the chain&#39;s own functions on it and passes only if the chain
 recovers the answer within its stated error; the chain is not released
-while any fails. <strong>What is described:</strong> 203 instruments and
+while any fails. <strong>What is described:</strong> 202 instruments and
 tools; 50 pieces of IAM&#39;s Law. <strong>What goes in:</strong> 90 options
 of the one button and 5 routes into it (listed in <a href="#sec-accepts">What IAMCell accepts</a>); 216 reference files, each
 with the instruments that read it. <strong>What comes out:</strong> 406
@@ -2280,7 +2278,7 @@ settings and run details beside them.</p>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit 608f2b56c
+<p>Counted from the instrument&#39;s code and outputs at commit 8f27ce618
 each time the documents are built.</p>
 <table>
 <thead>
@@ -2292,7 +2290,7 @@ each time the documents are built.</p>
 <tbody>
 <tr>
 <td>Instruments and tools</td>
-<td style="text-align: right;">203</td>
+<td style="text-align: right;">202</td>
 </tr>
 <tr>
 <td>Pieces of IAM&#39;s Law</td>
@@ -10414,16 +10412,6 @@ layout?</td>
 <td>DERIVED</td>
 </tr>
 <tr>
-<td><a href="#row-b46">Per-cell maintenance and de novo readings by
-component separation</a></td>
-<td>Once the Deconvolver has found the cells in a sample, how far does
-EACH found cell&#39;s maintenance (the losses at the sites it holds) and its
-de novo writing (marks written at the sites it keeps unmethylated) sit
-from IAM&#39;s Law at that cell type&#39;s own layout, including cells too faint
-to be read on the few sites that belong to them alone?</td>
-<td>DERIVED</td>
-</tr>
-<tr>
 <td><a href="#row-b17">Per-cell de novo methylation rate in a mixture
 (bare score per cell)</a></td>
 <td>Once a plasma mixture has been deconvolved into its component cell
@@ -12720,125 +12708,6 @@ Shares here are molecule fractions, not DNA-mass fractions. Recovery at
 low abundance with an unnamed cell present is not measured. Above 1
 means more steady-state maintenance error than the law gives; the gauge
 reads that as more writing, which is IAM&#39;s identification.</p>
-<p><a href="#contents">Back to contents</a></p>
-<p><a id="row-b46"></a></p>
-<h3 id="per-cell-maintenance-and-de-novo-readings-by-component-separation">Per-cell
-maintenance and de novo readings by component separation</h3>
-<p><strong>Basis:</strong> DERIVED</p>
-<p><strong>Read against.</strong> DERIVED: A_c and B_c are ratios
-against the law&#39;s levels at the cell type&#39;s layout (EPS_DOMAIN for
-maintained methylated sites, STRAY_DOMAIN for unmethylated sites).</p>
-<p><strong>Question.</strong> Once the Deconvolver has found the cells
-in a sample, how far does EACH found cell&#39;s maintenance (the losses at
-the sites it holds) and its de novo writing (marks written at the sites
-it keeps unmethylated) sit from IAM&#39;s Law at that cell type&#39;s own
-layout, including cells too faint to be read on the few sites that
-belong to them alone?</p>
-<p><strong>Purpose.</strong> Scores every cell the Deconvolver confirms,
-faint cells included, with two readings on IAM&#39;s Law each: its
-maintenance reading and its de novo reading, never pooled into one
-number for the sample.</p>
-<p><strong>Equation.</strong>
-<code>At each CpG i the sample&#39;s methylated share is y_i = a + b · Σ_c f_c · m_ci, where m_ci = 1 − A_c (1 − L_ci) where cell c holds the site, B_c · L_ci where it keeps the site unmethylated, and L_ci where the site is loose; L_ci is the law&#39;s level at cell c&#39;s layout, f_c the cell&#39;s share and (a, b) the instrument line read by the call. The model is linear in f_c, f_c·A_c and f_c·B_c, so all found cells are fitted together by weighted least squares, with the call&#39;s posterior on the shares as the prior; each cell&#39;s A_c and B_c are read from the joint posterior as ratios.</code><br />
-<em>Symbols:</em> A_c: the cell&#39;s maintenance reading (1 = losses
-exactly as the law expects at its layout). B_c: the cell&#39;s de novo
-reading (1 = stray writing exactly at the law&#39;s level; right of 1 = more
-writing). f_c: the cell&#39;s share. L_ci: the law&#39;s level for cell type c
-at CpG i. a, b: the instrument line (offset and gain).</p>
-<p><strong>What it does.</strong> A faint cell cannot be scored by
-looking only at the sites that belong to it alone: in plasma there are
-too few of its molecules there. It cannot be scored from the whole
-sample either: the other cells&#39; signal swamps it. Component separation
-solves both problems at once. At every site the sample&#39;s reading is the
-sum of each found cell&#39;s contribution, weighted by its share and set by
-IAM&#39;s Law at that cell&#39;s layout. So every site where a found cell holds
-its mark or keeps it unmethylated, shared sites included, carries
-information about that cell, and all the found cells are fitted
-together. Together is not pooled: each found cell comes out with its OWN
-maintenance reading and its OWN de novo reading, each with its own
-uncertainty, never a blended number. This is how Planck separates the
-sky: the microwave background and the Galactic dust are fitted jointly
-at every pixel, and the result is a separate map of each, never a mix.
-As in Planck&#39;s Commander, the shares (the amplitudes) and the readings
-are fitted jointly, with the Deconvolver&#39;s own uncertainty on each share
-as the prior, so every site also sharpens the shares; this keeps a faint
-cell&#39;s reading from being swamped by the uncertainty in how much of it
-is there. The order follows Planck: mask, calibrate on the instrument
-line, measure the noise, find and confirm the cells, then score every
-confirmed cell through the same masks, line and noise. Each found cell
-then sits on its own gauge row: 1 at the law&#39;s point, left of 1 less
-writing, right of 1 more writing. An organ&#39;s cells far right of 1 is the
-signal to look further.</p>
-<p><strong>IAM&#39;s Law used.</strong> Reads the law&#39;s level per CpG at
-each cell type&#39;s layout, stored in the atlas: the domain law ε(x, L) for
-maintained methylated sites and the stray level 1/(1 + D) for
-unmethylated sites. No new law piece enters.</p>
-<p><strong>Why it is built this way.</strong> Unique runs leave faint
-cells too few molecules (the unmixing limit measured in plasma); reading
-every held and unmethylated site with all found cells fitted together
-uses every molecule, and fitting the shares jointly stops a faint
-share&#39;s uncertainty from swamping its reading.</p>
-<p><strong>How it was tested.</strong> W_COMPSEP: three cells, planted
-maintenance readings 1.0, 1.5, 0.8 and de novo readings 1.0, 2.0, 1.0,
-40 draws: recovered within 2 SE, SE matching the scatter.
-W_COMPSEP_LINE: the same through an instrument line (a = 0.028, b =
-0.967). W_COMPSEP_BANANA: a 2 % cell with its share uncertain (a
-posterior bounded at zero), fitted jointly: maintenance 1.54 +- 0.34
-(planted 1.5), de novo 2.24 +- 0.66 (planted 2.0), SE matching the
-scatter; with the shares held fixed the same cell&#39;s SE was 6.5.
-W_COMPSEP_TEMPLATE: real cells scattering around the law&#39;s level site by
-site (mean zero, siblings correlated): the planted readings recovered on
-the law&#39;s template within 2 SE.</p>
-<p><strong>The code.</strong> How the code carries this out, how it is
-tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b46">the
-Decoder, B46</a>.</p>
-<p><strong>What is new against the field.</strong> Cell-type-specific
-methylation in bulk samples is estimated by learning levels across many
-samples (TCA, CellDMC) and by assigning reads to cells (CelFiE, UXM).
-New here: each found cell is read against a scale fixed by IAM&#39;s Law,
-from one sample, with its share and its readings fitted jointly as in
-Planck&#39;s Commander.</p>
-<p><strong>In cosmology.</strong> <em>Commander (joint component
-separation)</em>.</p>
-<p><strong>Why cosmologists invented it.</strong> separate the microwave
-background and each foreground into its own map from the same pixels</p>
-<p><strong>How IAMCell adapts it.</strong> the found cells are the
-components, their shares the amplitudes and their two readings the
-spectral parameters; IAM&#39;s Law fixes each component&#39;s template</p>
-<p><strong>In power-system terms.</strong> <em>component separation of
-feeders on a shared bus</em> (same job). On a shared bus every feeder&#39;s
-losses are separated by fitting all feeders together against what each
-should lose at its own loading; each feeder gets its own figure.</p>
-<p><strong>Other inputs.</strong> the sample&#39;s molecules (calls per
-CpG); the cells the Deconvolver confirms and its posterior draws of
-their shares; the instrument line (a, b) and the noise factor from the
-sample&#39;s read halves; the masks; the atlas v3 class and law-level
-layers</p>
-<p><strong>Derivation.</strong> The levels it reads against are derived
-in the long form (the domain law; the unmethylated side&#39;s stray level).
-The fit itself is the instrument&#39;s measurement model.</p>
-<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_percell_law.py">stage_percell_law.py</a></p>
-<p><strong>Credit.</strong> Component separation: Planck&#39;s Commander
-(Eriksen et al. 2008, ApJ 676, 10), the joint fit of amplitudes and
-spectral parameters; the bounded share posterior as in the Deconvolver&#39;s
-banana. This work: the readings on IAM&#39;s Law per found cell. References:
-Caggiano et al., Nature Communications 12, 2717 (2021),
-doi:10.1038/s41467-021-22901-x; Moss et al., Nature Communications 9,
-5068 (2018), doi:10.1038/s41467-018-07466-6; Sun et al., Proceedings of
-the National Academy of Sciences 112, (2015),
-doi:10.1073/pnas.1508736112.</p>
-<p><strong>Prior art.</strong> Reference-atlas deconvolution of plasma
-cfDNA: the plasma methylation profile is modeled as a linear combination
-of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25
-tissues and cell types); read-level methods (UXM, CelFiE, CelFEER,
-cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing
-markers and cell types in the reference. <a href="#prior-deconvolution">what this adds</a></p>
-<p><strong>Beware.</strong> Cells whose templates on the law are close,
-such as lineage relatives (tissue macrophages and liver endothelium, or
-the lymphoid cells), can trade share against reading inside the fit, so
-their readings are read together with their shares&#39; joint uncertainty.
-The plasma background and the unknown column enter through the found
-cells&#39; shares; they are not components of this fit.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b17"></a></p>
 <h3 id="per-cell-de-novo-methylation-rate-in-a-mixture-bare-score-per-cell">Per-cell
@@ -31535,7 +31404,7 @@ separate a mixture against measured references and stop at the shares.
 This one uses a physically derived reference, and after identifying the
 cells it reads each one&#39;s maintenance and de novo writing on the law,
 which is what plasma-based detection of a single organ needs.</p>
-<p><strong>In this database (49 rows):</strong> <a href="#row-k20">K20</a>, <a href="#row-b01">B01</a>, <a href="#row-b47">B47</a>, <a href="#row-r04">R04</a>, <a href="#row-b41">B41</a>, <a href="#row-t33">T33</a>, <a href="#row-b45">B45</a>, <a href="#row-b02">B02</a>, <a href="#row-b03">B03</a>, <a href="#row-b04">B04</a>, <a href="#row-b05">B05</a>, <a href="#row-b06">B06</a>, <a href="#row-b07">B07</a>, <a href="#row-b09">B09</a>, <a href="#row-b10">B10</a>, <a href="#row-b12">B12</a>, <a href="#row-b13">B13</a>, <a href="#row-b14">B14</a>, <a href="#row-b15">B15</a>, <a href="#row-b16">B16</a>, <a href="#row-b46">B46</a>, <a href="#row-b17">B17</a>, <a href="#row-b18">B18</a>, <a href="#row-b19">B19</a>, <a href="#row-b20">B20</a>, <a href="#row-b21">B21</a>, <a href="#row-b22">B22</a>, <a href="#row-b23">B23</a>, <a href="#row-b24">B24</a>, <a href="#row-b25">B25</a>, <a href="#row-b26">B26</a>, <a href="#row-b27">B27</a>, <a href="#row-b28">B28</a>, <a href="#row-b29">B29</a>, <a href="#row-b30">B30</a>, <a href="#row-b31">B31</a>, <a href="#row-b32">B32</a>, <a href="#row-b33">B33</a>, <a href="#row-b34">B34</a>, <a href="#row-b35">B35</a>, <a href="#row-b36">B36</a>, <a href="#row-b37">B37</a>, <a href="#row-b38">B38</a>, <a href="#row-b44">B44</a>, <a href="#row-b39">B39</a>, <a href="#row-b40">B40</a>, <a href="#row-b42">B42</a>, <a href="#row-b43">B43</a>, <a href="#row-j03">J03</a>.</p>
+<p><strong>In this database (48 rows):</strong> <a href="#row-k20">K20</a>, <a href="#row-b01">B01</a>, <a href="#row-b47">B47</a>, <a href="#row-r04">R04</a>, <a href="#row-b41">B41</a>, <a href="#row-t33">T33</a>, <a href="#row-b45">B45</a>, <a href="#row-b02">B02</a>, <a href="#row-b03">B03</a>, <a href="#row-b04">B04</a>, <a href="#row-b05">B05</a>, <a href="#row-b06">B06</a>, <a href="#row-b07">B07</a>, <a href="#row-b09">B09</a>, <a href="#row-b10">B10</a>, <a href="#row-b12">B12</a>, <a href="#row-b13">B13</a>, <a href="#row-b14">B14</a>, <a href="#row-b15">B15</a>, <a href="#row-b16">B16</a>, <a href="#row-b17">B17</a>, <a href="#row-b18">B18</a>, <a href="#row-b19">B19</a>, <a href="#row-b20">B20</a>, <a href="#row-b21">B21</a>, <a href="#row-b22">B22</a>, <a href="#row-b23">B23</a>, <a href="#row-b24">B24</a>, <a href="#row-b25">B25</a>, <a href="#row-b26">B26</a>, <a href="#row-b27">B27</a>, <a href="#row-b28">B28</a>, <a href="#row-b29">B29</a>, <a href="#row-b30">B30</a>, <a href="#row-b31">B31</a>, <a href="#row-b32">B32</a>, <a href="#row-b33">B33</a>, <a href="#row-b34">B34</a>, <a href="#row-b35">B35</a>, <a href="#row-b36">B36</a>, <a href="#row-b37">B37</a>, <a href="#row-b38">B38</a>, <a href="#row-b44">B44</a>, <a href="#row-b39">B39</a>, <a href="#row-b40">B40</a>, <a href="#row-b42">B42</a>, <a href="#row-b43">B43</a>, <a href="#row-j03">J03</a>.</p>
 <p><strong>Methods and data credited.</strong> Reference-based
 deconvolution: Moss J. et al. (2018) Nat. Commun. 9:5068 (meth_atlas);
 Loyfer N. et al. (2023) Nature 613:355 (UXM, fragment-level); Caggiano
@@ -31602,7 +31471,7 @@ cosmology&#39;s.</li>
 </blockquote>
 <h4 id="methods-brought-from-cosmic-microwave-background-analysis-1">Methods
 brought from cosmic-microwave-background analysis</h4>
-<p>23 instruments in this release take their method from CMB analysis.
+<p>22 instruments in this release take their method from CMB analysis.
 Each is named as cosmologists name it; where DNA methylation already has
 a counterpart it is credited in the instrument&#39;s Handbook row.</p>
 <table>
@@ -31709,17 +31578,6 @@ CpGs, so the fit uses what each molecule ...</td>
 <td>Every published deconvolution reference (MethAtlas, UXM, CelFiE,
 cfSort, MetDecode) is measured on sorted cells or tissues, and CelFiE
 re-estimates its reference from the samples.</td>
-</tr>
-<tr>
-<td><a href="#row-b46">Per-cell maintenance and de novo readings by
-component separation</a></td>
-<td>Commander (joint component separation)</td>
-<td>Scores every cell the Deconvolver confirms, faint cells included,
-with two readings on IAM&#39;s Law each: its maintenance reading and its de
-novo reading, never pooled into one number for the sample.</td>
-<td>Cell-type-specific methylation in bulk samples is estimated by
-learning levels across many samples (TCA, CellDMC) and by assigning
-reads to cells (CelFiE, UXM).</td>
 </tr>
 <tr>
 <td><a href="#row-b19">Stacked per-cell signal across marker CpGs
@@ -33992,8 +33850,8 @@ zero (redshift).</td>
 <p>Everything IAMCell offers, one line each, in the order it appears in
 this Handbook. Each line links to its place.</p>
 <p><a id="index-instruments"></a></p>
-<h2 id="i1-the-instruments-and-tools-203">I.1 The instruments and tools
-(203)</h2>
+<h2 id="i1-the-instruments-and-tools-202">I.1 The instruments and tools
+(202)</h2>
 <ol type="1">
 <li><a href="#row-at01">Per-CpG methylation level, atlas layout (74 cell
 types)</a></li>
@@ -34123,8 +33981,6 @@ physics-based reference channels</a></li>
 (score first, identify after)</a></li>
 <li><a href="#row-b16">Per-cell maintenance methylation fidelity in a
 mixture (maintenance error rate)</a></li>
-<li><a href="#row-b46">Per-cell maintenance and de novo readings by
-component separation</a></li>
 <li><a href="#row-b17">Per-cell de novo methylation rate in a mixture
 (bare score per cell)</a></li>
 <li><a href="#row-b18">Sporadic de novo errors versus coordinated
