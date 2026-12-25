@@ -113,7 +113,7 @@ Check `shares_source` on the Information Sphere record. It names the Deconvolver
 <a id="run-uxm_state_shares"></a>
 #### U/X/M molecule fractions: classified and law-state shares
 
-The U/X/M molecule fractions are given twice. The classified shares say how many molecules were assigned to each of the law's three states by their most likely state. The state shares (uxm.state_shares) correct those for the law's own misclassification at each molecule length, so they estimate how many molecules truly sit unmethylated, held, or at the coin flip. Report the state shares as the reading; the classified shares are kept for comparison with fragment-level tools that classify by thresholds.
+The U/X/M molecule fractions are given twice. The classified shares say how many molecules were assigned to each of the law's three states by their most likely state. The state shares (uxm.state_shares) correct those for the law's own misclassification at each molecule length, so they estimate how many molecules truly sit unmethylated, held, or at equal odds. Report the state shares as the reading; the classified shares are kept for comparison with fragment-level tools that classify by thresholds.
 
 <a id="run-within_person"></a>
 #### Within the person: each cell against the person's own cells, the shared offset, and change between two samples

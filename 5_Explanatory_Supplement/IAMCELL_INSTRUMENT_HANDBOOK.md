@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the project's single record (fingerprint 13afc4877b286fcb; law module b2a9b6eab04ae6bc). One of the three instrument documents, with the book and the Decoder.*
+*Generated from the project's single record (fingerprint 6d72bef9b019f76f; law module b2a9b6eab04ae6bc). One of the three instrument documents, with the book and the Decoder.*
 
 <a id="contents"></a>
 ## Contents
@@ -884,9 +884,9 @@ IAMCell reads DNA methylation from a single sample and places each cell type in 
 The scale has three fixed marks:
 - **the floor** on the left: the least error one ATP can buy, the most faithful record a cell's fuel allows;
 - **1, the reference point**: the law's expected state for that cell type;
-- **the ceiling** on the right: the full surface, every identity site at a coin flip.
+- **the ceiling** on the right: the full surface, every identity site at equal odds.
 
-A reading right of 1 means more writing than the reference point, toward the full surface. Tumors read there, and they keep their identity. A reading outside the operating range around 1 is an exceedance: it is re-checked and monitored, never a diagnosis.
+A reading right of 1 means more writing than the reference point, toward the full surface (the direction of rising entropy on the cell's surface). Tumors read there, and they keep their identity. A reading outside the operating range around 1 is an exceedance: it is re-checked and monitored, never a diagnosis.
 
 ### Why a fixed scale matters
 No one reads a methylation level directly. Bisulfite chemistry, the sequencer, alignment and the counting rules all shift the numbers a little, so two laboratories reading the same blood report different levels. Without an expected value the field can only compare: a sample against controls run beside it, normalized toward them. The answer then moves when the controls change, and there is no zero and no scale.
@@ -989,7 +989,7 @@ Landauer showed that settling one bit of a record costs at least k<sub>B</sub>T 
 | The energy holding each mark | ln(g/f) | 3.07 thermal kicks |
 | The share of each ATP that ends up as hold | ln(g/f) / M | 0.146 (measured 0.147) |
 
-Change M and every line of the table changes with it. That is why the gauge has a fixed reference point that no group of control samples sets. The floor is the left end of every gauge: readings to the left of 1 move toward it, toward fewer errors and a more faithful record, and no reading can pass it. The right end is the ceiling, where every identity site sits at a coin flip.
+Change M and every line of the table changes with it. That is why the gauge has a fixed reference point that no group of control samples sets. The floor is the left end of every gauge: readings to the left of 1 move toward it, toward fewer errors and a more faithful record, and no reading can pass it. The right end is the ceiling, where every identity site sits at equal odds.
 
 ### What M is not
 
@@ -1034,7 +1034,7 @@ Landauer's principle (1961), that settling one bit of a record has a minimum ene
 
 ## 1.6 Where the 1 comes from: the law sets the level, the atlas gives the layout
 
-Every reading on IAMCell's gauge is a ratio: what the sample shows, divided by what IAM's Law says that same cell must show. A reading of 1 is the law's point. Left of 1 is less writing on the cell's surface, down to the floor; right of 1 is more writing, up to the ceiling where every identity site is at a coin flip. This section explains exactly where the denominator, the 1, comes from, because it is the single most important difference between IAMCell and the way the field reads methylation today.
+Every reading on IAMCell's gauge is a ratio: what the sample shows, divided by what IAM's Law says that same cell must show. A reading of 1 is the law's point. Left of 1 is less writing on the cell's surface, down to the floor; right of 1 is more writing, toward rising entropy, up to the ceiling where every identity site is at equal odds. This section explains exactly where the denominator, the 1, comes from, because it is the single most important difference between IAMCell and the way the field reads methylation today.
 
 ### On sequencing, the 1 always comes from IAM's Law
 
@@ -1044,7 +1044,7 @@ For every sequenced sample (whole-genome bisulfite or enzymatic conversion, plas
 |---|---|
 | Maintenance reading (the whole sample, and each cell the Deconvolver finds) | the law's maintenance error at each CpG's domain looseness and the cell's own loose share, $\varepsilon(x, L)$, times the laboratory's term |
 | De novo reading (the unmethylated side) | the law's stray-writing level $D(L)$ at the sample's own layout |
-| Methylation entropy reading | the atlas's law layer: the law's level at every CpG for every cell type, mixed in the sample's own cell shares |
+| Methylation entropy reading (the whole sample, and each cell the Deconvolver finds) | the atlas's law layer: the law's level at every CpG for every cell type, mixed in the sample's own cell shares |
 | The Information Sphere, the Globe, the Locator | the law's expected state at every unit of the genome |
 | Per-cell maintenance and de novo readings by component separation | the law's levels at each found cell's own layout, fitted jointly with the shares |
 
@@ -1055,7 +1055,7 @@ The atlas (Atlas_IAMCell v3, built from the purified-cell sequencing of Loyfer e
 1. **Identity: the layout.** Which CpGs each cell type keeps methylated, which it keeps unmethylated, which it leaves loose, and how loose each domain is ($x$, read over 250 neighboring CpGs). The law needs this layout to compute its level: the same law gives a different expected error at a CpG in a tight domain than in a loose one, so the law cannot be applied until the layout is known. This is the atlas's main job.
 2. **Identification.** The Deconvolver names the cells in a sample, and their shares, by comparing the sample's molecules with each cell type's layout. Identification is by address (which sites), never by performance (how well they are kept), so a cancer cell that writes more is still recognized as the cell it came from.
 3. **The band around 1.** The atlas's noise maps and the person-to-person widths say how far a sample normally sits from 1 by chance and by who the person is. They set the width of the band, never the center.
-4. **Loose sites.** At CpGs a cell type leaves loose (neither kept methylated nor kept clear), the law gives no single level, so the expected value there is the atlas's measured level. This is the one place a measured level enters an expected value, and it is confined to loose sites; the readings on the gauge are read at held and unmethylated sites.
+4. **Loose sites.** At CpGs a cell type leaves loose (neither kept methylated nor kept clear), the law's level is ½, equal odds: such a site is restored without a sustained push (long form 1d). In the purified-cell atlas the CpGs classed as loose average 0.553 instead (74 cell types; k = 2 interval 0.549 to 0.557), the same at every domain looseness, so the expected value there is the atlas's measured level. This is the one place a measured level enters an expected value, and it is confined to loose sites; the readings on the gauge are read at held and unmethylated sites.
 5. **Two comparison readings.** The methylation-pattern distance from the depth-matched reference, and the angle to the reference atlas, are comparisons by design: they say how far a sample's pattern is from the atlas's purified cells. They are reported beside the gauge, never on it.
 
 ### Arrays are the exception
@@ -1088,9 +1088,9 @@ A methylated CpG is not a stored bit sitting still. It is a record kept alive by
 4. **The price of fidelity.** The energy holding each mark is ln 21.45 = 3.07 k_BT, 14.6 % of each ATP (measured 14.7 %). The rest is dissipated as heat: the cost of keeping the record. A paid pump keeps at most a third of what it pays.
 5. **The neighborhood.** A site's hold weakens with how loose its surrounding domain is, and the turning point is exactly 1/e. The field draws partially methylated domains by segmentation; here their boundary is a constant of the law.
 6. **The unmethylated side.** At CpGs the cell keeps clear, the writer makes one selection step whose strength also comes from M: ln D = E_hold + 1 = 4.07 at the turning point, rising as the sample's loose share falls. That is why islands stay clear, with a stray mark about 1 call in 59 or fewer.
-7. **The ceiling.** Every identity site at a coin flip: the full surface written. Right of the reference point means more writing; tumors sit there and keep their identity.
+7. **The ceiling.** Every identity site at equal odds: the full surface written. Right of the reference point means more writing, toward rising entropy; tumors sit there and keep their identity.
 8. **The person.** The double helix (no mark, one or two) gives one sixth of person-to-person variance, which a person carries across all their cells; it cancels when a person is compared with themself.
-9. **The restore balance.** Held and lost marks at a site balance at 0.3489, between 1/3 (nothing lost) and 2/3 (a coin flip): one number that says how a cell's record is being kept, read the way an operator reads the balance of a grid.
+9. **The restore balance.** Held and lost marks at a site balance at 0.3489, between 1/3 (nothing lost) and 2/3 (equal odds): one number that says how a cell's record is being kept, read the way an operator reads the balance of a grid.
 
 In practice the reference point, the floor and the ceiling come from physics. One sample, measured cell by cell, gets a position on a fixed scale with its uncertainty: how much more or less writing than the law predicts, and how far from either end.
 
@@ -1155,14 +1155,14 @@ A laboratory's term is read once, on its own reference libraries (purified cells
 
 | Quantity | What it says about the cell | Rows |
 |---|---|---|
-| Loose share L | how much of its region runs near the coin flip (its partially methylated domains) | [C14](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c14) |
+| Loose share L | how much of its region runs near equal odds (its partially methylated domains) | [C14](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c14) |
 | Maintenance error rate on the law | how well its maintained methylated sites keep their marks, against the law's expected losses (1 on the law, right of 1 more writing); its retention energy in k_BT | [C01](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01), [C04](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04), [B16](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16) |
 | Held slope (drive slope) | how strongly domain looseness costs it hold | [C07](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07), [C13](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c13) |
 | D and the stray writing rate | how rarely it writes by mistake at sites it keeps unmethylated, and how that changes with looseness | [D01](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01), [D02](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d02), [D03](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03), [B17](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17) |
 | κ and the stray power t | how the unmethylated side answers its domain compared with the methylated side | [D04](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d04), [D06](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d06) |
 | Writer/eraser share e = 1 + t − κ | how much of its upkeep is active erasing | [D05](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d05) |
 | Strays at never-marked islands | its writing noise on islands no cell type writes, after the run's meter is removed | [D07](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d07) |
-| Restore balance | how its restores stand against its losses: 1/3 a perfect hold, 2/3 a coin flip | [F07](handbook/HB_4_5_the_information_sphere.md#row-f07), [D08](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d08) |
+| Restore balance | how its restores stand against its losses: 1/3 a perfect hold, 2/3 equal odds | [F07](handbook/HB_4_5_the_information_sphere.md#row-f07), [D08](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d08) |
 | Entropy at identity CpGs, and headroom | how disordered its identity sites are, against the law and against the full surface | [E01](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01), [E03](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e03) |
 | Mitotic clock sites; copy timing | errors made heritable where the clock ticks; loss in late against early replicating DNA | [C16](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c16), [C17](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c17) |
 | Coupling, loss runs, overdispersion | whether losses fall singly or together, evenly or on a few molecules, and the run's copy noise | [C10](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10), [C11](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c11), [C12](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c12), [K24](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24) |
@@ -1209,20 +1209,20 @@ IAM's Law prices every irreversible record at $k_BT \ln 2$ per bit, written on t
 <a id="numbers"></a>
 ### IAMCell by the numbers
 
-Counted from the chain's code and records each time this Handbook is built. **The code:** 117 modules; 1,496 functions (1,051 public, the rest internal helpers of their module), plus 167 small helpers defined inside other functions; 23,542 lines of code, 4,371 lines of documentation inside the code and 913 comment lines (blank lines not counted). **The checks:** 126 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 203 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)); 216 reference files, each with the instruments that read it. **What comes out:** 406 reportable results in all: 314 on the sequencing route and 152 on the array route (some on both); by kind 78 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
+Counted from the chain's code and records each time this Handbook is built. **The code:** 117 modules; 1,496 functions (1,051 public, the rest internal helpers of their module), plus 167 small helpers defined inside other functions; 23,565 lines of code, 4,374 lines of documentation inside the code and 915 comment lines (blank lines not counted). **The checks:** 126 planted checks: each builds a sample whose right answer is known (cells at set shares, a steady-state maintenance error set on the law, a planted departure), runs the chain's own functions on it and passes only if the chain recovers the answer within its stated error; the chain is not released while any fails. **What is described:** 203 instruments and tools; 50 pieces of IAM's Law. **What goes in:** 90 options of the one button and 5 routes into it (listed in [What IAMCell accepts](handbook/HB_4_1_what_iamcell_accepts.md#sec-accepts)); 216 reference files, each with the instruments that read it. **What comes out:** 406 reportable results in all: 314 on the sequencing route and 152 on the array route (some on both); by kind 78 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options of the one button. Each is listed in [Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#results) and has its place in every sample's report; the run also records 263 settings and run details beside them.
 
 | Part of the chain | Modules | Functions | Public | Inner helpers | Lines of code | Lines of documentation | Comment lines |
 |---|---|---|---|---|---|---|---|
-| the instruments (stage modules) | 63 | 892 | 688 | 61 | 11,992 | 2,819 | 492 |
+| the instruments (stage modules) | 63 | 892 | 688 | 61 | 12,013 | 2,822 | 494 |
 | the one button and the report | 14 | 220 | 117 | 35 | 5,235 | 405 | 225 |
-| the planted checks | 14 | 230 | 144 | 57 | 4,100 | 709 | 120 |
+| the planted checks | 14 | 230 | 144 | 57 | 4,102 | 709 | 120 |
 | the chain's tools | 9 | 30 | 13 | 3 | 370 | 57 | 9 |
 | other chain modules | 17 | 124 | 89 | 11 | 1,845 | 381 | 67 |
-| **Total** | **117** | **1,496** | **1,051** | **167** | **23,542** | **4,371** | **913** |
+| **Total** | **117** | **1,496** | **1,051** | **167** | **23,565** | **4,374** | **915** |
 
 ### IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit 9faec810d each time the documents are built.
+Counted from the instrument's code and outputs at commit 3dbc9e745 each time the documents are built.
 
 | | Count |
 |---|---:|
@@ -1244,7 +1244,7 @@ Counted from the instrument's code and outputs at commit 9faec810d each time the
 | Settings and run details | 263 |
 | Modules | 117 |
 | Public functions | 1,051 |
-| Lines of code | 23,542 |
+| Lines of code | 23,565 |
 
 ### Terms used here
 
@@ -1260,8 +1260,9 @@ IAMCell uses the field's words wherever the field has one. Where the idea is new
 | **loose share (L)** | the share of a sample's or cell type's CpGs that sit in loose domains (past 1/e). | PMD fraction (from segmentation) |
 | **floor** | the least error a single ATP can buy, 1/(1 + e^M) ≈ 8 × 10⁻¹⁰: the most faithful record one ATP can buy; no reading falls below it. | none (new) |
 | **reference point** | the value 1 on the scale: the level a maintained record must read, computed from M, not taken from control samples. | none; the field compares with control samples |
-| **ceiling (full surface)** | every identity site at a coin flip: the most writing a cell's record can carry. Right of the reference point means more writing. | none (new) |
+| **ceiling (full surface)** | every identity site at equal odds: the record saturated, at its most disorder (entropy). Right of the reference point is less fidelity: kept-methylated sites losing marks and kept-unmethylated sites gaining them both move a site right, toward equal odds. | none (new) |
 | **right and left of 1** | Right of 1 is the direction of rising entropy on the cell's surface: maintained marks lost and stray marks written at sites the cell keeps unmethylated, toward the full surface. Left is a tighter record than the law, toward the floor. Gain and loss name which way a methylation level moved; left and right name where that places the cell. | none; the field reports gain and loss (hyper- and hypomethylation) |
+| **equal odds** | a site written either way equally often: level ½, the maximum-entropy state of a two-state site. It is the law's level for a site written without a sustained push, and the state of every identity site at the ceiling. | 50 % (intermediate) methylation; maximal methylation entropy |
 | **equations of state** | the relations that fix what a continuously paid record must read: a driven steady state, not equilibrium. | none (new) |
 | **power-system terms** | operating range, rating, load, power factor and angle are used beside the field's terms because the record behaves like a driven grid, paid continuously, with losses and restores. | none (analogy) |
 | **instrument** | a measurement procedure that returns a value traceable to a physical reference, with its uncertainty (the metrology sense); IAMCell's readings and scores are each made by one. | tool, pipeline step |
@@ -1311,12 +1312,12 @@ Current methods compare: a sample is read against control samples chosen for the
 
 | Task | Current practice | IAMCell | What it makes possible | Shown so far |
 |---|---|---|---|---|
-| **The reference a sample is read against** | the mean of control samples chosen for each study; it moves with that choice and has no zero and no units | computed from the free energy of one ATP and body temperature: the floor 1/(1+e^M), the reference point 1, the ceiling (every identity site at a coin flip); the same for every study | a reading that means the same thing in every laboratory and every study, with no shared controls | maintained level 95.55 % predicted from M alone; share of each ATP kept as hold 0.1464 predicted, 0.1473 ± 0.0057 measured |
+| **The reference a sample is read against** | the mean of control samples chosen for each study; it moves with that choice and has no zero and no units | computed from the free energy of one ATP and body temperature: the floor 1/(1+e^M), the reference point 1, the ceiling (every identity site at equal odds); the same for every study | a reading that means the same thing in every laboratory and every study, with no shared controls | maintained level 95.55 % predicted from M alone; share of each ATP kept as hold 0.1464 predicted, 0.1473 ± 0.0057 measured |
 | **Reading one sample** | group statistics: cases against controls; a single sample has no reading without a reference group | one sample, cell type by cell type: a distance from the reference point and from the ceiling, each with its uncertainty | a measurement for one person at one time, repeatable and comparable over time | planted known-answer checks on every reading |
 | **Putting a laboratory's data on a common scale** | batch correction: an additive and a multiplicative effect for every CpG and every batch, fitted to each study's own samples (detail below) | one measured number per laboratory, the same for every cell type and site, measured once (the reference laboratory's: 1 (95 % 0.975–1.013), read through the counter's exact expectation) | adding a sample or a study changes nothing already read; a laboratory problem shows up instead of being absorbed | reference laboratory residual 0.998 (95 % 0.983–1.008, 54 cell types, 132 libraries) |
 | **Which cells a sample came from** | a fit of the sample to the measured mean levels of reference cell types (non-negative least squares or fragment-level methods); intervals, where given, assume the set of cells present is known | each cell type's reference levels from IAM's Law at its own layout; the cells clearly present refitted alone; every interval includes the uncertainty of which cells are present | small present cell types are not diluted by slivers given to absent ones; an absent cell reads 0 with an honest bound | on 114 planted samples: all 74 pure types recovered (lowest 0.993); absent types' intervals contain 0 in 100 %; planted shares inside their intervals in 94.7 % |
 | **Whether a tissue's DNA in plasma is changed** | the shares say which tissues contribute; whether a tissue's DNA is altered is judged against control plasma | each cell type found is scored on the law at its own domain looseness, with no control plasma | a reading for each organ in one blood draw, on the same scale as tissue | planted per-cell checks met their bars |
-| **Calling a CpG methylated or unmethylated** | fixed cutoffs chosen by convention (for example below 0.2 unmethylated, above 0.8 methylated) | three states with levels from the law (maintained 1 − ε, unmethylated 1/(1 + D), coin flip ½), chosen by likelihood at each CpG | a state call with a physical meaning and a probability, at single-CpG resolution | built into Atlas_IAMCell v3 at all 28.2 million CpGs |
+| **Calling a CpG methylated or unmethylated** | fixed cutoffs chosen by convention (for example below 0.2 unmethylated, above 0.8 methylated) | three states with levels from the law (maintained 1 − ε, unmethylated 1/(1 + D), equal odds ½), chosen by likelihood at each CpG | a state call with a physical meaning and a probability, at single-CpG resolution | built into Atlas_IAMCell v3 at all 28.2 million CpGs |
 | **Partially methylated domains** | regions found by segmentation (hidden Markov models or tuned thresholds), a yes-or-no call | a continuous looseness for every domain, with the turning point at the constant 1/e from the law | the boundary is the same in every sample and every laboratory; a domain's state is a number, not a call | domain amount 0.2928 predicted, 0.291 measured blind |
 | **Disorder in the methylation record** | methylation entropy and related scores, read against control samples; no expected value for a maintained cell | the expected disorder of a maintained cell is fixed by the law (steady-state maintenance error 0.04454), so the same counts become a distance on the scale | disorder read as departure from a known value, not as rank among samples | planted known-answer check met on molecules drawn on the law |
 | **Telling person-to-person difference from counting noise** | replicate concordance across samples | split-half noise maps at every CpG (a cosmic-microwave-background method), separating the counting from the person | an uncertainty for each CpG that says how much is the person and how much is the measurement | built in the atlas (noise maps 1 and 2) |
@@ -1565,7 +1566,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Equation.** `Q_CELL = (1 + 1 / G_OVER_F) / 3` = 0.348871
 
-**What it means.** The restore balance of a maintained record, (1 + losses/restores)/3 = 0.3489. It runs from 1/3 for a perfectly held record to 2/3 for a coin-flip write, and the law's maintained hold sits just above 1/3. The Information Sphere reads it per unit of the genome.
+**What it means.** The restore balance of a maintained record, (1 + losses/restores)/3 = 0.3489. It runs from 1/3 for a perfectly held record to 2/3 for a equal-odds write, and the law's maintained hold sits just above 1/3. The Information Sphere reads it per unit of the genome.
 
 **Instruments that use it.** [Split-half reproducibility (noise-corrected)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a10); [Array dye bias, background and probe-type normalization](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k22); [Copy overdispersion (read-half phi)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24); [Reference methylation level per CpG](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at03); [Cell-type consistency check (law fingerprint check)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20); [Push lost per e-fold of domain looseness (drive slope)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07); [Restore balance of the unmethylated record](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d08); [Loss over-dispersion across molecules](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10); [PMD fraction (loose share L)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c14); [Retention energy per CpG (map, kT)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c20); [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](handbook/HB_4_5_the_information_sphere.md#row-f01); [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle; Bhattacharyya 1943, Rao 1945)](handbook/HB_4_5_the_information_sphere.md#row-f06); [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](handbook/HB_4_5_the_information_sphere.md#row-f07); [Windows of changed co-methylation and run lengths (2 kb and 10 kb)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g13); [Group shift (two groups of one series)](handbook/HB_5_validation.md#row-i02)
 
@@ -1593,7 +1594,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Equation.** `BALANCE_AT_COIN_FLIP = 2 / 3` = 0.666667
 
-**What it means.** 2/3: one restore per loss, a coin flip; the balance of the upper fixed point.
+**What it means.** 2/3: one restore per loss, equal odds; the balance of the upper fixed point.
 
 
 <a id="law-pump-ceiling"></a>
@@ -1609,7 +1610,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Equation.** `CEILING_EPS = 1 / 2` = 0.5
 
-**What it means.** The right end of the gauge: every identity CpG at a coin flip (error 1/2), the full writing surface. Readings right of 1 mean more writing than the reference point, moving toward this ceiling. A tumor reads here and keeps its identity: it writes more, it does not lose who it is. On the entropy reading the full surface sits at 3.03; on the maintenance error rate at 0.5 / eps_pred(L), between 6.68 and 12.42 depending on the sample's looseness.
+**What it means.** The right end of the gauge: every identity CpG at equal odds (error 1/2), the full writing surface. Readings right of 1 mean more writing than the reference point, moving toward this ceiling. A tumor reads here and keeps its identity: it writes more, it does not lose who it is. On the entropy reading the full surface sits at 3.03; on the maintenance error rate at 0.5 / eps_pred(L), between 6.68 and 12.42 depending on the sample's looseness.
 
 **Instruments that use it.** [Normalized methylation entropy at cell-identity CpGs](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-e01)
 

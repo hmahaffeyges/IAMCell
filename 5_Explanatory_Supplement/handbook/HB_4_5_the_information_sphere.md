@@ -113,7 +113,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **IAM's Law used.** Calls **Reference maintenance error at one CpG** (`EPS_DOMAIN`); **Reference de novo stray level at one CpG** (`STRAY_DOMAIN`).
 
-**Why it is built this way.** The angle is the natural distance between probability states: it is the same for a shift near 0, near 1 or near the coin flip once counting is accounted for, unlike a difference in beta value, which compresses near the ends where held and unmethylated CpGs live. The reference is the law's predicted state, built from the law's levels (EPS_LAW, the stray level, EPS_LAB for the laboratory term) in the sample's own shares, so no control sample is needed. Dividing by the counting floor turns the angle into a reading with a stated zero: about 1 means the sample sits on the law within counting at its depth; above 1 is a real departure. The exact floor is used at low depth because the large-depth form 1/(4n) is too small by up to a third at a few reads.
+**Why it is built this way.** The angle is the natural distance between probability states: it is the same for a shift near 0, near 1 or near equal odds once counting is accounted for, unlike a difference in beta value, which compresses near the ends where held and unmethylated CpGs live. The reference is the law's predicted state, built from the law's levels (EPS_LAW, the stray level, EPS_LAB for the laboratory term) in the sample's own shares, so no control sample is needed. Dividing by the counting floor turns the angle into a reading with a stated zero: about 1 means the sample sits on the law within counting at its depth; above 1 is a real departure. The exact floor is used at low depth because the large-depth form 1/(4n) is too small by up to a third at a few reads.
 
 **The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F03](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f03).
 
@@ -263,21 +263,21 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Question.** What is the characteristic balance between the methylated (held) mass and the lost (unmethylated/demethylated) mass of the record, read at the single-CpG level, at the level of a tissue-specific job, and for the whole methylome?
 
-**Purpose.** Reads the restore balance (1 + lost/held)/3 per CpG unit, per tissue family and for the whole methylome against the law's reference at the operating push, between the one-third floor and the two-thirds coin flip.
+**Purpose.** Reads the restore balance (1 + lost/held)/3 per CpG unit, per tissue family and for the whole methylome against the law's reference at the operating push, between the one-third floor and the two-thirds equal odds.
 
 **Equation.** `Q = (1 + lost/held)/3 per unit, per job, whole`
 
-**What it does.** The restore balance (1 + lost/held)/3 read per unit, per tissue family and for the whole sample. The law's reference is Q_cell = 0.349 at the operating push; 1/3 is the floor (nothing lost) and 2/3 a sudden write (one restore per loss, the coin flip).
+**What it does.** The restore balance (1 + lost/held)/3 read per unit, per tissue family and for the whole sample. The law's reference is Q_cell = 0.349 at the operating push; 1/3 is the floor (nothing lost) and 2/3 a sudden write (one restore per loss, equal odds).
 
 **IAM's Law used.** Calls **Restore balance (held plus lost)** (`Q_CELL`).
 
-**Why it is built this way.** The balance places the observed hold on a fixed scale set by the law alone: 1/3 at the floor, Q_CELL at the law's slow-write hold (odds G_OVER_F = 21.45 restores per loss), 2/3 at a sudden write. It is the same quantity as the steady-state maintenance error, re-expressed so that the floor, the reference point and the coin flip are evenly readable, and it is the form in which the same balance appears at other scales of the law. The function must come from the law module rather than be typed in the stage, so that one source defines it; until it exists the reading is withheld rather than computed from an untracked formula.
+**Why it is built this way.** The balance places the observed hold on a fixed scale set by the law alone: 1/3 at the floor, Q_CELL at the law's slow-write hold (odds G_OVER_F = 21.45 restores per loss), 2/3 at a sudden write. It is the same quantity as the steady-state maintenance error, re-expressed so that the floor, the reference point and equal odds are evenly readable, and it is the form in which the same balance appears at other scales of the law. The function must come from the law module rather than be typed in the stage, so that one source defines it; until it exists the reading is withheld rather than computed from an untracked formula.
 
 **The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F07](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f07).
 
-**What is new against the field.** The held-versus-lost balance of a record, (1 + lost/held)/3, read on every unit of the genome against the law's own value: 1/3 is a fully held record, 2/3 a coin-flip write, and the law's maintained hold sits at Q_cell between them.
+**What is new against the field.** The held-versus-lost balance of a record, (1 + lost/held)/3, read on every unit of the genome against the law's own value: 1/3 is a fully held record, 2/3 a equal-odds write, and the law's maintained hold sits at Q_cell between them.
 
-**In power-system terms.** *zero-sequence against balanced split* (same equation). A three-phase reading split into its balanced and zero-sequence parts: a fully held record is the balanced end (1/3), a coin-flip write the other end (2/3). Treating the cell's record this way is a mapping, not a result.
+**In power-system terms.** *zero-sequence against balanced split* (same equation). A three-phase reading split into its balanced and zero-sequence parts: a fully held record is the balanced end (1/3), a equal-odds write the other end (2/3). Treating the cell's record this way is a mapping, not a result.
 
 **Other inputs.** the law's constants only (from M)
 
@@ -378,15 +378,15 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What it does.** Shannon entropy of the per-CpG methylation state, normalized; the basis of the entropy readings.
 
-**IAM's Law used.** the upper fixed point (every identity CpG a coin flip) is its maximum
+**IAM's Law used.** the upper fixed point (every identity CpG equal odds) is its maximum
 
-**Why it is built this way.** Entropy reads writing directly: a held CpG at the law's error and an unmethylated CpG at the law's stray level carry little entropy; every step toward the coin flip raises it, up to 1 bit at the full surface. Comparing with the law's expected entropy at the same calls removes the plug-in bias that makes any finite sample look more ordered than it is, so a ratio of 1 means the sample writes as the law predicts and values above 1 mean more writing, right of the reference point. Using the sample's own overdispersion keeps copy noise from being read as writing.
+**Why it is built this way.** Entropy reads writing directly: a held CpG at the law's error and an unmethylated CpG at the law's stray level carry little entropy; every step toward equal odds raises it, up to 1 bit at the full surface. Comparing with the law's expected entropy at the same calls removes the plug-in bias that makes any finite sample look more ordered than it is, so a ratio of 1 means the sample writes as the law predicts and values above 1 mean more writing, right of the reference point. Using the sample's own overdispersion keeps copy noise from being read as writing.
 
 **The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, T16](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t16).
 
 **What is new against the field.** Shannon entropy of methylation is established (Shannon 1948; methylation entropy, Xie et al. 2011), read against controls or as an absolute level. New: each sample's entropy is read against the entropy the law predicts for its own cell mix at its own depth, with the full surface printed as the ceiling, so the reading has a reference point and an end.
 
-**In power-system terms.** *none* (none). No grid counterpart: the grid does not measure the entropy of its status points; the nearest picture is the primer's coin flip, a point that gives the estimator nothing.
+**In power-system terms.** *none* (none). No grid counterpart: the grid does not measure the entropy of its status points; the nearest picture is the primer's equal odds, a point that gives the estimator nothing.
 
 **Credit.** Shannon C.E. (1948) A Mathematical Theory of Communication, Bell System Technical Journal 27:379-423 and 623-656, doi 10.1002/j.1538-7305.1948.tb01338.x. References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017.
 
@@ -436,9 +436,9 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Equation.** `the slow-write rule's odds read region by region from half-methylated dyads`
 
-**What it does.** The law says a slow restore keeps the record (21.45 restores per loss) and a sudden one is a coin flip; regions where restores are sudden would show it. Needs both strands.
+**What it does.** The law says a slow restore keeps the record (21.45 restores per loss) and a sudden one is equal odds; regions where restores are sudden would show it. Needs both strands.
 
-**Why it is built this way.** The law says a slow restore keeps the record (21.45 restores per loss at two ATP equivalents) and a sudden one is a coin flip. Where in the genome restores come in bursts is therefore a direct reading of where the cell writes at a loss: the same total steady-state maintenance error can come from a uniform slow restore or from slow restores in most places and sudden ones in a few. Only the dyad separates the two, because single-strand levels average them; both strands are needed.
+**Why it is built this way.** The law says a slow restore keeps the record (21.45 restores per loss at two ATP equivalents) and a sudden one is equal odds. Where in the genome restores come in bursts is therefore a direct reading of where the cell writes at a loss: the same total steady-state maintenance error can come from a uniform slow restore or from slow restores in most places and sudden ones in a few. Only the dyad separates the two, because single-strand levels average them; both strands are needed.
 
 **How it was tested.** No planted check yet covers this. A check would plant regions at chosen pushes, draw hairpin molecules, and require the inverted push to read back within counting. No automated check yet guards this step: a change to its code would not make any check fail, so the step's output rests on code review and on the upstream checks named here until a planted check with a known answer is written and added to the chain's checks.
 
@@ -446,7 +446,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What is new against the field.** Maintenance kinetics and dyad-level persistence have been studied in the field from hairpin and time-course data. New, once built: regional suddenness read on the law's slow-write rule, in kicks and ATP equivalents, from one sample. No claim is made until it is built. The difference would be that each region's suddenness is expressed as a push in kicks against the law's two ATP equivalents per restore, a physical scale, rather than as a fitted rate constant per region.
 
-**In power-system terms.** *Controlled vs uncontrolled close* (same equation). On the grid, an uncontrolled close onto a big capacitor burns half the energy in the transient while a slow ramp burns almost nothing; in the cell, a sudden restore is a coin flip with no record kept, while the cell's actual slow close at x = 2M keeps 21.45 restores per loss. 'Suddenness by region' is meant to tell which genomic regions are behaving like that sudden, bursty close rather than the slow, steady one.
+**In power-system terms.** *Controlled vs uncontrolled close* (same equation). On the grid, an uncontrolled close onto a big capacitor burns half the energy in the transient while a slow ramp burns almost nothing; in the cell, a sudden restore is equal odds with no record kept, while the cell's actual slow close at x = 2M keeps 21.45 restores per loss. 'Suddenness by region' is meant to tell which genomic regions are behaving like that sudden, bursty close rather than the slow, steady one.
 
 **Other inputs.** hairpin-bisulfite reads
 

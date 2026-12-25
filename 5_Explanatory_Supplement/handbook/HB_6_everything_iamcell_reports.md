@@ -12,7 +12,7 @@ Every reading on the law is a ratio: what the sample shows over what the law exp
 
 - **The floor** (left end): 8.05e-10 on the maintenance error, the least error one ATP can buy ([FLOOR](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-floor)). It is the least writing a cell can run on and still keep its identity; nothing reads below it.
 - **1, the reference point**: the law's expected state for that cell type, a maintenance error of 0.04454 at the reference looseness, each CpG at its own value ([EPS_LAW](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-law), [EPS_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain)).
-- **The ceiling** (right end): every identity CpG at a coin flip, the full writing surface ([CEILING_EPS](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-ceiling-eps)). On the entropy reading it sits at 3.03; on the maintenance error rate at 0.5 / eps_pred(L), between 6.68 and 12.42 depending on the sample's looseness.
+- **The ceiling** (right end): every identity CpG at equal odds, the full writing surface ([CEILING_EPS](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-ceiling-eps)). On the entropy reading it sits at 3.03; on the maintenance error rate at 0.5 / eps_pred(L), between 6.68 and 12.42 depending on the sample's looseness.
 
 **Direction.** Right of 1 is more writing than the reference point, moving toward the full surface. A tumor reads right of 1 and keeps its identity: it writes more; it does not lose who it is. Left of 1 is less writing, toward the floor.
 
@@ -36,9 +36,9 @@ For every reading on IAM's Law the chain then computes what the law expects for 
 |---|---|---|---|
 | Maintenance error rate, whole sample (hold against the law) | isolated losses counted on held molecules | the same molecules' expected isolated losses, T ε(x, L) on held calls, in the sample's shares | FLOOR / (T ε) · 0.5 / (T ε) (6.68 to 12.42 with the sample's looseness) |
 | Each cell's maintenance error rate | that cell's steady-state maintenance error at runs held only by it, its molecules' origin share fitted | the law's ε at those runs | as above |
-| De novo writing (unmethylated side) | the sample's writer selection step D, from its own unmethylated line read at l* = 1/e | the law's D at this sample: ln D_law = LND_LAW(NB_BARE(κ, L), L, L_ref) | read on the odds scale through FLOOR and the coin flip |
+| De novo writing (unmethylated side) | the sample's writer selection step D, from its own unmethylated line read at l* = 1/e | the law's D at this sample: ln D_law = LND_LAW(NB_BARE(κ, L), L, L_ref) | read on the odds scale through FLOOR and equal odds |
 | Each cell's unmethylated side | its stray rate q at runs only it keeps unmethylated | the law's mean 1 / (1 + D_i) at those runs | as above |
-| Methylation entropy at identity CpGs | Σ H_i, each CpG's read entropy | Σ E_i, the exact binomial expected entropy at the law's level and the CpG's own calls | the same sum at the floor · at a coin flip at every identity CpG (3.03 for neutrophils; each cell type its own) |
+| Methylation entropy at identity CpGs | Σ H_i, each CpG's read entropy | Σ E_i, the exact binomial expected entropy at the law's level and the CpG's own calls | the same sum at the floor · at equal odds at every identity CpG (3.03 for neutrophils; each cell type its own) |
 | Restore balance Q | (1 + lost/held) / 3 counted | Q_cell = (1 + 1/(g/f)) / 3 = 0.3489 | printed beside the law's value |
 | Angle to the law (the Sphere) | the Fisher–Rao angle between the sample's state and the law's expected state | 0 (on the law); the counting floor at this depth is printed beside | an angle, not a ratio |
 
@@ -50,10 +50,10 @@ For every reading on IAM's Law the chain then computes what the law expects for 
 - one cell against K of the person's own other cells, or a later sample against an earlier one (K = 1): the sixth is shared and cancels, 2 √(u² + (5/6) W² (1 + 1/K)). For two samples (K = 1) this band is wider than against the law, because both samples carry their own five sixths; it is narrower only when one cell is compared with six or more of the person's own cells;
 - all cells of one sample moving together: 2 √(u² + W²/6 + (5/6) W² / K); beyond it the cause is the laboratory, the handling or the whole person rather than one organ.
 
-A reading outside its band is an exceedance: re-checked and monitored, never a diagnosis. **Which way is right.** Right of 1 is the direction of rising entropy on the cell's surface: maintained marks lost and stray marks written at sites the cell keeps unmethylated each move a site toward the coin flip, and the surface toward the full surface, where every identity site carries one full bit. Left of 1 is a tighter record than the law, toward the floor. Gain and loss say which way a methylation level moved; left and right say where that places the cell, so lost marks and gained marks both read right. Per-site entropy is largest at the coin flip, so a site that has flipped all the way (a maintained site fully lost, or an unmethylated site fully written) is a departure that per-site entropy does not show; it is read by the readings that count departures from the law's state, among them runs of lost marks at sites every cell holds and stray writing at CpG islands no cell marks. A cell to the right keeps its identity: it is still recognized by its address.
+A reading outside its band is an exceedance: re-checked and monitored, never a diagnosis. **Which way is right.** Right of 1 is the direction of rising entropy on the cell's surface: maintained marks lost and stray marks written at sites the cell keeps unmethylated each move a site toward equal odds, and the surface toward the full surface, where every identity site carries one full bit. Left of 1 is a tighter record than the law, toward the floor. Gain and loss say which way a methylation level moved; left and right say where that places the cell, so lost marks and gained marks both read right. Per-site entropy is largest at equal odds, so a site that has flipped all the way (a maintained site fully lost, or an unmethylated site fully written) is a departure that per-site entropy does not show; it is read by the readings that count departures from the law's state, among them runs of lost marks at sites every cell holds and stray writing at CpG islands no cell marks. A cell to the right keeps its identity: it is still recognized by its address.
 
 
-**Terms** (long form 1h.112, 1h.114): the 1 is the reference point; the floor 1/(1 + e^M) is the lower fixed point and the full surface (a coin flip at every identity CpG) the upper fixed point; the law's expected value at a CpG is its reference level; around 1, the normal operating range with its operating limits; a reading beyond a limit is an exceedance. The derivation in full: long form 1e.6 (the reference point), 1e.15 (the operating range), 1e.16 (the person's sixth), 1e.19 (the law at every CpG).
+**Terms** (long form 1h.112, 1h.114): the 1 is the reference point; the floor 1/(1 + e^M) is the lower fixed point and the full surface (equal odds at every identity CpG) the upper fixed point; the law's expected value at a CpG is its reference level; around 1, the normal operating range with its operating limits; a reading beyond a limit is an exceedance. The derivation in full: long form 1e.6 (the reference point), 1e.15 (the operating range), 1e.16 (the person's sixth), 1e.19 (the law at every CpG).
 
 **An analogy from electronics** (for orientation only; nothing in IAMCell's readings depends on it). A transistor switches by pushing charge over a barrier against thermal kicks at its own temperature. That sets the textbook limit of about 60 mV per decade at room temperature, and it is why supply voltages stopped falling: the end of Dennard scaling. Progress since has come from new mechanisms and new architecture, not from pushing one switch harder. The methylome meets the same kind of limit. One ATP pushes one methyl mark with M = 20.94 thermal kicks, and the lower fixed point 1/(1 + e^M) is the least error that one ATP can buy. The cell does not run at that limit. It runs each site at a cheap working error, the law's steady-state maintenance error 0.04454, and builds its reliability from architecture: a paid restore that puts back about 21 marks for each one lost; a partner strand that carries the template for every restore; three states per CpG pair (both strands marked, one, or neither) rather than on or off, which is also where the person's one-sixth share of the operating width comes from; and identity carried by domains of many sites rather than by any single site. Every IAMCell reading is a per-site rate, so no reading falls below the lower fixed point; the reliability the architecture adds belongs to the cell as a whole, not to any one site.
 
@@ -3225,7 +3225,7 @@ The sample's entropy over the law's at identity CpGs; 1 on the law, the full sur
 
 **Equation (Normalized methylation entropy at cell-identity CpGs).** `the entropy ratio = mean_i H(beta_i) / mean_i H(e_i), identity sites i; H(b) = -b log2 b - (1 - b) log2(1 - b); e_i = sum_g f_g mu_g,i (mu from the law x layout once the dictionary is built)`
 
-**Equation (Ceiling (coin flip at every identity site)).** `every identity site at a coin flip: eps = 1/2, H = 1 bit`
+**Equation (Ceiling (equal odds at every identity site)).** `every identity site at a coin flip: eps = 1/2, H = 1 bit`
 
 
 <a id="res-methylation-entropy-identity-ratio-se"></a>
@@ -4165,7 +4165,7 @@ Each molecule classed between two lineage siblings at the markers that separate 
 
 `fragment_channel.uxm` · sequencing
 
-Each molecule's most likely law state: bare, held, or the coin flip of the full surface.
+Each molecule's most likely law state: bare, held, or equal odds of the full surface.
 
 **Computed by.** [U/X/M read fractions](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c15).
 

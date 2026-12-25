@@ -14,7 +14,7 @@ IAMCell carries two atlases. They answer different questions and are used on dif
 ### Atlas_IAMCell v3: the sequencing ruler
 
 - **What it is.** Every one of 28,217,448 CpGs of the human genome (hg19 numbering), for 74 cell types (58 in the base atlas and 16 added for identification), from the deep whole-genome bisulfite sequencing of purified cells by Loyfer et al. 2023 (Nature 613:355; GSE186458). Public, with every file's checksum: [10.5281/zenodo.25001829](https://doi.org/10.5281/zenodo.25001829).
-- **What it holds.** For every CpG and cell type: the counts read ($m$ and $n$); the state on the law (kept methylated, kept unmethylated, or loose), chosen by likelihood where the field cuts at 0.2 and 0.8; the domain looseness $x$ over 250 neighboring CpGs, with partially methylated domains bounded at the law's $l^* = 1/e$ rather than by a fitted segmentation; the law's level at that site and cell (the law layer); the noise maps that separate the person from the counting; masks for sex chromosomes and allele-linked CpGs, so an allelic ½ is never read as the coin flip; and the markers that separate each cell from its nearest relatives. The full inventory of layers is in the [atlases README](#sec-atlasfiles).
+- **What it holds.** For every CpG and cell type: the counts read ($m$ and $n$); the state on the law (kept methylated, kept unmethylated, or loose), chosen by likelihood where the field cuts at 0.2 and 0.8; the domain looseness $x$ over 250 neighboring CpGs, with partially methylated domains bounded at the law's $l^* = 1/e$ rather than by a fitted segmentation; the law's level at that site and cell (the law layer); the noise maps that separate the person from the counting; masks for sex chromosomes and allele-linked CpGs, so an allelic ½ is never read as equal odds; and the markers that separate each cell from its nearest relatives. The full inventory of layers is in the [atlases README](#sec-atlasfiles).
 - **What is measured and what is derived.** The layout (class, looseness, which cells hold which sites) and the noise maps are measured, once, on purified cells. The level at every held and unmethylated site, the law layer, is derived from $M$ and that layout. A sequenced sample's gauge readings are read against the law layer, never against the donors' measured levels.
 - **How a researcher gets it.** One command downloads it from Zenodo, checks every file and resumes if interrupted (about 26 GB unpacked); the one button refuses a partial copy.
 
@@ -135,7 +135,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **IAM's Law used.** Calls **One ATP in thermal kicks** (`M`); **Restores per loss (maintenance odds)** (`G_OVER_F`); **Reference maintenance error per methylated CpG** (`EPS_LAW`); **Reference de novo selectivity (before the cell's own amount)** (`LND_LEVEL`).
 
-**Why it is built this way.** The three levels are the law's own states, so no cutoff is fitted to the data: held at the reference steady-state maintenance error derived from M through the slow-write rule, unmethylated at the writer's selection step D derived from M, loose at the full surface where a site is a coin flip. Fixed cutoffs such as 0.2 and 0.8 put a site in a class by its level alone, ignoring how many calls support it; a likelihood margin in nats treats a CpG with 12 calls and one with 200 calls on the same footing of evidence. The 3-nat margin and the 10-call minimum are measurement choices: below them the class is left open rather than forced, so a thin or ambiguous CpG cannot create a false identifier or a false domain.
+**Why it is built this way.** The three levels are the law's own states, so no cutoff is fitted to the data: held at the reference steady-state maintenance error derived from M through the slow-write rule, unmethylated at the writer's selection step D derived from M, loose at the full surface where a site is equal odds. Fixed cutoffs such as 0.2 and 0.8 put a site in a class by its level alone, ignoring how many calls support it; a likelihood margin in nats treats a CpG with 12 calls and one with 200 calls on the same footing of evidence. The 3-nat margin and the 10-call minimum are measurement choices: below them the class is left open rather than forced, so a thin or ambiguous CpG cannot create a false identifier or a false domain.
 
 **How it was tested.** W_IDENT_LAYOUT in wire_checks_ident.py checks that each planted class is read back exactly through the manifest-checked atlas reader. No planted check yet covers the classifier itself (synthetic calls drawn at each of the three levels, recovered at the stated rate, and unclassed when the margin is not met). The run summary reports per cell the count of held, unmethylated, loose and unclassed CpGs per block, which is a record, not a known-answer test.
 
@@ -693,17 +693,17 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Question.** Which CpGs must be set aside before reading?
 
-**Purpose.** Sets aside CpGs that would mislead a reading: sex chromosomes, mitochondrial DNA, and sites near one half because of the two alleles (imprinting or allele-specific methylation), which the law would otherwise read as a coin flip.
+**Purpose.** Sets aside CpGs that would mislead a reading: sex chromosomes, mitochondrial DNA, and sites near one half because of the two alleles (imprinting or allele-specific methylation), which the law would otherwise read as equal odds.
 
 **Equation.** `mask bits per CpG: 1 chrX, 2 chrY, 4 chrM, 8 allelic candidate (level 0.30-0.70 in >= 90 % of cells), plus pile-up and variant masks`
 
-**What it does.** Flags CpGs that would mislead a reading: sex chromosomes, mitochondrial DNA, and sites that sit near 1/2 because of the two alleles (genomic imprinting or allele-specific methylation), which the law would otherwise read as a coin flip.
+**What it does.** Flags CpGs that would mislead a reading: sex chromosomes, mitochondrial DNA, and sites that sit near 1/2 because of the two alleles (genomic imprinting or allele-specific methylation), which the law would otherwise read as equal odds.
 
 **IAM's Law used.** protects the law's reading: an allelic 1/2 is a fact of the genome, not the upper fixed point
 
 **How it works.** The completion builder writes mask bits per CpG: 1 chrX, 2 chrY, 4 chrM, 8 allelic candidate (a level between 0.30 and 0.70 in at least 90 % of the cells classed with at least 10 calls, with at least 20 such cells), 16 all-unmethylated, 32 array-visible. In the one-command run, stage_atlas_layers.apply_set_aside reads the bits named in the atlas dictionary, records the sample's calls on every bit first, and then sets every per-CpG count to zero at chrX, chrY, chrM and allelic-candidate CpGs, before the Information Sphere, the Locator and the per-cell scores read them. The atlas-layer readings take the same record. Without the atlas, nothing is changed and the record says why.
 
-**Why it is built this way.** An allele-specific or imprinted CpG sits near one half because one allele is methylated and the other is not; the law would read that as a site at the coin flip, the full surface, which is a statement about writing that is false there. Sex chromosomes carry a single copy in some cells and an inactivated copy in others, and mitochondrial DNA is not chromatin; their levels follow different rules. Setting them aside before reading protects the gauge: a reading right of 1 must come from writing, not from the genome's own structure. Recording the calls first keeps every data point and lets a researcher see what was set aside.
+**Why it is built this way.** An allele-specific or imprinted CpG sits near one half because one allele is methylated and the other is not; the law would read that as a site at equal odds, the full surface, which is a statement about writing that is false there. Sex chromosomes carry a single copy in some cells and an inactivated copy in others, and mitochondrial DNA is not chromatin; their levels follow different rules. Setting them aside before reading protects the gauge: a reading right of 1 must come from writing, not from the genome's own structure. Recording the calls first keeps every data point and lets a researcher see what was set aside.
 
 **How it was tested.** W_SET_ASIDE in wire_checks_decisions.py, on a synthetic atlas with mask bits, checks that the set-aside CpGs are zeroed in every count array and only they, that their calls are recorded first per bit exactly, that the atlas-layer readings take the same record, and that without the atlas nothing changes. W_ATLAS_LAYERS plants every opportunity as an error at allelic CpGs and all calls written at chrX identifiers and checks both are left out.
 
@@ -717,7 +717,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **How IAMCell adapts it.** chrX, chrY, chrM and allelic candidates set aside before calibration and before the call.
 
-**In power-system terms.** *points excluded from the estimator for known non-standard configuration* (same job). Points whose reading reflects a known special configuration are set aside so the estimator does not misread them. Sex chromosomes, mitochondrial DNA and allelic sites, which read near one half by their two alleles, are set aside so the law does not read them as a coin flip.
+**In power-system terms.** *points excluded from the estimator for known non-standard configuration* (same job). Points whose reading reflects a known special configuration are set aside so the estimator does not misread them. Sex chromosomes, mitochondrial DNA and allelic sites, which read near one half by their two alleles, are set aside so the law does not read them as equal odds.
 
 **Other inputs.** genome annotation; atlas levels
 
@@ -727,7 +727,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Credit.** Amemiya, Kundaje and Boyle, Scientific Reports 9, 9354 (2019), PMID 31249361 (the ENCODE Blacklist); published imprinting lists.
 
-**Beware.** An allele-specific site the mask misses will read as a coin flip; the mask must be applied before any reading.
+**Beware.** An allele-specific site the mask misses will read as equal odds; the mask must be applied before any reading.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 

@@ -92,7 +92,7 @@ Landauer showed that settling one bit of a record costs at least k<sub>B</sub>T 
 | The energy holding each mark | ln(g/f) | 3.07 thermal kicks |
 | The share of each ATP that ends up as hold | ln(g/f) / M | 0.146 (measured 0.147) |
 
-Change M and every line of the table changes with it. That is why the gauge has a fixed reference point that no group of control samples sets. The floor is the left end of every gauge: readings to the left of 1 move toward it, toward fewer errors and a more faithful record, and no reading can pass it. The right end is the ceiling, where every identity site sits at a coin flip.
+Change M and every line of the table changes with it. That is why the gauge has a fixed reference point that no group of control samples sets. The floor is the left end of every gauge: readings to the left of 1 move toward it, toward fewer errors and a more faithful record, and no reading can pass it. The right end is the ceiling, where every identity site sits at equal odds.
 
 ### What M is not
 
@@ -142,9 +142,9 @@ An equation of state says how a system must behave given its basic conditions. F
 | 4 | **The price of fidelity** | 3.07 thermal kicks per tag | The energy holding each tag: 14.6 % of every ATP becomes fidelity, the rest leaves as heat. |
 | 5 | **The neighborhood** | 1/e = 0.368 | Every spot gets its own expected level from how loosely held its surroundings are, and loosely held regions begin at a constant, not at a threshold someone chose. |
 | 6 | **The unmethylated side** | about 1 stray tag in 59 | Why the spots that should stay clear do stay clear, and how often a stray tag should appear. |
-| 7 | **The ceiling** | a coin flip (50 %) | The right end of every gauge: a record so overwritten it no longer says which cell it belongs to. |
+| 7 | **The ceiling** | equal odds (50 %) | The right end of every gauge: a record so overwritten it no longer says which cell it belongs to. |
 | 8 | **The person** | one sixth | The share of person-to-person difference that is your own, set by the double helix. It cancels when you're compared with yourself, so changes over time are judged on a narrower range. |
-| 9 | **The restore balance** | 0.349, between 1/3 and 2/3 | One number for where the cell's repair loop stands, from every loss restored (1/3) to a coin flip (2/3). Its form is the same as the Koide formula of particle physics. |
+| 9 | **The restore balance** | 0.349, between 1/3 and 2/3 | One number for where the cell's repair loop stands, from every loss restored (1/3) to equal odds (2/3). Its form is the same as the Koide formula of particle physics. |
 
 Each one is derived in full, with a script that recomputes it, in the repository's reference scale.
 
@@ -157,7 +157,7 @@ That is how methylation research works today: a sample is compared with controls
 ```
    floor ............... 1, a well-kept record ............... ceiling
    the least error one                                   every identity spot
-   ATP can buy                                          at a coin flip
+   ATP can buy                                          at equal odds
         <---- less writing          |          more writing ---->
 ```
 
