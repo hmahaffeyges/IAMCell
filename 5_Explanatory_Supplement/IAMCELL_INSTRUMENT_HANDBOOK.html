@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-a30f66bf397b43ac; law module b0180d9b492c93c2). One of the three
+13afc4877b286fcb; law module b2a9b6eab04ae6bc). One of the three
 instrument documents, with the book and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -48,18 +48,19 @@ out</a></li>
 do</a></li>
 <li><a href="#intro">1.4 What IAMCell is, and how one sample is
 read</a></li>
-<li><a href="#where_one">1.5 Where the 1 comes from: the law sets the
+<li><a href="#mach">1.5 M, the Mach of the methylome</a></li>
+<li><a href="#where_one">1.6 Where the 1 comes from: the law sets the
 level, the atlas gives the layout</a></li>
-<li><a href="#plain">1.6 The equations of state in plain words</a></li>
-<li><a href="#thermo">1.7 Calibration and thermodynamics</a></li>
-<li><a href="#labterm_vs_batch">1.8 Laboratories: one number, not a
+<li><a href="#plain">1.7 The equations of state in plain words</a></li>
+<li><a href="#thermo">1.8 Calibration and thermodynamics</a></li>
+<li><a href="#labterm_vs_batch">1.9 Laboratories: one number, not a
 batch correction</a></li>
-<li><a href="#cell_says">1.9 What each quantity says about the
+<li><a href="#cell_says">1.10 What each quantity says about the
 cell</a></li>
-<li><a href="#numbers">1.10 Numbers worth knowing</a></li>
-<li><a href="#translator">1.11 A translator: IAMCell&#39;s words and the
+<li><a href="#numbers">1.11 Numbers worth knowing</a></li>
+<li><a href="#translator">1.12 A translator: IAMCell&#39;s words and the
 field&#39;s</a></li>
-<li><a href="#beside">1.12 IAMCell beside current practice</a></li>
+<li><a href="#beside">1.13 IAMCell beside current practice</a></li>
 </ul>
 <p><strong><a href="#part-2">2. IAM&#39;s Law</a></strong></p>
 <ul>
@@ -83,7 +84,7 @@ term (<code>ATLAS_TERM_LAW</code>)</a></li>
 unmethylated side (<code>SD_PERSON_LND_BARE</code>)</a></li>
 <li><a href="#law-sd-person-ln-held">Person-to-person width, maintenance
 side (<code>SD_PERSON_LN_HELD</code>)</a></li>
-<li><a href="#law-m">The coin in thermal kicks (<code>M</code>)</a></li>
+<li><a href="#law-m">One ATP in thermal kicks (<code>M</code>)</a></li>
 <li><a href="#law-floor">Lower fixed point (the least error one ATP can
 buy) (<code>FLOOR</code>)</a></li>
 <li><a href="#law-w">Work per maintenance restore
@@ -114,18 +115,18 @@ person-to-person variance (1/6) (<code>PERSON_SHARE</code>)</a></li>
 (<code>CEILING_EPS</code>)</a></li>
 <li><a href="#law-dedw-2m">Hold gained per extra kick of push
 (<code>DEDW_2M</code>)</a></li>
-<li><a href="#law-de-dc">Hold gained per extra coin
+<li><a href="#law-de-dc">Hold gained per extra ATP
 (<code>DE_DC</code>)</a></li>
-<li><a href="#law-drive-coef">Coins lost per e-fold of domain looseness
-(<code>DRIVE_COEF</code>)</a></li>
+<li><a href="#law-drive-coef">ATP equivalents lost per e-fold of domain
+looseness (<code>DRIVE_COEF</code>)</a></li>
 <li><a href="#law-l-star">Reference domain looseness (1/e)
 (<code>L_STAR</code>)</a></li>
 <li><a href="#law-lnd-level">Reference de novo selectivity (before the
 cell&#39;s own amount) (<code>LND_LEVEL</code>)</a></li>
 <li><a href="#law-a-control-free">Maintenance error rate on the law
 (control-free) (<code>A_CONTROL_FREE</code>)</a></li>
-<li><a href="#law-coins-of-push">Coins per restore from the push
-(<code>COINS_OF_PUSH</code>)</a></li>
+<li><a href="#law-coins-of-push">ATP equivalents per restore from the
+push (<code>COINS_OF_PUSH</code>)</a></li>
 <li><a href="#law-drive-slope">Push lost per e-fold of looseness at a
 sample&#39;s L (<code>DRIVE_SLOPE</code>)</a></li>
 <li><a href="#law-eps-domain">Reference maintenance error at one CpG
@@ -432,8 +433,8 @@ loss</a></li>
 e)</a></li>
 <li><a href="#row-e05">Island and PMD regions (entropy, level
 change)</a></li>
-<li><a href="#row-c06">ATP cost per restore (coins paid per mark
-restored)</a></li>
+<li><a href="#row-c06">ATP cost per restore (ATP equivalents paid per
+mark restored)</a></li>
 <li><a href="#row-d06">Stray-traffic power (t)</a></li>
 <li><a href="#row-c07">Push lost per e-fold of domain looseness (drive
 slope)</a></li>
@@ -494,7 +495,7 @@ half-methylated, methylated (U, H, M)</a></li>
 bursts rather than steadily)</a></li>
 <li><a href="#row-v03">Copy-timing lag layer (the extra loss while the
 new strand waits for its marks)</a></li>
-<li><a href="#row-v04">Coin size by cell type (ATP free energy per
+<li><a href="#row-v04">ATP free energy by cell type (ATP free energy per
 type)</a></li>
 <li><a href="#row-v05">Methyl-donor pressure (SAM/SAH) by
 tissue</a></li>
@@ -909,7 +910,7 @@ law (control-free)</a></li>
 <li><a href="#res-law-sphere-jobs">Readings by tissue family</a></li>
 <li><a href="#res-law-sphere-law">The law&#39;s values used</a></li>
 <li><a href="#res-law-sphere-law-e-hold">E_hold</a></li>
-<li><a href="#res-law-sphere-law-m">M, the coin in kT</a></li>
+<li><a href="#res-law-sphere-law-m">M, one ATP in kT</a></li>
 <li><a href="#res-law-sphere-law-eps-law">The law&#39;s steady-state
 maintenance error</a></li>
 <li><a href="#res-law-sphere-law-floor">The floor</a></li>
@@ -922,8 +923,8 @@ unit)</a></li>
 unit)</a></li>
 <li><a href="#res-law-sphere-layers-angle-law-atlas">Angle between law
 and atlas (per unit)</a></li>
-<li><a href="#res-law-sphere-layers-coins-per-restore">Coins per restore
-(per unit)</a></li>
+<li><a href="#res-law-sphere-layers-coins-per-restore">ATP equivalents
+per restore (per unit)</a></li>
 <li><a href="#res-law-sphere-layers-fidelity-law">State fidelity to the
 law (per unit)</a></li>
 <li><a href="#res-law-sphere-layers-held-lost-balance">Held-versus-lost
@@ -952,8 +953,8 @@ floor</a></li>
 law and atlas (rms)</a></li>
 <li><a href="#res-law-sphere-whole-angle-law-rms">Angle to the law
 (rms)</a></li>
-<li><a href="#res-law-sphere-whole-coins-per-restore">Coins per
-restore</a></li>
+<li><a href="#res-law-sphere-whole-coins-per-restore">ATP equivalents
+per restore</a></li>
 <li><a href="#res-law-sphere-whole-fidelity-law">State fidelity to the
 law</a></li>
 <li><a href="#res-law-sphere-whole-floor-rms">Counting floor angle
@@ -1145,7 +1146,7 @@ off the array</a></li>
 <li><a href="#res-percell-b">Second per-cell score (extras)</a></li>
 <li><a href="#res-sphere-inputs">Inputs to the Information Sphere</a>
 <ul>
-<li><a href="#res-sphere-inputs-coin-by-type">Coin size by cell
+<li><a href="#res-sphere-inputs-coin-by-type">ATP free energy by cell
 type</a></li>
 <li><a href="#res-sphere-inputs-copy-lag">Copy-timing lag</a></li>
 <li><a href="#res-sphere-inputs-donor-pressure">Methyl-donor
@@ -1429,6 +1430,8 @@ this adds</a></li>
 IAMCell: Physics of Informational Fidelity and Metrology in the
 Methylome</h2>
 <p><em>IAMPerformance Inter-Domain Research Institute</em></p>
+<p><em>IAM&#39;s Law: Informational Actualization and the Mach of the
+Methylome</em></p>
 <p>IAMCell measures DNA methylation as what it physically is: not a
 static mark, but a record whose fidelity is held against constant loss
 and paid for as it is kept, in ATP at the cell&#39;s own temperature, the
@@ -1516,8 +1519,7 @@ ceiling)</em></li>
 <li><strong>Compare laboratories, platforms and years on one
 scale.</strong> A laboratory enters as one measured term, the same for
 every cell type, so sequencing and arrays, your laboratory and another,
-meet on one physical scale. <em>(the coin; the laboratory
-term)</em></li>
+meet on one physical scale. <em>(one ATP; the laboratory term)</em></li>
 <li><strong>Score every cell in a blood draw, not just the
 mixture.</strong> Each cell type found in plasma is read on the law at
 its own neighborhood, including cell types for which no reference cohort
@@ -1570,7 +1572,7 @@ CpG, so a sample is measured against physics, not against other
 samples.</p>
 <p>The scale has three fixed marks:</p>
 <ul>
-<li><strong>the floor</strong> on the left: the least error one coin can
+<li><strong>the floor</strong> on the left: the least error one ATP can
 buy, the most faithful record a cell&#39;s fuel allows;</li>
 <li><strong>1, the reference point</strong>: the law&#39;s expected state
 for that cell type;</li>
@@ -1713,8 +1715,197 @@ give it; the reason is stated on the row.</li>
 <li><strong>ESTABLISHED:</strong> a published method or annotation.</li>
 </ul>
 <p><a href="#contents">Back to contents</a></p>
+<p><a id="mach"></a></p>
+<h2 id="15-m-the-mach-of-the-methylome">1.5 M, the Mach of the
+methylome</h2>
+<p>Everything IAMCell expects of a cell&#39;s record, before it looks at any
+data, starts from a single dimensionless number, <strong>M</strong>.
+Both physicists and biologists tend to misread it the first time, each
+in a different way, so this section explains what it is and what it is
+not before anything is built on it.</p>
+<h3 id="what-m-is">What M is</h3>
+<p><span class="math display">$$M = \frac{\Delta G_{\mathrm{ATP}}}{R\,T}
+= \frac{\Delta G_{\mathrm{ATP}}}{N_A\,k_B\,T} = \frac{54{,}000\
+\mathrm{J/mol}}{8.314462\ \mathrm{J/(mol\,K)} \times 310.15\ \mathrm{K}}
+= 20.94$$</span></p>
+<p>M is a ratio of two energies, so it has no units.</p>
+<ul>
+<li><strong>The numerator, ΔG<sub>ATP</sub></strong>, is the free energy
+released by hydrolyzing one ATP <em>inside a living cell</em>, about 54
+kJ/mol. ATP is the energy supply that every enzyme in the cell draws on
+to do ordering work, including the enzymes that write methyl marks back
+onto DNA.</li>
+<li><strong>The denominator, RT</strong> (or k<sub>B</sub>T per
+molecule), is the size of one random thermal kick at the cell&#39;s own
+temperature, 37 °C (310.15 K). Thermal kicks are what knock a record
+toward disorder.</li>
+</ul>
+<p>So M answers one question: <strong>how many times larger is the
+energy one ATP can put into keeping order than the thermal noise working
+to undo it?</strong> For a human cell the answer is 20.94. One unit of
+ordering energy stands about 21 thermal kicks above the noise. That
+margin of fidelity over the noise floor is what lets a cell keep a
+record at all.</p>
+<p>M plays the role for the methylome that the Mach number plays for
+flight. A Mach number divides an aircraft&#39;s speed by the speed of sound
+in the air around it, which is set by that air&#39;s temperature. It has no
+units, the same value means the same regime at any altitude, and the
+regime it names decides which physics applies. M divides the cell&#39;s
+ordering energy by the thermal energy of the cell&#39;s own surroundings.
+Like Mach, it is read against the medium&#39;s own temperature, and its
+value decides how faithfully a record can be kept there.</p>
+<p>Two measured physical quantities go in, and nothing is fitted to
+biological data. Every human cell type has the same M, because every
+human cell has the same energy supply and the same temperature. Cell
+types differ in what they write (their layout), not in M.</p>
+<p>Because the denominator is the body&#39;s own temperature, M belongs to
+the organism, not to ATP alone. A dog runs at about 38.5 °C (311.65 K);
+with the same ATP its M is 20.84, a little lower than a human&#39;s 20.94,
+because the same energy stands fewer thermal kicks above a warmer bath.
+Mach works the same way: the same speed in warmer air is a lower Mach
+number.</p>
+<h3 id="three-things-not-two">Three things, not two</h3>
+<p>Three different things are involved, and keeping them apart prevents
+most misreadings:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>What it is</th>
+<th>In the cell</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The noise</strong></td>
+<td>what erases the record</td>
+<td>thermal kicks at body temperature, RT</td>
+</tr>
+<tr>
+<td><strong>The power that resists the noise</strong></td>
+<td>what pays to write the record and keep it written</td>
+<td>one ATP, ΔG<sub>ATP</sub></td>
+</tr>
+<tr>
+<td><strong>The record itself</strong></td>
+<td>the information being protected</td>
+<td>the methylation pattern, which differs by cell type</td>
+</tr>
+</tbody>
+</table>
+<p>M is the ratio of the first two. It is not the information; it
+measures how strongly that information can be held against the noise.
+The third item, the record, is what IAMCell reads in each sample.</p>
+<h3 id="why-everything-follows-from-m">Why everything follows from
+M</h3>
+<p>Landauer showed that settling one bit of a record costs at least
+k<sub>B</sub>T ln 2 at the temperature where it is kept. M expresses the
+cell&#39;s energy supply in those same thermal units, so the rest of IAM&#39;s
+Law is arithmetic on M and the cell&#39;s own layout:</p>
+<table>
+<thead>
+<tr>
+<th>Equation of state</th>
+<th>From M</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The floor: the least error any record held by one ATP can have</td>
+<td>1 / (1 + e<sup>M</sup>)</td>
+<td>about 8 × 10<sup>−10</sup> per site</td>
+</tr>
+<tr>
+<td>The drive of one restore: one methyl transfer uses one SAM, made
+from one ATP with both phosphate bonds spent</td>
+<td>W = 2M</td>
+<td>41.88 thermal kicks</td>
+</tr>
+<tr>
+<td>The hold: restores per loss under the slow-write rule at W = 2M</td>
+<td>g/f</td>
+<td>21.45</td>
+</tr>
+<tr>
+<td>The law&#39;s maintenance error per site</td>
+<td>1 / (1 + g/f)</td>
+<td>0.04454 (a held level of 95.55 %)</td>
+</tr>
+<tr>
+<td>The energy holding each mark</td>
+<td>ln(g/f)</td>
+<td>3.07 thermal kicks</td>
+</tr>
+<tr>
+<td>The share of each ATP that ends up as hold</td>
+<td>ln(g/f) / M</td>
+<td>0.146 (measured 0.147)</td>
+</tr>
+</tbody>
+</table>
+<p>Change M and every line of the table changes with it. That is why the
+gauge has a fixed reference point that no group of control samples sets.
+The floor is the left end of every gauge: readings to the left of 1 move
+toward it, toward fewer errors and a more faithful record, and no
+reading can pass it. The right end is the ceiling, where every identity
+site sits at a coin flip.</p>
+<h3 id="what-m-is-not">What M is not</h3>
+<p><strong>It is not metabolism or a metabolic rate.</strong> Basal
+metabolic rate is a flow: energy per unit time, which rises with
+exercise and falls with rest. M is energy divided by energy, with no
+time in it. A cell frozen at one instant would still have M = 20.94.
+Metabolism is how fast fuel is burned; M is how far above the noise each
+unit of ordering work stands.</p>
+<p><strong>It is not a difference.</strong> M does not mean &quot;20.94 more
+than the noise&quot;. It means 20.94 <em>times</em> the noise. As a ratio it
+compares directly across systems of any size and at any temperature; a
+difference in joules would not.</p>
+<p><strong>It is not the hold odds, 21.45.</strong> A second number
+close to M appears in every derivation: g/f = 21.45, the number of times
+a lost mark is restored for each time it is lost. It is computed from M
+(the slow-write rule at W = 2M), and for large M it sits almost exactly
+half a unit above it (g/f ≈ M + ½), which is why the two look alike. M
+is the margin of one ATP over the noise; 21.45 is what that margin buys
+at a maintained site.</p>
+<p><strong>It is not a count of ATP molecules or a currency.</strong> M
+does not say how many ATPs a cell spends, or how much a mark costs in
+ATP. It is the size of one ATP&#39;s energy expressed in units of thermal
+noise.</p>
+<p><strong>It is not the textbook standard free energy of ATP.</strong>
+The standard value, about −30.5 kJ/mol, applies at 1 M concentrations
+that no cell has. Inside a cell, ATP, ADP and phosphate are held far
+from equilibrium, and the measured free energy is roughly 50 to 60
+kJ/mol. Using the standard value would give M ≈ 11.8 and every
+prediction would be wrong.</p>
+<p><strong>It is not a count of bits.</strong> M is measured in thermal
+kicks (k<sub>B</sub>T), not in Landauer bits (k<sub>B</sub>T ln 2). In
+bits, one ATP is worth 30.2 settlings of a binary record at the minimum
+cost.</p>
+<p><strong>It does not change with how the energy is counted.</strong>
+ΔG<sub>ATP</sub>/RT per mole and ΔG<sub>ATP</sub>/k<sub>B</sub>T per
+molecule are the same number, because the units cancel either way.</p>
+<p><strong>It is not tuned.</strong> No value of M was chosen to make
+the readings come out right. It is fixed by two measured quantities
+before any sample is read.</p>
+<h3 id="how-well-m-is-known">How well M is known</h3>
+<p>Body temperature is known to a fraction of a percent. The in-cell
+free energy of ATP varies between tissues and conditions; the measured
+band of 53.5 to 61.7 kJ/mol corresponds to M between 20.75 and 23.93.
+IAMCell uses 54 kJ/mol (Nelson and Cox, <em>Lehninger Principles of
+Biochemistry</em>).</p>
+<h3 id="the-same-ratio-outside-the-cell">The same ratio outside the
+cell</h3>
+<p>The ratio itself is not specific to biology. Any system that keeps a
+record against thermal noise has an M: the energy it spends on one
+ordering act divided by the thermal energy at its own temperature. A
+memory chip pays switching energy against room temperature, and a
+quantum processor lowers its denominator by running near absolute zero.
+IAMCell evaluates M once, for the human cell, and everything IAMCell
+computes follows from that value.</p>
+<p><a href="#contents">Back to contents</a></p>
 <p><a id="where_one"></a></p>
-<h2 id="15-where-the-1-comes-from-the-law-sets-the-level-the-atlas-gives-the-layout">1.5
+<h2 id="16-where-the-1-comes-from-the-law-sets-the-level-the-atlas-gives-the-layout">1.6
 Where the 1 comes from: the law sets the level, the atlas gives the
 layout</h2>
 <p>Every reading on IAMCell&#39;s gauge is a ratio: what the sample shows,
@@ -1845,7 +2036,7 @@ has variance 1/6).</li>
 </ul>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="plain"></a></p>
-<h2 id="16-the-equations-of-state-in-plain-words">1.6 The equations of
+<h2 id="17-the-equations-of-state-in-plain-words">1.7 The equations of
 state in plain words</h2>
 <p>A methylated CpG is not a stored bit sitting still. It is a record
 kept alive by payment: the cell pays in ATP, at its own temperature, to
@@ -1853,19 +2044,21 @@ put back the marks it loses. Given what one payment is worth, the
 equations say what the kept record must look like. In order (each in
 full in <a href="#law">IAM&#39;s Law</a>):</p>
 <ol type="1">
-<li><strong>The coin.</strong> M = ΔG_ATP / (N_A k_B T) = 20.94: one ATP
-counted in thermal kicks at body temperature. This number and the
-temperature drive everything that follows.</li>
-<li><strong>The floor.</strong> 1/(1 + e^M) = 8.05e-10: the best
-fidelity one coin could buy, the physical limit: no reading falls below
+<li><strong>M.</strong> M = ΔG_ATP / (N_A k_B T) = 20.94: the energy of
+one ATP divided by the thermal energy at body temperature, a
+dimensionless margin of ordering work over the noise (<a href="#mach">M,
+the Mach of the methylome</a>). Everything that follows is computed from
 it.</li>
-<li><strong>The hold.</strong> A methyl transfer costs one SAM, two
-coins. A push of that size restores a lost mark 21.45 times for every
-time it fails, so a maintained methylated CpG carries an error of
+<li><strong>The floor.</strong> 1/(1 + e^M) = 8.05e-10: the best
+fidelity one ATP could buy, the physical limit: no reading falls below
+it.</li>
+<li><strong>The hold.</strong> A methyl transfer costs one SAM, two ATP
+equivalents. A push of that size restores a lost mark 21.45 times for
+every time it fails, so a maintained methylated CpG carries an error of
 0.04454: a level of about 95.5 %, predicted from physics, not read off
 control samples.</li>
 <li><strong>The price of fidelity.</strong> The energy holding each mark
-is ln 21.45 = 3.07 k_BT, 14.6 % of each coin (measured 14.7 %). The rest
+is ln 21.45 = 3.07 k_BT, 14.6 % of each ATP (measured 14.7 %). The rest
 is dissipated as heat: the cost of keeping the record. A paid pump keeps
 at most a third of what it pays.</li>
 <li><strong>The neighborhood.</strong> A site&#39;s hold weakens with how
@@ -1895,7 +2088,7 @@ scale with its uncertainty: how much more or less writing than the law
 predicts, and how far from either end.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="thermo"></a></p>
-<h2 id="17-calibration-and-thermodynamics">1.7 Calibration and
+<h2 id="18-calibration-and-thermodynamics">1.8 Calibration and
 thermodynamics</h2>
 <p>Reference materials and inter-laboratory studies (NIST&#39;s methylation
 standards, the EpiQC consortium) calibrate the thermometer: every
@@ -1919,7 +2112,7 @@ though wider than one sample read against the law alone;</li>
 </ul>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="labterm_vs_batch"></a></p>
-<h2 id="18-laboratories-one-number-not-a-batch-correction">1.8
+<h2 id="19-laboratories-one-number-not-a-batch-correction">1.9
 Laboratories: one number, not a batch correction</h2>
 <p>Two laboratories that read the same purified cell types do not get
 the same numbers. The field and IAMCell handle this in fundamentally
@@ -1949,7 +2142,7 @@ parameters were estimated from the samples that were present.</li>
 </ul>
 <h3 id="what-iamcell-does">What IAMCell does</h3>
 <p>The law&#39;s reference point is set by <span class="math inline"><em>M</em></span>, body temperature and the price of
-a coin, which are the same in every person. So when two laboratories
+one ATP, which are the same in every person. So when two laboratories
 disagree on the same cell type, the disagreement belongs to the
 instruments, not to the cells, and it is carried by one number per
 laboratory: its term.</p>
@@ -2015,7 +2208,7 @@ It is then stored and applied to every sample from that laboratory. The
 same procedure is used for every public dataset IAMCell reads.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="cell_says"></a></p>
-<h2 id="19-what-each-quantity-says-about-the-cell">1.9 What each
+<h2 id="110-what-each-quantity-says-about-the-cell">1.10 What each
 quantity says about the cell</h2>
 <table>
 <thead>
@@ -2101,17 +2294,18 @@ one geometry</td>
 </table>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="numbers"></a></p>
-<h2 id="110-numbers-worth-knowing">1.10 Numbers worth knowing</h2>
+<h2 id="111-numbers-worth-knowing">1.11 Numbers worth knowing</h2>
 <p>Every number in this section is computed from the law module or from
 the cited source; none is typed by hand.</p>
-<h3 id="what-one-coin-buys">What one coin buys</h3>
+<h3 id="what-m-sets">What M sets</h3>
 <ul>
-<li><strong>The coin.</strong> One ATP at body temperature is worth
-<span class="math inline"><em>M</em></span> = 20.94 thermal kicks (<span class="math inline">$\Delta G_{\rm ATP}$</span> / <span class="math inline"><em>N</em><sub><em>A</em></sub><em>k</em><sub><em>B</em></sub><em>T</em></span>
+<li><strong>M.</strong> The energy of one ATP at body temperature is
+<span class="math inline"><em>M</em></span> = 20.94 times the thermal
+energy (<span class="math inline">$\Delta G_{\rm ATP}$</span> / <span class="math inline"><em>N</em><sub><em>A</em></sub><em>k</em><sub><em>B</em></sub><em>T</em></span>
 at 310 K). Over the physiological range of ATP&#39;s free energy, 53.5 to
 61.7 kJ/mol, <span class="math inline"><em>M</em></span> runs from 20.75
 to 23.93.</li>
-<li><strong>The floor.</strong> The best fidelity any single coin could
+<li><strong>The floor.</strong> The best fidelity any single ATP could
 buy is <span class="math inline">1/(1 + <em>e</em><sup><em>M</em></sup>)</span> =
 8.0e-10: about one error in 1.2 billion. No cell runs there; it is the
 physical limit, and no reading falls below it.</li>
@@ -2126,8 +2320,8 @@ methylation data.</li>
 <li><strong>The energy holding each mark.</strong> <span class="math inline">ln </span> 21.45 = 3.066 <span class="math inline"><em>k</em><sub><em>B</em></sub><em>T</em></span> =
 7.91 kJ/mol, or 4.42 Landauer units (<span class="math inline"><em>k</em><sub><em>B</em></sub><em>T</em>ln 2</span>
 each).</li>
-<li><strong>Where the coin goes.</strong> The hold keeps 14.6 % of each
-coin (measured: 14.7 %). The other 85.4 % leaves as heat: the running
+<li><strong>Where one ATP goes.</strong> The hold keeps 14.6 % of each
+ATP (measured: 14.7 %). The other 85.4 % leaves as heat: the running
 cost of keeping the record. A paid pump can keep at most one third of
 what it pays.</li>
 </ul>
@@ -2279,7 +2473,7 @@ settings and run details beside them.</p>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit f6973fd8e
+<p>Counted from the instrument&#39;s code and outputs at commit 53eaaa15b
 each time the documents are built.</p>
 <table>
 <thead>
@@ -2381,11 +2575,14 @@ nearest term.</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>the coin (M)</strong></td>
-<td>the free energy of one ATP counted in units of k_BT at the cell&#39;s
-temperature: M = ΔG_ATP / (N_A k_B T) = 20.94. Every fixed point of the
-scale follows from it.</td>
-<td>ATP free energy of hydrolysis, ΔG_ATP / RT</td>
+<td><strong>M</strong></td>
+<td>the energy of one ATP divided by the thermal energy at the cell&#39;s
+temperature, M = ΔG_ATP / (N_A k_B T) = 20.94: a dimensionless margin of
+the cell&#39;s ordering work over the thermal noise that erases its record,
+the Mach of the methylome. Every fixed point of the scale follows from
+it.</td>
+<td>none; built from the in-cell free energy of ATP hydrolysis, ΔG_ATP /
+RT</td>
 </tr>
 <tr>
 <td><strong>steady-state maintenance error (ε)</strong></td>
@@ -2423,7 +2620,7 @@ domains (past 1/e).</td>
 <tr>
 <td><strong>floor</strong></td>
 <td>the least error a single ATP can buy, 1/(1 + e^M) ≈ 8 × 10⁻¹⁰: the
-most faithful record one coin can buy; no reading falls below it.</td>
+most faithful record one ATP can buy; no reading falls below it.</td>
 <td>none (new)</td>
 </tr>
 <tr>
@@ -2547,7 +2744,7 @@ to put its levels on the reference arrays&#39; scale.</td>
 </table>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="translator"></a></p>
-<h2 id="111-a-translator-iamcells-words-and-the-fields">1.11 A
+<h2 id="112-a-translator-iamcells-words-and-the-fields">1.12 A
 translator: IAMCell&#39;s words and the field&#39;s</h2>
 <table>
 <thead>
@@ -2615,7 +2812,7 @@ never a diagnosis</td>
 </table>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="beside"></a></p>
-<h2 id="112-iamcell-beside-current-practice">1.12 IAMCell beside current
+<h2 id="113-iamcell-beside-current-practice">1.13 IAMCell beside current
 practice</h2>
 <p>Current methods compare: a sample is read against control samples
 chosen for the study, so the answer moves with the controls, and there
@@ -2771,9 +2968,9 @@ on the law</td>
 <td><strong>What keeping the methylation costs</strong></td>
 <td>maintenance fidelity as a probability per site; DNMT1 processivity
 measured in vitro</td>
-<td>the share of each ATP kept as hold, and the ATP coins paid per
-restored mark, each against the law&#39;s reference (0.1464; two coins per
-restore)</td>
+<td>the share of each ATP kept as hold, and the ATP equivalents paid per
+restored mark, each against the law&#39;s reference (0.1464; two ATP
+equivalents per restore)</td>
 <td>a sample&#39;s maintenance stated in energy and bits, at the cell&#39;s own
 temperature</td>
 <td>share of each ATP kept as hold: 0.1464 predicted, 0.1473 ± 0.0057
@@ -2945,10 +3142,10 @@ with the temperature; it cannot tell you what the temperature is.</p>
 <h4 id="in-cell-free-energy-of-atp-hydrolysis-dg_atp">In-cell free
 energy of ATP hydrolysis (<code>DG_ATP</code>)</h4>
 <p><strong>Value.</strong> 54000.0</p>
-<p><strong>What it means.</strong> The size of the coin each methyl
-transfer is paid with (via SAM). Every derived number below scales with
-it; the chain also prints the whole law at both ends of the measured
-band.</p>
+<p><strong>What it means.</strong> The free energy of the ATP each
+methyl transfer is paid with (via SAM). Every derived number below
+scales with it; the chain also prints the whole law at both ends of the
+measured band.</p>
 <p><strong>Why it is measured.</strong> Measured: it is set by the
 cell&#39;s own ATP, ADP and phosphate concentrations (its metabolism), a
 property of the living cell, not of the law. The law needs the price;
@@ -3015,11 +3212,11 @@ people differ is a property of people, not of the law; the law sets the
 reference point, not the spread around it.</p>
 <h3 id="the-derived-constants">The derived constants</h3>
 <p><a id="law-m"></a></p>
-<h4 id="the-coin-in-thermal-kicks-m">The coin in thermal kicks
+<h4 id="one-atp-in-thermal-kicks-m">One ATP in thermal kicks
 (<code>M</code>)</h4>
 <p><strong>Equation.</strong>
 <code>M = DG_ATP / (N_A * K_B * T_CELL)</code> = 20.9405</p>
-<p><strong>What it means.</strong> The coin. Every restore of a methyl
+<p><strong>What it means.</strong> One ATP. Every restore of a methyl
 mark is paid from the cell&#39;s fuel, and the unit of payment is one ATP.
 Its free energy in the cell, divided by the thermal energy at body
 temperature (k_B T at 310.15 K), gives how many thermal kicks one ATP is
@@ -3061,7 +3258,7 @@ fixed point (the least error one ATP can buy) (<code>FLOOR</code>)</h4>
 <p><strong>Equation.</strong> <code>FLOOR = 1 / (1 + exp(M))</code> =
 8.04713e-10</p>
 <p><strong>What it means.</strong> The left end of the gauge. If one
-whole coin of M kicks guarded a single mark, the chance of finding it
+whole ATP of M kicks guarded a single mark, the chance of finding it
 lost at equilibrium is the Boltzmann factor 1/(1 + e^M) = 8.05e-10. No
 cell can keep a mark better than that with its fuel, so no reading falls
 below the floor.</p>
@@ -3076,8 +3273,8 @@ ATP buys)</p>
 <p><strong>Equation.</strong> <code>W = 2 * M</code> = 41.8811</p>
 <p><strong>What it means.</strong> One restore of a lost mark uses one
 S-adenosylmethionine, made from one ATP with both of its phosphate bonds
-spent, so a restore costs two coins: the push behind each restore is W =
-2M = 41.88 kicks.</p>
+spent, so a restore costs two ATP equivalents: the push behind each
+restore is W = 2M = 41.88 kicks.</p>
 <p><strong>Instruments that use it.</strong> <a href="#row-b28">Unmethylated runs where every cell type is methylated
 (loss side of score first)</a></p>
 <p><a id="law-g-over-f"></a></p>
@@ -3160,7 +3357,7 @@ co-methylation and run lengths (2 kb and 10 kb)</a></p>
 (<code>PHI</code>)</h4>
 <p><strong>Equation.</strong> <code>PHI = E_HOLD / M</code> =
 0.146408</p>
-<p><strong>What it means.</strong> The share of each coin kept as hold,
+<p><strong>What it means.</strong> The share of each ATP kept as hold,
 E_hold / M = 0.1464. Measured cells keep about 0.147.</p>
 <p><strong>Instruments that use it.</strong> <a href="#row-b06">Deconvolution goodness of fit (residual, unexplained
 signal)</a></p>
@@ -3264,7 +3461,7 @@ flip; the balance of the upper fixed point.</p>
 <p><strong>Equation.</strong> <code>PUMP_CEILING = 1 / 3</code> =
 0.333333</p>
 <p><strong>What it means.</strong> A paid pump keeps at most a third of
-what it pays (1/3): the most of any coin a driven record can hold rather
+what it pays (1/3): the most of any ATP a driven record can hold rather
 than spend. It also gives the person&#39;s sixth (PERSON_SHARE).</p>
 <p><a id="law-ceiling-eps"></a></p>
 <h4 id="upper-fixed-point-the-full-surface-ceiling_eps">Upper fixed
@@ -3291,21 +3488,23 @@ operating push: how much retention energy one more kick buys.</p>
 <p><strong>Instruments that use it.</strong> <a href="#row-c07">Push
 lost per e-fold of domain looseness (drive slope)</a></p>
 <p><a id="law-de-dc"></a></p>
-<h4 id="hold-gained-per-extra-coin-de_dc">Hold gained per extra coin
+<h4 id="hold-gained-per-extra-atp-de_dc">Hold gained per extra ATP
 (<code>DE_DC</code>)</h4>
 <p><strong>Equation.</strong> <code>DE_DC = M * DEDW_2M</code> =
 0.487769</p>
 <p><strong>What it means.</strong> Retention energy gained per extra ATP
-coin of push at the operating point (about 0.49 kT per coin).</p>
+of push at the operating point (about 0.49 kT per ATP).</p>
 <p><strong>Instruments that use it.</strong> <a href="#row-c07">Push
 lost per e-fold of domain looseness (drive slope)</a></p>
 <p><a id="law-drive-coef"></a></p>
-<h4 id="coins-lost-per-e-fold-of-domain-looseness-drive_coef">Coins lost
-per e-fold of domain looseness (<code>DRIVE_COEF</code>)</h4>
+<h4 id="atp-equivalents-lost-per-e-fold-of-domain-looseness-drive_coef">ATP
+equivalents lost per e-fold of domain looseness
+(<code>DRIVE_COEF</code>)</h4>
 <p><strong>Equation.</strong> <code>DRIVE_COEF = Q_CELL / DE_DC</code> =
 0.715238</p>
-<p><strong>What it means.</strong> How many coins of push a site loses
-for each e-fold of looseness in its domain, per unit of (1 - L).</p>
+<p><strong>What it means.</strong> How many ATP equivalents of push a
+site loses for each e-fold of looseness in its domain, per unit of (1 -
+L).</p>
 <p><strong>Instruments that use it.</strong> <a href="#row-c07">Push
 lost per e-fold of domain looseness (drive slope)</a></p>
 <p><a id="law-l-star"></a></p>
@@ -3358,15 +3557,15 @@ maintenance methylation fidelity in a mixture (maintenance error
 rate)</a>; <a href="#row-c01">Maintenance error rate at methylated CpGs
 (observed / law)</a></p>
 <p><a id="law-coins-of-push"></a></p>
-<h4 id="coins-per-restore-from-the-push-coins_of_push">Coins per restore
-from the push (<code>COINS_OF_PUSH</code>)</h4>
+<h4 id="atp-equivalents-per-restore-from-the-push-coins_of_push">ATP
+equivalents per restore from the push (<code>COINS_OF_PUSH</code>)</h4>
 <p><strong>Equation.</strong> <code>COINS_OF_PUSH(X) = X / M</code></p>
 <p><strong>What it means.</strong> Converts a push in kicks into ATP
-coins per restore (push / M).</p>
+equivalents per restore (push / M).</p>
 <p><strong>Instruments that use it.</strong> <a href="#row-k25">Metering
 uncertainty of every whole-sample reading (counting, and genome-block
-resampling)</a>; <a href="#row-c06">ATP cost per restore (coins paid per
-mark restored)</a></p>
+resampling)</a>; <a href="#row-c06">ATP cost per restore (ATP
+equivalents paid per mark restored)</a></p>
 <p><strong>Readings that use it.</strong> <a href="#row-c06">ATP cost
 per restore (energy per error correction)</a></p>
 <p><a id="law-drive-slope"></a></p>
@@ -3573,8 +3772,8 @@ a push (<code>ODDS_OF_PUSH</code>)</h4>
 paid push x (first passage); at x = 2M it gives the reference odds.</p>
 <p><strong>Instruments that use it.</strong> <a href="#row-k25">Metering
 uncertainty of every whole-sample reading (counting, and genome-block
-resampling)</a>; <a href="#row-c06">ATP cost per restore (coins paid per
-mark restored)</a></p>
+resampling)</a>; <a href="#row-c06">ATP cost per restore (ATP
+equivalents paid per mark restored)</a></p>
 <p><strong>Readings that use it.</strong> <a href="#row-c06">ATP cost
 per restore (energy per error correction)</a></p>
 <p><a id="law-phi-of-odds"></a></p>
@@ -3582,8 +3781,8 @@ per restore (energy per error correction)</a></p>
 observed odds (<code>PHI_OF_ODDS</code>)</h4>
 <p><strong>Equation.</strong>
 <code>PHI_OF_ODDS(ODDS) = log(ODDS) / M</code></p>
-<p><strong>What it means.</strong> ln(odds) / M: the share of each coin
-a sample delivers as hold.</p>
+<p><strong>What it means.</strong> ln(odds) / M: the share of each ATP a
+sample delivers as hold.</p>
 <p><strong>Instruments that use it.</strong> <a href="#row-k25">Metering
 uncertainty of every whole-sample reading (counting, and genome-block
 resampling)</a>; <a href="#row-c05">Thermodynamic efficiency of the
@@ -4178,7 +4377,7 @@ of mixed cfDNA, and entropy- or epipolymorphism-style summary is built
 on top of it, and CpGs with too little pooled depth or too close a
 contest between classes are left unclassed instead of forced into
 one.</p>
-<p><strong>IAM&#39;s Law used.</strong> Calls <strong>The coin in thermal
+<p><strong>IAM&#39;s Law used.</strong> Calls <strong>One ATP in thermal
 kicks</strong> (<code>M</code>); <strong>Restores per loss (maintenance
 odds)</strong> (<code>G_OVER_F</code>); <strong>Reference maintenance
 error per methylated CpG</strong> (<code>EPS_LAW</code>);
@@ -4212,7 +4411,7 @@ established: the binomial method and binomial-mixture classifiers (the
 methylation status calling procedure in Bioinformatics 2014; Bis-class)
 assign methylated or unmethylated status per site, and segmentation
 tools use fixed level cutoffs. What this row adds: the class levels are
-not estimated from the data but fixed by the Law from the coin M,
+not estimated from the data but fixed by the Law from one ATP M,
 computed in stage_law_constants.py from the Law&#39;s measured inputs; a
 third state is the full surface at 1/2, and a CpG is classed only by a
 likelihood margin in nats. No prior use of physically derived class
@@ -4430,7 +4629,7 @@ fraction (atlas dictionary)</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.8 (The
 domain law: why each cell type sits where it does); 1e.10 (The unwritten
 side: the writer&#39;s selection step D, from M); 1e.11 (D rises with the
-cell&#39;s loose share: one coin budget). Every number from M = ΔG_ATP/(N_A
+cell&#39;s loose share: one ATP budget). Every number from M = ΔG_ATP/(N_A
 k_B T) and the cell&#39;s own layout.</p>
 <p><strong>Why it is measured, not derived.</strong> T_lab is a
 calibration of a particular laboratory&#39;s assay/instrument and batch, not
@@ -8931,21 +9130,21 @@ cell&#39;s own amount)</strong> (<code>LND_LEVEL</code>);
 <strong>Maintenance error rate on the law (control-free)</strong>
 (<code>A_CONTROL_FREE</code>).</p>
 <p><strong>Why it is built this way.</strong> EPS_LAW is derived purely
-from M = delta-G(ATP) / (N_A k_B T_cell), the ATP coin&#39;s push against
-thermal kicks; nothing in that derivation can know how a particular
-laboratory converts, prepares, sequences or calls its libraries. The law
-fixes the physical reference point; a laboratory&#39;s protocol is a
-property of that laboratory, not of the cell, so it is measured once, by
-role, from the laboratory&#39;s own reference libraries, and divided out
-before any reading is scored. The term enters multiplicatively, through
-EPS_LAB, only on the held axis, because that is where it was measured;
-it is not applied to the writer&#39;s selection step or to the retention
-energy, which stand on M alone. Leaving it unmeasured, or applying it
-everywhere instead of only where it was read, would let a laboratory&#39;s
-systematic offset in conversion, depth or calling pass for biology, so
-every held-side reading would track the laboratory rather than the cell,
-and no two laboratories&#39; readings could be placed on one scale. Read on
-all molecules rather than held calls only, the same atlas libraries give
+from M = delta-G(ATP) / (N_A k_B T_cell), the ATP&#39;s push against thermal
+kicks; nothing in that derivation can know how a particular laboratory
+converts, prepares, sequences or calls its libraries. The law fixes the
+physical reference point; a laboratory&#39;s protocol is a property of that
+laboratory, not of the cell, so it is measured once, by role, from the
+laboratory&#39;s own reference libraries, and divided out before any reading
+is scored. The term enters multiplicatively, through EPS_LAB, only on
+the held axis, because that is where it was measured; it is not applied
+to the writer&#39;s selection step or to the retention energy, which stand
+on M alone. Leaving it unmeasured, or applying it everywhere instead of
+only where it was read, would let a laboratory&#39;s systematic offset in
+conversion, depth or calling pass for biology, so every held-side
+reading would track the laboratory rather than the cell, and no two
+laboratories&#39; readings could be placed on one scale. Read on all
+molecules rather than held calls only, the same atlas libraries give
 0.919 to 0.925: that number also carries the expectation&#39;s model of the
 non-held calls inside held molecules, which treats calls on one molecule
 as independent, while real calls on a molecule hang together. The term
@@ -9473,7 +9672,7 @@ a stated reason.&#39; It matters because any downstream reading that names
 that atlas cell type -- deconvolution of cfDNA mixtures, per-cell
 methylation entropy or epipolymorphism scoring -- inherits the flag
 silently unless it is carried forward explicitly.</p>
-<p><strong>IAM&#39;s Law used.</strong> Calls <strong>The coin in thermal
+<p><strong>IAM&#39;s Law used.</strong> Calls <strong>One ATP in thermal
 kicks</strong> (<code>M</code>); <strong>Response of the unmethylated
 side</strong> (<code>KAPPA_OF</code>).</p>
 <p><strong>How it works.</strong> The calibration table (Runtime
@@ -9503,7 +9702,7 @@ without saying so. Attaching the record wherever the cell is named,
 rather than in one place in the report, makes the inheritance visible in
 every reading regardless of which stage reached the cell first. The flag
 is a tag, not a correction: the law&#39;s reference point stays derived from
-the coin M, and the column&#39;s offset is reported beside it as a measured
+one ATP M, and the column&#39;s offset is reported beside it as a measured
 fact about that column, so a researcher can see whether a reading right
 of 1 could come from the column rather than the cell.</p>
 <p><strong>How it was tested.</strong> Planted check W_OWED_K17: columns
@@ -9547,7 +9746,7 @@ atlas reference column is pure, drawn from a donor in an atypical
 condition, or carries 5hmC rather than 5mC is a fact about that
 particular sample and how the atlas column was built -- a property of
 the sample itself and of the atlas&#39;s own annotation, not something the
-ATP-coin push (M) can predict from first principles.</p>
+ATP push (M) can predict from first principles.</p>
 <p><strong>Credit.</strong> References: Xie et al., Nucleic Acids
 Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al.,
 Bell System Technical Journal 27, 379-423 (1948),
@@ -10199,7 +10398,7 @@ drawn, an exceedance told from counting, and no reading printed bare.
 Added after the line-by-line report audit found 53 measured readings
 with no uncertainty.</p>
 <p><strong>Equation.</strong>
-<code>Counts: SE(h) = sqrt( h (1 - h) / n x phi ), h = losses / chances, n the chances, phi the run&#39;s copy overdispersion (the read halves&#39; agreement squared); a reading f(h) built from h by the law&#39;s functions carries SE(f) = |df/dh| SE(h) (kicks held: SE / (h (1 - h)); phi: that / M; coins per restore: through ODDS_OF_PUSH and COINS_OF_PUSH). Genome-wide sums (angles to the law and to the atlas, alarm, fidelity, power factor, halves): SE = the spread of the reading over 200 resamples of genome blocks (500 contiguous units, about 2-3 Mb), each recomputed from the blocks&#39; own subtotals. The SE is u in the operating range 1 x exp(+/- 2 sqrt(u^2 + W^2)).</code><br />
+<code>Counts: SE(h) = sqrt( h (1 - h) / n x phi ), h = losses / chances, n the chances, phi the run&#39;s copy overdispersion (the read halves&#39; agreement squared); a reading f(h) built from h by the law&#39;s functions carries SE(f) = |df/dh| SE(h) (kicks held: SE / (h (1 - h)); phi: that / M; ATP equivalents per restore: through ODDS_OF_PUSH and COINS_OF_PUSH). Genome-wide sums (angles to the law and to the atlas, alarm, fidelity, power factor, halves): SE = the spread of the reading over 200 resamples of genome blocks (500 contiguous units, about 2-3 Mb), each recomputed from the blocks&#39; own subtotals. The SE is u in the operating range 1 x exp(+/- 2 sqrt(u^2 + W^2)).</code><br />
 <em>Symbols:</em> {&#39;h&#39;: &quot;the steady-state maintenance error counted on
 the sample&#39;s molecules (isolated losses over chances)&quot;, &#39;n&#39;: &#39;the
 held-error chances counted&#39;, &#39;phi&#39;: &quot;the run&#39;s copy overdispersion: the
@@ -10216,7 +10415,7 @@ uncertainty the counts themselves give: the binomial error of the count,
 widened by how much more the run&#39;s calls scatter than counting alone,
 which the two random halves of its reads measure. Readings built from
 that count by the law&#39;s own functions (the energy held per mark, the
-share of each coin held, the coins per restore) carry the same
+share of each ATP held, the ATP equivalents per restore) carry the same
 uncertainty through those functions; nothing new is measured. Readings
 that are sums over the whole genome (the angle to the law, its alarm
 over the counting floor, the fidelity, the power factor) scatter with
@@ -10229,23 +10428,24 @@ earlier sample the person&#39;s sixth of W cancels. Neither the reference
 point nor the gauge&#39;s marks move.</p>
 <p><strong>IAM&#39;s Law used.</strong> The counting SEs pass through the
 law&#39;s functions (E_OF_EPS for the energy held, PHI_OF_ODDS with M for
-the share of the coin, ODDS_OF_PUSH and COINS_OF_PUSH for the coins per
-restore); the SE enters the operating range through OPERATING_HALFWIDTH,
-WITHIN_PERSON_HALFWIDTH and SHARED_OFFSET_HALFWIDTH (with PERSON_SHARE,
-the person&#39;s sixth). It never changes a law value.</p>
+the share of one ATP, ODDS_OF_PUSH and COINS_OF_PUSH for the ATP
+equivalents per restore); the SE enters the operating range through
+OPERATING_HALFWIDTH, WITHIN_PERSON_HALFWIDTH and SHARED_OFFSET_HALFWIDTH
+(with PERSON_SHARE, the person&#39;s sixth). It never changes a law
+value.</p>
 <p><strong>How it works.</strong> After the Sphere sums the sample&#39;s
 units into its whole-sample readings, two steps add each reading&#39;s SE.
 (1) The hold readings: the steady-state maintenance error h = losses /
 chances over the units read; its SE is sqrt(h (1 - h) / n) times the
 square root of the run&#39;s copy overdispersion (the read halves&#39; agreement
-squared, at least 1); the energy held per mark, the share of each coin
-held and the coins per restore take their SEs through the law&#39;s own
-functions (derivatives exact or by a centered difference of the law
-module&#39;s function). (2) The genome-wide sums: the units, which lie in
-genome order, are cut into blocks of 500; for each block the subtotals
-each reading needs are kept (squared angles and units read, squared
-counting floors, read-half disagreement and its floor, squared angles to
-the atlas); 200 resamples draw the blocks with replacement (a
+squared, at least 1); the energy held per mark, the share of each ATP
+held and the ATP equivalents per restore take their SEs through the
+law&#39;s own functions (derivatives exact or by a centered difference of
+the law module&#39;s function). (2) The genome-wide sums: the units, which
+lie in genome order, are cut into blocks of 500; for each block the
+subtotals each reading needs are kept (squared angles and units read,
+squared counting floors, read-half disagreement and its floor, squared
+angles to the atlas); 200 resamples draw the blocks with replacement (a
 multinomial weight per block), each reading is recomputed from the
 weighted subtotals exactly as from the units, and its SE is the spread
 over the draws. Each SE is written beside its reading (<reading>_se),
@@ -10262,7 +10462,7 @@ independent.</p>
 a Sphere of 3,000 units read 40 times with fresh counting noise; for
 each reading the SE from one sample is compared with the scatter of the
 reading across the 40 replicates: steady-state maintenance error 1.10,
-energy held 1.11, share of the coin 1.12, halves 1.06, angle 0.78, alarm
+energy held 1.11, share of one ATP 1.12, halves 1.06, angle 0.78, alarm
 0.80 (bar: within a factor 1.6).</p>
 <p><strong>How to change or replicate it.</strong> BLOCK_UNITS and
 BLOCK_BOOT in stage_law_sphere.py set the block length and draws; the
@@ -10307,7 +10507,8 @@ spread with the genome&#39;s own correlation kept inside the blocks.</p>
 floor</a>; <a href="#res-law-sphere-whole-angle-atlas-rms">Angle to the
 atlas (rms)</a>; <a href="#res-law-sphere-whole-angle-law-atlas-rms">Angle between law and
 atlas (rms)</a>; <a href="#res-law-sphere-whole-angle-law-rms">Angle to
-the law (rms)</a>; <a href="#res-law-sphere-whole-coins-per-restore">Coins per restore</a>; <a href="#res-law-sphere-whole-fidelity-law">State fidelity to the law</a>;
+the law (rms)</a>; <a href="#res-law-sphere-whole-coins-per-restore">ATP
+equivalents per restore</a>; <a href="#res-law-sphere-whole-fidelity-law">State fidelity to the law</a>;
 <a href="#res-law-sphere-whole-halves">Read halves agreement</a>; <a href="#res-law-sphere-whole-held-err">Steady-state maintenance error
 (Sphere)</a>; <a href="#res-law-sphere-whole-kicks-held">Retention
 energy (kicks held), kT</a>; <a href="#res-law-sphere-whole-phi">Efficiency phi</a>; <a href="#res-law-sphere-whole-power-factor">Power factor</a>.</p>
@@ -12671,7 +12872,7 @@ CpG (atlas v3 layer); L, the sample&#39;s PMD fraction (loose share); L_ref,
 the cell type&#39;s own layout PMD fraction (atlas dictionary)</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.8 (The
 domain law: why each cell type sits where it does); 1e.11 (D rises with
-the cell&#39;s loose share: one coin budget). Every number from M =
+the cell&#39;s loose share: one ATP budget). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
 <p><strong>What it produces.</strong> <a href="#res-fragment-channel">The fragment channel</a>; <a href="#res-fragment-channel-anomalous">Anomalous molecules, scored
 first</a>.</p>
@@ -12716,9 +12917,9 @@ cells present, the molecules at each cell&#39;s unique runs are separated by
 a mixture fit, and the cell&#39;s own maintenance error is divided by the
 law&#39;s reference error at its own PMD fraction and domain looseness
 (after the laboratory&#39;s term). 1 is the reference point; above 1 is more
-writing; far left is the floor, the most faithful record one coin can
-buy (no reading falls below it). This is IAMCell&#39;s answer in plasma:
-each cell scored on the law, with no reference samples.</p>
+writing; far left is the floor, the most faithful record one ATP can buy
+(no reading falls below it). This is IAMCell&#39;s answer in plasma: each
+cell scored on the law, with no reference samples.</p>
 <p><strong>IAM&#39;s Law used.</strong> Calls <strong>Maintenance error rate
 on the law (control-free)</strong> (<code>A_CONTROL_FREE</code>);
 <strong>Reference maintenance error at one CpG</strong>
@@ -13822,7 +14023,7 @@ fragment&#39;s runs of lost marks at constitutively maintained methylated
 sites exceed what the law&#39;s steady-state maintenance error alone would
 produce, which is the first flag for epipolymorphism or entropy above
 the operating range at these loci.</p>
-<p><strong>IAM&#39;s Law used.</strong> Calls <strong>The coin in thermal
+<p><strong>IAM&#39;s Law used.</strong> Calls <strong>One ATP in thermal
 kicks</strong> (<code>M</code>); <strong>Work per maintenance
 restore</strong> (<code>W</code>); <strong>Restores per loss
 (maintenance odds)</strong> (<code>G_OVER_F</code>); <strong>Reference
@@ -13871,10 +14072,10 @@ error predicts.</p>
 CpG (atlas v3 layer); L, the sample&#39;s PMD fraction (loose share)</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.1 (The two
 measured inputs and the cell&#39;s drive M); 1e.4 (The price of one restore:
-two coins); 1e.5 (The slow-write rule: how much a paid restore holds);
-1e.6 (The reference point: the maintained hold, from M alone); 1e.8 (The
-domain law: why each cell type sits where it does). Every number from M
-= ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
+two ATP equivalents); 1e.5 (The slow-write rule: how much a paid restore
+holds); 1e.6 (The reference point: the maintained hold, from M alone);
+1e.8 (The domain law: why each cell type sits where it does). Every
+number from M = ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
 <p><strong>What it produces.</strong> <a href="#res-fragment-channel-loss-runs">Loss runs on molecules</a>.</p>
 <p><strong>Credit.</strong> References: Loyfer et al., Nature 613,
 355-364 (2023), doi:10.1038/s41586-022-05580-6.</p>
@@ -15094,7 +15295,7 @@ methylation entropy ratio move?</td>
 <tr>
 <td><a href="#row-c05">Thermodynamic efficiency of the methylation hold
 (phi)</a></td>
-<td>What share of each ATP coin does the sample deliver as hold?</td>
+<td>What share of each ATP does the sample deliver as hold?</td>
 <td>DERIVED</td>
 </tr>
 <tr>
@@ -15114,10 +15315,10 @@ relative to their flanking region?</td>
 <td>DERIVED</td>
 </tr>
 <tr>
-<td><a href="#row-c06">ATP cost per restore (coins paid per mark
-restored)</a></td>
-<td>How many ATP coins of push does the sample&#39;s maintenance error imply
-per restore?</td>
+<td><a href="#row-c06">ATP cost per restore (ATP equivalents paid per
+mark restored)</a></td>
+<td>How many ATP equivalents of push does the sample&#39;s maintenance error
+imply per restore?</td>
 <td>DERIVED</td>
 </tr>
 <tr>
@@ -15129,8 +15330,8 @@ nearby maintenance losses, at fixed domain looseness?</td>
 <tr>
 <td><a href="#row-c07">Push lost per e-fold of domain looseness (drive
 slope)</a></td>
-<td>How many coins of maintenance push does a methylated CpG lose for
-each e-fold of looseness in its domain?</td>
+<td>How many ATP equivalents of maintenance push does a methylated CpG
+lose for each e-fold of looseness in its domain?</td>
 <td>DERIVED</td>
 </tr>
 <tr>
@@ -15349,10 +15550,10 @@ domain law: why each cell type sits where it does); 1e.14 (Each
 laboratory&#39;s term: measured by role, always). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_expect.py">stage_law_expect.py</a></p>
-<p><strong>What it produces.</strong> <a href="#res-law-sphere-layers-coins-per-restore">Coins per restore (per
-unit)</a>; <a href="#res-law-sphere-layers-hold-vs-law">Hold against the
-law (per unit)</a>; <a href="#res-law-sphere-layers-hold-vs-law-raw">Hold against the law
-before the term (per unit)</a>; <a href="#res-law-sphere-layers-phi">Efficiency phi (per unit)</a>; <a href="#res-law-sphere-whole-held-losses-counted">Held losses
+<p><strong>What it produces.</strong> <a href="#res-law-sphere-layers-coins-per-restore">ATP equivalents per
+restore (per unit)</a>; <a href="#res-law-sphere-layers-hold-vs-law">Hold against the law (per
+unit)</a>; <a href="#res-law-sphere-layers-hold-vs-law-raw">Hold against
+the law before the term (per unit)</a>; <a href="#res-law-sphere-layers-phi">Efficiency phi (per unit)</a>; <a href="#res-law-sphere-whole-held-losses-counted">Held losses
 counted</a>; <a href="#res-law-sphere-whole-held-losses-expected">Held
 losses expected by the law</a>; <a href="#res-law-sphere-whole-hold-vs-law">Hold against the law, whole
 sample</a>; <a href="#res-law-sphere-whole-hold-vs-law-all-molecules">Hold against the
@@ -15511,7 +15712,7 @@ near fully methylated or unmethylated; writing toward a coin flip raises
 it. The expected entropy comes from the law&#39;s level at every CpG
 weighted by the Deconvolver&#39;s shares; on main the code still reads the
 older atlas levels, and the law&#39;s levels join with the wiring edit.</p>
-<p><strong>IAM&#39;s Law used.</strong> Calls <strong>The coin in thermal
+<p><strong>IAM&#39;s Law used.</strong> Calls <strong>One ATP in thermal
 kicks</strong> (<code>M</code>); <strong>Upper fixed point (the full
 surface)</strong> (<code>CEILING_EPS</code>).</p>
 <p><strong>Why it is built this way.</strong> The reference entropy is
@@ -15647,7 +15848,7 @@ domain-looseness term enters this step — it is pure counting at the
 single-CpG, whole-molecule, whole-sample resolution. The law&#39;s own
 reference point, the steady-state maintenance error IAM&#39;s Law predicts
 before any eraser activity (0.04454 per site in the law module, derived
-from the cell&#39;s coin and the slow-write rule), is a separate quantity
+from the cell&#39;s ATP and the slow-write rule), is a separate quantity
 this count is later set against.</p>
 <p><strong>Why it is built this way.</strong> Every choice here is a
 measurement choice, not a physical one: this row carries no derived
@@ -15697,7 +15898,7 @@ this instrument differs is one level downstream, not here: instead of
 comparing the count to a baseline fitted from data, as the
 hairpin-bisulfite and discordant-read literature does, a separate
 reading divides it by a reference steady-state maintenance error derived
-from the cell&#39;s ATP coin and the slow-write rule, with nothing fitted to
+from the cell&#39;s ATP and the slow-write rule, with nothing fitted to
 biology. This row itself carries no such addition; it is simply the
 input that reading is built from.</p>
 <p><strong>In power-system terms.</strong> <em>The reference middle: the
@@ -15750,7 +15951,7 @@ placing a mark on a bare, unmethylated CpG rather than a held one?</p>
 <p><strong>Purpose.</strong> Reads the de novo writer&#39;s selectivity D,
 the odds against placing a mark on a bare CpG, from the sample&#39;s own
 intercept at the law&#39;s reference held share, for comparison with the
-value IAM&#39;s Law fixes from the coin and the cell&#39;s unmethylated-side
+value IAM&#39;s Law fixes from one ATP and the cell&#39;s unmethylated-side
 amount.</p>
 <p><strong>Equation.</strong>
 <code>ln D(L) = E_law + 1 + n_b + ln((1 - L_ref)/(1 - L)); read per sample through l* = 1/e: ln D = a_b + n_b</code></p>
@@ -15794,8 +15995,8 @@ directly beside the law&#39;s own D for that sample.</p>
 against a false trip)</em> (same job). A relay&#39;s security is its ability
 not to operate when it should not. The writer&#39;s selectivity D is the
 odds against placing a mark on a site that should stay unmethylated,
-read from the sample and set beside the value the law fixes from the
-coin.</p>
+read from the sample and set beside the value the law fixes from one
+ATP.</p>
 <p><strong>Other inputs.</strong> the sample&#39;s observed intercept; n_b,
 the unmethylated-side amount</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.10 (The
@@ -15904,11 +16105,11 @@ and read-level epipolymorphism by locus are established (Xie et al.
 2011; Landan et al. 2012), as is reading an entropy or energy landscape
 from whole-genome bisulfite data with region-level structure (informME,
 Jenkinson et al. 2017), whose energies are fitted Ising parameters
-rather than derived from a physical coin. This row&#39;s difference is
+rather than derived from a physical ATP. This row&#39;s difference is
 narrower than the row&#39;s own text claims: contrary to its &#39;not a law
 reading&#39; description, the reference level it divides by is the atlas
-v3&#39;s law_level, itself built from the physically derived law (M, the ATP
-coin) at each CpG&#39;s own domain looseness and the cell&#39;s layout, not a
+v3&#39;s law_level, itself built from the physically derived law (M, from
+one ATP) at each CpG&#39;s own domain looseness and the cell&#39;s layout, not a
 fitted or empirical compartment mean. What is genuinely added is
 comparing observed entropy to the exact binomial expectation of entropy
 at that same level and the CpG&#39;s own call depth (removing a depth-driven
@@ -15976,7 +16177,7 @@ with PMD fraction</strong> (<code>LND_SHIFT</code>).</p>
 <p><strong>Why it is built this way.</strong> The law fixes D for this
 sample from M and the cell&#39;s layout: the level E_hold + 1 at l*, the
 bare amount kappa Q_cell (1 - L) and the layout shift ln((1 - L_ref)/(1
-- L)), whose coefficient 1 is derived from one coin budget over the held
+- L)), whose coefficient 1 is derived from one ATP budget over the held
 share. Using the sample&#39;s own L and the cell&#39;s own kappa means a looser
 sample or a cell with a different eraser balance is not mistaken for
 extra writing. The ratio D_law / D puts the reading on the gauge: 1 is
@@ -16020,7 +16221,7 @@ the sample&#39;s PMD fraction (loose share); L_ref, the cell type&#39;s own
 layout PMD fraction (atlas dictionary)</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.10 (The
 unwritten side: the writer&#39;s selection step D, from M); 1e.11 (D rises
-with the cell&#39;s loose share: one coin budget). Every number from M =
+with the cell&#39;s loose share: one ATP budget). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_bare_side.py">stage_bare_side.py</a></p>
 <p><strong>What it produces.</strong> <a href="#res-bare-side">IAM&#39;s Law
@@ -16099,7 +16300,7 @@ reports methylation entropy per CpG (Xie et al. 2011) and read-level
 disorder measures such as epipolymorphism (Landan et al. 2012); informME
 (Jenkinson et al. 2017) already reads an energy landscape and entropy
 from WGBS, but its energies are fitted one-dimensional Ising parameters
-estimated from the data, not derived from a physical coin and
+estimated from the data, not derived from a physical ATP and
 temperature. This row keeps Shannon&#39;s 1 bit per site as the ceiling
 (credited to Shannon 1948) but replaces the reference a sample&#39;s entropy
 is read against: instead of a fitted landscape or a control cohort&#39;s
@@ -16155,7 +16356,7 @@ M, a Information Sphere derived constant, not calibration/control.</p>
 methylated CpG in its methylated state against thermal kicks?</p>
 <p><strong>Purpose.</strong> Expresses the sample&#39;s maintenance error as
 the energy, in kT, holding each methylated CpG, for direct comparison
-with the maintained hold IAM&#39;s Law derives from one ATP coin.</p>
+with the maintained hold IAM&#39;s Law derives from one ATP.</p>
 <p><strong>Equation.</strong>
 <code>E_hold,read = kT ln((1 - eps)/eps)</code></p>
 <p><strong>What it does.</strong> The sample&#39;s maintenance error read as
@@ -16192,7 +16393,7 @@ a held mark&#39;s retention is set by held-to-lost odds, and the same
 logarithmic relation that turns those odds into an energy is used both
 to derive the reference and to read the sample. Reading a bare rate
 instead would hide this: two samples at the same error rate but a
-different coin size or temperature in the card would not land on a
+different ATP free energy or temperature in the card would not land on a
 shared kT scale, and the comparison to how much a kept bit costs would
 not hold. Where the steady-state maintenance error is counted from is a
 measurement choice: only interior calls on qualifying held molecules,
@@ -16211,7 +16412,7 @@ directly to cytosine methylation changes — credit both. informME
 (Jenkinson et al. 2017, Nature Genetics) already reports an energy
 landscape and entropy from whole-genome bisulfite data, but its energies
 are Ising parameters fitted to each dataset, not derived from a physical
-coin. This row&#39;s reading instead reports the energy of an observed error
+ATP. This row&#39;s reading instead reports the energy of an observed error
 with exactly the same logarithmic form used to derive the law&#39;s own
 reference energy — applied once to one ATP&#39;s drive through the
 slow-write rule, giving the reference with nothing fitted, and again to
@@ -16273,7 +16474,7 @@ architecture.</p>
 traffic power (how strongly de novo strays cluster near losses)</p>
 <p><strong>What it does.</strong> kappa sets how the law&#39;s stray level
 changes with domain looseness at the unmethylated side: n_b = kappa
-Q_cell (1 - L). Its form is derived (one coin budget shared between
+Q_cell (1 - L). Its form is derived (one ATP budget shared between
 losses erased by TET and strays written near them); the two shares e and
 t are read in each sample.</p>
 <p><strong>IAM&#39;s Law used.</strong> Calls <strong>Response of the
@@ -16282,7 +16483,7 @@ unmethylated side</strong> (<code>KAPPA_OF</code>);
 <strong>Reference de novo stray level at one CpG</strong>
 (<code>STRAY_DOMAIN</code>).</p>
 <p><strong>Why it is built this way.</strong> kappa&#39;s form, (1 - e) + t,
-is set by the law&#39;s link 3: one coin budget at a bare CpG is shared
+is set by the law&#39;s link 3: one ATP budget at a bare CpG is shared
 between losses erased by TET (share e) and strays written near those
 losses (traffic t), so the two terms must sum against a fixed budget
 rather than be fitted freely - a physics constraint from the law&#39;s
@@ -16308,7 +16509,7 @@ hairpin-bisulfite work (Laird et al. 2004; Genereux et al. 2005; Fu et
 al. 2010) measures maintenance efficiency and de novo failure rates
 directly against observed strand pairs, with no derived physical
 reference to compare to. This row&#39;s kappa is instead a response
-coefficient in a form set by the law&#39;s link 3 (one coin budget shared
+coefficient in a form set by the law&#39;s link 3 (one ATP budget shared
 between TET erasure and nearby stray traffic), used to build a predicted
 stray level, STRAY_DOMAIN, that changes with a CpG&#39;s own domain
 looseness and the cell&#39;s loose share. A sample&#39;s own measured de novo
@@ -16460,12 +16661,12 @@ efficiency of the methylation hold (phi)</h3>
 <p><strong>Basis:</strong> DERIVED</p>
 <p><strong>Read against.</strong> DERIVED: reason: law-module constants
 set reference value and paid-pump ceiling.</p>
-<p><strong>Question.</strong> What share of each ATP coin does the
-sample deliver as hold?</p>
+<p><strong>Question.</strong> What share of each ATP does the sample
+deliver as hold?</p>
 <p><strong>Purpose.</strong> Expresses the sample&#39;s restore-to-loss odds
-as thermodynamic efficiency, the share of each ATP coin delivered as
-hold, against the law&#39;s derived reference and the one-third limit for a
-paid pump.</p>
+as thermodynamic efficiency, the share of each ATP delivered as hold,
+against the law&#39;s derived reference and the one-third limit for a paid
+pump.</p>
 <p><strong>Equation.</strong> <code>phi = E_hold / M</code></p>
 <p><strong>What it does.</strong> The sample&#39;s maintenance odds read as
 efficiency: phi = ln(odds) / M. The law&#39;s reference is 0.146 (measured
@@ -16478,14 +16679,14 @@ Sphere pixel and for the whole sample. For each pixel with at least the
 minimum held-error chances, the observed steady-state maintenance error
 h is isolated losses over chances on qualifying held molecules; its odds
 are (1 - h)/h and the energy held per mark is ln((1 - h)/h) in kT. The
-efficiency is PHI_OF_ODDS(odds) = ln(odds)/M: the share of one ATP coin
-(M = 20.94 thermal kicks at 310.15 K) that the sample keeps as hold. In
-the whole-sample summary the steady-state maintenance errors and chances
-of all pixels except pile-ups are pooled first and the same function
+efficiency is PHI_OF_ODDS(odds) = ln(odds)/M: the share of one ATP (M =
+20.94 thermal kicks at 310.15 K) that the sample keeps as hold. In the
+whole-sample summary the steady-state maintenance errors and chances of
+all pixels except pile-ups are pooled first and the same function
 applied. The output sits beside the law&#39;s value PHI = E_hold/M (0.1464
 in the law module) and the paid-pump ceiling of 1/3.</p>
 <p><strong>Why it is built this way.</strong> The law treats a
-methylated CpG as a paid hold: one coin of M kicks buys restore-to-loss
+methylated CpG as a paid hold: one ATP of M kicks buys restore-to-loss
 odds g/f through the slow-write rule, and the hold actually kept is
 E_hold = ln(g/f). Their ratio is the efficiency, which the law fixes at
 0.1464 from M alone; a paid pump cannot keep more than 1/3 of what it
@@ -16495,7 +16696,7 @@ scale that needs no control samples. Pooling before taking the logarithm
 keeps sparse pixels from dominating the whole-sample value. Because the
 efficiency is a monotone function of the steady-state maintenance error,
 it carries the same information as the maintenance error rate, expressed
-as a share of the coin.</p>
+as a share of one ATP.</p>
 <p><strong>How it was tested.</strong> The planted check W3 in
 wire_checks.py checks the Information Sphere&#39;s pixels, expected point,
 steady-state maintenance error and maintenance error rate on a synthetic
@@ -16513,10 +16714,9 @@ Decoder, C05</a>.</p>
 maintenance fidelity as a per-site probability (Laird et al. 2004; Fu et
 al. 2010; Arand et al. 2012) and has applied Landauer&#39;s bound to
 methylation changes (Sanchez and Mackenzie 2016, 2023). This row
-expresses one sample&#39;s maintenance as the share of each ATP coin
-delivered as hold, against a reference share derived from the ATP free
-energy and the cell&#39;s temperature (0.1464) and a derived ceiling
-(1/3).</p>
+expresses one sample&#39;s maintenance as the share of each ATP delivered as
+hold, against a reference share derived from the ATP free energy and the
+cell&#39;s temperature (0.1464) and a derived ceiling (1/3).</p>
 <p><strong>In power-system terms.</strong> <em>phi = 0.147; No grid
 counterpart named for this check. The instrument it belongs to (IAM&#39;s
 Information Sphere) corresponds to a state estimator with bad-data
@@ -16734,31 +16934,34 @@ adds</a></p>
 <p><strong>Beware.</strong> PMD calls need adequate depth over large
 domains; array data cover PMDs sparsely, so region calls from arrays are
 incomplete. The island and domain contrasts are measured. Any number of
-coins inferred from them comes from inverting the law&#39;s model, not from
-a measurement of ATP turnover; that inverse exists only for levels up to
-one half and is poorly conditioned at small levels.</p>
+ATP equivalents inferred from them comes from inverting the law&#39;s model,
+not from a measurement of ATP turnover; that inverse exists only for
+levels up to one half and is poorly conditioned at small levels.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-c06"></a></p>
-<h3 id="atp-cost-per-restore-coins-paid-per-mark-restored">ATP cost per
-restore (coins paid per mark restored)</h3>
+<h3 id="atp-cost-per-restore-atp-equivalents-paid-per-mark-restored">ATP
+cost per restore (ATP equivalents paid per mark restored)</h3>
 <p><strong>Basis:</strong> DERIVED</p>
 <p><strong>Read against.</strong> DERIVED: Inverts EPS_LAW/COINS_OF_PUSH
-against reference two-coin restore via M, FLOOR.</p>
-<p><strong>Question.</strong> How many ATP coins of push does the
+against reference two-ATP restore via M, FLOOR.</p>
+<p><strong>Question.</strong> How many ATP equivalents of push does the
 sample&#39;s maintenance error imply per restore?</p>
 <p><strong>Purpose.</strong> Runs the slow-write rule backwards to give
-how many ATP coins of push per restore the sample&#39;s maintenance error
-implies, against the law&#39;s reference of two coins per restore.</p>
+how many ATP equivalents of push per restore the sample&#39;s maintenance
+error implies, against the law&#39;s reference of two ATP equivalents per
+restore.</p>
 <p><strong>Equation.</strong>
 <code>c such that eps(c M) = eps_read (inverse of the slow-write rule)</code></p>
 <p><strong>What it does.</strong> Runs the slow-write rule backwards:
-the push that would give the observed error, in coins. The law&#39;s
-reference is two coins per restore (one SAM costs two ATP equivalents);
-fewer coins means the restores are underpaid, more coins means they are
-paid more than the reference.</p>
-<p><strong>IAM&#39;s Law used.</strong> Calls <strong>Coins per restore from
-the push</strong> (<code>COINS_OF_PUSH</code>); <strong>Maintenance odds
-from a push</strong> (<code>ODDS_OF_PUSH</code>).</p>
+the push that would give the observed error, in ATP equivalents. The
+law&#39;s reference is two ATP equivalents per restore (one SAM costs two
+ATP equivalents); fewer ATP equivalents means the restores are
+underpaid, more ATP equivalents means they are paid more than the
+reference.</p>
+<p><strong>IAM&#39;s Law used.</strong> Calls <strong>ATP equivalents per
+restore from the push</strong> (<code>COINS_OF_PUSH</code>);
+<strong>Maintenance odds from a push</strong>
+(<code>ODDS_OF_PUSH</code>).</p>
 <p><strong>How it works.</strong> The cost per restore is read in
 stage_law_sphere.reading_v3 per pixel and for the whole sample. From the
 observed steady-state maintenance error h (isolated losses over chances
@@ -16766,29 +16969,30 @@ on qualifying held molecules) the chain forms the restore-to-loss odds
 (1 - h)/h and inverts the slow-write rule: push_for_odds interpolates,
 on a fixed logarithmic grid of pushes from 0.001 to 100,000 kicks, the
 push x at which ODDS_OF_PUSH(x) = (x/2)/(1 - (1 - e^-x)/x) equals the
-observed odds. COINS_OF_PUSH divides by M to express it in ATP coins.
-The whole-sample value pools steady-state maintenance errors and chances
-over all pixels except pile-ups before the inversion. It is printed
-beside the law&#39;s value, two coins per restore.</p>
+observed odds. COINS_OF_PUSH divides by M to express it in ATP
+equivalents. The whole-sample value pools steady-state maintenance
+errors and chances over all pixels except pile-ups before the inversion.
+It is printed beside the law&#39;s value, two ATP equivalents per
+restore.</p>
 <p><strong>Why it is built this way.</strong> The law fixes the work of
 one restore at W = 2M kicks: one methyl transfer uses one SAM, which
 costs two ATP equivalents. The slow-write rule turns that push into
 restore-to-loss odds (21.45 in the law module), so running it backwards
 turns the sample&#39;s observed odds into the push it implies. Fewer than
-two coins means restores are paid less than the reference point, more
-than two that they are paid more. Using the same rule in both directions
-keeps sample and law on one scale with no fitted parameter.
-Interpolation on a log grid is a numerical choice that covers the range
-of observable steady-state maintenance errors.</p>
+two ATP equivalents means restores are paid less than the reference
+point, more than two that they are paid more. Using the same rule in
+both directions keeps sample and law on one scale with no fitted
+parameter. Interpolation on a log grid is a numerical choice that covers
+the range of observable steady-state maintenance errors.</p>
 <p><strong>How it was tested.</strong> The planted check W3 in
 wire_checks.py checks the Information Sphere&#39;s steady-state maintenance
 error and maintenance error rate, but no check plants a known push and
 requires coins_per_restore to recover it; the law&#39;s own value of 2 is a
 definition (W = 2M). Such a check would plant steady-state maintenance
 errors that correspond to known pushes (for example the law&#39;s own push
-of 2M kicks and a push of one coin), read them through reading_v3, and
-require coins_per_restore to recover the planted coins within the
-counting band at k = 2.</p>
+of 2M kicks and a push of one ATP), read them through reading_v3, and
+require coins_per_restore to recover the planted ATP equivalents within
+the counting band at k = 2.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c06">the
 Decoder, C06</a>.</p>
@@ -16796,15 +17000,16 @@ Decoder, C06</a>.</p>
 maintenance fidelity as probabilities (Laird et al. 2004; Fu et al.
 2010) and DNMT1&#39;s processivity in vitro (Vilkaitis et al. 2005; Goyal et
 al. 2006), but does not convert an observed error into an energy paid
-per restore. This row reads, for one sample, how many ATP coins each
-restore implies, by inverting a derived first-passage rule, and sets it
-beside the reference of two coins per restore fixed by the SAM cost.</p>
+per restore. This row reads, for one sample, how many ATP equivalents
+each restore implies, by inverting a derived first-passage rule, and
+sets it beside the reference of two ATP equivalents per restore fixed by
+the SAM cost.</p>
 <p><strong>In power-system terms.</strong> <em>pseudo-measurement
 (replace a lost CT leg with its scheduled value); One ATP</em>
 (analogy). When a meter is missing, put in the scheduled value so the
 state estimator can still solve and its residuals show whether the value
-is right. One dispatched correction packet; in the cell, the coin. This
-reading is the number of coins per restore that would give the
+is right. One dispatched correction packet; in the cell, one ATP. This
+reading is the number of ATP equivalents per restore that would give the
 steady-state maintenance error read (law: 2).</p>
 <p><strong>Other inputs.</strong> x, the domain looseness around each
 CpG (atlas v3 layer)</p>
@@ -16813,7 +17018,7 @@ reference point: the maintained hold, from M alone); 1e.5 (The
 slow-write rule: how much a paid restore holds). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
-<p><strong>What it produces.</strong> <a href="#res-law-sphere-whole-coins-per-restore">Coins per
+<p><strong>What it produces.</strong> <a href="#res-law-sphere-whole-coins-per-restore">ATP equivalents per
 restore</a>.</p>
 <p><strong>Credit.</strong> Landauer (1961) for the price of an
 irreversible record, k_BT ln 2 per bit; the in-cell free energy of ATP
@@ -16926,37 +17131,40 @@ per e-fold of domain looseness (drive slope)</h3>
 <p><strong>Basis:</strong> DERIVED</p>
 <p><strong>Read against.</strong> DERIVED: Slope -0.715 comes from
 Q_cell/(M·dE/dw) at w=2M, IAM&#39;s Law module.</p>
-<p><strong>Question.</strong> How many coins of maintenance push does a
-methylated CpG lose for each e-fold of looseness in its domain?</p>
+<p><strong>Question.</strong> How many ATP equivalents of maintenance
+push does a methylated CpG lose for each e-fold of looseness in its
+domain?</p>
 <p><strong>Purpose.</strong> States the law&#39;s link between domain
-architecture and maintenance: coins of push lost per e-fold of domain
-looseness, which is why CpGs in looser domains toward PMDs carry more
-maintenance error.</p>
+architecture and maintenance: ATP equivalents of push lost per e-fold of
+domain looseness, which is why CpGs in looser domains toward PMDs carry
+more maintenance error.</p>
 <p><strong>Equation.</strong>
-<code>d(coins per restore)/d ln l_dom = -Q_cell / (M dE/dw at w = 2M) = -0.715</code></p>
+<code>d(ATP equivalents per restore)/d ln l_dom = -Q_cell / (M dE/dw at w = 2M) = -0.715</code></p>
 <p><strong>What it does.</strong> The law&#39;s link between domain
 architecture and maintenance: each e-fold of looseness costs Q_cell /
-(dE/dcoin) = 0.715 coins per restore, per unit of (1 - L). It is why
-CpGs in looser domains (toward PMDs) carry more maintenance error.</p>
-<p><strong>IAM&#39;s Law used.</strong> Calls <strong>The coin in thermal
+(dE/dcoin) = 0.715 ATP equivalents per restore, per unit of (1 - L). It
+is why CpGs in looser domains (toward PMDs) carry more maintenance
+error.</p>
+<p><strong>IAM&#39;s Law used.</strong> Calls <strong>One ATP in thermal
 kicks</strong> (<code>M</code>); <strong>Restore balance (held plus
 lost)</strong> (<code>Q_CELL</code>); <strong>Hold gained per extra kick
 of push</strong> (<code>DEDW_2M</code>); <strong>Hold gained per extra
-coin</strong> (<code>DE_DC</code>); <strong>Coins lost per e-fold of
-domain looseness</strong> (<code>DRIVE_COEF</code>); <strong>Push lost
-per e-fold of looseness at a sample&#39;s L</strong>
+ATP</strong> (<code>DE_DC</code>); <strong>ATP equivalents lost per
+e-fold of domain looseness</strong> (<code>DRIVE_COEF</code>);
+<strong>Push lost per e-fold of looseness at a sample&#39;s L</strong>
 (<code>DRIVE_SLOPE</code>).</p>
 <p><strong>Why it is built this way.</strong> The law links domain
 architecture to maintenance through energy: looser domains hold less
 energy by Q_cell (1 - L) per e-fold of looseness (the domain term), and
 the slow-write rule converts held energy into the push paid per restore;
-at the maintained hold one more coin buys DE_DC kT (0.4878 in the law
+at the maintained hold one more ATP buys DE_DC kT (0.4878 in the law
 module). Their ratio is the derived coefficient, so the expected slope
 needs no fit. Converting each bin&#39;s error through the same slow-write
-rule the law uses keeps the sample and the law on one scale (coins of
-one ATP at 310.15 K). The factor (1 - L) is used because a cell with a
-larger loose share feels the domain term less. A within-sample fit
-avoids comparing across samples, where person and laboratory differ.</p>
+rule the law uses keeps the sample and the law on one scale (ATP
+equivalents of one ATP at 310.15 K). The factor (1 - L) is used because
+a cell with a larger loose share feels the domain term less. A
+within-sample fit avoids comparing across samples, where person and
+laboratory differ.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c07">the
 Decoder, C07</a>.</p>
@@ -16965,10 +17173,10 @@ that partially methylated domains lose methylation (Lister et al. 2009)
 and that loss there accumulates with cell division (Zhou et al. 2018),
 and it measures maintenance fidelity from hairpin data (Laird et al.
 2004; Fu et al. 2010). It does not express the domain effect as an
-energy cost. This row reads, inside one sample, how many ATP coins per
-restore are lost per e-fold of domain looseness, and sets it beside a
-slope derived from M, the slow-write rule and the restore balance, with
-no fitted parameter on the law&#39;s side.</p>
+energy cost. This row reads, inside one sample, how many ATP equivalents
+per restore are lost per e-fold of domain looseness, and sets it beside
+a slope derived from M, the slow-write rule and the restore balance,
+with no fitted parameter on the law&#39;s side.</p>
 <p><strong>In power-system terms.</strong> <em>derating factor (capacity
 lost per unit of ambient stress)</em> (same job). A rating falls by a
 set amount for each step of ambient stress, such as ampacity lost per
@@ -17071,7 +17279,7 @@ the problem is. The draft&#39;s grid text was the tumor as the cell&#39;s new
 writing surface&#39;s title (a cosmology comparison), not a grid entry. Its
 bus-fed versus single-feeder entry is about CpG-dense tiles versus
 isolated CpGs, a different quantity. Its &#39;floor&#39; entry is 1/(1 + e^M)
-for one coin, not the stray-write term 1/(1 + D). How the system is
+for one ATP, not the stray-write term 1/(1 + D). How the system is
 performing against the physics model, with each reading judged against
 its own noise — the island&#39;s power-factor reading is the angle between
 the sample&#39;s state and the law&#39;s state, and the balance split reads how
@@ -17616,9 +17824,9 @@ means losses are correlated along the molecule.</p>
 enrichment statistic (observed vs. expected under an independence null,
 i.e. a runs test) comparing neighboring-CpG correlation, not a reading
 of IAM&#39;s Law. IAM&#39;s Law (FLOOR, EPS_LAW, N_HELD) gives the single-CpG
-hold and stray probabilities from one ATP coin, but it does not specify
-how losses at adjacent CpGs correlate with each other along the molecule
-- that correlation is set by enzyme processivity and local CpG spacing,
+hold and stray probabilities from one ATP, but it does not specify how
+losses at adjacent CpGs correlate with each other along the molecule -
+that correlation is set by enzyme processivity and local CpG spacing,
 outside the law module.</p>
 <p><strong>How it works.</strong> In the same pass of Q2Counter, on each
 held molecule (at least six calls, at least 80 % methylated) the chain
@@ -18484,9 +18692,9 @@ copying?</td>
 <td>open</td>
 </tr>
 <tr>
-<td><a href="#row-v04">Coin size by cell type (ATP free energy per
+<td><a href="#row-v04">ATP free energy by cell type (ATP free energy per
 type)</a></td>
-<td>Does a cell type run on a different coin size?</td>
+<td>Does a cell type run on a different ATP free energy?</td>
 <td>open</td>
 </tr>
 <tr>
@@ -18820,10 +19028,12 @@ domain law: why each cell type sits where it does); 1e.10 (The unwritten
 side: the writer&#39;s selection step D, from M). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_law_sphere.py">stage_law_sphere.py</a></p>
-<p><strong>What it produces.</strong> <a href="#res-law-sphere-layers-coins-per-restore">Coins per restore (per
-unit)</a>; <a href="#res-law-sphere-layers-fidelity-law">State fidelity
-to the law (per unit)</a>; <a href="#res-law-sphere-layers-kicks-held">Kicks held (per unit)</a>; <a href="#res-law-sphere-layers-phi">Efficiency phi (per unit)</a>; <a href="#res-law-sphere-whole-fidelity-law">State fidelity to the
-law</a>.</p>
+<p><strong>What it produces.</strong> <a href="#res-law-sphere-layers-coins-per-restore">ATP equivalents per
+restore (per unit)</a>; <a href="#res-law-sphere-layers-fidelity-law">State fidelity to the law
+(per unit)</a>; <a href="#res-law-sphere-layers-kicks-held">Kicks held
+(per unit)</a>; <a href="#res-law-sphere-layers-phi">Efficiency phi (per
+unit)</a>; <a href="#res-law-sphere-whole-fidelity-law">State fidelity
+to the law</a>.</p>
 <p><strong>Credit.</strong> Quantum state fidelity (Jozsa, 1994);
 equivalent to the Bhattacharyya coefficient / Hellinger affinity
 (Bhattacharyya, 1943). References: Xie et al., Nucleic Acids Research
@@ -18933,7 +19143,7 @@ the data.</p>
 sample&#39;s angle to the atlas&#39;s measured levels, and the angle between the
 law&#39;s predicted levels and the atlas&#39;s measured levels (a check that the
 law tracks the data). The score is the angle to the law.</p>
-<p><strong>IAM&#39;s Law used.</strong> Calls <strong>The coin in thermal
+<p><strong>IAM&#39;s Law used.</strong> Calls <strong>One ATP in thermal
 kicks</strong> (<code>M</code>); <strong>Reference maintenance error per
 methylated CpG</strong> (<code>EPS_LAW</code>); <strong>Restore balance
 (held plus lost)</strong> (<code>Q_CELL</code>).</p>
@@ -19088,14 +19298,14 @@ pixel the region that most of its CpGs carry in the atlas v3 sites layer
 (up to 32 codes). reading_v3 then applies the same summary (summ) to the
 pixels of each region: rms angle to the law, its floor and alarm,
 fidelity and power factor; the pooled steady-state maintenance error
-with energy held per mark (ln of the odds), the share of each coin kept
-as hold (PHI_OF_ODDS) and the implied coins per restore (COINS_OF_PUSH,
-inverting ODDS_OF_PUSH); the maintenance error rate on the counter&#39;s
-exact expectation with its standard error; the halves agreement; and the
-angles to the atlas. Output: law_sphere.jobs.territory_<k>. A separate
-pair of tools (sweep and fit) varies one law-card input and finds the
-value that brings each region closest to the law, but only on the older
-reading.</p>
+with energy held per mark (ln of the odds), the share of each ATP kept
+as hold (PHI_OF_ODDS) and the implied ATP equivalents per restore
+(COINS_OF_PUSH, inverting ODDS_OF_PUSH); the maintenance error rate on
+the counter&#39;s exact expectation with its standard error; the halves
+agreement; and the angles to the atlas. Output:
+law_sphere.jobs.territory_<k>. A separate pair of tools (sweep and fit)
+varies one law-card input and finds the value that brings each region
+closest to the law, but only on the older reading.</p>
 <p><strong>Why it is built this way.</strong> The law is the same for
 every cell; cell types differ in their layout (which CpGs they hold,
 their domain looseness and loose share). Reading each region on its own
@@ -19103,7 +19313,7 @@ shows whether a departure is general or confined to one tissue family,
 without any control group. The per-region summaries use exactly the
 whole-sample code so that the parts add up to the whole and can be
 compared with the law&#39;s values (E_HOLD = 3.066 kT per mark, PHI =
-0.1464, 2 coins per restore, maintenance error rate 1).</p>
+0.1464, 2 ATP equivalents per restore, maintenance error rate 1).</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f08">the
 Decoder, F08</a>.</p>
@@ -19340,13 +19550,13 @@ rather than slow?</p>
 record (21.45 restores per loss) and a sudden one is a coin flip;
 regions where restores are sudden would show it. Needs both strands.</p>
 <p><strong>Why it is built this way.</strong> The law says a slow
-restore keeps the record (21.45 restores per loss at two coins) and a
-sudden one is a coin flip. Where in the genome restores come in bursts
-is therefore a direct reading of where the cell writes at a loss: the
-same total steady-state maintenance error can come from a uniform slow
-restore or from slow restores in most places and sudden ones in a few.
-Only the dyad separates the two, because single-strand levels average
-them; both strands are needed.</p>
+restore keeps the record (21.45 restores per loss at two ATP
+equivalents) and a sudden one is a coin flip. Where in the genome
+restores come in bursts is therefore a direct reading of where the cell
+writes at a loss: the same total steady-state maintenance error can come
+from a uniform slow restore or from slow restores in most places and
+sudden ones in a few. Only the dyad separates the two, because
+single-strand levels average them; both strands are needed.</p>
 <p><strong>How it was tested.</strong> No planted check yet covers this.
 A check would plant regions at chosen pushes, draw hairpin molecules,
 and require the inverted push to read back within counting. No automated
@@ -19360,11 +19570,11 @@ Decoder, V02</a>.</p>
 <p><strong>What is new against the field.</strong> Maintenance kinetics
 and dyad-level persistence have been studied in the field from hairpin
 and time-course data. New, once built: regional suddenness read on the
-law&#39;s slow-write rule, in kicks and coins, from one sample. No claim is
-made until it is built. The difference would be that each region&#39;s
-suddenness is expressed as a push in kicks against the law&#39;s two coins
-per restore, a physical scale, rather than as a fitted rate constant per
-region.</p>
+law&#39;s slow-write rule, in kicks and ATP equivalents, from one sample. No
+claim is made until it is built. The difference would be that each
+region&#39;s suddenness is expressed as a push in kicks against the law&#39;s
+two ATP equivalents per restore, a physical scale, rather than as a
+fitted rate constant per region.</p>
 <p><strong>In power-system terms.</strong> <em>Controlled vs
 uncontrolled close</em> (same equation). On the grid, an uncontrolled
 close onto a big capacitor burns half the energy in the transient while
@@ -19444,30 +19654,31 @@ Proceedings of the National Academy of Sciences 107, 139-144 (2009),
 doi:10.1073/pnas.0912402107.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-v04"></a></p>
-<h3 id="coin-size-by-cell-type-atp-free-energy-per-type">Coin size by
-cell type (ATP free energy per type)</h3>
+<h3 id="atp-free-energy-by-cell-type-atp-free-energy-per-type">ATP free
+energy by cell type (ATP free energy per type)</h3>
 <p><strong>Basis:</strong> open</p>
-<p><strong>Question.</strong> Does a cell type run on a different coin
-size?</p>
+<p><strong>Question.</strong> Does a cell type run on a different ATP
+free energy?</p>
 <p><strong>Equation.</strong>
-<code>M_type = DG_ATP(type) / (R T); every law value at the type&#39;s own coin</code></p>
+<code>M_type = DG_ATP(type) / (R T); every law value at the type&#39;s own ATP free energy</code></p>
 <p><strong>What it does.</strong> The law uses one measured constant for
 every cell; published ATP free energies span 53.5-61.7 kJ/mol across
 tissues (x1.14). A tool for per-type values exists (by_type); per-type
 data are limited. No planted check yet confirms this as a source of each
 type&#39;s own level on its own.</p>
 <p><strong>Why it is built this way.</strong> If cell types differ in
-the size of their coin, each type&#39;s floor and steady-state maintenance
-error move with it, and a type-specific level could be physics rather
-than a calibration. Testing it from measured ATP free energies keeps the
-coin a measured input and everything downstream derived. The test as a
-source of each type&#39;s own level was run and did not meet its bar alone,
-so the single coin stays the default and this row stays open.</p>
+the free energy of their ATP, each type&#39;s floor and steady-state
+maintenance error move with it, and a type-specific level could be
+physics rather than a calibration. Testing it from measured ATP free
+energies keeps one ATP a measured input and everything downstream
+derived. The test as a source of each type&#39;s own level was run and did
+not meet its bar alone, so the single ATP stays the default and this row
+stays open.</p>
 <p><strong>How it was tested.</strong> No planted check yet covers this
-step. An earlier test of per-type coins as the source of each type&#39;s own
-level did not establish this alone. The law module&#39;s equations are
-re-evaluated independently by the physics audit referenced in
-stage_law_constants.py. No automated check yet guards this step: a
+step. An earlier test of per-type ATP equivalents as the source of each
+type&#39;s own level did not establish this alone. The law module&#39;s
+equations are re-evaluated independently by the physics audit referenced
+in stage_law_constants.py. No automated check yet guards this step: a
 change to its code would not make any check fail, so the step&#39;s output
 rests on code review and on the upstream checks named here until a
 planted check with a known answer is written.</p>
@@ -19476,19 +19687,20 @@ tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/bl
 Decoder, V04</a>.</p>
 <p><strong>What is new against the field.</strong> Tissue ATP free
 energies are published (the law module cites Lehninger and tissue
-measurements). New: a method to carry a type&#39;s own coin through every
-derived law value. No claim beyond the tool is made, because the test
-has not met its bar. If per-type data become available, the difference
-would be that a type&#39;s own level follows from its own measured coin
-through the derived law, instead of being calibrated per type; the test
-so far does not support that alone.</p>
-<p><strong>In power-system terms.</strong> <em>One ATP (the coin)</em>
+measurements). New: a method to carry a type&#39;s own ATP free energy
+through every derived law value. No claim beyond the tool is made,
+because the test has not met its bar. If per-type data become available,
+the difference would be that a type&#39;s own level follows from its own
+measured ATP through the derived law, instead of being calibrated per
+type; the test so far does not support that alone.</p>
+<p><strong>In power-system terms.</strong> <em>One ATP (one ATP)</em>
 (analogy). One dispatched correction packet — here the packet size
 itself is read as varying from one cell type to another, rather than
 being a single fixed size.</p>
 <p><strong>Other inputs.</strong> DG_ATP by tissue (literature)</p>
-<p><strong>What it produces.</strong> <a href="#res-sphere-inputs-coin-by-type">Coin size by cell type</a>.</p>
-<p><strong>Credit.</strong> IAM (this work). The coin is the ATP
+<p><strong>What it produces.</strong> <a href="#res-sphere-inputs-coin-by-type">ATP free energy by cell
+type</a>.</p>
+<p><strong>Credit.</strong> IAM (this work). One ATP is the ATP
 hydrolysis free energy under cellular conditions in units of RT.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-v05"></a></p>
@@ -19498,23 +19710,24 @@ hydrolysis free energy under cellular conditions in units of RT.</p>
 <p><strong>Question.</strong> Does the methyl donor&#39;s pressure differ by
 tissue enough to move the hold?</p>
 <p><strong>Equation.</strong>
-<code>SAM/SAH ratio; its free energy beside the two coins per restore</code></p>
+<code>SAM/SAH ratio; its free energy beside the two ATP equivalents per restore</code></p>
 <p><strong>What it does.</strong> One SAM costs two ATP equivalents
 (derived); the donor&#39;s own ratio could shift the price per restore by
 tissue. Sealed test written, not run.</p>
 <p><strong>How it works.</strong> Not built. The reading would take the
 methyl donor&#39;s ratio SAM/SAH by tissue (published measurements; the
 enzymes making and clearing them, MAT2A and AHCY, as context) and
-compute its free energy per methyl transfer beside the two coins the law
-charges per restore (W = 2M; one SAM costs two ATP equivalents where
-adenylate kinase is at equilibrium, derived in the cell simulator). A
-tissue whose donor ratio shifts the price per restore would shift the
-push, and through the slow-write rule (ODDS_OF_PUSH) its steady-state
-maintenance error. A sealed test is written and not run.</p>
+compute its free energy per methyl transfer beside the two ATP
+equivalents the law charges per restore (W = 2M; one SAM costs two ATP
+equivalents where adenylate kinase is at equilibrium, derived in the
+cell simulator). A tissue whose donor ratio shifts the price per restore
+would shift the push, and through the slow-write rule (ODDS_OF_PUSH) its
+steady-state maintenance error. A sealed test is written and not
+run.</p>
 <p><strong>Why it is built this way.</strong> The law prices a restore
-in coins; if the donor&#39;s own pressure differs between tissues, the
-effective price per restore differs, and the hold with it. Reading it
-from measured SAM/SAH keeps the donor a measured input and the
+in ATP equivalents; if the donor&#39;s own pressure differs between tissues,
+the effective price per restore differs, and the hold with it. Reading
+it from measured SAM/SAH keeps the donor a measured input and the
 consequence derived, so a tissue difference in steady-state maintenance
 error could be traced to chemistry rather than absorbed into a
 calibration. Its result would be read on the same gauge as every other
@@ -19526,16 +19739,17 @@ a planted check with a known answer is written and added to the chain&#39;s
 checks.</p>
 <p><strong>How to change or replicate it.</strong> SAM and SAH levels by
 tissue serve as inputs to a law function for the donor&#39;s free energy per
-transfer, which feeds into the push (stage_law_sphere.CARD coins or push
-by type). This requires running the sealed test and adding a planted
-check; no planted check yet covers this. Until a check is added and
-passed, this field stays open, and no reading from it appears in any
-bundle or report. Each new input must be entered as measured or derived,
-with its source given, before a stage reads it. The planted check must
-be written with its threshold set before it is run, and the function
-enters the chain only after the check passes. The law&#39;s constants live
-in stage_law_constants.py, computed from the law&#39;s measured inputs;
-changes are made there and the chain&#39;s checks are rerun.</p>
+transfer, which feeds into the push (stage_law_sphere.CARD ATP
+equivalents or push by type). This requires running the sealed test and
+adding a planted check; no planted check yet covers this. Until a check
+is added and passed, this field stays open, and no reading from it
+appears in any bundle or report. Each new input must be entered as
+measured or derived, with its source given, before a stage reads it. The
+planted check must be written with its threshold set before it is run,
+and the function enters the chain only after the check passes. The law&#39;s
+constants live in stage_law_constants.py, computed from the law&#39;s
+measured inputs; changes are made there and the chain&#39;s checks are
+rerun.</p>
 <p><strong>What is new against the field.</strong> SAM/SAH ratios are
 measured in the field as a &#39;methylation index&#39;. New, once built: the
 donor&#39;s pressure entered into the law&#39;s price per restore and read
@@ -19548,8 +19762,8 @@ instead of being fitted.</p>
 plant (the energy each packet delivers)</em> (same job (link weak: for
 review)). The energy a plant delivers per unit of fuel depends on its
 fuel supply conditions, which differ by plant. The methyl donor&#39;s
-pressure could change the price per restore by tissue beside the two
-coins each restore costs (sealed test written, not run).</p>
+pressure could change the price per restore by tissue beside the two ATP
+equivalents each restore costs (sealed test written, not run).</p>
 <p><strong>Other inputs.</strong> SAM/SAH by tissue (MAT2A, AHCY;
 literature)</p>
 <p><strong>What it produces.</strong> <a href="#res-sphere-inputs">Inputs to the Information Sphere</a>; <a href="#res-sphere-inputs-donor-pressure">Methyl-donor pressure</a>.</p>
@@ -21783,7 +21997,7 @@ fall?</td>
 through the array transfer, pooled sites)</a></td>
 <td>Once a methylation array&#39;s pooled-site (island) beta values are
 available, what law-domain levels — hold fraction, stray fraction,
-held-coin count — do they give for each island, without comparing to a
+held-ATP count — do they give for each island, without comparing to a
 control cohort?</td>
 <td>DERIVED</td>
 </tr>
@@ -22718,7 +22932,7 @@ share); L_ref, the cell type&#39;s own layout PMD fraction (atlas
 dictionary)</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.6 (The
 reference point: the maintained hold, from M alone); 1e.11 (D rises with
-the cell&#39;s loose share: one coin budget). Every number from M =
+the cell&#39;s loose share: one ATP budget). Every number from M =
 ΔG_ATP/(N_A k_B T) and the cell&#39;s own layout.</p>
 <p><strong>Why it is measured, not derived.</strong> The array&#39;s
 hybridization line (dye bias, probe design, island/shore chemistry) and
@@ -22746,11 +22960,11 @@ EPS_LAW and domain functions (EPS_DOMAIN, FLOOR/CEILING) rather than a
 control cohort. No planted check yet covers this.</p>
 <p><strong>Question.</strong> Once a methylation array&#39;s pooled-site
 (island) beta values are available, what law-domain levels — hold
-fraction, stray fraction, held-coin count — do they give for each
-island, without comparing to a control cohort?</p>
+fraction, stray fraction, held-ATP count — do they give for each island,
+without comparing to a control cohort?</p>
 <p><strong>Purpose.</strong> Plans to pool the array probes in each CpG
 island through the islands meter and read the law&#39;s domain levels (hold
-fraction, stray fraction, held-coin count) directly, placing array
+fraction, stray fraction, held-ATP count) directly, placing array
 readings on the same operating range and exceedance scale as sequencing
 without a control cohort.</p>
 <p><strong>Equation.</strong>
@@ -22760,7 +22974,7 @@ Law all the way through the array platform: instead of comparing an EPIC
 or 450K beta value to a control distribution, pool the probes inside
 each CpG island with the islands meter and feed that pooled level into
 the law&#39;s domain functions to read off the hold fraction, the stray
-fraction, and the held-coin count directly. That would let an array
+fraction, and the held-ATP count directly. That would let an array
 reading, which is cheap and genome-wide but lower-resolution than
 bisulfite sequencing, be placed on the same operating range and
 exceedance scale as sequencing-based instruments. It matters because
@@ -23685,20 +23899,21 @@ and the ceiling move across the measured range of the ATP free
 energy?</p>
 <p><strong>Equation.</strong>
 <code>every law value evaluated at DG_ATP = 53.5 and 61.7 kJ/mol (DG_ATP_BAND); e.g. the reference steady-state maintenance error 0.045 to 0.039</code></p>
-<p><strong>What it does.</strong> The coin&#39;s size is a measured input
-with a published range. Evaluating every derived value at both ends of
-that range gives the gauge&#39;s own uncertainty from its one measured
-physical input, stated beside every reading as metrology requires (GUM,
-Type B).</p>
+<p><strong>What it does.</strong> The free energy of one ATP is a
+measured input with a published range. Evaluating every derived value at
+both ends of that range gives the gauge&#39;s own uncertainty from its one
+measured physical input, stated beside every reading as metrology
+requires (GUM, Type B).</p>
 <p><strong>Why it is built this way.</strong> The gauge has one measured
-physical input, the size of the coin, which is set by the cell&#39;s own
-ATP, ADP and phosphate concentrations and is published as a range. Every
-fixed point (the floor, the reference point, the ceiling&#39;s position in
-balance units) scales with it. Evaluating the whole law at both ends of
-the range states how much of a reading&#39;s distance from 1 could come from
-that input alone, which is the Type B uncertainty metrology asks for
-beside every reading. Using the same law() function guarantees the band
-is computed by the same equations as the central values.</p>
+physical input, the free energy of the ATP, which is set by the cell&#39;s
+own ATP, ADP and phosphate concentrations and is published as a range.
+Every fixed point (the floor, the reference point, the ceiling&#39;s
+position in balance units) scales with it. Evaluating the whole law at
+both ends of the range states how much of a reading&#39;s distance from 1
+could come from that input alone, which is the Type B uncertainty
+metrology asks for beside every reading. Using the same law() function
+guarantees the band is computed by the same equations as the central
+values.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-h10">the
 Decoder, H10</a>.</p>
@@ -23874,7 +24089,7 @@ not set the level is a result too.</p>
 </thead>
 <tbody>
 <tr>
-<td>Coin size (dG_ATP)</td>
+<td>ATP free energy (dG_ATP)</td>
 <td>53.5-61.7 kJ/mol</td>
 <td>Does not set the level</td>
 <td>not met alone; could carry up to ~40 %</td>
@@ -24056,8 +24271,8 @@ asynchronous form; order-frequency table not built</td>
 <td>Delivery share (gentleness of restores)</td>
 <td>counter by push</td>
 <td>Sets part of the level</td>
-<td>raw tracks the slope; self-referenced, no type above two coins,
--0.86 vs A but largely by construction</td>
+<td>raw tracks the slope; self-referenced, no type above two ATP
+equivalents, -0.86 vs A but largely by construction</td>
 </tr>
 <tr>
 <td>Processive crew (recruitment saving)</td>
@@ -24069,7 +24284,7 @@ asynchronous form; order-frequency table not built</td>
 <td>Whole held record offset (Information Sphere, atlas side)</td>
 <td>237,850 units</td>
 <td>Sets the level</td>
-<td>one cell-wide offset; its coin span mixes the slope</td>
+<td>one cell-wide offset; its ATP span mixes the slope</td>
 </tr>
 <tr>
 <td>5hmC in neurons</td>
@@ -24117,12 +24332,12 @@ Left of 1 is less writing, toward the floor.</p>
 reference point 1 is set, step by step</h2>
 <p>No control sample sets the 1. <strong>Where the 1 comes
 from.</strong> A methylated CpG is a paid hold: each restore is pushed
-by one ATP coin, M = ΔG_ATP / k_BT = 20.94 thermal kicks at the cell&#39;s
+by one ATP, M = ΔG_ATP / k_BT = 20.94 thermal kicks at the cell&#39;s
 temperature, applied as the slow-write rule at x = 2M. The hold&#39;s
 restore-to-loss odds are g/f = 21.45, so the energy held per mark is
 E_hold = k_BT ln(g/f) = 3.066 k_BT and the error it allows is ε = 1 / (1
 + g/f) = 0.04454: about one maintained methylated site in 22.5 lost at
-any moment, the share of each coin delivered as hold φ = E_hold / M =
+any moment, the share of each ATP delivered as hold φ = E_hold / M =
 0.1464. This is derived from M alone, nothing fitted to methylation data
 (long form 1e.6). Measured beside it, before the derivation existed:
 3.08 k_BT and φ = 0.147 across 56 purified cell types (153 libraries).
@@ -24148,9 +24363,9 @@ be needed: its share at its own unmethylated runs). Only confirmed cells
 are scored; the sample&#39;s shares s_c enter every expectation below.</li>
 <li><strong>The law&#39;s level at every CpG.</strong> For each cell type c,
 Atlas_IAMCell v3 carries the law&#39;s level at every one of its 28.2
-million CpGs, derived from one ATP coin (M = ΔG_ATP / k_BT = 20.94) and
-the cell&#39;s own layout: a held CpG at 1 − ε(x, L), with ε(x, L) = 1 / (1
-+ exp(E_hold − Q_cell (1 − L) ln(x / l*))), E_hold = 3.066 kT, Q_cell =
+million CpGs, derived from one ATP (M = ΔG_ATP / k_BT = 20.94) and the
+cell&#39;s own layout: a held CpG at 1 − ε(x, L), with ε(x, L) = 1 / (1 +
+exp(E_hold − Q_cell (1 − L) ln(x / l*))), E_hold = 3.066 kT, Q_cell =
 0.3489, l* = 1/e, x the CpG&#39;s domain looseness and L the cell&#39;s loose
 share; an unmethylated CpG at the writer&#39;s selection error 1 / (1 + D).
 At l* the steady-state maintenance error is the law&#39;s 0.04454 per site.
@@ -24255,8 +24470,8 @@ this depth of data). It was checked against every other cause and each
 was closed: it is not counting noise, not the library&#39;s own meter
 (conversion, held and unmethylated calls), not the type&#39;s loose share,
 coupling or steady-state maintenance error, not age or sex, and not a
-shared ATP coin per person. It is measured once, as an engineer measures
-a fleet&#39;s normal operating variation around its design point: a property
+shared ATP per person. It is measured once, as an engineer measures a
+fleet&#39;s normal operating variation around its design point: a property
 of the people the scale is used on, not a gap in the law (long form
 1e.15).</p>
 <p><strong>The person&#39;s sixth.</strong> One sixth of the
@@ -24314,7 +24529,7 @@ of Dennard scaling. Progress since has come from new mechanisms and new
 architecture, not from pushing one switch harder. The methylome meets
 the same kind of limit. One ATP pushes one methyl mark with M = 20.94
 thermal kicks, and the lower fixed point 1/(1 + e^M) is the least error
-that one coin can buy. The cell does not run at that limit. It runs each
+that one ATP can buy. The cell does not run at that limit. It runs each
 site at a cheap working error, the law&#39;s steady-state maintenance error
 0.04454, and builds its reliability from architecture: a paid restore
 that puts back about 21 marks for each one lost; a partner strand that
@@ -25698,7 +25913,7 @@ its operating range)</a>; <a href="#row-d04">Response of the
 unmethylated side to domain looseness (kappa)</a>; <a href="#row-d05">Active demethylation share (TET share of losses,
 e)</a>.</p>
 <p><strong>Equation (Drive slope against domain looseness).</strong>
-<code>d(coins per restore)/d ln l_dom = -Q_cell / (M dE/dw at w = 2M) = -0.715</code></p>
+<code>d(ATP equivalents per restore)/d ln l_dom = -Q_cell / (M dE/dw at w = 2M) = -0.715</code></p>
 <p><strong>Equation (De novo methylation rate at unmethylated CpGs
 (stray writing)).</strong> <code>u = 1 / (1 + D(L)) + meter</code></p>
 <p><strong>IAM&#39;s Law used.</strong> <a href="#law-stray-domain">STRAY_DOMAIN</a>. Placed on <a href="#gauge">the gauge</a> with its <a href="#band">operating
@@ -25777,7 +25992,7 @@ range</a>.</p>
 of domain looseness (drive slope)</a>; <a href="#row-d01">Stray writing
 rate at unmethylated CpGs (1/(1+D))</a>.</p>
 <p><strong>Equation (Drive slope against domain looseness).</strong>
-<code>d(coins per restore)/d ln l_dom = -Q_cell / (M dE/dw at w = 2M) = -0.715</code></p>
+<code>d(ATP equivalents per restore)/d ln l_dom = -Q_cell / (M dE/dw at w = 2M) = -0.715</code></p>
 <p><strong>Equation (De novo methylation rate at unmethylated CpGs
 (stray writing)).</strong> <code>u = 1 / (1 + D(L)) + meter</code></p>
 <p><strong>IAM&#39;s Law used.</strong> <a href="#law-stray-domain">STRAY_DOMAIN</a>. Placed on <a href="#gauge">the gauge</a> with its <a href="#band">operating
@@ -25790,7 +26005,7 @@ range</a>.</p>
 of domain looseness (drive slope)</a>; <a href="#row-d01">Stray writing
 rate at unmethylated CpGs (1/(1+D))</a>.</p>
 <p><strong>Equation (Drive slope against domain looseness).</strong>
-<code>d(coins per restore)/d ln l_dom = -Q_cell / (M dE/dw at w = 2M) = -0.715</code></p>
+<code>d(ATP equivalents per restore)/d ln l_dom = -Q_cell / (M dE/dw at w = 2M) = -0.715</code></p>
 <p><strong>Equation (De novo methylation rate at unmethylated CpGs
 (stray writing)).</strong> <code>u = 1 / (1 + D(L)) + meter</code></p>
 <p><strong>IAM&#39;s Law used.</strong> <a href="#law-stray-domain">STRAY_DOMAIN</a>. Placed on <a href="#gauge">the gauge</a> with its <a href="#band">operating
@@ -26116,8 +26331,8 @@ energy)</a>.</p>
 <p><code>law_sphere</code> · sequencing</p>
 <p>The sample read on IAM&#39;s Law at every unit of the genome: angle to
 the law, fidelity, power factor, held-versus-lost balance, hold against
-the law, kicks held, the efficiency phi and coins per restore, whole and
-by tissue family (F01-F08).</p>
+the law, kicks held, the efficiency phi and ATP equivalents per restore,
+whole and by tissue family (F01-F08).</p>
 <p><strong>Computed by.</strong> <a href="#row-a04">Read depth (calls
 per CpG, per unit)</a>; <a href="#row-a10">Split-half reproducibility
 (noise-corrected)</a>; <a href="#row-b16">Per-cell maintenance
@@ -26219,7 +26434,7 @@ per CpG, per unit)</a>; <a href="#row-a10">Split-half reproducibility
 (noise-corrected)</a>; <a href="#row-b16">Per-cell maintenance
 methylation fidelity in a mixture (maintenance error rate)</a>.</p>
 <p><a id="res-law-sphere-law-m"></a></p>
-<h5 id="m-the-coin-in-kt">M, the coin in kT</h5>
+<h5 id="m-one-atp-in-kt">M, one ATP in kT</h5>
 <p><code>law_sphere.law.M</code> · sequencing</p>
 <p><strong>Equation (Energy budget per write (ATP free energy in
 kT)).</strong>
@@ -26290,9 +26505,10 @@ atlas (per unit)</h5>
 reference atlas; angle between law and atlas (Fisher–Rao angle;
 Bhattacharyya 1943, Rao 1945)</a>.</p>
 <p><a id="res-law-sphere-layers-coins-per-restore"></a></p>
-<h5 id="coins-per-restore-per-unit">Coins per restore (per unit)</h5>
+<h5 id="atp-equivalents-per-restore-per-unit">ATP equivalents per
+restore (per unit)</h5>
 <p><code>law_sphere.layers.coins_per_restore</code> · sequencing</p>
-<p>ATP coins the sample&#39;s hold implies per restore.</p>
+<p>ATP equivalents the sample&#39;s hold implies per restore.</p>
 <p><strong>Computed by.</strong> <a href="#row-f04">State fidelity to
 the law (cos^2)</a>; <a href="#row-c01">Maintenance error rate at
 methylated CpGs (observed over the law)</a>.</p>
@@ -26349,7 +26565,7 @@ the law (cos^2)</a>.</p>
 <p><a id="res-law-sphere-layers-phi"></a></p>
 <h5 id="efficiency-phi-per-unit">Efficiency phi (per unit)</h5>
 <p><code>law_sphere.layers.phi</code> · sequencing</p>
-<p>The share of each coin kept as hold, E/M (0.146 on the law).</p>
+<p>The share of each ATP kept as hold, E/M (0.146 on the law).</p>
 <p><strong>Computed by.</strong> <a href="#row-f04">State fidelity to
 the law (cos^2)</a>; <a href="#row-c01">Maintenance error rate at
 methylated CpGs (observed over the law)</a>.</p>
@@ -26376,8 +26592,8 @@ CpG (map, kT)</a>.</p>
 <p><strong>Computed by.</strong> <a href="#row-a04">Read depth (calls
 per CpG, per unit)</a>; <a href="#row-c04">Retention energy per
 methylated CpG</a>; <a href="#row-c05">Thermodynamic efficiency of the
-methylation hold (phi)</a>; <a href="#row-c06">ATP cost per restore
-(coins paid per mark restored)</a>; <a href="#row-c08">Hold alarm
+methylation hold (phi)</a>; <a href="#row-c06">ATP cost per restore (ATP
+equivalents paid per mark restored)</a>; <a href="#row-c08">Hold alarm
 (steady-state maintenance error vs reference, in sigma)</a>; <a href="#row-d01">Stray writing rate at unmethylated CpGs (1/(1+D))</a>;
 <a href="#row-f01">Methylation-pattern distance from the depth-matched
 reference (Fisher-Rao distance, Rao 1945)</a>; <a href="#row-f04">State
@@ -26441,12 +26657,11 @@ atlas).</strong>
 predicted state, and its alarm over the counting floor</a>; <a href="#row-k25">Metering uncertainty of every whole-sample reading
 (counting, and genome-block resampling)</a>.</p>
 <p><a id="res-law-sphere-whole-coins-per-restore"></a></p>
-<h5 id="coins-per-restore">Coins per restore</h5>
+<h5 id="atp-equivalents-per-restore">ATP equivalents per restore</h5>
 <p><code>law_sphere.whole.coins_per_restore</code> · sequencing</p>
 <p><strong>Computed by.</strong> <a href="#row-c06">ATP cost per restore
-(coins paid per mark restored)</a>; <a href="#row-k25">Metering
-uncertainty of every whole-sample reading (counting, and genome-block
-resampling)</a>.</p>
+(ATP equivalents paid per mark restored)</a>; <a href="#row-k25">Metering uncertainty of every whole-sample reading
+(counting, and genome-block resampling)</a>.</p>
 <p><strong>Equation (ATP cost per restore (energy per error
 correction)).</strong>
 <code>c such that eps(c M) = eps_read (inverse of the slow-write rule)</code></p>
@@ -26579,7 +26794,7 @@ Placed on <a href="#gauge">the gauge</a> with its <a href="#band">operating rang
 <p><a id="res-law-sphere-whole-phi"></a></p>
 <h5 id="efficiency-phi">Efficiency phi</h5>
 <p><code>law_sphere.whole.phi</code> · sequencing</p>
-<p>The share of each coin kept as hold.</p>
+<p>The share of each ATP kept as hold.</p>
 <p><strong>Computed by.</strong> <a href="#row-c05">Thermodynamic
 efficiency of the methylation hold (phi)</a>; <a href="#row-k25">Metering uncertainty of every whole-sample reading
 (counting, and genome-block resampling)</a>.</p>
@@ -27345,16 +27560,16 @@ score per cell)</a>.</p>
 Sphere</h4>
 <p><code>sphere_inputs</code> · sequencing and arrays</p>
 <p>The per-type and per-region inputs the Sphere can take: the dyad
-triple, the copy lag, coin size by cell type, the donor pressure and the
-loose share (V01-V05, C14).</p>
+triple, the copy lag, ATP free energy by cell type, the donor pressure
+and the loose share (V01-V05, C14).</p>
 <p><strong>Computed by.</strong> <a href="#row-v01">Dyad triple per CpG
 pair: unmethylated, half-methylated, methylated (U, H, M)</a>; <a href="#row-v05">Methyl-donor pressure (SAM/SAH) by tissue</a>; <a href="#row-c14">PMD fraction (loose share L)</a>.</p>
 <p><a id="res-sphere-inputs-coin-by-type"></a></p>
-<h5 id="coin-size-by-cell-type">Coin size by cell type</h5>
+<h5 id="atp-free-energy-by-cell-type">ATP free energy by cell type</h5>
 <p><code>sphere_inputs.coin_by_type</code> · sequencing and arrays</p>
 <p>In-cell ATP free energy per cell type (V04).</p>
-<p><strong>Computed by.</strong> <a href="#row-v04">Coin size by cell
-type (ATP free energy per type)</a>.</p>
+<p><strong>Computed by.</strong> <a href="#row-v04">ATP free energy by
+cell type (ATP free energy per type)</a>.</p>
 <p><a id="res-sphere-inputs-copy-lag"></a></p>
 <h5 id="copy-timing-lag">Copy-timing lag</h5>
 <p><code>sphere_inputs.copy_lag</code> · sequencing and arrays</p>
@@ -31259,20 +31474,20 @@ in it is fitted to biology.</p>
 <p><strong>What it computes.</strong> Every irreversible write of a
 methyl record costs at least k_BT ln 2 per bit (Landauer); IAM&#39;s Law
 names where it is paid, on chromatin at the cell&#39;s temperature. From one
-ATP coin, M = ΔG_ATP/(N_A k_B T) = 20.94 thermal kicks, the package
+ATP, M = ΔG_ATP/(N_A k_B T) = 20.94 thermal kicks, the package
 derives:</p>
 <ul>
 <li>the <strong>lower bound</strong> 1/(1 + e^M), the least error one
-coin can buy;</li>
+ATP can buy;</li>
 <li>the <strong>reference steady-state maintenance error</strong> ε =
 0.04454 per methylated CpG: maintenance read as a continuously paid
-restore cycle (two coins per methyl transfer, one SAM), about 21.45
-restores for each loss. This is the thermodynamics of computation
+restore cycle (two ATP equivalents per methyl transfer, one SAM), about
+21.45 restores for each loss. This is the thermodynamics of computation
 applied to a living record: a kept bit is paid for, irreversibly, at the
 cell&#39;s own temperature, and the steady-state maintenance error is the
 price of keeping it, in bits and k_BT;</li>
 <li>the <strong>energy that holds</strong> a methylated CpG, 3.066 k_BT,
-and the share of each coin it keeps, φ = 0.1464 (measured 0.147); a paid
+and the share of each ATP it keeps, φ = 0.1464 (measured 0.147); a paid
 pump keeps at most a third of what it pays;</li>
 <li>the <strong>writer&#39;s selection</strong> at unmethylated CpGs, 1/(1 +
 D), with ln D from M;</li>
@@ -31413,7 +31628,8 @@ directly how far left or right of it the cell sits.</td>
 <td><a href="#row-h10">Gauge uncertainty from the ATP band (every fixed
 point at both ends of the measured free energy)</a></td>
 <td>JCGM 100:2008 (GUM), Type B evaluation</td>
-<td>The coin&#39;s size is a measured input with a published range.</td>
+<td>The free energy of one ATP is a measured input with a published
+range.</td>
 </tr>
 </tbody>
 </table>
@@ -32110,7 +32326,7 @@ the counting band, and each laboratory&#39;s single calibration term; array
 control probes, background and dye bias.</li>
 <li><strong>Readings on the law, methylated side</strong>: the
 maintenance error rate against the law, the energy holding each
-methylated CpG, the share of each ATP coin kept, the coins paid per
+methylated CpG, the share of each ATP kept, the ATP equivalents paid per
 restore, loss by molecule length and between neighboring CpGs, run
 lengths of consecutive losses (processive against distributive), and
 error in loose against highly methylated domains.</li>
@@ -32816,7 +33032,7 @@ Res. 51, 6622 (2023))</td>
 <td>Reads the de novo writer&#39;s selectivity D, the odds against placing a
 mark on a bare CpG, from the sample&#39;s own intercept at the law&#39;s
 reference held share, for comparison with the value IAM&#39;s Law fixes from
-the coin and the cell&#39;s ...</td>
+one ATP and the cell&#39;s ...</td>
 </tr>
 <tr>
 <td><a href="#row-e02">Methylation entropy ratio by genomic
@@ -32853,7 +33069,7 @@ for a site, a domain, or a deconvolved cell component.</td>
 doi:10.1147/rd.53.0183.</td>
 <td>Expresses the sample&#39;s maintenance error as the energy, in kT,
 holding each methylated CpG, for direct comparison with the maintained
-hold IAM&#39;s Law derives from one ATP coin.</td>
+hold IAM&#39;s Law derives from one ATP.</td>
 </tr>
 <tr>
 <td><a href="#row-d04">Response of the unmethylated side to domain
@@ -32879,8 +33095,8 @@ the methylation-level axis used elsewhere.</td>
 (phi)</a></td>
 <td>IAM (this work).</td>
 <td>Expresses the sample&#39;s restore-to-loss odds as thermodynamic
-efficiency, the share of each ATP coin delivered as hold, against the
-law&#39;s derived reference and the one-third limit for a paid pump.</td>
+efficiency, the share of each ATP delivered as hold, against the law&#39;s
+derived reference and the one-third limit for a paid pump.</td>
 </tr>
 <tr>
 <td><a href="#row-d05">Active demethylation share (TET share of losses,
@@ -32901,13 +33117,13 @@ methylation entropy and level shift across them relative to flanking
 sequence, the atlas step that precedes scoring any site on the law.</td>
 </tr>
 <tr>
-<td><a href="#row-c06">ATP cost per restore (coins paid per mark
-restored)</a></td>
+<td><a href="#row-c06">ATP cost per restore (ATP equivalents paid per
+mark restored)</a></td>
 <td>Landauer (1961) for the price of an irreversible record, k_BT ln 2
 per bit; the in-cell free energy of ATP (measured input)</td>
-<td>Runs the slow-write rule backwards to give how many ATP coins of
-push per restore the sample&#39;s maintenance error implies, against the
-law&#39;s reference of two coins per restore.</td>
+<td>Runs the slow-write rule backwards to give how many ATP equivalents
+of push per restore the sample&#39;s maintenance error implies, against the
+law&#39;s reference of two ATP equivalents per restore.</td>
 </tr>
 <tr>
 <td><a href="#row-d06">Stray-traffic power (t)</a></td>
@@ -32922,8 +33138,9 @@ slope)</a></td>
 <td>References: Lister et al., Nature 462, 315-322 (2009),
 doi:10.1038/nature08514.</td>
 <td>States the law&#39;s link between domain architecture and maintenance:
-coins of push lost per e-fold of domain looseness, which is why CpGs in
-looser domains toward PMDs carry more maintenance error.</td>
+ATP equivalents of push lost per e-fold of domain looseness, which is
+why CpGs in looser domains toward PMDs carry more maintenance
+error.</td>
 </tr>
 <tr>
 <td><a href="#row-d07">Stray hypermethylation at never-marked CpG
@@ -33171,7 +33388,7 @@ layer gives the expected extra loss by copy timing beside the law&#39;s
 steady-state maintenance error.</td>
 </tr>
 <tr>
-<td><a href="#row-v04">Coin size by cell type (ATP free energy per
+<td><a href="#row-v04">ATP free energy by cell type (ATP free energy per
 type)</a></td>
 <td>IAM (this work).</td>
 <td>The law uses one measured constant for every cell; published ATP
@@ -33422,7 +33639,7 @@ doi:10.1186/s13059-017-1191-5; Loyfer et al., Nature 613, 355-364
 (2023), doi:10.1038/s41586-022-05580-6.</td>
 <td>Plans to pool the array probes in each CpG island through the
 islands meter and read the law&#39;s domain levels (hold fraction, stray
-fraction, held-coin count) directly, placing array readings on the same
+fraction, held-ATP count) directly, placing array readings on the same
 operating range and exceedance scale ...</td>
 </tr>
 <tr>
@@ -33612,7 +33829,7 @@ less.</td>
 <td>One ATP</td>
 <td>One dispatched correction packet: the energy spent per corrective
 action.</td>
-<td>The coin: the free energy of one ATP in the cell, 54 kJ/mol.</td>
+<td>One ATP: the free energy of one ATP in the cell, 54 kJ/mol.</td>
 <td>analogy</td>
 </tr>
 <tr>
@@ -33627,8 +33844,8 @@ ratio, set by the fuel and the ambient temperature.</td>
 <td>Two packets per restore</td>
 <td>A fixed closing energy per breaker operation.</td>
 <td>One restore uses one SAM, made from one ATP with both phosphate
-bonds spent (triphosphate to pyrophosphate and phosphate): two coins per
-restore.</td>
+bonds spent (triphosphate to pyrophosphate and phosphate): two ATP
+equivalents per restore.</td>
 <td>analogy</td>
 </tr>
 <tr>
@@ -33636,7 +33853,7 @@ restore.</td>
 <td>The best regulation one packet could ever buy: the error left if a
 whole packet guarded each point. No protection scheme beats it.</td>
 <td>1/(1 + e^M) = 8.0 × 10⁻¹⁰ per site: the least writing a cell of that
-type can run on: the most faithful record one coin can buy. No reading
+type can run on: the most faithful record one ATP can buy. No reading
 falls below it.</td>
 <td>analogy</td>
 </tr>
@@ -33655,9 +33872,9 @@ so 1 means running exactly on the law.</td>
 <td>φ = 0.146, the share held</td>
 <td>The share of each packet&#39;s energy that ends up stored at the point
 rather than spent getting it there.</td>
-<td>φ = E_hold / M = 0.1464 of each coin holds the mark (measured
-0.147); the other 85.4 % pays for the restore work and leaves as heat.
-Not the power factor, and not the energy half of a sudden close.</td>
+<td>φ = E_hold / M = 0.1464 of each ATP holds the mark (measured 0.147);
+the other 85.4 % pays for the restore work and leaves as heat. Not the
+power factor, and not the energy half of a sudden close.</td>
 <td>analogy</td>
 </tr>
 <tr>
@@ -33774,14 +33991,14 @@ before the mark is held again.</td>
 <tr>
 <td>ELI the ICE man: L</td>
 <td>Inductor: voltage leads current.</td>
-<td>The processive maintenance crew&#39;s momentum: the drive (M, the coins)
-is applied before the flow builds.</td>
+<td>The processive maintenance crew&#39;s momentum: the drive (M, the ATP
+equivalents) is applied before the flow builds.</td>
 <td>analogy</td>
 </tr>
 <tr>
 <td>ELI the ICE man: R</td>
 <td>Resistor: losses.</td>
-<td>Heat burned on each restore (85.4 % of each coin) and marks lost
+<td>Heat burned on each restore (85.4 % of each ATP) and marks lost
 (ε).</td>
 <td>analogy</td>
 </tr>
@@ -33895,8 +34112,8 @@ times the cell has divided.</td>
 <td>Real switching losses against the ideal</td>
 <td>A breaker&#39;s real switching losses sit far above the theoretical
 minimum.</td>
-<td>What the cell actually pays per erase-and-restore (14 to 63 coins)
-is 420 to 1,900 times Landauer&#39;s floor.</td>
+<td>What the cell actually pays per erase-and-restore (14 to 63 ATP
+equivalents) is 420 to 1,900 times Landauer&#39;s floor.</td>
 <td>analogy</td>
 </tr>
 <tr>
@@ -34146,8 +34363,8 @@ loss</a></li>
 e)</a></li>
 <li><a href="#row-e05">Island and PMD regions (entropy, level
 change)</a></li>
-<li><a href="#row-c06">ATP cost per restore (coins paid per mark
-restored)</a></li>
+<li><a href="#row-c06">ATP cost per restore (ATP equivalents paid per
+mark restored)</a></li>
 <li><a href="#row-d06">Stray-traffic power (t)</a></li>
 <li><a href="#row-c07">Push lost per e-fold of domain looseness (drive
 slope)</a></li>
@@ -34198,7 +34415,7 @@ half-methylated, methylated (U, H, M)</a></li>
 bursts rather than steadily)</a></li>
 <li><a href="#row-v03">Copy-timing lag layer (the extra loss while the
 new strand waits for its marks)</a></li>
-<li><a href="#row-v04">Coin size by cell type (ATP free energy per
+<li><a href="#row-v04">ATP free energy by cell type (ATP free energy per
 type)</a></li>
 <li><a href="#row-v05">Methyl-donor pressure (SAM/SAH) by
 tissue</a></li>
@@ -34307,7 +34524,7 @@ term (<code>ATLAS_TERM_LAW</code>)</a></li>
 unmethylated side (<code>SD_PERSON_LND_BARE</code>)</a></li>
 <li><a href="#law-sd-person-ln-held">Person-to-person width, maintenance
 side (<code>SD_PERSON_LN_HELD</code>)</a></li>
-<li><a href="#law-m">The coin in thermal kicks (<code>M</code>)</a></li>
+<li><a href="#law-m">One ATP in thermal kicks (<code>M</code>)</a></li>
 <li><a href="#law-floor">Lower fixed point (the least error one ATP can
 buy) (<code>FLOOR</code>)</a></li>
 <li><a href="#law-w">Work per maintenance restore
@@ -34338,18 +34555,18 @@ person-to-person variance (1/6) (<code>PERSON_SHARE</code>)</a></li>
 (<code>CEILING_EPS</code>)</a></li>
 <li><a href="#law-dedw-2m">Hold gained per extra kick of push
 (<code>DEDW_2M</code>)</a></li>
-<li><a href="#law-de-dc">Hold gained per extra coin
+<li><a href="#law-de-dc">Hold gained per extra ATP
 (<code>DE_DC</code>)</a></li>
-<li><a href="#law-drive-coef">Coins lost per e-fold of domain looseness
-(<code>DRIVE_COEF</code>)</a></li>
+<li><a href="#law-drive-coef">ATP equivalents lost per e-fold of domain
+looseness (<code>DRIVE_COEF</code>)</a></li>
 <li><a href="#law-l-star">Reference domain looseness (1/e)
 (<code>L_STAR</code>)</a></li>
 <li><a href="#law-lnd-level">Reference de novo selectivity (before the
 cell&#39;s own amount) (<code>LND_LEVEL</code>)</a></li>
 <li><a href="#law-a-control-free">Maintenance error rate on the law
 (control-free) (<code>A_CONTROL_FREE</code>)</a></li>
-<li><a href="#law-coins-of-push">Coins per restore from the push
-(<code>COINS_OF_PUSH</code>)</a></li>
+<li><a href="#law-coins-of-push">ATP equivalents per restore from the
+push (<code>COINS_OF_PUSH</code>)</a></li>
 <li><a href="#law-drive-slope">Push lost per e-fold of looseness at a
 sample&#39;s L (<code>DRIVE_SLOPE</code>)</a></li>
 <li><a href="#law-eps-domain">Reference maintenance error at one CpG
@@ -34636,7 +34853,7 @@ law (control-free)</a></li>
 <li><a href="#res-law-sphere-jobs">Readings by tissue family</a></li>
 <li><a href="#res-law-sphere-law">The law&#39;s values used</a></li>
 <li><a href="#res-law-sphere-law-e-hold">E_hold</a></li>
-<li><a href="#res-law-sphere-law-m">M, the coin in kT</a></li>
+<li><a href="#res-law-sphere-law-m">M, one ATP in kT</a></li>
 <li><a href="#res-law-sphere-law-eps-law">The law&#39;s steady-state
 maintenance error</a></li>
 <li><a href="#res-law-sphere-law-floor">The floor</a></li>
@@ -34649,8 +34866,8 @@ unit)</a></li>
 unit)</a></li>
 <li><a href="#res-law-sphere-layers-angle-law-atlas">Angle between law
 and atlas (per unit)</a></li>
-<li><a href="#res-law-sphere-layers-coins-per-restore">Coins per restore
-(per unit)</a></li>
+<li><a href="#res-law-sphere-layers-coins-per-restore">ATP equivalents
+per restore (per unit)</a></li>
 <li><a href="#res-law-sphere-layers-fidelity-law">State fidelity to the
 law (per unit)</a></li>
 <li><a href="#res-law-sphere-layers-held-lost-balance">Held-versus-lost
@@ -34679,8 +34896,8 @@ floor</a></li>
 law and atlas (rms)</a></li>
 <li><a href="#res-law-sphere-whole-angle-law-rms">Angle to the law
 (rms)</a></li>
-<li><a href="#res-law-sphere-whole-coins-per-restore">Coins per
-restore</a></li>
+<li><a href="#res-law-sphere-whole-coins-per-restore">ATP equivalents
+per restore</a></li>
 <li><a href="#res-law-sphere-whole-fidelity-law">State fidelity to the
 law</a></li>
 <li><a href="#res-law-sphere-whole-floor-rms">Counting floor angle
@@ -34862,7 +35079,7 @@ off the array</a></li>
 <li><a href="#res-percell-b">Second per-cell score (extras)</a></li>
 <li><a href="#res-sphere-inputs">Inputs to the Information
 Sphere</a></li>
-<li><a href="#res-sphere-inputs-coin-by-type">Coin size by cell
+<li><a href="#res-sphere-inputs-coin-by-type">ATP free energy by cell
 type</a></li>
 <li><a href="#res-sphere-inputs-copy-lag">Copy-timing lag</a></li>
 <li><a href="#res-sphere-inputs-donor-pressure">Methyl-donor
