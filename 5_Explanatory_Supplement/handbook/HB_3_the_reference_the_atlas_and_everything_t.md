@@ -149,7 +149,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Derivation.** Derived in the long form: 1e.1 (The two measured inputs and the cell's drive M); 1e.5 (The slow-write rule: how much a paid restore holds); 1e.6 (The reference point: the maintained hold, from M alone); 1e.10 (The unwritten side: the writer's selection step D, from M). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**Beware.** CpGs with fewer than 10 pooled reads, or without a 3-nat margin between states, are left unclassed, so low-depth regions lose coverage. Allele-specific and imprinted sites sit near one half and call loose unless they are masked first.
+**Beware.** CpGs with fewer than 10 pooled reads, or without a 3-nat margin between states, are left unclassed, so low-depth regions lose coverage. Allele-specific and imprinted sites sit near one half and call loose unless they are masked first. The bare level here uses LND_LEVEL alone (P_B = 0.016859), not the law's bare level at l* with the sample's bare amount (ln D = LND_LEVEL + n_b, 1/(1 + D) = 0.0126 at kappa 1 and L 0.16); how many calls this choice moves is not reported. p_loose = 1/2, the 3-nat margin and the 10-read minimum are chosen settings, and the classifier's misclassification rates on planted data are not reported.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -166,7 +166,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Equation.** `held: p_held(x) = 1 - eps(x,L); eps(x,L) = 1 / (1 + exp(E_HOLD - Q_CELL*(1-L)*ln(x/L_STAR))) [EPS_DOMAIN]. bare: p_bare(x) = 1 / (1 + D(x)); ln D(x) = LND_LEVEL + n_b - n_b*ln(x/L_STAR), n_b = KAPPA*Q_CELL*(1-L) [LND_LEVEL, NB_BARE]. loose: measured layout share, not computed from the law.`
 
-**What it does.** For both maintenance methylation by DNMT1 and de novo methylation by DNMT3A/B, this row gives the CpG's expected methylation fraction straight from the hold-and-write physics (ATP cost of a hold, domain looseness) rather than from a cohort's mean bisulfite-sequencing signal. That means a single plasma or tissue CpG read can be scored against its own physical reference level with no control panel at all. The atlas layout still supplies the addressing of which CpGs are held, bare or loose; the law supplies what level each should sit at.
+**What it does.** For both maintenance methylation by DNMT1 and de novo methylation by DNMT3A/B, this row gives the CpG's expected methylation fraction straight from the hold-and-write physics (ATP cost of a hold, domain looseness) rather than from a cohort's mean bisulfite-sequencing signal. That means a single plasma or tissue CpG read is scored against a reference level computed from the law, not against a control group's mean; the laboratory term, the person-to-person width and the cell's kappa are measured once on reference libraries. The atlas layout still supplies the addressing of which CpGs are held, bare or loose; the law supplies what level each should sit at.
 
 **IAM's Law used.** Calls **Retention energy of a methylated CpG** (`E_HOLD`); **Restore balance (held plus lost)** (`Q_CELL`); **Reference domain looseness (1/e)** (`L_STAR`); **Reference de novo selectivity (before the cell's own amount)** (`LND_LEVEL`); **Reference maintenance error at one CpG** (`EPS_DOMAIN`); **Unmethylated-side amount** (`NB_BARE`).
 
@@ -184,7 +184,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **In the chain.** the atlas build code (published with the atlas)
 
-**Beware.** Reference level is defined on held molecules, which the laboratory term calibrates; on molecules every atlas cell type reads 0.96-1.19 against it. Pooled per-CpG levels of one class are a different quantity: the class boundary puts low CpGs into the held class and high ones into the unmethylated class, so a per-CpG ratio does not test the law. Cells without their own kappa use the pooled value and are flagged. No planted check yet covers the per-CpG ratio against the law. Changes to the law's constants are made in stage_law_constants.py, computed from the law's measured inputs, and the chain's checks are rerun. What each level rests on, separately: the held level is computed from the law given the cell's measured domain looseness x and loose share L; the unmethylated-side level needs, in addition, the cell's measured response kappa (the pooled value, flagged, for a cell without its own); the loose level is the measured layout itself and is never presented as a prediction.
+**Beware.** Reference level is defined on held molecules, which the laboratory term calibrates; on molecules every atlas cell type reads 0.96-1.19 against it. Pooled per-CpG levels of one class are a different quantity: the class boundary puts low CpGs into the held class and high ones into the unmethylated class, so a per-CpG ratio does not test the law. Cells without their own kappa use the pooled value and are flagged. No planted check yet covers the per-CpG ratio against the law. Changes to the law's constants are made in stage_law_constants.py, computed from the law's measured inputs, and the chain's checks are rerun. What each level rests on, separately: the held level is computed from the law given the cell's measured domain looseness x and loose share L; the unmethylated-side level needs, in addition, the cell's measured response kappa (the pooled value, flagged, for a cell without its own); the loose level is the measured layout itself and is never presented as a prediction. The bare equation is written at L = L_ref; the chain's LND_LAW adds ln((1 - L_ref)/(1 - L)) when a sample's loose share differs from its cell's layout share. As x goes to 0 the steady-state maintenance error goes to 0 and ln D grows without bound; the code applies no floor there, and the readings that fit the law use units with x in 0.05 to 0.30 (row [Maintenance error rate at methylated CpGs (observed over the law)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01)). Reading the hold as DNMT1 maintenance and writes as DNMT3A/B de novo methylation is IAM's identification, not derived in this row.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -199,7 +199,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Purpose.** Divides each laboratory's departure from full methylation at held CpGs by that laboratory's own named term, so that readings are placed against the law's reference rather than against an averaged set of control samples, and the offset stays visible as one number per laboratory.
 
-**Equation.** `level_cal = 1 - (1 - level) / T_lab ; T_lab = ATLAS_TERM_LAW ; applied at held CpGs`
+**Equation.** `level_cal = 1 - (1 - level) / T_lab ; T_lab = the laboratory's own term (row A11; for the atlas laboratory ATLAS_TERM_LAW = 1) ; applied at held CpGs`
 
 **What it does.** Held CpGs are the maintenance-methylated sites that should sit at the reference level; any laboratory's raw reading of them carries that lab's own instrument/batch term. This row divides the lab's departure from full methylation by its named term instead of running a standard batch correction against a chosen set of control samples, so the laboratory's term stays visible as a named quantity (the atlas laboratory's is 1: measured 0.992, 95 % 0.975 to 1.013) rather than being averaged away. That keeps every laboratory's held-CpG readings comparable as instances measured against the law's own reference, not as deviations from an arbitrary control cohort.
 
@@ -227,7 +227,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Credit.** Credited to this work; methods are documented in the sections where they are used.
 
-**Beware.** After the single term, 45 of 57 columns sit within 10% of the law; 13 are flagged, including erythrocyte progenitors (low purity), cortical neurons (5hmC and purity), and naive CD4 and CD8 T cells (one library each). The term measured on the level side (1.046) differs from the error-side term (1.128), so the term must match the quantity being read. The inversion holds only for levels inside 0 to 1. Donor weighting, unequal call counts between libraries and the uncertainty of the term itself are not stated, nor how a negative variance estimate is handled; estimates from split halves of the same libraries share reads and are not independent.
+**Beware.** After the single term, 45 of 57 columns sit within 10% of the law; 13 are flagged, including erythrocyte progenitors (low purity), cortical neurons (5hmC and purity), and naive CD4 and CD8 T cells (one library each). The term measured on the level side (1.046) differs from the error-side term (1.128), so the term must match the quantity being read. The inversion holds only for levels inside 0 to 1. Donor weighting, unequal call counts between libraries and the uncertainty of the term itself are not stated, nor how a negative variance estimate is handled; estimates from split halves of the same libraries share reads and are not independent. The form divides the departure from full methylation by one factor with no additive offset; it assumes the laboratory scales the steady-state maintenance error, as the counter's expectation does (row [Laboratory term (instrument calibration to the law)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a11)).
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -268,7 +268,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Credit.** Split-half noise-map differencing method credited to the Planck CMB mission; field analog is inter-individual (donor-to-donor) variability tables used in methylation studies. References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
-**Beware.** Each half needs at least 10 reads and each segment at least 3 CpGs, so low-depth regions carry no width. Donors were reconstructed from donor traits because no donor identifier exists in the source data, so the donor assignment carries that uncertainty.
+**Beware.** Each half needs at least 10 reads and each segment at least 3 CpGs, so low-depth regions carry no width. Donors were reconstructed from donor traits because no donor identifier exists in the source data, so the donor assignment carries that uncertainty. Because sigma2 is left unfloored, a segment can carry a negative estimate; how such segments enter the width used for scoring, and how many there are, is not stated here.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -310,7 +310,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Credit.** Planck Collaboration (2020) Planck 2018 results III, A&A 641:A3 (half-mission, ring and detset null tests and difference maps). References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x.
 
-**Beware.** At low read depth the counting term dominates, and little signal remains to read beyond it.
+**Beware.** At low read depth the counting term dominates, and little signal remains to read beyond it. c2 is the analytic counting expectation from the reads in each half, not the observed variance of the differences.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -395,7 +395,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Credit.** CMB noise covariance (credited). References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
-**Beware.** Summing correlated neighboring CpGs does not shrink the error as independent averaging would; scores that bin CpGs must use this covariance.
+**Beware.** Summing correlated neighboring CpGs does not shrink the error as independent averaging would; scores that bin CpGs must use this covariance. Lag is counted in CpGs, not base pairs, so it mixes CpG density with genomic distance.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -671,11 +671,11 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **What it produces.** [The fragment channel](HB_6_everything_iamcell_reports.md#res-fragment-channel); [All-bare-site background](HB_6_everything_iamcell_reports.md#res-fragment-channel-background); [Fragment-length windows](HB_6_everything_iamcell_reports.md#res-fragment-channel-windows).
 
-**Credit.** nucleosome core 147 bp (physics). References: Cristiano et al., Nature 570, 385-389 (2019), doi:10.1038/s41586-019-1272-6.
+**Credit.** nucleosome core 147 bp (physics). References: Cristiano et al., Nature 570, 385-389 (2019), doi:10.1038/s41586-019-1272-6. References: Lo et al., Science Translational Medicine 2, 61ra91 (2010), doi:10.1126/scitranslmed.3001720.
 
 **Prior art.** cfDNA fragmentation: the window protection score maps nucleosome footprints and informs tissue of origin (Snyder et al. 2016); genome-wide fragment-size profiles in 5 Mb windows detect cancer (DELFI, Cristiano et al. 2019); Griffin and related nucleosome-profiling tools. [what this adds](HB_A_annexes.md#prior-fragmentomics)
 
-**Beware.** Groups assume a 167 bp fragment; shorter fragments carry fewer CpGs together.
+**Beware.** Groups assume a 167 bp fragment; shorter fragments carry fewer CpGs together. Fragments run roughly 100 to 220 bp, so a fixed +-83 bp window misstates what one molecule covers.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -844,7 +844,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Credit.** none
 
-**Beware.** Cell types without their own kappa use the pooled value, which is flagged. Each cell's unique runs and the other cells' levels there are compiled from the atlas's own libraries; masks estimated on separate samples, and how many cell types keep unique runs after them, are not reported.
+**Beware.** Cell types without their own kappa use the pooled value, which is flagged. Each cell's unique runs and the other cells' levels there are compiled from the atlas's own libraries; masks estimated on separate samples, and how many cell types keep unique runs after them, are not reported. Reading X against the other cells' law levels assumes the law holds for every other cell there; a wrong background level moves X's reading, and that sensitivity is not reported.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -887,7 +887,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Credit.** batch maps
 
-**Beware.** A regional pattern, rather than a uniform shift, would need a per-region calibration.
+**Beware.** A regional pattern, rather than a uniform shift, would need a per-region calibration. d is a per-CpG level difference while the person widths are kept on log scales (SD_PERSON_LN_HELD, SD_PERSON_LND_BARE); how the person variance is carried onto the level scale is not stated in this row.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 

@@ -1350,7 +1350,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Purpose.** Counts runs of three or more unmethylated calls on fragments at CpGs that every atlas cell type holds methylated, per million fragments, and sets the law's expectation from the steady-state maintenance error beside them, the held-side companion of score-first reading.
 
-**Equation.** `per fragment at CpGs every atlas cell holds: runs of >= 3 consecutive unwritten calls; per million fragments, beside the law's expectation from eps_law (each call unwritten with probability T eps)`
+**Equation.** `per fragment at CpGs every atlas cell holds: runs of >= 3 consecutive unwritten calls; per million fragments, beside the law's expectation from eps_law (each call unwritten with probability T_lab eps_law, T_lab the laboratory term of row A11)`
 
 **What it does.** This is the loss side of scoring: at CpGs the atlas calls methylated in every cell type, a run of unwritten calls on one fragment is a run of lost marks. Lost marks at maintained sites are more writing on the cell's surface, toward the full surface, not a loss of identity, so they read right of the reference point. Counting these runs per million fragments and placing the law's eps_law-based expectation beside them lets a reviewer see whether a fragment's runs of lost marks at constitutively maintained methylated sites exceed what the law's steady-state maintenance error alone would produce, which is the first flag for epipolymorphism or entropy above the operating range at these loci.
 

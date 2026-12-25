@@ -201,7 +201,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **Equation.** `o_ref = q_ref + (o - q_s) * (1 - q_ref) / (1 - q_s)`
 
-**What it does.** Bisulfite sequencing reports a CpG as methylated or unmethylated depending on whether unconverted cytosine survives conversion, and every laboratory's bisulfite conversion runs at a slightly different efficiency. If a sample's residual non-conversion (its islands meter, [Islands meter (library false-call floor)](#row-a07)) sits above or below the reference median, every unmethylated-site reading comes out systematically high or low relative to the reference, which would bias deconvolution and level comparisons against the entropy ratio. This correction rescales each reading linearly so it lands on the reference's own q_ref, matching the sample's background rate to the reference before any level is reported. Readings built from whole-molecule, within-read information (steady-state maintenance error, coupling, run structure) do not need this correction, since planted non-conversion up to 1% changes them by under 3%.
+**What it does.** Bisulfite sequencing reports a CpG as methylated or unmethylated depending on whether unconverted cytosine survives conversion, and every laboratory's bisulfite conversion runs at a slightly different efficiency. If a sample's residual non-conversion (its islands meter, [Islands meter (library false-call floor)](#row-a07)) sits above or below the reference median, every unmethylated-site reading comes out systematically high or low relative to the reference, which would bias deconvolution and level comparisons. This correction rescales each reading linearly so it lands on the reference's own q_ref, matching the sample's background rate to the reference before any level is reported. Readings built from whole-molecule, within-read information (steady-state maintenance error, coupling, run structure) do not need this correction, since planted non-conversion up to 1% changes them by under 3%.
 
 **IAM's Law used.** none: this is a per-laboratory bisulfite conversion efficiency, a property of the instrument/protocol run, not a quantity IAM's Law derives from M, DG_ATP, or the cell's layout
 
@@ -219,7 +219,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **In the chain.** [stage_conv_corr.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_conv_corr.py)
 
-**Beware.** With 1 % planted non-conversion and no correction, the islands region, the clock's gain, unused-island strays and the Information Sphere's writes moved by x1.6 to x2.8, while molecule-only readings held within 3 %; that is why the correction is applied. Intake accepts conversion down to 98%, so up to twice that shift is possible. The correction models one error only: unconverted unmethylated cytosines read as methylated (a one-direction error). It does not model over-conversion of methylated cytosines, position-specific errors or CpH methylation, which are separate quantities; a two-direction error model is not tested. For the site levels, q_s comes from a true non-conversion count (unconverted non-CpG cytosines or an unmethylated spike-in) and is not applied when the input carries none (a .pat file carries none). One path still differs: the Information Sphere's writes correction takes its sample rate from marks at islands no reference cell writes, which assumes those islands are truly unwritten and so would remove part of the stray writing that row [Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)](#row-k21) reads; this is open work (WRITES-CONV-ISLAND-Q).
+**Beware.** With 1 % planted non-conversion and no correction, the islands region, the clock's gain, unused-island strays and the Information Sphere's writes moved by x1.6 to x2.8, while molecule-only readings held within 3 %; that is why the correction is applied. Intake accepts conversion down to 98%, so up to twice that shift is possible. The correction models one error only: unconverted unmethylated cytosines read as methylated (a one-direction error). It does not model over-conversion of methylated cytosines, position-specific errors or CpH methylation, which are separate quantities; a two-direction error model is not tested. For the site levels, q_s comes from a true non-conversion count (unconverted non-CpG cytosines or an unmethylated spike-in) and is not applied when the input carries none (a .pat file carries none). One path still differs: the Information Sphere's writes correction takes its sample rate from marks at islands no reference cell writes, which assumes those islands are truly unwritten and so would remove part of the stray writing that row [Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)](#row-k21) reads; this is open work (WRITES-CONV-ISLAND-Q). The map is linear: it sends a reading equal to the sample's own rate q_s to q_ref and a reading of 1 to 1, which assumes non-conversion adds to every reading as one offset in one direction.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -296,9 +296,9 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **What it produces.** [Maintenance error rate (whole sample)](HB_6_everything_iamcell_reports.md#res-maintenance); [Sequencer T>C miscall rate](HB_6_everything_iamcell_reports.md#res-maintenance-count-tc-err); [Steady-state maintenance error](HB_6_everything_iamcell_reports.md#res-maintenance-held-err); [Steady-state maintenance errors counted](HB_6_everything_iamcell_reports.md#res-maintenance-held-errors-counted); [The law's expected steady-state maintenance error](HB_6_everything_iamcell_reports.md#res-maintenance-law-expected-held-error); [Measured steady-state maintenance error](HB_6_everything_iamcell_reports.md#res-maintenance-measured-held-error); [Mixture check for maintenance](HB_6_everything_iamcell_reports.md#res-maintenance-mixture); [Operating range half-width](HB_6_everything_iamcell_reports.md#res-maintenance-operating-halfwidth-ln); [Per cell](HB_6_everything_iamcell_reports.md#res-maintenance-per-cell); [Error on the log scale](HB_6_everything_iamcell_reports.md#res-maintenance-se-ln); [Single-layout reading](HB_6_everything_iamcell_reports.md#res-maintenance-single-layout-reading); [The reference used](HB_6_everything_iamcell_reports.md#res-reference).
 
-**Credit.** PHY-091 amendment 2. References: Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6.
+**Credit.** References: Loyfer et al., Nature 613, 355-364 (2023), doi:10.1038/s41586-022-05580-6.
 
-**Beware.** Must be known and subtracted before maintenance or de novo methylation signals are read; it is per run and per basecaller, so it does not carry over between runs.
+**Beware.** Must be known and subtracted before maintenance or de novo methylation signals are read; it is per run and per basecaller, so it does not carry over between runs. The rate is read at reference-T positions (base quality 20 or more) and stands in for the miscall that can turn a converted CpG back into a C; base-call error depends on quality, cycle and sequence context, and that the stand-in holds in CpG context is not tested.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -313,9 +313,9 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **Purpose.** Reads the library's own false-methylation floor at CpG islands that no atlas cell type methylates, so incomplete conversion, mapping error and DNA damage can be corrected before a sample is compared with the law's reference level.
 
-**Equation.** `u_islands = methylated calls / calls at islands no reference type methylates; slope 1.01 on the meter, intercept 0.0001 (PHY-093)`
+**Equation.** `u_islands = methylated calls / calls at islands no reference type methylates; slope 1.01 on the meter, intercept 0.0001`
 
-**What it does.** This meter treats CpG islands that every cell type in the atlas leaves unmethylated as a 'dead bus': since true DNA methylation there should be ~0, any methylated call recorded is not a biological mark but incomplete bisulfite conversion, mapping error, or DNA damage. Reading this rate directly on the islands gives the library's own false-call floor at CpGs, so it can be subtracted or corrected for before any sample's methylation calls are compared against the law's reference level. The calibration line against a planted non-conversion (lambda spike-in) control lets this in-sample reading be cross-checked rather than taken on faith.
+**What it does.** This meter treats CpG islands that every cell type in the atlas leaves unmethylated as a zero reference: since true DNA methylation there should be ~0, any methylated call recorded is not a biological mark but incomplete bisulfite conversion, mapping error, or DNA damage. Reading this rate directly on the islands gives the library's own false-call floor at CpGs, so it can be subtracted or corrected for before any sample's methylation calls are compared against the law's reference level. The calibration line against planted non-conversion lets this in-sample reading be cross-checked rather than taken on faith.
 
 **IAM's Law used.** none: this is a per-library technical floor read directly off CpG islands with ~0 true methylation across the atlas's reference cell types; it is a conversion-efficiency/mapping-error calibration of the sequencing run, not a quantity IAM's Law (M, EPS_LAW, or the domain functions) produces.
 
@@ -335,7 +335,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **Credit.** BCREval; lambda spike-in non-conversion control (credited)
 
-**Beware.** A cell type missing from the atlas could methylate an island the atlas treats as never methylated. The meter reads planted non-conversion correctly. Its correction applies to levels; readings that count gains moved up to x2.77 when read without it. No planted check yet covers this correction.
+**Beware.** A cell type missing from the atlas could methylate an island the atlas treats as never methylated. The meter reads planted non-conversion correctly. Its correction applies to levels; readings that count gains moved up to x2.77 when read without it. No planted check yet covers this correction. The calibration line (slope 1.01, intercept 0.0001) comes from planted non-conversion, not from a physical lambda spike-in; its interval and the number of planted points are not stated here.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -386,7 +386,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **Equation.** `end_damage = lone-loss rate 1-2 calls from a molecule end minus that 4-6 calls in`
 
-**What it does.** End repair and over-conversion during bisulfite sequencing library prep can manufacture false stray (unmethylated) calls right at molecule ends, mimicking de novo demethylation where none occurred. By comparing the lone-loss rate in the outermost 1-2 calls against the same rate 4-6 calls in on the same held molecules, this meter catches that artifact before it contaminates any CpG-level methylation or entropy reading. A library exceeding the threshold is still read and scored, but it is never trusted as a reference library. The threshold is one of the law's constants, computed from the law's measured inputs and held in stage_law_constants.py; changes are made there and the chain's checks are rerun.
+**What it does.** End repair and over-conversion during bisulfite sequencing library prep can manufacture false stray (unmethylated) calls right at molecule ends, mimicking methylation loss where none occurred. By comparing the lone-loss rate in the outermost 1-2 calls against the same rate 4-6 calls in on the same held molecules, this meter catches that artifact before it contaminates any CpG-level methylation or entropy reading. A library exceeding the threshold is still read and scored, but it is never trusted as a reference library. The threshold (0.002) is a chosen setting, not a law constant: it was set on 18 sorted reference libraries from three laboratories and is held in stage_q2_selfref.py as METER_END_MAX.
 
 **IAM's Law used.** This is a library/instrument QC meter, not a law reading. It checks for a read-end chemistry artifact, not a quantity generated by M, EPS_LAW, or the law. Constants used here come from stage_law_constants.py, computed from the law's measured inputs; changes to these constants are made in that file and the chain's checks are rerun.
 
@@ -405,6 +405,8 @@ Before any biology is read, the chain measures how this run distorts the numbers
 **In the chain.** [stage_q2_selfref.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py)
 
 **What it produces.** [Maintenance error rate (whole sample)](HB_6_everything_iamcell_reports.md#res-maintenance); [Molecule-end damage](HB_6_everything_iamcell_reports.md#res-maintenance-count-end-damage).
+
+**Credit.** M-bias (read-position bias in bisulfite libraries): Hansen et al., Genome Biology 13, R83 (2012), PMID 23034175.
 
 **Beware.** No planted check yet covers read-end damage directly: short cfDNA fragments put a large share of calls near molecule ends, where this artifact concentrates; a library above the end-damage threshold is scored but must not serve as a reference.
 
@@ -577,7 +579,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Purpose.** Gives each reading the counting band that comes from a finite number of covered CpG opportunities, so a thin-coverage cfDNA read is never reported with the confidence of a deeply covered one and every score and deconvolution step carries that band forward.
 
-**Equation.** `SE[ln D_held] = 1 / sqrt(N_opportunities_held * D_held)  [0.0006 at full atlas depth, 0.015 at the intake floor]; SE[ln D_bare] = sqrt(g^T (X^T W X)^-1 g), X = [1, ln x] over the domain-looseness bins, W = diag(stray counts per bin) (Poisson weights), g = [1, ln l*]: the fit error on the stray-count tally used to estimate D_bare`  
+**Equation.** `SE[ln eps_held] = 1 / sqrt(N_opportunities_held * eps_held) (eps_held the held error; a Poisson count of held losses)  [0.0006 at full atlas depth, 0.015 at the intake floor]; SE[ln D_bare] = sqrt(g^T (X^T W X)^-1 g), X = [1, ln x] over the domain-looseness bins, W = diag(stray counts per bin) (Poisson weights), g = [1, ln l*]: the fit error on the stray-count tally used to estimate D_bare`  
 *Symbols:* N_opportunities_held = number of covered CpG read-opportunities contributing to the held-side (methylated, maintenance-methylation) error estimate at that site or sample; D_held = held-side error ratio from the fit, the paid-hold error being counted; SE[ln D_held] = standard error of the log of D_held coming from counting noise alone; D_bare = bare-side (unmethylated) stray ratio from its own fit; SE[ln D_bare] = its counting-noise band, from Poisson statistics on the stray count
 
 **What it does.** Every methylation call, held or bare, is a tally over a finite number of sequenced molecules at a CpG or domain, so the error ratio reported for that reading carries its own counting-statistics band the way any count-based instrument does (Poisson counting statistics): few events in, wide band; deep atlas coverage in, narrow band. This is what keeps a thin-coverage cfDNA or low-input bisulfite-sequencing read from being reported with false confidence next to a deeply covered one, and it is what every downstream score's band and the deconvolution step must carry forward rather than drop.
@@ -669,7 +671,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Credit.** References: Cristiano et al., Nature 570, 385-389 (2019), doi:10.1038/s41586-019-1272-6. References: Breslow and Day, Statistical Methods in Cancer Research, Vol. II, IARC Scientific Publications 82 (1987) (direct standardization).
 
-**Beware.** Fragment length alone under a uniform law moves the held-error counter by under 1%, while the observed cut-length shift is about -6%. Most of this shift traces to CpG-density composition. Readings on cfDNA without this standardization carry that composition shift.
+**Beware.** Fragment length alone under a uniform law moves the held-error counter by under 1%, while the observed cut-length shift is about -6%. Most of this shift traces to CpG-density composition. Readings on cfDNA without this standardization carry that composition shift. The top class is open above 15 calls per 100 bp. That the standardized error stays put as fragment length changes, on libraries not used to set w_d, is not shown.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -725,10 +727,10 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Purpose.** Makes each cell type's share, its error and its 90% interval in a Deconvolver read come from the same called-cell refit, by block resampling over CpG blocks and posterior draws, so the interval stated for a plasma cell share is calibrated to that share.
 
-**Equation.** `share_i, error_i, interval90_i = refit_called({i}) via block-resampling over CpG blocks and posterior draws, all from one fit; replaces the old interval90_i = all_cell_fit(all K types) mismatched onto share_i = called_cell_fit({i})`  
+**Equation.** `share_i, error_i, interval90_i = refit_called({i}) via block-resampling over CpG blocks and posterior draws, all from one fit`  
 *Symbols:* share_i = estimated proportion of called cell type i in the mixture; error_i = standard error on share_i; interval90_i = 90% interval bounding share_i; all-cell fit = deconvolution regression using the full reference panel of cell types; called-cell refit = deconvolution regression restricted to the cell types actually called present; block jackknife = resampling contiguous blocks of CpGs to estimate variance under spatial correlation; posterior sampler = draws from the fitted posterior over cell-type shares to build the interval
 
-**What it does.** A deconvolution read assigns methylation signal (e.g. from cfDNA or a bulk sample) to its constituent cell types and reports each type's share; that share is only useful if its stated error bar actually describes the same estimator. Previously the 90% interval and error attached to a called cell's headline share were pulled from the all-cell fit instead of the called-cell refit that produced the share, and checks against known mixtures showed truth landing outside the stated interval for monocytes and colon — an accuracy statement borrowed from a different meter. The fix reruns block jackknife and posterior sampling directly on the called-cell refit so share, error and interval all come from one fit, giving a calibrated interval for every Deconvolver read.
+**What it does.** A deconvolution read assigns methylation signal (e.g. from cfDNA or a bulk sample) to its constituent cell types and reports each type's share; that share is only useful if its stated error bar actually describes the same estimator. The fix reruns block jackknife and posterior sampling directly on the called-cell refit so share, error and interval all come from one fit, giving a calibrated interval for every Deconvolver read.
 
 **IAM's Law used.** none: this is a statistical calibration of the deconvolution interval against known mixtures, not a quantity IAM's Law predicts or constrains.
 
@@ -841,7 +843,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Purpose.** Holds an array sample at intake unless its file integrity, bisulfite-conversion, hybridization and extension control probes, detection p-values, bead counts and at least 80% coverage of the reference CpGs all clear their thresholds, so array beta values are trusted only when the CpG signal can be told apart from noise.
 
-**Equation.** `ACCEPT = PASS(SHA-256 checksum) AND PASS(file size) AND PASS(bisulfite-conversion control probes) AND PASS(hybridization control probes) AND PASS(extension control probes) AND (detection_p <= p_threshold) AND (bead_count >= bead_min) AND (HM450_reference_CpG_coverage >= 0.80)`
+**Equation.** `ACCEPT = PASS(SHA-256 checksum) AND PASS(file size) AND PASS(bisulfite-conversion control probes) AND PASS(hybridization control probes) AND PASS(extension control probes) AND (detection_p <= 0.01 per probe, against the negative-control background) AND (bead_count >= bead_min) AND (HM450_reference_CpG_coverage >= 0.80)`
 
 **What it does.** This is the intake checkpoint that decides whether an array's measured beta values can be trusted at all before they are turned into methylation calls and handed to any downstream scoring. Poor bisulfite conversion, weak hybridization or extension chemistry, low bead counts, high detection p-values, or thin coverage of the HM450 reference CpGs all mean the raw signal cannot be told apart from noise at the CpG level, so the sample is held at the door rather than let through to maintenance- or de novo-methylation calling.
 
@@ -863,7 +865,9 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **In the chain.** [stage_0_intake.py](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_0_intake.py)
 
-**Beware.** Arrays cover a fixed subset of CpGs, so samples near the 80% reference-CpG coverage threshold leave gaps in the atlas markers used for deconvolution; probes failing detection p or bead count are lost from scoring.
+**Credit.** References: Aryee et al., Bioinformatics 30, 1363-1369 (2014), doi:10.1093/bioinformatics/btu049.
+
+**Beware.** Arrays cover a fixed subset of CpGs, so samples near the 80% reference-CpG coverage threshold leave gaps in the atlas markers used for deconvolution; probes failing detection p or bead count are lost from scoring. The detection p-value uses a normal background from the negative controls, not minfi's detectionP; the two are not reconciled.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
@@ -902,7 +906,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Credit.** Plain-words: read-half overdispersion statistic for methylation call counts. Borrowed method: quasi-likelihood overdispersion (dispersion parameter), credit McCullagh & Nelder, Generalized Linear Models, 1989.
 
-**Beware.** On known-answer tests, the measurement met the bar at phi 1.0 and 2.5, but read 0.7% high at phi 1.5, which did not meet the bar. Units require at least 10 calls in each half, so low-depth cfDNA samples supply fewer units. The two halves are random splits of the same library's reads, so phi measures technical overdispersion of the counting (copies, within-unit heterogeneity, meter noise); it is not a comparison of independent biological replicates. The correction (1 - phi/N) is exact for phi = 1 and a first-order form above it, which may be why the known answer at phi 1.5 read 0.7 % high; that check is open.
+**Beware.** On known-answer tests, the measurement met the bar at phi 1.0 and 2.5, but read 0.7% high at phi 1.5, which did not meet the bar. Units require at least 10 calls in each half, so low-depth cfDNA samples supply fewer units. The two halves are random splits of the same library's reads, so phi measures technical overdispersion of the counting (copies, within-unit heterogeneity, meter noise); it is not a comparison of independent biological replicates. The correction (1 - phi/N) is exact for phi = 1 and a first-order form above it, which may be why the known answer at phi 1.5 read 0.7 % high; that check is open. This phi is the read-half overdispersion ratio (1 for pure counting noise), not the law's PHI = 0.1464.
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
 
