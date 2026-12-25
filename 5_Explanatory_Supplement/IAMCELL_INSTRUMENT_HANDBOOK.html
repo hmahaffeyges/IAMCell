@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-88def8b9b508d782; law module b0180d9b492c93c2). One of the four
+b4d570aa816e1408; law module b0180d9b492c93c2). One of the four
 instrument documents, with the book, the SOP and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -302,11 +302,13 @@ reading (counting, and genome-block resampling)</a></li>
 its tools</a></li>
 </ul>
 <details>
-<summary>▶ Show the 46 entries in 4.3</summary>
+<summary>▶ Show the 47 entries in 4.3</summary>
 
 <ul>
-<li><a href="#row-b01">The sequencing Deconvolver: cell-type composition
-from sequencing (Atlas_IAMCell v3)</a></li>
+<li><a href="#row-b01">The sequencing Deconvolver&#39;s call: cell-type
+composition from sequencing (the signed-off call)</a></li>
+<li><a href="#row-b47">The comparison call on the sequencing atlas v3
+(read beside the signed-off call)</a></li>
 <li><a href="#row-r04">The array Deconvolver: cell-type composition from
 arrays (IAM-Atlas v2.1)</a></li>
 <li><a href="#row-b41">Identification in Planck&#39;s order on arrays (450K,
@@ -631,7 +633,7 @@ set</a></li>
 <li><a href="#results">6.4 Everything IAMCell reports</a></li>
 </ul>
 <details>
-<summary>▶ Show the 411 entries in 6.4</summary>
+<summary>▶ Show the 413 entries in 6.4</summary>
 
 <ul>
 <li><a href="#res-kind-identification"><strong>Identification: which
@@ -700,6 +702,8 @@ method</a></li>
 stacked evidence (z)</a></li>
 <li><a href="#res-cell-shares-main-solver-beside">Signed-off array
 solver&#39;s shares</a></li>
+<li><a href="#res-cell-shares-needed-check">Cells the needed test would
+have removed</a></li>
 <li><a href="#res-cell-shares-reading">Reading name</a></li>
 <li><a href="#res-cell-shares-refit">Refit without cells not
 needed</a></li>
@@ -727,6 +731,8 @@ solver&#39;s shares (arrays)</a></li>
 <li><a href="#res-cell-shares-blood6-withheld">Cells withheld
 (arrays)</a></li>
 </ul></li>
+<li><a href="#res-cell-shares-v3">The comparison call on the sequencing
+atlas v3</a></li>
 <li><a href="#res-cells-found">Cells found, each read on its own
 reference</a>
 <ul>
@@ -2177,21 +2183,21 @@ molecule by molecule.</p>
 <p><a id="numbers"></a></p>
 <h3 id="iamcell-by-the-numbers">IAMCell by the numbers</h3>
 <p>Counted from the chain&#39;s code and records each time this Handbook is
-built. <strong>The code:</strong> 117 modules; 1,494 functions (1,050
+built. <strong>The code:</strong> 117 modules; 1,495 functions (1,051
 public, the rest internal helpers of their module), plus 167 small
-helpers defined inside other functions; 23,501 lines of code, 4,362
-lines of documentation inside the code and 911 comment lines (blank
+helpers defined inside other functions; 23,531 lines of code, 4,367
+lines of documentation inside the code and 913 comment lines (blank
 lines not counted). <strong>The checks:</strong> 126 planted checks:
 each builds a sample whose right answer is known (cells at set shares, a
 steady-state maintenance error set on the law, a planted departure),
 runs the chain&#39;s own functions on it and passes only if the chain
 recovers the answer within its stated error; the chain is not released
-while any fails. <strong>What is described:</strong> 202 instruments and
+while any fails. <strong>What is described:</strong> 203 instruments and
 tools; 50 pieces of IAM&#39;s Law. <strong>What goes in:</strong> 90 options
 of the one button and 5 routes into it (listed in <a href="#sec-accepts">What IAMCell accepts</a>); 216 reference files, each
-with the instruments that read it. <strong>What comes out:</strong> 404
-reportable results in all: 312 on the sequencing route and 152 on the
-array route (some on both); by kind 76 identification, 191 readings on
+with the instruments that read it. <strong>What comes out:</strong> 406
+reportable results in all: 314 on the sequencing route and 152 on the
+array route (some on both); by kind 78 identification, 191 readings on
 IAM&#39;s Law, 51 locations, 13 fragment readings and 73 meter and
 calibration results; 23 of them come from options of the one button.
 Each is listed in <a href="#results">Everything IAMCell reports</a> and
@@ -2214,11 +2220,11 @@ settings and run details beside them.</p>
 <tr>
 <td>the instruments (stage modules)</td>
 <td>63</td>
-<td>891</td>
-<td>687</td>
+<td>892</td>
+<td>688</td>
 <td>61</td>
-<td>11,981</td>
-<td>2,814</td>
+<td>11,992</td>
+<td>2,819</td>
 <td>492</td>
 </tr>
 <tr>
@@ -2227,9 +2233,9 @@ settings and run details beside them.</p>
 <td>220</td>
 <td>117</td>
 <td>35</td>
-<td>5,216</td>
+<td>5,235</td>
 <td>405</td>
-<td>223</td>
+<td>225</td>
 </tr>
 <tr>
 <td>the planted checks</td>
@@ -2264,17 +2270,17 @@ settings and run details beside them.</p>
 <tr>
 <td><strong>Total</strong></td>
 <td><strong>117</strong></td>
-<td><strong>1,494</strong></td>
-<td><strong>1,050</strong></td>
+<td><strong>1,495</strong></td>
+<td><strong>1,051</strong></td>
 <td><strong>167</strong></td>
-<td><strong>23,501</strong></td>
-<td><strong>4,362</strong></td>
-<td><strong>911</strong></td>
+<td><strong>23,531</strong></td>
+<td><strong>4,367</strong></td>
+<td><strong>913</strong></td>
 </tr>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit 5ce9ad294
+<p>Counted from the instrument&#39;s code and outputs at commit 608f2b56c
 each time the documents are built.</p>
 <table>
 <thead>
@@ -2286,7 +2292,7 @@ each time the documents are built.</p>
 <tbody>
 <tr>
 <td>Instruments and tools</td>
-<td style="text-align: right;">202</td>
+<td style="text-align: right;">203</td>
 </tr>
 <tr>
 <td>Pieces of IAM&#39;s Law</td>
@@ -2294,11 +2300,11 @@ each time the documents are built.</p>
 </tr>
 <tr>
 <td>Reportable results</td>
-<td style="text-align: right;">404</td>
+<td style="text-align: right;">406</td>
 </tr>
 <tr>
 <td>   On the sequencing route</td>
-<td style="text-align: right;">312</td>
+<td style="text-align: right;">314</td>
 </tr>
 <tr>
 <td>   On the array route</td>
@@ -2306,7 +2312,7 @@ each time the documents are built.</p>
 </tr>
 <tr>
 <td>   Identification</td>
-<td style="text-align: right;">76</td>
+<td style="text-align: right;">78</td>
 </tr>
 <tr>
 <td>   Readings on IAM&#39;s Law</td>
@@ -2354,11 +2360,11 @@ each time the documents are built.</p>
 </tr>
 <tr>
 <td>Public functions</td>
-<td style="text-align: right;">1,050</td>
+<td style="text-align: right;">1,051</td>
 </tr>
 <tr>
 <td>Lines of code</td>
-<td style="text-align: right;">23,501</td>
+<td style="text-align: right;">23,531</td>
 </tr>
 </tbody>
 </table>
@@ -3032,13 +3038,13 @@ quality</a>; <a href="#row-k24">Copy overdispersion (read-half phi)</a>;
 methylation level, atlas layout (74 cell types)</a>; <a href="#row-at02">Methylation state per CpG (methylated / unmethylated /
 intermediate)</a>; <a href="#row-at05">Biological variability per CpG
 (donor-to-donor)</a>; <a href="#row-at07">Borrowed noise for thin
-cells</a>; <a href="#row-b01">The sequencing Deconvolver: cell-type
-composition from sequencing (Atlas_IAMCell v3)</a>; <a href="#row-b06">Deconvolution goodness of fit (residual, unexplained
-signal)</a>; <a href="#row-b23">Nucleosome footprint at open chromatin
-(cfDNA coverage, Griffin-style)</a>; <a href="#row-b26">Mixture check
-(second lineage above its limit)</a>; <a href="#row-b28">Unmethylated
-runs where every cell type is methylated (loss side of score first)</a>;
-<a href="#row-e01">Normalized methylation entropy at cell-identity
+cells</a>; <a href="#row-b01">The sequencing Deconvolver&#39;s call:
+cell-type composition from sequencing (the signed-off call)</a>; <a href="#row-b47">The comparison call on the sequencing atlas v3 (read
+beside the signed-off call)</a>; <a href="#row-b06">Deconvolution
+goodness of fit (residual, unexplained signal)</a>; <a href="#row-b23">Nucleosome footprint at open chromatin (cfDNA coverage,
+Griffin-style)</a>; <a href="#row-b26">Mixture check (second lineage
+above its limit)</a>; <a href="#row-b28">Unmethylated runs where every
+cell type is methylated (loss side of score first)</a>; <a href="#row-e01">Normalized methylation entropy at cell-identity
 CpGs</a>; <a href="#row-c07">Push lost per e-fold of domain looseness
 (drive slope)</a>; <a href="#row-c09">Steady-state maintenance error by
 molecule length and by CpG distance</a>; <a href="#row-c10">Loss
@@ -3112,10 +3118,11 @@ normalization</a>; <a href="#row-k24">Copy overdispersion (read-half
 phi)</a>; <a href="#row-at02">Methylation state per CpG (methylated /
 unmethylated / intermediate)</a>; <a href="#row-at24">Constitutively
 methylated background</a>; <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>; <a href="#row-b07">Platform calibration line (offset and gain
-of methylation levels)</a>; <a href="#row-b23">Nucleosome footprint at
-open chromatin (cfDNA coverage, Griffin-style)</a>; <a href="#row-b26">Mixture check (second lineage above its limit)</a>; <a href="#row-b28">Unmethylated runs where every cell type is methylated
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>; <a href="#row-b47">The comparison call on the
+sequencing atlas v3 (read beside the signed-off call)</a>; <a href="#row-b07">Platform calibration line (offset and gain of
+methylation levels)</a>; <a href="#row-b23">Nucleosome footprint at open
+chromatin (cfDNA coverage, Griffin-style)</a>; <a href="#row-b26">Mixture check (second lineage above its limit)</a>; <a href="#row-b28">Unmethylated runs where every cell type is methylated
 (loss side of score first)</a>; <a href="#row-b31">Identification
 preparation (masks, calibration line and read-half noise before the
 call)</a>; <a href="#row-c02">Maintenance error rate (raw), interior
@@ -8930,7 +8937,13 @@ energy, which stand on M alone. Leaving it unmeasured, or applying it
 everywhere instead of only where it was read, would let a laboratory&#39;s
 systematic offset in conversion, depth or calling pass for biology, so
 every held-side reading would track the laboratory rather than the cell,
-and no two laboratories&#39; readings could be placed on one scale.</p>
+and no two laboratories&#39; readings could be placed on one scale. Read on
+all molecules rather than held calls only, the same atlas libraries give
+0.919 to 0.925: that number also carries the expectation&#39;s model of the
+non-held calls inside held molecules, which treats calls on one molecule
+as independent, while real calls on a molecule hang together. The term
+is therefore measured on held calls, where the law&#39;s steady-state
+maintenance error is the whole model.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-a11">the
 Decoder, A11</a>.</p>
@@ -10249,10 +10262,18 @@ evidence, and each cell scored on IAM&#39;s Law inside the mixture.</p>
 </thead>
 <tbody>
 <tr>
-<td><a href="#row-b01">The sequencing Deconvolver: cell-type composition
-from sequencing (Atlas_IAMCell v3)</a></td>
+<td><a href="#row-b01">The sequencing Deconvolver&#39;s call: cell-type
+composition from sequencing (the signed-off call)</a></td>
 <td>What share of this sample&#39;s DNA (for example cfDNA in plasma) comes
 from each cell type, and how much error attaches to that share?</td>
+<td>DERIVED</td>
+</tr>
+<tr>
+<td><a href="#row-b47">The comparison call on the sequencing atlas v3
+(read beside the signed-off call)</a></td>
+<td>How does the call on the sequencing atlas v3 reference (74 cell
+types, the law&#39;s levels where the layout holds or keeps unmethylated)
+compare with the signed-off call on the same sample?</td>
 <td>DERIVED</td>
 </tr>
 <tr>
@@ -10617,13 +10638,13 @@ fragments?</td>
 </tbody>
 </table>
 <p><a id="row-b01"></a></p>
-<h3 id="the-sequencing-deconvolver-cell-type-composition-from-sequencing-atlas_iamcell-v3">The
-sequencing Deconvolver: cell-type composition from sequencing
-(Atlas_IAMCell v3)</h3>
+<h3 id="the-sequencing-deconvolvers-call-cell-type-composition-from-sequencing-the-signed-off-call">The
+sequencing Deconvolver&#39;s call: cell-type composition from sequencing
+(the signed-off call)</h3>
 <p><strong>Basis:</strong> DERIVED</p>
-<p><strong>Read against.</strong> DERIVED: Shares are fitted against the
-reference computed in stage_law_constants.py from the law&#39;s measured
-inputs.</p>
+<p><strong>Read against.</strong> MEASURED (identification): Shares are
+fitted against the reference computed in stage_law_constants.py from the
+law&#39;s measured inputs.</p>
 <p><strong>Question.</strong> What share of this sample&#39;s DNA (for
 example cfDNA in plasma) comes from each cell type, and how much error
 attaches to that share?</p>
@@ -10633,7 +10654,7 @@ share, so that a change in mixture is never read as a change in a cell&#39;s
 operating point. It runs before any cell type is scored on the law:
 identify by address first, then score by performance.</p>
 <p><strong>Equation.</strong>
-<code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
+<code>at each marker CpG i: y_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0; weighted non-negative least squares with weight 1 / (sum_g f_g^2 sd_{g,i}^2 + lab_sd^2), refined over three passes; shares normalized to sum 1, the raw sum reported; 95 % intervals by resampling the markers and drawing each cell&#39;s level from its measured spread. Input levels: o_ref = q_ref + (o - q_s)(1 - q_ref)/(1 - q_s), q_s the sample&#39;s islands meter, q_ref the atlas&#39;s</code></p>
 <p><strong>What it does.</strong> Deconvolution splits a mixed sample&#39;s
 overall methylation signal into the proportional contributions of its
 constituent cell types using marker CpGs whose reference methylation
@@ -10653,6 +10674,29 @@ layout combined with the law (held level 1 - EPS_LAW, bare level 1/(1+D)
 built from M), but the deconvolution equation itself calls no IAM&#39;s Law
 function (per rule 7: identify by address first, then score by
 performance)</p>
+<p><strong>How it works.</strong> Splits one sequenced sample into the
+share of DNA from each cell type. The reference is the sequencing
+atlas&#39;s purified-cell reference for identification: 58 cell types,
+megakaryocytes included, at 5,799 marker CpGs, each cell&#39;s measured
+level (mu) and the spread a new person&#39;s cell has around it (sd),
+measured by role on purified cells. Identification is where the atlas&#39;s
+measured levels belong: they tell which cells are present and in what
+share; they never set the 1 of any reading. The sample&#39;s levels at those
+CpGs come from its own molecules; for the call only, they are put on the
+atlas laboratory&#39;s scale with the islands meter (o_ref above;
+stage_v4.signed_call_levels), measured on the sample&#39;s own calls at
+islands that no reference cell writes. Every reading after the call
+keeps its own rule, which never takes island marks as non-conversion.
+The fit (stage_v4.stage_d21 with signed=True, solver
+stage_deconv_v21.deconvolve) is weighted non-negative least squares:
+each marker&#39;s weight carries the reference cells&#39; measured spread and a
+laboratory term, refined over three passes from equal shares. The
+confirmation tools that follow (evidence families, the needed test
+against the sample&#39;s own stand-in) are recorded beside each cell and
+never remove a cell from this call. A second call on the sequencing
+atlas v3 is read beside it for comparison (row <a href="#row-b47">The
+comparison call on the sequencing atlas v3 (read beside the signed-off
+call)</a>); it feeds no reading.</p>
 <p><strong>Why it is built this way.</strong> Identify by address first,
 then score by performance: a change in the mixture must never be read as
 a change in a cell&#39;s writing. Weights fixed at equal shares keep the
@@ -10665,6 +10709,16 @@ the atlas. The held and unmethylated reference levels come from M and
 each cell&#39;s own layout, so the reference carries no one laboratory&#39;s
 counting noise; loose levels stay measured because the layout classes
 them loose (measured by role).</p>
+<p><strong>How it was tested.</strong> This call was signed off on the
+stored plasmas (granulocytes found in 30 of 30). Restored on the current
+chain, it reproduces each of the 30 plasmas&#39; signed-off shares exactly
+(largest difference 0.0000 on every cell; granulocytes in 30 of 30). The
+full one button was run on one plasma with and without the restored
+call, same machine, same input: no section of the results file was lost,
+every tool that ran before ran after, and the whole-sample maintenance
+reading, refused before for lack of a named cell, is read on the
+mixture. Without the islands correction of the input the largest share
+difference is 0.018, granulocytes still found in 30 of 30.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b01">the
 Decoder, B01</a>.</p>
@@ -10713,10 +10767,148 @@ confirmation</a>; <a href="#res-cell-shares-confirmation-rejected">Cells
 rejected by their own evidence</a>; <a href="#res-cell-shares-confirmation-reliability-by-injection">Reliability
 by injection</a>; <a href="#res-cell-shares-confirmation-second-method">Second method</a>; <a href="#res-cell-shares-confirmation-z">Each called cell&#39;s own stacked
 evidence (z)</a>; <a href="#res-cell-shares-main-solver-beside">Signed-off array solver&#39;s
-shares</a>; <a href="#res-cell-shares-reading">Reading name</a>; <a href="#res-cell-shares-unknown-cell">Unknown-cell share</a>; <a href="#res-deconv-tools">The Deconvolver&#39;s tools</a>; <a href="#res-deconv-tools-cells">Per-cell tool readings</a>; <a href="#res-deconv-tools-laboratory-correction">Laboratory correction in
+shares</a>; <a href="#res-cell-shares-needed-check">Cells the needed
+test would have removed</a>; <a href="#res-cell-shares-reading">Reading
+name</a>; <a href="#res-cell-shares-unknown-cell">Unknown-cell
+share</a>; <a href="#res-deconv-tools">The Deconvolver&#39;s tools</a>; <a href="#res-deconv-tools-cells">Per-cell tool readings</a>; <a href="#res-deconv-tools-laboratory-correction">Laboratory correction in
 the tools</a>; <a href="#res-deconv-tools-overdispersion">Copy
 overdispersion phi</a>; <a href="#res-deconv-tools-read-origin">Read
 origin summary</a>.</p>
+<p><strong>Credit.</strong> Reference-based deconvolution:
+MethAtlas/UXM/CelFiE. Non-negative least squares: Lawson C.L. &amp;
+Hanson R.J. (1974) Solving Least Squares Problems, Prentice-Hall,
+chapter 23 (reprinted SIAM 1995). Component separation (internal linear
+combination): Tegmark M., de Oliveira-Costa A. &amp; Hamilton A.J.S.
+(2003) Phys. Rev. D 68:123523, doi 10.1103/PhysRevD.68.123523; general
+reference: Planck Collaboration (2020) Planck 2018 results. IV. Diffuse
+component separation, A&amp;A 641:A4, doi 10.1051/0004-6361/201833881.
+Block-jackknife error propagation (patch-jackknife style): IAM (this
+work). References: Caggiano et al., Nature Communications 12, 2717
+(2021), doi:10.1038/s41467-021-22901-x; Moss et al., Nature
+Communications 9, 5068 (2018), doi:10.1038/s41467-018-07466-6; Sun et
+al., Proceedings of the National Academy of Sciences 112, (2015),
+doi:10.1073/pnas.1508736112. References: Moss et al., Nature
+Communications 9, 5068 (2018), doi:10.1038/s41467-018-07466-6.</p>
+<p><strong>Prior art.</strong> Reference-atlas deconvolution of plasma
+cfDNA: the plasma methylation profile is modeled as a linear combination
+of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25
+tissues and cell types); read-level methods (UXM, CelFiE, CelFEER,
+cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing
+markers and cell types in the reference. <a href="#prior-deconvolution">what this adds</a></p>
+<p><strong>Beware.</strong> At the cell level, cell types absent from
+the mixture are called present in 10-15% of fits, flat with depth,
+almost all sibling blood types of the background (T-cell subsets,
+macrophages, erythroid cells); close sibling types should be read with
+care. A cell type missing from the atlas is spread over its nearest
+neighbors. Low depth and few marker units widen the jackknife errors.
+The mixture model assumes every cell type releases DNA of the same kind
+and reads without bias; cell-specific yield is not modeled. With shares
+bounded at zero, a cell that is absent sits on the boundary, where the
+usual error formulas do not hold (the interval in <a href="#row-b03">Small-share credible interval</a> handles the boundary).
+The marker matrix&#39;s rank after masks is not reported per sample. The
+rule for reporting only a lineage sum when its members cannot be
+separated is applied case by case (for example kidney glomerular
+epithelium in <a href="#row-b03">Small-share credible interval</a>), not
+as one frozen rule. With the shares summing to 1 the fit is least
+squares on the simplex, not plain non-negative least squares; the
+jackknife&#39;s blocks and its behavior for a type at zero share are not
+stated here. When the reference levels come from the law, the shares and
+the law readings that use them are not independent; that deconvolution
+with the atlas&#39;s measured levels gives the same shares within error is
+the check.</p>
+<p><a href="#contents">Back to contents</a></p>
+<p><a id="row-b47"></a></p>
+<h3 id="the-comparison-call-on-the-sequencing-atlas-v3-read-beside-the-signed-off-call">The
+comparison call on the sequencing atlas v3 (read beside the signed-off
+call)</h3>
+<p><strong>Basis:</strong> DERIVED</p>
+<p><strong>Read against.</strong> DERIVED (held and unmethylated
+levels), MEASURED (loose): Shares are fitted against the reference
+computed in stage_law_constants.py from the law&#39;s measured inputs.</p>
+<p><strong>Question.</strong> How does the call on the sequencing atlas
+v3 reference (74 cell types, the law&#39;s levels where the layout holds or
+keeps unmethylated) compare with the signed-off call on the same
+sample?</p>
+<p><strong>Purpose.</strong> Splits a mixed sample, such as plasma
+cfDNA, into the share of DNA from each cell type with an error on every
+share, so that a change in mixture is never read as a change in a cell&#39;s
+operating point. It runs before any cell type is scored on the law:
+identify by address first, then score by performance.</p>
+<p><strong>Equation.</strong>
+<code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
+<p><strong>What it does.</strong> A second identification of the same
+sample on a different reference, printed beside the signed-off call so a
+researcher sees where the two agree and where they part. It feeds no
+reading.</p>
+<p><strong>IAM&#39;s Law used.</strong> none: this row solves the sample
+mixture (non-negative least squares fit of cell shares, block-jackknife
+errors) rather than reading the law directly; the dictionary entries
+mu_{g,i} it fits against are assembled upstream from each cell type&#39;s
+layout combined with the law (held level 1 - EPS_LAW, bare level 1/(1+D)
+built from M), but the deconvolution equation itself calls no IAM&#39;s Law
+function (per rule 7: identify by address first, then score by
+performance)</p>
+<p><strong>How it works.</strong> stage_seq_atlas.deconvolve_v3 at the
+v3 reference&#39;s 6,646 marker CpGs (74 cell types): held and unmethylated
+reference levels from IAM&#39;s Law at each cell&#39;s layout, loose levels
+measured; main&#39;s weighted non-negative fit, cells called present
+(Benjamini-Hochberg 5 %, share at least twice its uncertainty), the
+called cells refitted, intervals from bootstrapping the whole procedure.
+Written to the bundle as cell_shares_v3.</p>
+<p><strong>Why it is built this way.</strong> Identify by address first,
+then score by performance: a change in the mixture must never be read as
+a change in a cell&#39;s writing. Weights fixed at equal shares keep the
+shares linear in the levels and unbiased; weights refitted from the
+fitted shares pulled every planted share low. The fit is not clipped at
+zero, because a clip gives absent cells a positive share taken from
+present ones; a cell whose interval holds 0 is reported as not detected
+with its upper limit. raw_sum away from 1 says a cell is missing from
+the atlas. The held and unmethylated reference levels come from M and
+each cell&#39;s own layout, so the reference carries no one laboratory&#39;s
+counting noise; loose levels stay measured because the layout classes
+them loose (measured by role).</p>
+<p><strong>How it was tested.</strong> On the 30 stored plasmas, this
+call followed by the needed test kept granulocytes in 7 of 30, where the
+signed-off call finds them in 30 of 30; that is why it is printed as a
+comparison and not used as the call. Its planted checks (W_IDENT_SHARES,
+W_LAWREF, W_LAWREF_MAIN) still run.</p>
+<p><strong>The code.</strong> How the code carries this out, how it is
+tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b47">the
+Decoder, B47</a>.</p>
+<p><strong>What is new against the field.</strong> Reference-based
+methylation deconvolution is established: MethAtlas (Moss et al. 2018,
+non-negative least squares on a measured atlas), UXM (Loyfer et al.
+2023, fragment level), CelFiE (Caggiano et al. 2021, EM with unknown
+components), cfSort, MetDecode, and the Houseman and EpiDISH methods on
+arrays. All of them fit against reference levels measured on sorted
+cells or tissues. The mixture equation is kept, with a reference derived
+from theory: at markers a cell holds or keeps unmethylated, its level
+comes from IAM&#39;s Law at that cell&#39;s own layout. The fit is unclipped,
+with fixed weights and a k = 2 interval. No planted check yet covers a
+theory-derived methylation reference.</p>
+<p><strong>In power-system terms.</strong> <em>weighted least-squares
+state estimation</em> (same equation; no counterpart). Same mathematics,
+different quantities: the Deconvolver solves the cell shares by weighted
+least squares, each site weighted by its expected spread, exactly as a
+state estimator solves bus states from measurements weighted by their
+accuracy; the Deconvolver adds the constraint that no share is negative.
+The instrument&#39;s own grid_term and grid_plain for this input are not
+given, and no entry in the primer addresses a deconvolution mixture or
+cell-share quantity, so no grid counterpart can be honestly assigned
+here.</p>
+<p><strong>Other inputs.</strong> reference dictionary mu_{g,i}
+(cell-type atlas/layout crossed with law held/bare levels, built
+upstream of this step); block-jackknife partition structure for error
+propagation; the sample&#39;s measured beta_i values from bisulfite
+sequencing Cell sets: the sequencing atlas has 74 columns (58 base cell
+types and 16 added so the Deconvolver can recognize them); the
+Deconvolver searches all 74; the laboratory term and the column
+calibration use 73, every column except megakaryocytes, which are
+identification only (never a reference) and have no library from the
+atlas laboratory.</p>
+<p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_deconv_tools.py">stage_deconv_tools.py</a></p>
+<p><strong>What it produces.</strong> <a href="#res-cell-shares-v3">The
+comparison call on the sequencing atlas v3</a>.</p>
 <p><strong>Credit.</strong> Reference-based deconvolution:
 MethAtlas/UXM/CelFiE. Non-negative least squares: Lawson C.L. &amp;
 Hanson R.J. (1974) Solving Least Squares Problems, Prentice-Hall,
@@ -24216,7 +24408,7 @@ entry below says which kind it is.</p>
 <p><a id="results"></a></p>
 <h2 id="64-everything-iamcell-reports">6.4 Everything IAMCell
 reports</h2>
-<p>Every result the chain writes for a sample: 404 results, each with
+<p>Every result the chain writes for a sample: 406 results, each with
 its key in the run&#39;s bundle, the routes that produce it, and the
 instrument that computes it. Readings on IAM&#39;s Law are placed on the
 gauge (above); the others are reported with their own uncertainty and
@@ -24243,8 +24435,9 @@ carry it.</p>
 <tr>
 <td><strong>Reference</strong></td>
 <td>Atlas_IAMCell v3: 74 cell types at 28.2 million CpGs, with the law&#39;s
-level at every CpG (<a href="#row-b01">The sequencing Deconvolver:
-cell-type composition from sequencing (Atlas_IAMCell v3)</a>; <a href="#row-at01">Per-CpG methylation level, atlas layout (74 cell
+level at every CpG (<a href="#row-b01">The sequencing Deconvolver&#39;s
+call: cell-type composition from sequencing (the signed-off call)</a>;
+<a href="#row-at01">Per-CpG methylation level, atlas layout (74 cell
 types)</a>)</td>
 <td>IAM-Atlas v2.1: 79 cell types at 813,951 array sites, posterior
 levels with their range and donor spread (<a href="#row-r04">The array
@@ -24290,8 +24483,8 @@ average)</a>)</td>
 <td><strong>The call</strong></td>
 <td>Non-negative fit with the unknown-cell column; cells called at
 Benjamini-Hochberg 5 % and share at least 2 SE; the called cells
-refitted (<a href="#row-b01">The sequencing Deconvolver: cell-type
-composition from sequencing (Atlas_IAMCell v3)</a>; <a href="#row-b02">Cell-type detection call with false-discovery control
+refitted (<a href="#row-b01">The sequencing Deconvolver&#39;s call:
+cell-type composition from sequencing (the signed-off call)</a>; <a href="#row-b02">Cell-type detection call with false-discovery control
 (Benjamini-Hochberg q)</a>; <a href="#row-b21">Unknown cell type
 (reference-free deconvolution catch-all column)</a>)</td>
 <td>The same call on IAM-Atlas v2.1, with its own unknown-cell column
@@ -24569,13 +24762,14 @@ molecules</a>.</p>
 composition (the Deconvolver&#39;s shares)</h4>
 <p><code>cell_shares</code> · sequencing and arrays</p>
 <p>Which cell types the sample holds and in what share, each with its 95
-% interval, the cells called present and the unknown-cell share (B01,
-R04).</p>
+% interval, by the signed-off call (B01). Every share-dependent reading
+reads this block and no other.</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>; <a href="#row-b27">Dominant cell type and its share</a>; <a href="#row-b32">Candidate confirmation by its own evidence (reliability
-by injection, second method)</a>; <a href="#row-b33">Marker confidence
-map (where the named cells cannot explain the sample)</a>; <a href="#row-b35">Marker halves: the call on two disjoint halves of the
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>; <a href="#row-b27">Dominant cell type and its
+share</a>; <a href="#row-b32">Candidate confirmation by its own evidence
+(reliability by injection, second method)</a>; <a href="#row-b33">Marker
+confidence map (where the named cells cannot explain the sample)</a>; <a href="#row-b35">Marker halves: the call on two disjoint halves of the
 identifying CpGs</a>; <a href="#row-b41">Identification in Planck&#39;s
 order on arrays (450K, EPIC v1, EPIC v2)</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
@@ -24595,8 +24789,8 @@ proportions)).</strong>
 <p>The fit before the call: every atlas cell&#39;s share, kept beside the
 called fit.</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24606,8 +24800,8 @@ proportions)).</strong>
 <p>The array route&#39;s identification in Planck&#39;s order: masks, the call,
 the confirmation and the confidence map (B41).</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24617,8 +24811,8 @@ proportions)).</strong>
 <p>The share of DNA from the all-unmethylated background of plasma, when
 the calibration line measures it.</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24629,8 +24823,9 @@ proportions)).</strong>
 the wider of the whole-procedure block bootstrap and the bounded
 posterior.</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>; <a href="#row-b27">Dominant cell type and its share</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>; <a href="#row-b27">Dominant cell type and its
+share</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24642,8 +24837,8 @@ proportions)).</strong>
 <p>Cells called present (Benjamini-Hochberg 5 %, share at least 2 SE)
 and confirmed by their own stacked evidence.</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24654,8 +24849,8 @@ proportions)).</strong>
 cannot explain: leads to an unnamed writer or the person&#39;s own departure
 (B33).</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24667,9 +24862,9 @@ cell</h5>
 second method, injection reliability and the banana interval (B32,
 B35).</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>; <a href="#row-b19">Stacked per-cell signal across marker CpGs
-(brilliance-weighted z)</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>; <a href="#row-b19">Stacked per-cell signal across
+marker CpGs (brilliance-weighted z)</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24683,9 +24878,10 @@ small share</h5>
 <p>The bounded posterior of a small share and its trade-off with the
 unknown column.</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>; <a href="#row-b03">Small-share credible interval</a>; <a href="#row-b32">Candidate confirmation by its own evidence (reliability
-by injection, second method)</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>; <a href="#row-b03">Small-share credible
+interval</a>; <a href="#row-b32">Candidate confirmation by its own
+evidence (reliability by injection, second method)</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24693,9 +24889,9 @@ proportions)).</strong>
 <h5 id="marker-halves">Marker halves</h5>
 <p><code>cell_shares.confirmation.halves</code> · sequencing</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>; <a href="#row-b35">Marker halves: the call on two disjoint
-halves of the identifying CpGs</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>; <a href="#row-b35">Marker halves: the call on two
+disjoint halves of the identifying CpGs</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24703,9 +24899,9 @@ proportions)).</strong>
 <h5 id="lineages-in-the-confirmation">Lineages in the confirmation</h5>
 <p><code>cell_shares.confirmation.lineages</code> · sequencing</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>; <a href="#row-b04">Lineage-level fraction (cell types the
-reference cannot separate)</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>; <a href="#row-b04">Lineage-level fraction (cell
+types the reference cannot separate)</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24714,9 +24910,9 @@ proportions)).</strong>
 own evidence</h5>
 <p><code>cell_shares.confirmation.rejected</code> · sequencing</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>; <a href="#row-b32">Candidate confirmation by its own evidence
-(reliability by injection, second method)</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>; <a href="#row-b32">Candidate confirmation by its
+own evidence (reliability by injection, second method)</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24725,9 +24921,9 @@ proportions)).</strong>
 <p><code>cell_shares.confirmation.reliability_by_injection</code> ·
 sequencing</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>; <a href="#row-b32">Candidate confirmation by its own evidence
-(reliability by injection, second method)</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>; <a href="#row-b32">Candidate confirmation by its
+own evidence (reliability by injection, second method)</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24735,9 +24931,9 @@ proportions)).</strong>
 <h5 id="second-method">Second method</h5>
 <p><code>cell_shares.confirmation.second_method</code> · sequencing</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>; <a href="#row-b32">Candidate confirmation by its own evidence
-(reliability by injection, second method)</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>; <a href="#row-b32">Candidate confirmation by its
+own evidence (reliability by injection, second method)</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24746,10 +24942,11 @@ proportions)).</strong>
 stacked evidence (z)</h5>
 <p><code>cell_shares.confirmation.z</code> · sequencing</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>; <a href="#row-b19">Stacked per-cell signal across marker CpGs
-(brilliance-weighted z)</a>; <a href="#row-b32">Candidate confirmation
-by its own evidence (reliability by injection, second method)</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>; <a href="#row-b19">Stacked per-cell signal across
+marker CpGs (brilliance-weighted z)</a>; <a href="#row-b32">Candidate
+confirmation by its own evidence (reliability by injection, second
+method)</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24763,8 +24960,22 @@ shares</h5>
 <p>The signed-off array solver&#39;s shares on the same sample, printed
 beside the call for comparison.</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>.</p>
+<p><strong>Equation (Cell-type composition (deconvolution, cell-type
+proportions)).</strong>
+<code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
+<p><a id="res-cell-shares-needed-check"></a></p>
+<h5 id="cells-the-needed-test-would-have-removed">Cells the needed test
+would have removed</h5>
+<p><code>cell_shares.needed_check</code> · sequencing · every sequencing
+run</p>
+<p>The cells the needed test against the sample&#39;s own stand-in would
+have dropped from the call, recorded beside the call; the signed-off
+call keeps every cell (B01).</p>
+<p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24773,8 +24984,8 @@ proportions)).</strong>
 <p><code>cell_shares.reading</code> · sequencing and arrays</p>
 <p>The reading&#39;s name in the bundle.</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24792,9 +25003,9 @@ needed? Its share at its own unmethylated runs</a>.</p>
 <p>The share the unknown-cell column takes (the law&#39;s levels in the
 majority state at each marker).</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>; <a href="#row-b21">Unknown cell type (reference-free
-deconvolution catch-all column)</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>; <a href="#row-b21">Unknown cell type
+(reference-free deconvolution catch-all column)</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24900,6 +25111,15 @@ Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)</a>.</p>
 Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)</a>.</p>
 <p><strong>Equation (Cell-type composition from arrays).</strong>
 <code>beta_i = sum f_g mu_g,i + e_i on IAM-Atlas v2.1 markers</code></p>
+<p><a id="res-cell-shares-v3"></a></p>
+<h4 id="the-comparison-call-on-the-sequencing-atlas-v3">The comparison
+call on the sequencing atlas v3</h4>
+<p><code>cell_shares_v3</code> · sequencing · every sequencing run</p>
+<p>The same sample identified on the sequencing atlas v3 reference
+(B47), printed beside the signed-off call for comparison; it feeds no
+reading.</p>
+<p><strong>Computed by.</strong> <a href="#row-b47">The comparison call
+on the sequencing atlas v3 (read beside the signed-off call)</a>.</p>
 <p><a id="res-cells-found"></a></p>
 <h4 id="cells-found-each-read-on-its-own-reference">Cells found, each
 read on its own reference</h4>
@@ -24924,8 +25144,8 @@ purity check (declared cell type vs measured)</a>; <a href="#row-b27">Dominant c
 matched filter, stacked signals, the second method, reliability, the
 banana interval, the shares above background (B03-B21).</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>; <a href="#row-b02">Cell-type detection call with
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>; <a href="#row-b02">Cell-type detection call with
 false-discovery control (Benjamini-Hochberg q)</a>; <a href="#row-b03">Small-share credible interval</a>; <a href="#row-b04">Lineage-level fraction (cell types the reference cannot
 separate)</a>; <a href="#row-b05">Cell-type-specific matched filter
 (signal of one cell, nulling its close relatives)</a>; <a href="#row-b06">Deconvolution goodness of fit (residual, unexplained
@@ -24949,10 +25169,11 @@ control (Benjamini-Hochberg q)).</strong>
 <p><code>deconv_tools.cells</code> · sequencing</p>
 <p>Each candidate cell&#39;s readings from every tool.</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>; <a href="#row-b03">Small-share credible interval</a>; <a href="#row-b05">Cell-type-specific matched filter (signal of one cell,
-nulling its close relatives)</a>; <a href="#row-b19">Stacked per-cell
-signal across marker CpGs (brilliance-weighted z)</a>.</p>
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>; <a href="#row-b03">Small-share credible
+interval</a>; <a href="#row-b05">Cell-type-specific matched filter
+(signal of one cell, nulling its close relatives)</a>; <a href="#row-b19">Stacked per-cell signal across marker CpGs
+(brilliance-weighted z)</a>.</p>
 <p><strong>Equation (Cell-type composition (deconvolution, cell-type
 proportions)).</strong>
 <code>levels at marker units: beta_i = sum_g f_g mu_{g,i} + e_i, f_g &gt;= 0, sum f_g = 1 (non-negative least squares, jackknife errors); mu_{g,i} = the type&#39;s layout x the law (held 1 - eps, bare 1/(1 + D)) once the dictionary is built</code></p>
@@ -24989,8 +25210,8 @@ tools</h5>
 <p>The laboratory&#39;s term as applied inside the tools&#39; expected
 levels.</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>; <a href="#row-b02">Cell-type detection call with
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>; <a href="#row-b02">Cell-type detection call with
 false-discovery control (Benjamini-Hochberg q)</a>; <a href="#row-b03">Small-share credible interval</a>.</p>
 <p><a id="res-deconv-tools-law-channel"></a></p>
 <h5 id="shares-on-the-laws-channels">Shares on the law&#39;s channels</h5>
@@ -25021,8 +25242,8 @@ cannot separate)).</strong>
 <p>The run&#39;s extra scatter measured from its two random read halves,
 used in every interval (K24).</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>; <a href="#row-b02">Cell-type detection call with
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>; <a href="#row-b02">Cell-type detection call with
 false-discovery control (Benjamini-Hochberg q)</a>; <a href="#row-b03">Small-share credible interval</a>.</p>
 <p><a id="res-deconv-tools-present"></a></p>
 <h5 id="cells-present-by-the-tools">Cells present by the tools</h5>
@@ -25039,8 +25260,8 @@ control (Benjamini-Hochberg q)).</strong>
 <p>Molecules confidently assigned (posterior at least 0.95, at least 3
 marker CpGs) and molecules unlike any atlas cell.</p>
 <p><strong>Computed by.</strong> <a href="#row-b01">The sequencing
-Deconvolver: cell-type composition from sequencing (Atlas_IAMCell
-v3)</a>; <a href="#row-b02">Cell-type detection call with
+Deconvolver&#39;s call: cell-type composition from sequencing (the
+signed-off call)</a>; <a href="#row-b02">Cell-type detection call with
 false-discovery control (Benjamini-Hochberg q)</a>; <a href="#row-b03">Small-share credible interval</a>.</p>
 <p><a id="res-deconv-tools-unknown-cell"></a></p>
 <h5 id="unknown-cell-tools">Unknown cell (tools)</h5>
@@ -25136,8 +25357,9 @@ call)</a>.</p>
 <p><a id="res-label-check"></a></p>
 <h4 id="label-check">Label check</h4>
 <p><code>label_check</code> · sequencing and arrays</p>
-<p>The declared specimen against the cells found; the label picks the
-route only (B09).</p>
+<p>The specimen as stated, compared with the cells found in the sample&#39;s
+own data (B09). The label never chooses a route, a tool, a reference or
+a reader; it is recorded and compared only.</p>
 <p><strong>Computed by.</strong> <a href="#row-b09">Sample identity /
 purity check (declared cell type vs measured)</a>.</p>
 <p><strong>Equation (Sample identity / purity check (declared cell type
@@ -25149,7 +25371,7 @@ vs measured)).</strong>
 <h5 id="label-agrees-with-the-cells-found">Label agrees with the cells
 found</h5>
 <p><code>label_check.agrees</code> · sequencing and arrays</p>
-<p>Whether the declared specimen matches the cells the Deconvolver found
+<p>Whether the stated specimen matches the cells the Deconvolver found
 (B09).</p>
 <p><strong>Computed by.</strong> <a href="#row-b09">Sample identity /
 purity check (declared cell type vs measured)</a>.</p>
@@ -31313,7 +31535,7 @@ separate a mixture against measured references and stop at the shares.
 This one uses a physically derived reference, and after identifying the
 cells it reads each one&#39;s maintenance and de novo writing on the law,
 which is what plasma-based detection of a single organ needs.</p>
-<p><strong>In this database (48 rows):</strong> <a href="#row-k20">K20</a>, <a href="#row-b01">B01</a>, <a href="#row-r04">R04</a>, <a href="#row-b41">B41</a>, <a href="#row-t33">T33</a>, <a href="#row-b45">B45</a>, <a href="#row-b02">B02</a>, <a href="#row-b03">B03</a>, <a href="#row-b04">B04</a>, <a href="#row-b05">B05</a>, <a href="#row-b06">B06</a>, <a href="#row-b07">B07</a>, <a href="#row-b09">B09</a>, <a href="#row-b10">B10</a>, <a href="#row-b12">B12</a>, <a href="#row-b13">B13</a>, <a href="#row-b14">B14</a>, <a href="#row-b15">B15</a>, <a href="#row-b16">B16</a>, <a href="#row-b46">B46</a>, <a href="#row-b17">B17</a>, <a href="#row-b18">B18</a>, <a href="#row-b19">B19</a>, <a href="#row-b20">B20</a>, <a href="#row-b21">B21</a>, <a href="#row-b22">B22</a>, <a href="#row-b23">B23</a>, <a href="#row-b24">B24</a>, <a href="#row-b25">B25</a>, <a href="#row-b26">B26</a>, <a href="#row-b27">B27</a>, <a href="#row-b28">B28</a>, <a href="#row-b29">B29</a>, <a href="#row-b30">B30</a>, <a href="#row-b31">B31</a>, <a href="#row-b32">B32</a>, <a href="#row-b33">B33</a>, <a href="#row-b34">B34</a>, <a href="#row-b35">B35</a>, <a href="#row-b36">B36</a>, <a href="#row-b37">B37</a>, <a href="#row-b38">B38</a>, <a href="#row-b44">B44</a>, <a href="#row-b39">B39</a>, <a href="#row-b40">B40</a>, <a href="#row-b42">B42</a>, <a href="#row-b43">B43</a>, <a href="#row-j03">J03</a>.</p>
+<p><strong>In this database (49 rows):</strong> <a href="#row-k20">K20</a>, <a href="#row-b01">B01</a>, <a href="#row-b47">B47</a>, <a href="#row-r04">R04</a>, <a href="#row-b41">B41</a>, <a href="#row-t33">T33</a>, <a href="#row-b45">B45</a>, <a href="#row-b02">B02</a>, <a href="#row-b03">B03</a>, <a href="#row-b04">B04</a>, <a href="#row-b05">B05</a>, <a href="#row-b06">B06</a>, <a href="#row-b07">B07</a>, <a href="#row-b09">B09</a>, <a href="#row-b10">B10</a>, <a href="#row-b12">B12</a>, <a href="#row-b13">B13</a>, <a href="#row-b14">B14</a>, <a href="#row-b15">B15</a>, <a href="#row-b16">B16</a>, <a href="#row-b46">B46</a>, <a href="#row-b17">B17</a>, <a href="#row-b18">B18</a>, <a href="#row-b19">B19</a>, <a href="#row-b20">B20</a>, <a href="#row-b21">B21</a>, <a href="#row-b22">B22</a>, <a href="#row-b23">B23</a>, <a href="#row-b24">B24</a>, <a href="#row-b25">B25</a>, <a href="#row-b26">B26</a>, <a href="#row-b27">B27</a>, <a href="#row-b28">B28</a>, <a href="#row-b29">B29</a>, <a href="#row-b30">B30</a>, <a href="#row-b31">B31</a>, <a href="#row-b32">B32</a>, <a href="#row-b33">B33</a>, <a href="#row-b34">B34</a>, <a href="#row-b35">B35</a>, <a href="#row-b36">B36</a>, <a href="#row-b37">B37</a>, <a href="#row-b38">B38</a>, <a href="#row-b44">B44</a>, <a href="#row-b39">B39</a>, <a href="#row-b40">B40</a>, <a href="#row-b42">B42</a>, <a href="#row-b43">B43</a>, <a href="#row-j03">J03</a>.</p>
 <p><strong>Methods and data credited.</strong> Reference-based
 deconvolution: Moss J. et al. (2018) Nat. Commun. 9:5068 (meth_atlas);
 Loyfer N. et al. (2023) Nature 613:355 (UXM, fragment-level); Caggiano
@@ -31676,7 +31898,7 @@ Tinto, Estabrook &amp; Armstrong 2002 Phys. Rev. D 65:082003</td>
 </tr>
 </tbody>
 </table>
-<p>25 instruments:</p>
+<p>26 instruments:</p>
 <table>
 <thead>
 <tr>
@@ -31697,8 +31919,16 @@ resampling over CpG blocks and posterior draws, so the interval stated
 for a plasma cell share is calibrated ...</td>
 </tr>
 <tr>
-<td><a href="#row-b01">The sequencing Deconvolver: cell-type composition
-from sequencing (Atlas_IAMCell v3)</a></td>
+<td><a href="#row-b01">The sequencing Deconvolver&#39;s call: cell-type
+composition from sequencing (the signed-off call)</a></td>
+<td>Reference-based deconvolution: MethAtlas/UXM/CelFiE.</td>
+<td>Splits a mixed sample, such as plasma cfDNA, into the share of DNA
+from each cell type with an error on every share, so that a change in
+mixture is never read as a change in a cell&#39;s operating point.</td>
+</tr>
+<tr>
+<td><a href="#row-b47">The comparison call on the sequencing atlas v3
+(read beside the signed-off call)</a></td>
 <td>Reference-based deconvolution: MethAtlas/UXM/CelFiE.</td>
 <td>Splits a mixed sample, such as plasma cfDNA, into the share of DNA
 from each cell type with an error on every share, so that a change in
@@ -33762,8 +33992,8 @@ zero (redshift).</td>
 <p>Everything IAMCell offers, one line each, in the order it appears in
 this Handbook. Each line links to its place.</p>
 <p><a id="index-instruments"></a></p>
-<h2 id="i1-the-instruments-and-tools-202">I.1 The instruments and tools
-(202)</h2>
+<h2 id="i1-the-instruments-and-tools-203">I.1 The instruments and tools
+(203)</h2>
 <ol type="1">
 <li><a href="#row-at01">Per-CpG methylation level, atlas layout (74 cell
 types)</a></li>
@@ -33857,8 +34087,10 @@ normalization</a></li>
 <li><a href="#row-k24">Copy overdispersion (read-half phi)</a></li>
 <li><a href="#row-k25">Metering uncertainty of every whole-sample
 reading (counting, and genome-block resampling)</a></li>
-<li><a href="#row-b01">The sequencing Deconvolver: cell-type composition
-from sequencing (Atlas_IAMCell v3)</a></li>
+<li><a href="#row-b01">The sequencing Deconvolver&#39;s call: cell-type
+composition from sequencing (the signed-off call)</a></li>
+<li><a href="#row-b47">The comparison call on the sequencing atlas v3
+(read beside the signed-off call)</a></li>
 <li><a href="#row-r04">The array Deconvolver: cell-type composition from
 arrays (IAM-Atlas v2.1)</a></li>
 <li><a href="#row-b41">Identification in Planck&#39;s order on arrays (450K,
@@ -34219,7 +34451,7 @@ sample&#39;s cells around 1 (<code>SHARED_OFFSET_HALFWIDTH</code>)</a></li>
 </ol>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="index-results"></a></p>
-<h2 id="i3-the-results-404">I.3 The results (404)</h2>
+<h2 id="i3-the-results-406">I.3 The results (406)</h2>
 <p>Every result a sample&#39;s report can carry, by name, linked to its
 entry (what it determines, its equation, the instrument that produces
 it).</p>
@@ -34283,6 +34515,8 @@ method</a></li>
 stacked evidence (z)</a></li>
 <li><a href="#res-cell-shares-main-solver-beside">Signed-off array
 solver&#39;s shares</a></li>
+<li><a href="#res-cell-shares-needed-check">Cells the needed test would
+have removed</a></li>
 <li><a href="#res-cell-shares-reading">Reading name</a></li>
 <li><a href="#res-cell-shares-refit">Refit without cells not
 needed</a></li>
@@ -34307,6 +34541,8 @@ solver&#39;s shares (arrays)</a></li>
 (arrays)</a></li>
 <li><a href="#res-cell-shares-blood6-withheld">Cells withheld
 (arrays)</a></li>
+<li><a href="#res-cell-shares-v3">The comparison call on the sequencing
+atlas v3</a></li>
 <li><a href="#res-cells-found">Cells found, each read on its own
 reference</a></li>
 <li><a href="#res-cells-found-cells">Cells found and their
