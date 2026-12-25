@@ -946,10 +946,15 @@ $$M = \frac{\Delta G_{\mathrm{ATP}}}{R\,T} = \frac{\Delta G_{\mathrm{ATP}}}{N_A\
 
 M is a ratio of two energies, so it has no units.
 
-Every term is a textbook quantity. ΔG<sub>ATP</sub> and body temperature were measured and published long before IAMCell existed, and the gas constant R only puts energy and temperature into the same units. Nothing in M is hidden or proprietary. What is new is not the ingredients but the recognition that their ratio fixes the state a kept record must hold, with the same form in physical systems that have nothing to do with biology (see the end of this section).
+These are not new numbers. ΔG<sub>ATP</sub> and body temperature were measured and published long before IAMCell existed, and the gas constant R only puts energy and temperature into the same units. Nothing in M is hidden or proprietary. What is new is not the ingredients but the recognition that their ratio fixes the state a kept record must hold, with the same form in physical systems that have nothing to do with biology (see the end of this section).
 
-- **The numerator, ΔG<sub>ATP</sub>**, is the free energy released by hydrolyzing one ATP *inside a living cell*, about 54 kJ/mol. ATP is the energy supply that every enzyme in the cell draws on to do ordering work, including the enzymes that write methyl marks back onto DNA.
-- **The denominator, RT** (or k<sub>B</sub>T per molecule), is the size of one random thermal kick at the cell's own temperature, 37 °C (310.15 K). Thermal kicks are what knock a record toward disorder.
+Every term is a textbook quantity:
+
+- **ΔG<sub>ATP</sub> ≈ 54,000 J/mol**: the Gibbs free energy released by hydrolyzing one mole of ATP *under cellular conditions*. ATP is the cell's energy currency, the packet every enzyme spends to do one step of ordering work, including the enzymes that write methyl marks back onto DNA. Cell biology texts give the in-cell value as roughly 50 to 60 kJ/mol.
+- **R = 8.314 J/(mol·K)**: the gas constant, the bookkeeping constant that puts energy and temperature into the same units (per molecule it is Boltzmann's constant, k<sub>B</sub>).
+- **T = 310.15 K**: body temperature, exactly 37 °C in kelvin.
+
+So the denominator, RT, is the size of one random thermal kick at 37 °C: the noise that works to randomize the record. Thermal kicks are what knock a record toward disorder.
 
 So M answers one question: **how many times larger is the energy one ATP can put into keeping order than the thermal noise working to undo it?** For a human cell the answer is 20.94. One unit of ordering energy stands about 21 thermal kicks above the noise. That margin of fidelity over the noise floor is what lets a cell keep a record at all.
 
