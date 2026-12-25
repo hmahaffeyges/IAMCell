@@ -355,7 +355,7 @@ Methods that do not come from cosmology: the methods of this work first, then ev
 |---|---|---|---|---|
 | README.md | 3,831 | `14ce519981f09674` | - | stage_atlas_layers.py, stage_iamcell_atlas.py, wire_checks.py |
 | atlas_law_calibration_v1.json | 18,471 | `19e4ba91351a5333` | JSON, keys: laboratory_terms, columns, version | build_atlas_calibration.py, stage_atlas_layers.py |
-| atlas_law_calibration_v3.json | 12,653 | `166200cfe84f70ff` | JSON, keys: version, laboratory_terms, columns | build_atlas_calibration.py, stage_atlas_layers.py |
+| atlas_law_calibration_v3.json | 12,627 | `f939e67c38f4a1b8` | JSON, keys: version, laboratory_terms, columns | build_atlas_calibration.py, stage_atlas_layers.py |
 | atlas_law_calibration_v3_libraries.csv | 12,784 | `3e1b744945c9df0c` | CSV: gsm, atlas_column, reading, reading_se, isolated_losses_counted, isolated_losses_expected, held_only_molecules | README.md (the rebuild recipe) |
 
 </details>
