@@ -402,6 +402,15 @@ The physics is derived, and its predictions have met real data. The atlases are 
 
 That's how science should work: the law, the code and the data in the open, so anyone can see for themselves.
 
+### How much is behind it
+
+IAMCell is not a single formula wrapped in a script. Every number below is counted from the instrument's own code each time it is released, never typed by hand, and the Handbook gives each one in detail ([IAMCell by the numbers](IAMCELL_INSTRUMENT_HANDBOOK.md#numbers)).
+
+- **The code:** 117 modules; 1,494 functions plus 167 inner helpers; 23,501 lines of code and 4,362 lines of in-code documentation; 126 planted checks, each a sample with a known answer the instrument must recover.
+- **What goes in:** 90 options of the one command, 5 routes into it (sequencing files of several kinds, and methylation arrays), and 216 reference files, each linked to the instruments that read it.
+- **What comes out:** 404 reportable results, 312 on the sequencing route and 152 on the array route (some on both). By kind: 76 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options. Beside them, 263 settings and run details.
+- **What is described:** 202 instruments and tools, each with its own Handbook entry; 50 pieces of IAM's Law, each computable on its own.
+
 ---
 
 ## 11. Before you open the repository
