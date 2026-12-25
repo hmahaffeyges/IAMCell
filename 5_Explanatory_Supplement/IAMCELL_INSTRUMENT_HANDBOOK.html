@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-f557bd82641063d2; law module b0180d9b492c93c2). One of the four
+e199163f165c9892; law module b0180d9b492c93c2). One of the four
 instrument documents, with the book, the SOP and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -2270,7 +2270,7 @@ settings and run details beside them.</p>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit f6a6a9706
+<p>Counted from the instrument&#39;s code and outputs at commit 6af1ee7e4
 each time the documents are built.</p>
 <table>
 <thead>
@@ -4460,7 +4460,23 @@ is subtracted, which sets the width of the operating range around the
 law&#39;s reference level so that a real exceedance is not mistaken for
 person-to-person spread.</p>
 <p><strong>Equation.</strong>
-<code>d1 = (pA - pB) / 2; c1 = [pA(1-pA)/(nA-1) + pB(1-pB)/(nB-1)] / 4; sigma2 = 4 * mean(d1^2 - c1) / (1/kA + 1/kB), averaged over CpGs within +-500 bp of each other in the same segment (one CpG island, or one inter-island stretch), requiring &gt;=3 such CpGs, left unfloored</code></p>
+<code>d1 = (pA - pB) / 2; c1 = [pA(1-pA)/(nA-1) + pB(1-pB)/(nB-1)] / 4; sigma2 = 4 * mean(d1^2 - c1) / (1/kA + 1/kB), averaged over CpGs within +-500 bp of each other in the same segment (one CpG island, or one inter-island stretch), requiring &gt;=3 such CpGs, left unfloored</code><br />
+<em>Symbols:</em> pA, pB: the methylated fraction at the CpG in donor
+half A and in donor half B, each pooled over that half&#39;s libraries
+(methylated calls / covered calls). nA, nB: the covered calls (reads) at
+the CpG in half A and in half B, pooled over the half&#39;s libraries; both
+must be at least 10. kA, kB: the number of libraries (donors) of the
+cell assigned to half A and to half B (the half column of the build&#39;s
+library table). d1: half of the difference between the two halves. c1:
+the counting (binomial) part of d1&#39;s variance, from the reads. sigma2:
+the person (donor-to-donor) variance at the CpG. Why 4/(1/kA + 1/kB): if
+each donor sits sigma2 away from the cell&#39;s level, a half&#39;s mean of kA
+donors carries person variance sigma2/kA, so the difference of the two
+halves carries sigma2 (1/kA + 1/kB) plus counting; d1 is half of that
+difference, so its variance is sigma2 (1/kA + 1/kB)/4 + c1, and sigma2 =
+4 (d1^2 - c1)/(1/kA + 1/kB). This treats each donor as weighing equally
+within its half; the halves pool reads, so a donor with many more reads
+weighs more than this assumes.</p>
 <p><strong>What it does.</strong> This quantifies, CpG by CpG, how much
 the methylation call genuinely moves from one person to another --
 distinct from the sampling noise that comes from finite read depth in
@@ -4534,8 +4550,8 @@ the person part of the operating range around the law&#39;s level.</p>
 methylation fractions pA, pB and their read depths nA, nB (&gt;=10
 reads/half, a data-format and QC requirement); segment definition at
 +-500 bp within one island or one inter-island stretch; minimum 3 CpGs
-per segment; kA, kB segment CpG counts -- all sample- and assay-derived
-quantities, not law constants</p>
+per segment; kA, kB the number of libraries (donors) in each half -- all
+sample- and assay-derived quantities, not law constants</p>
 <p><strong>Why it is measured, not derived.</strong> this is a
 person-to-person biological difference -- how much true methylation
 level varies across real donors at a CpG -- which is a property of the
@@ -8738,7 +8754,16 @@ difference in the DNA itself; the guard marks it so genetics is not read
 as a change in writing.</p>
 <p><strong>Other inputs.</strong> common-variant CpG catalog packaged as
 Runtime Matrices/Variant_Mask/variant_cpg_mask_v1.npz; locator place
-coordinates from the atlas; no law constants are used in this check.</p>
+coordinates from the atlas; no law constants are used in this check. The
+catalog: UCSC&#39;s hg19 table snp151Common (dbSNP build 151; UCSC&#39;s common
+set, variants with a minor allele frequency of at least 1 % that map to
+one place in the genome), single-base variants only (class &#39;single&#39;); a
+CpG is masked when its C or its G is such a variant. Built by Runtime
+Matrices/Variant_Mask/build_variant_mask.py from snp151Common.txt.gz
+(hgdownload.soe.ucsc.edu/goldenPath/hg19/database/) and the hg19 CpG
+dictionary (CpG.bed.gz, 28,217,448 CpGs) of the repository&#39;s index
+release. Variants without frequency data and a person&#39;s own rare
+variants are not in the mask.</p>
 <p><strong>In the chain.</strong> <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_where.py">stage_where.py</a>,
 <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/chain/stage_q2_selfref.py">stage_q2_selfref.py</a></p>
 <p><strong>Credit.</strong> References: Loyfer et al., Nature 613,
