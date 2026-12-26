@@ -13,7 +13,7 @@ jobs:
       matrix: {layout: [original, iamcell]}
     steps:
       - uses: actions/checkout@v4
-        with: {ref: instrument}
+        with: {ref: main}
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - name: The chain in the chosen layout

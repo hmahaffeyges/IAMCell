@@ -19,11 +19,12 @@ jobs:
           echo "source commit $(git rev-parse --short HEAD)" | tee $RUNNER_TEMP/source.txt
           cd $GITHUB_WORKSPACE && rm -rf IAMCell_Instrument && python3 .github/move/move_instrument.py $RUNNER_TEMP/src .github/move/instrument_files.txt .
           echo "files: $(find IAMCell_Instrument -type f | wc -l), size: $(du -sh IAMCell_Instrument | cut -f1), old name left: $(grep -rl MethylPhys IAMCell_Instrument | wc -l)"
-      - name: Commit to the instrument branch
+      - name: Commit to the base branch (IAMCell main holds the chain)
         run: |
           N=$(git log -1 --format=%an); E=$(git log -1 --format=%ae)
-          git checkout -q -B instrument
-          git add IAMCell_Instrument && git -c user.name="$N" -c user.email="$E" commit -q -m "The IAMCell Instrument: the program and the files it opens, moved from IAM-Validation $(cut -d' ' -f3 $RUNNER_TEMP/source.txt) (renamed; layout kept)" && git push -q -f origin instrument
+          git add -A IAMCell_Instrument
+          if git diff --cached --quiet; then echo "the instrument is unchanged"; else git -c user.name="$N" -c user.email="$E" commit -q -m "The IAMCell Instrument: the program and the files it opens, from IAM-Validation $(cut -d' ' -f3 $RUNNER_TEMP/source.txt) (renamed; layout kept)"; fi
+          for i in 1 2 3 4 5; do git pull -q --rebase origin "${{ inputs.base }}" && git push -q origin HEAD:"${{ inputs.base }}" && break; sleep 10; done
           git log --oneline -1
   checks:
     needs: move
@@ -34,7 +35,7 @@ jobs:
       matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7]}
     steps:
       - uses: actions/checkout@v4
-        with: {ref: instrument}
+        with: {ref: "${{ inputs.base }}"}
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - name: Environment
