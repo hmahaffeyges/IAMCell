@@ -4,7 +4,6 @@
 
 <sub><sub>Original artwork for IAMCell.</sub></sub>
 
-
 ---
 
 ## IAMCell in one minute

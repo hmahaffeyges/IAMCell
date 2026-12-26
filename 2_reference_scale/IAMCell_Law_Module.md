@@ -1,5 +1,5 @@
 # The law module: the equations of state of the methylome
-**IAMCell: Physics of Informational Fidelity & Metrology of the Methylome — a study sheet**
+**IAMCell: Physics of Informational Fidelity: Metrology of the Methylome — a study sheet**
 
 *Every value of the law below is computed from the instrument's law module; none is typed. Measured values quoted beside them are given with their sources. The full derivations, with every step and argument, are in the long form ([IAM_LAW_DERIVATION_LONG_FORM.md](IAM_LAW_DERIVATION_LONG_FORM.md), in this folder); `IAMCell_equations.py` and `iam_law_checks.py`, beside it, reproduce every number.*
 
@@ -25,7 +25,7 @@ One word on the term: in textbook physics, "equation of state" usually describes
 
 1. **Read one sample without a control group.** The reference point, floor and ceiling come from the free energy of ATP and the cell's temperature, so your answer does not move with the controls you happened to choose. The laboratory term and the operating widths are measured once on reference material, as a meter's calibration certificate, not chosen per study. *(the hold, the floor, the ceiling)*
 2. **Compare laboratories, platforms and years on one scale.** A laboratory enters as one measured term, the same for every cell type, so sequencing and arrays, your laboratory and another, meet on one physical scale. *(one ATP; the laboratory term)*
-3. **Score every cell in a blood draw, not just the mixture.** Each cell type found in plasma is read on the law at its own neighborhood, including cell types for which no reference cohort exists anywhere. *(the neighborhood, the unmethylated side)*
+3. **Score each cell type in a sample, not just the mixture.** Each cell type the instrument finds is read on the law at its own neighborhood, including cell types for which no reference cohort exists anywhere. In cell-free DNA, the cells present are identified and the whole sample is scored at ordinary depth; scoring each cell separately needs deeper sequencing than most plasma libraries carry. *(the neighborhood, the unmethylated side)*
 4. **See direction, not just abnormality.** A reading is less fidelity (toward the ceiling) or more fidelity (toward the floor), with its distance from the reference point and its distance to the ceiling. *(the gauge)*
 5. **Ask why the methylome sits where it does, not only where.** Why a maintained site holds 95.5 %, why islands stay clear (a stray mark about 1 call in 59), why partially methylated domains begin at 1/e: segmentation thresholds become constants. *(the hold, the unmethylated side, the neighborhood)*
 6. **Put an energy on fidelity.** 3.07 k_BT holds each mark, 14.6 % of every ATP: methylation connects to metabolism (ATP state, methyl-donor supply) as a cost you can compute. *(the price of fidelity)*
