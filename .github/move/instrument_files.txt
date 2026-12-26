@@ -20,7 +20,6 @@ Biological_Physics/MethylPhys/atlas/v2.1/sites_key_hg38.json
 Biological_Physics/MethylPhys/atlas/v2.1/sites_key_hg38.parquet
 Biological_Physics/MethylPhys/atlas/v2.1/sites_sequencing_key.parquet
 Biological_Physics/MethylPhys/chain/CHAIN_MANIFEST.md
-Biological_Physics/MethylPhys/chain/CPG_Lessons_Learned_2026-06-29.md
 Biological_Physics/MethylPhys/chain/MethylPhys_Interface/Planck_Parchment_RGB.txt
 Biological_Physics/MethylPhys/chain/MethylPhys_Interface/README.md
 Biological_Physics/MethylPhys/chain/MethylPhys_Interface/data/Planck_Parchment_RGB.txt
@@ -41,8 +40,6 @@ Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_draw.py
 Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_sample.py
 Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_series.py
 Biological_Physics/MethylPhys/chain/README.md
-Biological_Physics/MethylPhys/chain/ROADMAP_TaskTracker.md
-Biological_Physics/MethylPhys/chain/RUN_MANIFEST_and_README.md
 Biological_Physics/MethylPhys/chain/Runtime Matrices/Atlas_Law_Calibration/README.md
 Biological_Physics/MethylPhys/chain/Runtime Matrices/Atlas_Law_Calibration/atlas_law_calibration_v1.json
 Biological_Physics/MethylPhys/chain/Runtime Matrices/Atlas_Law_Calibration/atlas_law_calibration_v3.json
@@ -229,7 +226,6 @@ Biological_Physics/MethylPhys/chain/TOOLKIT.md
 Biological_Physics/MethylPhys/chain/build_all.py
 Biological_Physics/MethylPhys/chain/build_chain_sequence.py
 Biological_Physics/MethylPhys/chain/build_lab_split.py
-Biological_Physics/MethylPhys/chain/chain_inventory_2026-10-20.txt
 Biological_Physics/MethylPhys/chain/cmb_tools.py
 Biological_Physics/MethylPhys/chain/conductor_v3.py
 Biological_Physics/MethylPhys/chain/deconv_v2.py
@@ -337,4 +333,3 @@ Biological_Physics/MethylPhys/doors/data/DEV_ATLAS_V21_01/transfer_v21_final.jso
 Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_blocks.py
 Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_gh.sh
 Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_samples.csv
-Biological_Physics/MethylPhys/manual/OM_v4_decoder.md

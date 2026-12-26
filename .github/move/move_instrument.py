@@ -10,6 +10,7 @@ SRC, LIST, DST = sys.argv[1:4]; CODE_ONLY = "--code-only" in sys.argv
 OLD = "Biological_Physics/MethylPhys/"
 TEXT = (".py", ".sh", ".md", ".txt", ".yml", ".yaml", ".cfg", ".toml")
 R = [   # order matters: the longest, most specific forms first
+    (r"manual/OM_v4_decoder\.md", "5_Explanatory_Supplement/IAMCell_Chain_Decoder.md"),                                       # the old Decoder: the published one
     (r"os\.path\.join\(([^,()]+),\s*\"\.\./\.\./\.\./\.\./\.\.\"\)", r'os.path.join(\1, "../../../..")'),                    # Runtime Matrices/IAM_A_SelfRef: one level fewer
     (r"os\.path\.join\(HERE, \"\.\./\.\./\.\.\"\)", 'os.path.join(HERE, "../..")'),                                            # chain -> root: was 3 up
     (r"os\.path\.join\(CH, \"\.\.\", \"\.\.\", \"\.\.\"\)", 'os.path.join(CH, "..", "..")'),
