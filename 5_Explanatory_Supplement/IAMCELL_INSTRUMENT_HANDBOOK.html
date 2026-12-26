@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-81dcb1bbf8546eba; law module c36e05ab2970bc75). One of the three
+28e29b24b0d4b622; law module c36e05ab2970bc75). One of the three
 instrument documents, with the book and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -2138,7 +2138,7 @@ operator reads the balance of a grid.</li>
 </ol>
 <p>In practice the reference point, the floor and the ceiling come from
 physics. One sample, measured cell by cell, gets a position on a fixed
-scale with its uncertainty: how much more or more fidelity than the law
+scale with its uncertainty: how much less or more fidelity than the law
 predicts, and how far from either end.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="thermo"></a></p>
@@ -2527,7 +2527,7 @@ settings and run details beside them.</p>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit 89acc264f
+<p>Counted from the instrument&#39;s code and outputs at commit 4ff78df18
 each time the documents are built.</p>
 <table>
 <thead>
@@ -2740,7 +2740,7 @@ purified cell types (sequencing) or 79 (arrays).</td>
 <td><strong>maintenance reading</strong></td>
 <td>a cell&#39;s steady-state maintenance error read against IAM&#39;s Law, as a
 ratio: 1 at the reference point, left of 1 more fidelity, right of 1
-more.</td>
+less fidelity.</td>
 <td>maintenance error rate, against control samples</td>
 </tr>
 <tr>
@@ -3477,7 +3477,7 @@ plus lost) (<code>Q_CELL</code>)</h4>
 <code>Q_CELL = (1 + 1 / G_OVER_F) / 3</code> = 0.348871</p>
 <p><strong>What it means.</strong> The restore balance of a maintained
 record, (1 + losses/restores)/3 = 0.3489. It runs from 1/3 for a
-perfectly held record to 2/3 for a equal-odds write, and the law&#39;s
+perfectly held record to 2/3 for an equal-odds write, and the law&#39;s
 maintained hold sits just above 1/3. The Information Sphere reads it per
 unit of the genome.</p>
 <p><strong>Instruments that use it.</strong> <a href="#row-a10">Split-half reproducibility (noise-corrected)</a>; <a href="#row-k22">Array dye bias, background and probe-type
@@ -18915,7 +18915,7 @@ tissue-of-origin or region-level methylation differences between case
 and control groups; a region changes only relative to the chosen
 controls. Here each region of one sample is read against the law&#39;s own
 maintenance error rate, with a stated operating range from counting and
-a measured person width, and its direction is read on the gauge (more or
+a measured person width, and its direction is read on the gauge (less or
 more fidelity). No planted check yet covers a per-tissue-family
 maintenance error rate read against a physical reference point. The
 region map itself (the family where a pixel departs most) is an address,
@@ -19309,14 +19309,14 @@ tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/bl
 Decoder, F07</a>.</p>
 <p><strong>What is new against the field.</strong> The held-versus-lost
 balance of a record, (1 + lost/held)/3, read on every unit of the genome
-against the law&#39;s own value: 1/3 is a fully held record, 2/3 a
+against the law&#39;s own value: 1/3 is a fully held record, 2/3 an
 equal-odds write, and the law&#39;s maintained hold sits at Q_cell between
 them.</p>
 <p><strong>In power-system terms.</strong> <em>zero-sequence against
 balanced split</em> (same equation). A three-phase reading split into
 its balanced and zero-sequence parts: a fully held record is the
-balanced end (1/3), a equal-odds write the other end (2/3). Treating the
-cell&#39;s record this way is a mapping, not a result.</p>
+balanced end (1/3), an equal-odds write the other end (2/3). Treating
+the cell&#39;s record this way is a mapping, not a result.</p>
 <p><strong>Other inputs.</strong> the law&#39;s constants only (from M)</p>
 <p><strong>Derivation.</strong> Derived in the long form: 1e.7 (the
 restore balance of one restore, and the pump&#39;s ceiling). Every number
@@ -19511,7 +19511,7 @@ readings rest.</p>
 <p><strong>What it does.</strong> Shannon entropy of the per-CpG
 methylation state, normalized; the basis of the entropy readings.</p>
 <p><strong>IAM&#39;s Law used.</strong> the upper fixed point (every
-identity CpG equal odds) is its maximum</p>
+identity CpG at equal odds) is its maximum</p>
 <p><strong>Why it is built this way.</strong> Entropy reads writing
 directly: a held CpG at the law&#39;s error and an unmethylated CpG at the
 law&#39;s stray level carry little entropy; every step toward equal odds
@@ -20200,8 +20200,9 @@ exact tail under the law&#39;s own null, so a pixel&#39;s extremity is judged
 against what counting and ordinary person variation can produce at its
 own depth, not against the spread of a cohort. Splitting right and left
 reads the gauge&#39;s direction: extreme pixels with less fidelity (toward
-the full surface) and with less. Because the null states the share it
-allows, the load has a reference value for one sample.</p>
+the full surface) and with more fidelity (toward the floor). Because the
+null states the share it allows, the load has a reference value for one
+sample.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g02">the
 Decoder, G02</a>.</p>
@@ -20210,7 +20211,7 @@ mutations and the epigenetic mutation load are established (usually a
 value beyond a fixed spread of a cohort&#39;s distribution at that CpG). The
 field&#39;s definition needs a cohort. New: the load of one sample against
 the law&#39;s expected point and an exact counting-and-person null, split
-into more and more fidelity. The field compares, so its answer moves
+into less and more fidelity. The field compares, so its answer moves
 with the controls it chooses; here the reference is fixed by the law, so
 one sample gets a distance with its uncertainty and no control group is
 needed.</p>
@@ -21942,7 +21943,7 @@ earlier sample cancels everything constant in the person: their own
 layout, genotype and the person&#39;s share of the person-to-person width.
 What remains is change. No person width enters because both samples come
 from one person; counting and copy noise are the only nulls. Placing
-both on the law&#39;s side keeps the direction readable on the gauge (more
+both on the law&#39;s side keeps the direction readable on the gauge (less
 or more fidelity).</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t35">the
@@ -27551,7 +27552,7 @@ CpGs).</strong>
 <code>the entropy ratio = mean_i H(beta_i) / mean_i H(e_i), identity sites i; H(b) = -b log2 b - (1 - b) log2(1 - b); e_i = sum_g f_g mu_g,i (mu from the law x layout once the dictionary is built)</code></p>
 <p><strong>Equation (Ceiling (equal odds at every identity
 site)).</strong>
-<code>every identity site at a coin flip: eps = 1/2, H = 1 bit</code></p>
+<code>every identity site at equal odds: eps = 1/2, H = 1 bit</code></p>
 <p><a id="res-methylation-entropy-identity-ratio-se"></a></p>
 <h5 id="its-standard-error-5">Its standard error</h5>
 <p><code>methylation_entropy.identity.ratio_se</code> · sequencing</p>
@@ -27845,8 +27846,8 @@ differences)).</strong> <code>array globe of differences</code></p>
 <p><a id="res-globe-blocks-changed-by"></a></p>
 <h5 id="blocks-changed-by-direction">Blocks changed, by direction</h5>
 <p><code>globe.blocks_changed_by</code> · sequencing</p>
-<p>Changed blocks split right of the law (less fidelity) and left
-(less), by chromosome.</p>
+<p>Changed blocks split right of the law (less fidelity) and left (more
+fidelity), by chromosome.</p>
 <p><strong>Computed by.</strong> <a href="#row-r09">Array globe of
 per-CpG departure from atlas</a>.</p>
 <p><strong>Equation (Where the array departs (genome globe of
