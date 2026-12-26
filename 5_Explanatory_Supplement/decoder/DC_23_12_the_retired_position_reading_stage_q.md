@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_23_11_group_a_has_a_whole_group_moved.md) · [Next](DC_25_13_two_draws_of_one_person_stage_12b.md)
+[Contents](README.md) · [Previous](DC_22_11_group_a_has_a_whole_group_moved.md) · [Next](DC_24_13_two_draws_of_one_person_stage_12b.md)
 
 ## 12. The retired position reading, Stage Q: `stage_q_iam_a.py`
 
@@ -48,4 +48,4 @@ The retired reading, Maintenance reading = H(ε) / (P × H(ε₀)), refused for 
 ### stage_q_iam_a.py::tare
 The retired reading's same-run tare.
 
-[Contents](README.md) · [Previous](DC_23_11_group_a_has_a_whole_group_moved.md) · [Next](DC_25_13_two_draws_of_one_person_stage_12b.md)
+[Contents](README.md) · [Previous](DC_22_11_group_a_has_a_whole_group_moved.md) · [Next](DC_24_13_two_draws_of_one_person_stage_12b.md)

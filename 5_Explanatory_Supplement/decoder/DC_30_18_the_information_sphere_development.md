@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_30_17_the_whole_genome_globe_development.md) · [Next](DC_32_18b_iam_s_information_sphere_development.md)
+[Contents](README.md) · [Previous](DC_29_17_the_whole_genome_globe_development.md) · [Next](DC_31_18b_iam_s_information_sphere_development.md)
 
 ## 18. The information sphere (development): `stage_info_sphere.py`
 
@@ -108,4 +108,4 @@ graticule for depth, and reads which family's region is under the pointer. Its p
 The layout and its report: variance kept, sky covered and masked, distance agreement on 5,000 seeded pairs, edge ratio, and for each named
 group its concentration against the 99th percentile of 500 random groups of the same size.
 
-[Contents](README.md) · [Previous](DC_30_17_the_whole_genome_globe_development.md) · [Next](DC_32_18b_iam_s_information_sphere_development.md)
+[Contents](README.md) · [Previous](DC_29_17_the_whole_genome_globe_development.md) · [Next](DC_31_18b_iam_s_information_sphere_development.md)

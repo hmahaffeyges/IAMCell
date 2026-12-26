@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_28_15_the_development_readings.md) · [Next](DC_30_17_the_whole_genome_globe_development.md)
+[Contents](README.md) · [Previous](DC_27_15_the_development_readings.md) · [Next](DC_29_17_the_whole_genome_globe_development.md)
 
 ## 16. Methylation entropy reading against the array atlas v2.1 (development): `stage_metaa_atlas.py`
 
@@ -384,4 +384,4 @@ built to see.
 A constructed loss for tests: every identity site the array measured moved 1 % of the way to 0.5, the shift `read` predicts. Used by the
 series runner's `--plant metaa_atlas` and, scaled by the neutrophil share found, `--plant neutrophil_atlas`; never by a reading.
 
-[Contents](README.md) · [Previous](DC_28_15_the_development_readings.md) · [Next](DC_30_17_the_whole_genome_globe_development.md)
+[Contents](README.md) · [Previous](DC_27_15_the_development_readings.md) · [Next](DC_29_17_the_whole_genome_globe_development.md)

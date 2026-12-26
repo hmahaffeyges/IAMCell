@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_42_the_information_sphere_and_the_held_bare_ent.md) · [Next](DC_44_instrument_walk_throughs_how_the_code_carrie.md)
+[Contents](README.md) · [Previous](DC_41_the_information_sphere_and_the_held_bare_ent.md) · [Next](DC_43_instrument_walk_throughs_how_the_code_carrie.md)
 
 ## Sequencing intake and Stage Q2
 
@@ -478,4 +478,4 @@ The body of W_SET_ASIDE: the set-aside CpGs are zeroed in every count array, the
 ### wire_checks.py::W_BOUNDARY_FIT
 W_BOUNDARY_FIT(): planted check of at_bound: 7 held calls with no loss read NOT_ASSESSABLE with an upper limit above 1; 4,000 molecules at the law's rate are not at the bound and read 1 within 2 standard errors.
 
-[Contents](README.md) · [Previous](DC_42_the_information_sphere_and_the_held_bare_ent.md) · [Next](DC_44_instrument_walk_throughs_how_the_code_carrie.md)
+[Contents](README.md) · [Previous](DC_41_the_information_sphere_and_the_held_bare_ent.md) · [Next](DC_43_instrument_walk_throughs_how_the_code_carrie.md)

@@ -205,7 +205,7 @@ checks the atlases against their checksums before any reading (`reference_door.p
 
 **How the chain uses it:** Built into the drive w = 2M of the paid hold (below); no stage file reads it.
 
-**Reproduce it:** `IAMCell_Instrument/minicell/sam_cost_ak.py`.
+**Reproduce it:** `2_reference_scale/checks/sam_cost_ak.py`.
 
 **Status:** Derived, given adenylate kinase at equilibrium.
 
@@ -2921,7 +2921,6 @@ record and never stop a file. The specimen's words are recorded; they never stop
 Records one check and, when it stops the file, the first refusal's code and reason, with its five-part explanation.
 
 ## 10b. Genome builds: which genome each reading counts on, and how the chain keeps them apart
-## 10b. Genome builds: which genome each reading counts on, and how the chain keeps them apart (lesson C34)
 
 **Why it matters.** A sequencing file (.pat) names each CpG by its index in one genome assembly's list of CpGs. hg19 and hg38 number the
 genome differently, so the same index points at a different CpG on each. A file made on hg38 and counted on hg19 does not fail loudly: every

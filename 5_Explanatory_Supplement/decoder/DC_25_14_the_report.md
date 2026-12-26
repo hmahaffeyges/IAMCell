@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_25_13_two_draws_of_one_person_stage_12b.md) · [Next](DC_27_14b_the_report_s_globe.md)
+[Contents](README.md) · [Previous](DC_24_13_two_draws_of_one_person_stage_12b.md) · [Next](DC_26_14b_the_report_s_globe.md)
 
 ## 14. The report: `report_v4.py`, `report_v3.py`, `report_figs_v4.py`, `report_pdf_v4.py`
 
@@ -236,4 +236,4 @@ Changed. The researcher PDF's gauge heading and the plain PDF's entry name the m
 ### report_pdf_v4.py::build_pdfs.doc
 Writes one PDF.
 
-[Contents](README.md) · [Previous](DC_25_13_two_draws_of_one_person_stage_12b.md) · [Next](DC_27_14b_the_report_s_globe.md)
+[Contents](README.md) · [Previous](DC_24_13_two_draws_of_one_person_stage_12b.md) · [Next](DC_26_14b_the_report_s_globe.md)

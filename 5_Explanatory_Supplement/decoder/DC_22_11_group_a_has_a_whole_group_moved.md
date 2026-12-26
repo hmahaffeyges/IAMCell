@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_22_10d_the_instrument_s_own_errors_and_their_ca.md) · [Next](DC_24_12_the_retired_position_reading_stage_q.md)
+[Contents](README.md) · [Previous](DC_21_10d_the_instrument_s_own_errors_and_their_ca.md) · [Next](DC_23_12_the_retired_position_reading_stage_q.md)
 
 ## 11. Group-A, has a whole group moved: `stage_groupa.py`
 
@@ -63,4 +63,4 @@ Development (Group-A against the array atlas v2.1 alone): one row per person and
 ### stage_groupa.py::compare_cells
 Development: Group-A per cell found, against the atlas alone. For each cell read in at least 3 people of each group at a share of at least 5 %, the two groups' Methylation entropy reading means are compared (welch: difference, standard error, t; groups differ when |t| >= 2). Two groups of one series share that series' own array line, so it cancels in their difference and nothing but the atlas is used as healthy. `python3 stage_groupa.py compare-cells CELLS.csv GROUP_COLUMN A B`.
 
-[Contents](README.md) · [Previous](DC_22_10d_the_instrument_s_own_errors_and_their_ca.md) · [Next](DC_24_12_the_retired_position_reading_stage_q.md)
+[Contents](README.md) · [Previous](DC_21_10d_the_instrument_s_own_errors_and_their_ca.md) · [Next](DC_23_12_the_retired_position_reading_stage_q.md)

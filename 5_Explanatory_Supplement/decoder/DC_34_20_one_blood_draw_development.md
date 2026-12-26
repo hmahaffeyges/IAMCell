@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_34_19_the_reference_globes_and_the_series_runne.md) · [Next](DC_36_21_the_sequencing_atlas_development.md)
+[Contents](README.md) · [Previous](DC_33_19_the_reference_globes_and_the_series_runne.md) · [Next](DC_35_21_the_sequencing_atlas_development.md)
 
 ## 20. One blood draw: `run_draw.py` (development)
 
@@ -163,4 +163,4 @@ An atlas level, on the array scale, in sequencing units: a + b x level from the 
 sequencing atlas (`Runtime Matrices/Atlas_V21/sequencing_term_v1.json`), clipped to 0 to 1. Every comparison of a sequencing sample against
 the atlas goes through it: Methylation entropy reading for a sorted cell, Methylation entropy reading for each cell in a mix, and the regions.
 
-[Contents](README.md) · [Previous](DC_34_19_the_reference_globes_and_the_series_runne.md) · [Next](DC_36_21_the_sequencing_atlas_development.md)
+[Contents](README.md) · [Previous](DC_33_19_the_reference_globes_and_the_series_runne.md) · [Next](DC_35_21_the_sequencing_atlas_development.md)

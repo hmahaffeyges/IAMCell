@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_24_12_the_retired_position_reading_stage_q.md) · [Next](DC_26_14_the_report.md)
+[Contents](README.md) · [Previous](DC_23_12_the_retired_position_reading_stage_q.md) · [Next](DC_25_14_the_report.md)
 
 ## 13. Two draws of one person, Stage 12b: `serial_mode.py`
 
@@ -30,4 +30,4 @@ For one array, the variance of the mean β over the identity sites from its nois
 A person's readings in draw order with their dates and the step between draws: numbers in order, no fit, no slope. Reads the same older
 per-cell layout as `delta_cells`.
 
-[Contents](README.md) · [Previous](DC_24_12_the_retired_position_reading_stage_q.md) · [Next](DC_26_14_the_report.md)
+[Contents](README.md) · [Previous](DC_23_12_the_retired_position_reading_stage_q.md) · [Next](DC_25_14_the_report.md)

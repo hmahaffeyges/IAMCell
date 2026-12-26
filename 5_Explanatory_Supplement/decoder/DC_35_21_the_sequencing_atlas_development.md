@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_35_20_one_blood_draw_development.md) · [Next](DC_37_21b_the_iamcell_atlas_v3_how_to_rebuild_ever.md)
+[Contents](README.md) · [Previous](DC_34_20_one_blood_draw_development.md) · [Next](DC_36_21b_the_iamcell_atlas_v3_how_to_rebuild_ever.md)
 
 ## 21. The sequencing atlas (development): `stage_seq_atlas.py`
 
@@ -856,4 +856,4 @@ Three cells at shares 0.70, 0.20, 0.10 on 300,000 CpGs, planted held scores 1.0,
 ### wire_checks.py::W_COMPSEP_LINE
 W_COMPSEP's sample read through an instrument line (a = 0.028, b = 0.967, pd01's own), with the scorer given the line: Planck's stage 8, each cell scored through the call's calibration. Same bar.
 
-[Contents](README.md) · [Previous](DC_35_20_one_blood_draw_development.md) · [Next](DC_37_21b_the_iamcell_atlas_v3_how_to_rebuild_ever.md)
+[Contents](README.md) · [Previous](DC_34_20_one_blood_draw_development.md) · [Next](DC_36_21b_the_iamcell_atlas_v3_how_to_rebuild_ever.md)

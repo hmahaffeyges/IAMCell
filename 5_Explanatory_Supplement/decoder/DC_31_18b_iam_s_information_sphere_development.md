@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_31_18_the_information_sphere_development.md) · [Next](DC_33_18c_iam_s_law_from_m.md)
+[Contents](README.md) · [Previous](DC_30_18_the_information_sphere_development.md) · [Next](DC_32_18c_iam_s_law_from_m.md)
 
 ## 18b. IAM's Information Sphere (development): `stage_law_sphere.py`
 
@@ -103,4 +103,4 @@ A mixture whose held calls carry no counted loss (a thin plasma chunk at 1-2 cal
 ### stage_law_expect.py::summary
 Added. The maintenance part of the run summary line: "maintenance error rate R ± SE (state; operating range lo to hi)", or "maintenance error rate not read (reason)", or "not run (no sequencing input)".
 
-[Contents](README.md) · [Previous](DC_31_18_the_information_sphere_development.md) · [Next](DC_33_18c_iam_s_law_from_m.md)
+[Contents](README.md) · [Previous](DC_30_18_the_information_sphere_development.md) · [Next](DC_32_18c_iam_s_law_from_m.md)

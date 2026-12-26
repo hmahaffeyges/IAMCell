@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_20_10b_genome_builds_which_genome_each_reading_.md) · [Next](DC_22_10d_the_instrument_s_own_errors_and_their_ca.md)
+[Contents](README.md) · [Previous](DC_19_10b_genome_builds_which_genome_each_reading_.md) · [Next](DC_21_10d_the_instrument_s_own_errors_and_their_ca.md)
 
 ## 10c. The alignment step: `erase_gh.sh` (byte-identical on any machine)
 
@@ -10,4 +10,4 @@ Checked: the plasma canary (the same raw reads, confirmed by checksum) aligned w
 
 Nothing else in the step changed: the reference index, the duplicate marking, the molecule-file conversion and every later stage are as before.
 
-[Contents](README.md) · [Previous](DC_20_10b_genome_builds_which_genome_each_reading_.md) · [Next](DC_22_10d_the_instrument_s_own_errors_and_their_ca.md)
+[Contents](README.md) · [Previous](DC_19_10b_genome_builds_which_genome_each_reading_.md) · [Next](DC_21_10d_the_instrument_s_own_errors_and_their_ca.md)

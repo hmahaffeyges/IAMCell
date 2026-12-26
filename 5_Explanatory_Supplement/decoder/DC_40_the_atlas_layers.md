@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_40_the_one_command.md) · [Next](DC_42_the_information_sphere_and_the_held_bare_ent.md)
+[Contents](README.md) · [Previous](DC_39_the_one_command.md) · [Next](DC_41_the_information_sphere_and_the_held_bare_ent.md)
 
 ## The atlas layers: `stage_atlas_layers.py`
 
@@ -14,4 +14,4 @@ whole, as in real data. T is the copy's laboratory term (1 = a laboratory on the
 maintenance error rate: the chain's end-to-end check on a real file's layout. Usage: `plant_law_copy.py ATLAS_DIR IN.pat.gz BUNDLE.json
 OUT.pat.gz T`; it writes OUT.pat.gz and its record OUT.pat.gz.json. Planted check W_PLANT_TOOL.
 
-[Contents](README.md) · [Previous](DC_40_the_one_command.md) · [Next](DC_42_the_information_sphere_and_the_held_bare_ent.md)
+[Contents](README.md) · [Previous](DC_39_the_one_command.md) · [Next](DC_41_the_information_sphere_and_the_held_bare_ent.md)

@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_36_21_the_sequencing_atlas_development.md) · [Next](DC_38_21c_the_iamcell_atlas_v3_read_by_the_chain.md)
+[Contents](README.md) · [Previous](DC_35_21_the_sequencing_atlas_development.md) · [Next](DC_37_21c_the_iamcell_atlas_v3_read_by_the_chain.md)
 
 ## 21b. The IAMCell atlas (v3): how to rebuild every product
 
@@ -18,4 +18,4 @@ Inputs (public, nothing else): the atlas laboratory's per-library files (Loyfer 
 
 To check a rebuild: each step's summary JSON carries its counts per cell; the per-cell reference must hold 65,475 unique runs over 256,218 CpGs; the all-held and all-bare sets hold 2,247,053 and 1,337,777 CpGs; the dictionary gives 64 cells unique runs, 4 at U1, 1 at U2 and 5 none. A rebuild from the same inputs gives the same files except noise map 2, whose random split is seeded (seed 20261209) and so is also identical.
 
-[Contents](README.md) · [Previous](DC_36_21_the_sequencing_atlas_development.md) · [Next](DC_38_21c_the_iamcell_atlas_v3_read_by_the_chain.md)
+[Contents](README.md) · [Previous](DC_35_21_the_sequencing_atlas_development.md) · [Next](DC_37_21c_the_iamcell_atlas_v3_read_by_the_chain.md)

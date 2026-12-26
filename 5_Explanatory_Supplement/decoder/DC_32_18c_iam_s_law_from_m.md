@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_32_18b_iam_s_information_sphere_development.md) · [Next](DC_34_19_the_reference_globes_and_the_series_runne.md)
+[Contents](README.md) · [Previous](DC_31_18b_iam_s_information_sphere_development.md) · [Next](DC_33_19_the_reference_globes_and_the_series_runne.md)
 
 ## 18c. IAM's Law from M: `stage_law_constants.py`
 Every number of IAM's Law the chain uses for the cell is computed here, from four inputs, by the law's own equations; no stage, report page or document types one. The module is generated from IAM's derivation record (the same record the book's derivation is written from) and carries its fingerprint; the chain's physics audit (CANON/physics_audit.py, run before every push) re-evaluates every equation independently, checks the inputs against the canon, and refuses any law value typed anywhere else in the chain.
@@ -127,4 +127,4 @@ A unit read deeper than PILEUP_X (10) times the sample's median calls per unit i
 ### stage_law_sphere.py::count_pat_units.flush
 Adds the buffered (CpG, weight) pairs into the per-unit sums and empties the buffers.
 
-[Contents](README.md) · [Previous](DC_32_18b_iam_s_information_sphere_development.md) · [Next](DC_34_19_the_reference_globes_and_the_series_runne.md)
+[Contents](README.md) · [Previous](DC_31_18b_iam_s_information_sphere_development.md) · [Next](DC_33_19_the_reference_globes_and_the_series_runne.md)

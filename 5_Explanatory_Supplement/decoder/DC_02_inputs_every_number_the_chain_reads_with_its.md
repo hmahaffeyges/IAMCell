@@ -120,7 +120,7 @@ checks the atlases against their checksums before any reading (`reference_door.p
 
 **How the chain uses it:** Built into the drive w = 2M of the paid hold (below); no stage file reads it.
 
-**Reproduce it:** `IAMCell_Instrument/minicell/sam_cost_ak.py`.
+**Reproduce it:** `2_reference_scale/checks/sam_cost_ak.py`.
 
 **Status:** Derived, given adenylate kinase at equilibrium.
 

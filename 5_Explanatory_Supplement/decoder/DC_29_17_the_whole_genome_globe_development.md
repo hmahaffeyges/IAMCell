@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_29_16_methylation_entropy_reading_against_the_a.md) · [Next](DC_31_18_the_information_sphere_development.md)
+[Contents](README.md) · [Previous](DC_28_16_methylation_entropy_reading_against_the_a.md) · [Next](DC_30_18_the_information_sphere_development.md)
 
 ## 17. The whole-genome globe (development): `stage_q2_globe.py`
 
@@ -64,4 +64,4 @@ The sample against itself (its own predicted steady-state maintenance error), wi
 ### stage_q2_globe.py::pair_globe
 The sample against another reading, with the count of changed regions.
 
-[Contents](README.md) · [Previous](DC_29_16_methylation_entropy_reading_against_the_a.md) · [Next](DC_31_18_the_information_sphere_development.md)
+[Contents](README.md) · [Previous](DC_28_16_methylation_entropy_reading_against_the_a.md) · [Next](DC_30_18_the_information_sphere_development.md)

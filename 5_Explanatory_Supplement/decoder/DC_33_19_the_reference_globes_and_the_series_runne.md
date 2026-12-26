@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_33_18c_iam_s_law_from_m.md) · [Next](DC_35_20_one_blood_draw_development.md)
+[Contents](README.md) · [Previous](DC_32_18c_iam_s_law_from_m.md) · [Next](DC_34_20_one_blood_draw_development.md)
 
 ## 19. The reference globes and the series runner: `reference_globes.py`, `run_series.py`
 
@@ -82,4 +82,4 @@ command with the same references (Group-A's design: the planted and unplanted ha
 ### run_series.py::table
 One row per bundle, for the scorer.
 
-[Contents](README.md) · [Previous](DC_33_18c_iam_s_law_from_m.md) · [Next](DC_35_20_one_blood_draw_development.md)
+[Contents](README.md) · [Previous](DC_32_18c_iam_s_law_from_m.md) · [Next](DC_34_20_one_blood_draw_development.md)

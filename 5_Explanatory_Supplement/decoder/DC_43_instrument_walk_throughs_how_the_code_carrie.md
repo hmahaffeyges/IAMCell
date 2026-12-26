@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_43_sequencing_intake_and_stage_q2.md)
+[Contents](README.md) · [Previous](DC_42_sequencing_intake_and_stage_q2.md)
 
 ## Instrument walk-throughs: how the code carries out each Handbook row
 
@@ -1839,4 +1839,4 @@ On planted data with a platform line, the jackknife alone came out about 6% low 
 
 **How to change or replicate it.** CLAIM_SCAN and red_flags in report_v3.py; the v4 checks in report_v4.py; the rebuilt report's builder (private). Re-run release_check_v4.py. The list of forbidden words is one regular expression shared by the v3 and v4 builders, so a change made there applies to both. The scope statement and the red flags must be rebuilt in the report generated from the report specification, each with a planted claim that must be caught; release_check_v4.py is then re-run (V4 and V11 check the report's sections and explained stops).
 
-[Contents](README.md) · [Previous](DC_43_sequencing_intake_and_stage_q2.md)
+[Contents](README.md) · [Previous](DC_42_sequencing_intake_and_stage_q2.md)

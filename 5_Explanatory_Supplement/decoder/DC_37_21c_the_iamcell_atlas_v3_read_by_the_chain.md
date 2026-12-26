@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_37_21b_the_iamcell_atlas_v3_how_to_rebuild_ever.md) · [Next](DC_39_the_planted_checks_registered_in.md)
+[Contents](README.md) · [Previous](DC_36_21b_the_iamcell_atlas_v3_how_to_rebuild_ever.md) · [Next](DC_38_the_planted_checks_registered_in.md)
 
 ## 21c. The IAMCell atlas v3, read by the chain: `stage_iamcell_atlas.py`
 The atlas v3 (the sequencing atlas v3, 28,217,448 CpGs, 74 cell types, 13 layers; published as a Zenodo record and copied to a researcher's own disk) is too large for the repository, so the chain reads it from one folder named by the environment variable IAMCELL_ATLAS: the unpacked atlas with its README.md, manifest.csv, tier0/ and tier1/. Nothing is fetched behind the operator's back. Every file is checked against the manifest before a reading uses it (size always; sha256 the first time a run opens it), and the reference door prints the result in the bundle's reference block. When the folder is absent the stages that need v3 say so; no reading falls back silently to an older atlas. How each layer was built is section 21b.
@@ -831,4 +831,4 @@ Adds one red flag once (the same flag from two paths is listed once).
 ### stage_report_safeguards.py::read
 read(o, text, dataset_labels). The instrument database row "report safeguards". All four checks, PASS only when the claim scan, the development labels and the scope pass. Called by run_sample.py after the report is written (bundle key report_safeguards).
 
-[Contents](README.md) · [Previous](DC_37_21b_the_iamcell_atlas_v3_how_to_rebuild_ever.md) · [Next](DC_39_the_planted_checks_registered_in.md)
+[Contents](README.md) · [Previous](DC_36_21b_the_iamcell_atlas_v3_how_to_rebuild_ever.md) · [Next](DC_38_the_planted_checks_registered_in.md)

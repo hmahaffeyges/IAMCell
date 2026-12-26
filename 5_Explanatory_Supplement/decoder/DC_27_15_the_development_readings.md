@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_27_14b_the_report_s_globe.md) · [Next](DC_29_16_methylation_entropy_reading_against_the_a.md)
+[Contents](README.md) · [Previous](DC_26_14b_the_report_s_globe.md) · [Next](DC_28_16_methylation_entropy_reading_against_the_a.md)
 
 ## 15. The development readings: `stage_toolkit.py`, `stage_comp_methods.py`, `deconv_v2.py`, `sky_statistics.py`
 
@@ -201,4 +201,4 @@ distribution are kept, and only the arrangement is destroyed, so a difference fr
 ### sky_statistics.py::sky_spectrum_record
 One sky's spectrum, band powers, measured fraction, share of pixels with |z| above 2, and its null.
 
-[Contents](README.md) · [Previous](DC_27_14b_the_report_s_globe.md) · [Next](DC_29_16_methylation_entropy_reading_against_the_a.md)
+[Contents](README.md) · [Previous](DC_26_14b_the_report_s_globe.md) · [Next](DC_28_16_methylation_entropy_reading_against_the_a.md)

@@ -1,4 +1,4 @@
-[Contents](README.md) · [Previous](DC_26_14_the_report.md) · [Next](DC_28_15_the_development_readings.md)
+[Contents](README.md) · [Previous](DC_25_14_the_report.md) · [Next](DC_27_15_the_development_readings.md)
 
 ## 14b. The report's globe: `report_globe_v4.py`
 
@@ -212,4 +212,4 @@ controls and script, no outside library). Returns the record kept in the bundle,
 ### report_globe_v4.py::build.rgb
 Colors a sky map for the texture with the atlas pages' parchment scale, 0 to 1; gray where no site was measured.
 
-[Contents](README.md) · [Previous](DC_26_14_the_report.md) · [Next](DC_28_15_the_development_readings.md)
+[Contents](README.md) · [Previous](DC_25_14_the_report.md) · [Next](DC_27_15_the_development_readings.md)
