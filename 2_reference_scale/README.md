@@ -113,7 +113,7 @@ Methods that do not come from cosmology: the methods of this work first, then ev
 
 ## The equations of state of the methylome
 
-**Read it whole:** [the law module, printed in full](IAMCELL_LAW_MODULE.md): every input, the nine equations of state, every derived constant and every law function the instruments call, each computed from the instrument's own law module. **The derivation behind it, step by step:** [the full long-form derivation of IAM's Law](IAM_LAW_DERIVATION_LONG_FORM.md), from the cosmic horizon to the cell. **Run it:** `python3 IAMCell_equations.py` in this folder, or the *run-the-equations* button (below).
+**Read it whole:** [the law module, printed in full](IAMCell_Law_Module.md): every input, the nine equations of state, every derived constant and every law function the instruments call, each computed from the instrument's own law module. **The derivation behind it, step by step:** [the full long-form derivation of IAM's Law](IAM_LAW_DERIVATION_LONG_FORM.md), from the cosmic horizon to the cell. **Run it:** `python3 IAMCell_equations.py` in this folder, or the *run-the-equations* button (below).
 
 Each part opens with a click.
 
@@ -134,7 +134,7 @@ One word on the term: in textbook physics, "equation of state" usually describes
 
 ---
 
-[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-1)
+[This part in the printed law module](IAMCell_Law_Module.md#part-1)
 
 </details>
 
@@ -154,7 +154,7 @@ One word on the term: in textbook physics, "equation of state" usually describes
 9. **Put an uncertainty on every number.** Each reading carries its counting band and the person-to-person width (GUM practice), so a real change can be told from noise.
 10. **Rebuild it yourself.** Every equation ships with its full derivation and a script that recomputes it; every instrument with known-answer tests you can run.
 
-[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-2)
+[This part in the printed law module](IAMCell_Law_Module.md#part-2)
 
 </details>
 
@@ -172,7 +172,7 @@ The record runs as a driven, continuously supplied grid, at millivolts rather th
 
 Each mark is held about 82 mV above a 27 mV noise floor, paid from a 0.56 V supply, and 85.4 % of every ATP leaves as heat. The operating logic is a grid operator's: continuous supply, losses restored as they occur, ratings and operating ranges, and a reference point fixed by physics rather than by the neighbors.
 
-[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-3)
+[This part in the printed law module](IAMCell_Law_Module.md#part-3)
 
 </details>
 
@@ -201,7 +201,7 @@ Everything in Sections 2–4 is **derived** from the four inputs in the first ta
 
 ---
 
-[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-4)
+[This part in the printed law module](IAMCell_Law_Module.md#part-4)
 
 </details>
 
@@ -220,7 +220,7 @@ Every equation below is algebra once the identifications it names are granted. T
 | I6 | **Two removals on the unmethylated side.** A stray mark is removed by the paid restore and by active demethylation (TET), and stray writing follows the local losses. | TET-mediated active demethylation. | That the removal answers the domain at κ times the methylated side. |
 | I7 | **The nearest surface pays.** Every irreversible record is written on its nearest encoding surface at that surface's temperature, at least k_BT ln 2 per bit. | Landauer's bound (1961); the horizon thermodynamics of section 8. | That the chromatin is the cell's encoding surface, as the horizon is the universe's (section 8). |
 
-[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-5)
+[This part in the printed law module](IAMCell_Law_Module.md#part-5)
 
 </details>
 
@@ -382,7 +382,7 @@ $$Q_{cell} = \frac{1 + \text{lost}/\text{held}}{3} = \frac{1 + 1/(g/f)}{3} = 0.3
 
 ---
 
-[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-6)
+[This part in the printed law module](IAMCell_Law_Module.md#part-6)
 
 </details>
 
@@ -405,7 +405,7 @@ $$Q_{cell} = \frac{1 + \text{lost}/\text{held}}{3} = \frac{1 + 1/(g/f)}{3} = 0.3
 
 ---
 
-[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-7)
+[This part in the printed law module](IAMCell_Law_Module.md#part-7)
 
 </details>
 
@@ -435,7 +435,7 @@ $$Q_{cell} = \frac{1 + \text{lost}/\text{held}}{3} = \frac{1 + 1/(g/f)}{3} = 0.3
 | L_STAR | `exp(-1)` | 0.367879 | the domain law's intercept, the stationary point of the looseness term n kT l ln l (E_hold = E_law - n ln(e l_dom)) |
 | LND_LEVEL | `log(G_OVER_F) + 1` | 4.06585 | the bare level at l* = 1/e less the sample's own bare amount, ln D(l*) - n_b; E_law from M plus the looseness term's gradient d(l ln l)/dl = 1 at a fully loose domain |
 
-[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-8)
+[This part in the printed law module](IAMCell_Law_Module.md#part-8)
 
 </details>
 
@@ -477,7 +477,7 @@ Each instrument reads one piece of the law at the sample's own quantities (its o
 | STRAY_DOMAIN(X, L, KAPPA) | `1 / (1 + exp(LND_LEVEL + KAPPA * Q_CELL * (1 - L) * (1 - log(X / L_STAR))))` | 1/(1 + D) at an unmethylated CpG of domain looseness x in a cell of PMD fraction L: the expected rate of de novo marks where the cell keeps CpGs unmethylated. More strays than this is less fidelity (right of 1) |
 | WITHIN_PERSON_HALFWIDTH(SE, W, K) | `2 * exp(0.5 * log(SE ** 2 + (1 - PERSON_SHARE) * W ** 2 * (1 + 1 / K)))` | 2 sqrt(SE^2 + (5/6) W^2 (1 + 1/K)), k = 2 |
 
-[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-9)
+[This part in the printed law module](IAMCell_Law_Module.md#part-9)
 
 </details>
 
@@ -491,7 +491,7 @@ Each instrument reads one piece of the law at the sample's own quantities (its o
 | A cell's amount over Q_cell (1 − L) | 1 | 0.970 (0.923–1.000), blind | inside the bar 0.95–1.05 |
 | The maintenance error rate at the reference point, planted copies | 1 | 1.0003 ± 0.0041 (10 seeds) | the instrument reads the law it was built on |
 
-[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-10)
+[This part in the printed law module](IAMCell_Law_Module.md#part-10)
 
 </details>
 
@@ -503,7 +503,7 @@ Each instrument reads one piece of the law at the sample's own quantities (its o
 - **The person-to-person widths** are how much people differ; the law gives the reference point, not how far apart individuals sit around it.
 - **The cell's layout** (which CpGs each cell type keeps, and how loose each domain is) is measured on purified cells in the atlas: the law gives what each kept site should read, the atlas gives where the sites are.
 
-[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-11)
+[This part in the printed law module](IAMCell_Law_Module.md#part-11)
 
 </details>
 
@@ -546,7 +546,7 @@ The cell's equations of state use only the first law at the cell's own surface, 
 
 *Generated from the instrument's law module (fingerprint c36e05ab2970bc75); every number is computed, none typed.*
 
-[This part in the printed law module](IAMCELL_LAW_MODULE.md#part-12)
+[This part in the printed law module](IAMCell_Law_Module.md#part-12)
 
 </details>
 

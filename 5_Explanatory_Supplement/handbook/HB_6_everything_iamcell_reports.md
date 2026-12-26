@@ -1,4 +1,4 @@
-[Contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Contents](../IAMCell_Instrument_Handbook.md#contents)
 
 
 
@@ -10,14 +10,14 @@
 
 Every reading on the law is a ratio: what the sample shows over what the law expects for the same cell type, at the same CpGs, at the sample's own depth. The law fixes three marks.
 
-- **The floor** (left end): 8.05e-10 on the maintenance error, the least error one ATP can buy ([FLOOR](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-floor)). It is the least writing a cell can run on and still keep its identity; nothing reads below it.
-- **1, the reference point**: the law's expected state for that cell type, a maintenance error of 0.04454 at the reference looseness, each CpG at its own value ([EPS_LAW](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-law), [EPS_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain)).
-- **The ceiling** (right end): every identity CpG at equal odds, the full writing surface ([CEILING_EPS](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-ceiling-eps)). On the entropy reading it sits at 3.03; on the maintenance error rate at 0.5 / eps_pred(L), between 6.68 and 12.42 depending on the sample's looseness.
+- **The floor** (left end): 8.05e-10 on the maintenance error, the least error one ATP can buy ([FLOOR](../IAMCell_Instrument_Handbook.md#law-floor)). It is the least writing a cell can run on and still keep its identity; nothing reads below it.
+- **1, the reference point**: the law's expected state for that cell type, a maintenance error of 0.04454 at the reference looseness, each CpG at its own value ([EPS_LAW](../IAMCell_Instrument_Handbook.md#law-eps-law), [EPS_DOMAIN](../IAMCell_Instrument_Handbook.md#law-eps-domain)).
+- **The ceiling** (right end): every identity CpG at equal odds, the full writing surface ([CEILING_EPS](../IAMCell_Instrument_Handbook.md#law-ceiling-eps)). On the entropy reading it sits at 3.03; on the maintenance error rate at 0.5 / eps_pred(L), between 6.68 and 12.42 depending on the sample's looseness.
 
 **Direction.** Right of 1 is less fidelity than the reference point, moving toward the full surface. A tumor reads right of 1 and keeps its identity: it writes more; it does not lose who it is. Left of 1 is more fidelity, toward the floor.
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="refpoint"></a>
 ## 6.2 How the reference point 1 is set, step by step
@@ -58,27 +58,27 @@ A reading outside its band is an exceedance: re-checked and monitored, never a d
 **An analogy from electronics** (for orientation only; nothing in IAMCell's readings depends on it). A transistor switches by pushing charge over a barrier against thermal kicks at its own temperature. That sets the textbook limit of about 60 mV per decade at room temperature, and it is why supply voltages stopped falling: the end of Dennard scaling. Progress since has come from new mechanisms and new architecture, not from pushing one switch harder. The methylome meets the same kind of limit. One ATP pushes one methyl mark with M = 20.94 thermal kicks, and the lower fixed point 1/(1 + e^M) is the least error that one ATP can buy. The cell does not run at that limit. It runs each site at a cheap working error, the law's steady-state maintenance error 0.04454, and builds its reliability from architecture: a paid restore that puts back about 21 marks for each one lost; a partner strand that carries the template for every restore; three states per CpG pair (both strands marked, one, or neither) rather than on or off, which is also where the person's one-sixth share of the operating width comes from; and identity carried by domains of many sites rather than by any single site. Every IAMCell reading is a per-site rate, so no reading falls below the lower fixed point; the reliability the architecture adds belongs to the cell as a whole, not to any one site.
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="band"></a>
 ## 6.3 The operating range: how the middle band is set
 
-The band around 1 is the normal operating range, set by calculation as an engineer sets an operating limit. It has two parts, combined at coverage k = 2 as the Guide to the Expression of Uncertainty in Measurement combines uncertainties ([OPERATING_HALFWIDTH](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-operating-halfwidth)):
+The band around 1 is the normal operating range, set by calculation as an engineer sets an operating limit. It has two parts, combined at coverage k = 2 as the Guide to the Expression of Uncertainty in Measurement combines uncertainties ([OPERATING_HALFWIDTH](../IAMCell_Instrument_Handbook.md#law-operating-halfwidth)):
 
 1. **The sample's own metering uncertainty, SE**, derived from its own counts and its own scatter (the copy overdispersion read from its two random read halves). A deeper sample has a smaller SE.
-2. **The person-to-person width, W**, measured once: 0.04 in ln on the maintenance side, 0.08028 on the unmethylated side ([SD_PERSON_LN_HELD](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-sd-person-ln-held), [SD_PERSON_LND_BARE](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-sd-person-lnd-bare)).
+2. **The person-to-person width, W**, measured once: 0.04 in ln on the maintenance side, 0.08028 on the unmethylated side ([SD_PERSON_LN_HELD](../IAMCell_Instrument_Handbook.md#law-sd-person-ln-held), [SD_PERSON_LND_BARE](../IAMCell_Instrument_Handbook.md#law-sd-person-lnd-bare)).
 
 Half-width = 2 sqrt(SE^2 + W^2) in ln. For a well-read sample (SE 0.011) on the maintenance side it is 0.083, about +/- 9 % around 1. A reading beyond it is an exceedance: re-checked and monitored, never a diagnosis.
 
-**The person's sixth.** One sixth of the person-to-person variation is a person's own offset, carried across all of their cell types ([PERSON_SHARE](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-person-share)). It comes from the double helix: a CpG's record has three states (no tag, one tag, two tags), and a quantity spread evenly over them has variance 1/6. A single reading against 1 uses the full width, because across people all of it applies. When a person is compared with themself, the sixth is shared and cancels; the band is then:
+**The person's sixth.** One sixth of the person-to-person variation is a person's own offset, carried across all of their cell types ([PERSON_SHARE](../IAMCell_Instrument_Handbook.md#law-person-share)). It comes from the double helix: a CpG's record has three states (no tag, one tag, two tags), and a quantity spread evenly over them has variance 1/6. A single reading against 1 uses the full width, because across people all of it applies. When a person is compared with themself, the sixth is shared and cancels; the band is then:
 
-- one cell against K of the person's own other cells, or a later sample against an earlier one (K = 1): 2 sqrt(SE^2 + (5/6) W^2 (1 + 1/K)) ([WITHIN_PERSON_HALFWIDTH](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-within-person-halfwidth)). For two samples (K = 1) it is wider than the band against the law, since both samples carry their own five sixths; it is narrower only when one cell is compared with six or more of the person's own cells;
-- all cells of one sample moving together: 2 sqrt(SE^2 + W^2/6 + (5/6) W^2 / K); beyond it the cause is the laboratory, the handling or the whole person rather than one organ ([SHARED_OFFSET_HALFWIDTH](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-shared-offset-halfwidth)).
+- one cell against K of the person's own other cells, or a later sample against an earlier one (K = 1): 2 sqrt(SE^2 + (5/6) W^2 (1 + 1/K)) ([WITHIN_PERSON_HALFWIDTH](../IAMCell_Instrument_Handbook.md#law-within-person-halfwidth)). For two samples (K = 1) it is wider than the band against the law, since both samples carry their own five sixths; it is narrower only when one cell is compared with six or more of the person's own cells;
+- all cells of one sample moving together: 2 sqrt(SE^2 + W^2/6 + (5/6) W^2 / K); beyond it the cause is the laboratory, the handling or the whole person rather than one organ ([SHARED_OFFSET_HALFWIDTH](../IAMCell_Instrument_Handbook.md#law-shared-offset-halfwidth)).
 
 **Readings not on the law** (the run's own meters, shares, places) are reported with their own uncertainty and limits; each entry below says which kind it is.
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="results"></a>
 ## 6.4 Everything IAMCell reports
@@ -753,7 +753,7 @@ Deconvolution with the law's reference levels as channels, beside the atlas's.
 
 **Equation (Methylation-level deconvolution with physics-based reference channels).** `fit channels per cell g: its two molecule tallies (fully held, fully bare molecules per unit) from the MEASURED class maps Q and levels P, solved jointly with the levels; WIRING EDIT (W12): the held and bare channel levels come from the law's level per CpG (AT03: held 1 - T eps(x, L), bare 1/(1 + D_i)) at each cell's classed CpGs, the layout measured`
 
-**IAM's Law used.** [EPS_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain), [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [EPS_DOMAIN](../IAMCell_Instrument_Handbook.md#law-eps-domain), [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-deconv-tools-lineages"></a>
@@ -1367,11 +1367,11 @@ The writer's selection at unmethylated CpGs read on the law: the de novo selecti
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Equation (Writer selectivity (odds against writing a unmethylated site)).** `ln D(L) = E_law + 1 + n_b + ln((1 - L_ref)/(1 - L)); read per sample through l* = 1/e: ln D = a_b + n_b`
 
-**IAM's Law used.** [LND_AT_LSTAR](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-at-lstar). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [LND_AT_LSTAR](../IAMCell_Instrument_Handbook.md#law-lnd-at-lstar). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Also records.** `law`, `meter`.
 
@@ -1387,11 +1387,11 @@ The sample's selectivity of the writer, measured at unmethylated CpGs, against t
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Equation (Writer selectivity (odds against writing a unmethylated site)).** `ln D(L) = E_law + 1 + n_b + ln((1 - L_ref)/(1 - L)); read per sample through l* = 1/e: ln D = a_b + n_b`
 
-**IAM's Law used.** [LND_AT_LSTAR](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-at-lstar). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [LND_AT_LSTAR](../IAMCell_Instrument_Handbook.md#law-lnd-at-lstar). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-bare-side-l"></a>
@@ -1405,7 +1405,7 @@ The sample's loose share L the unmethylated side reads at.
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-bare-side-bare-bins"></a>
@@ -1419,7 +1419,7 @@ The selectivity read in bins of domain looseness.
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-bare-side-bare-line"></a>
@@ -1433,7 +1433,7 @@ ln D against ln looseness: its slope and intercept, against the law's.
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-bare-side-dilution"></a>
@@ -1447,7 +1447,7 @@ The counted looseness calibrated for depth on each side.
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-bare-side-drive-law"></a>
@@ -1463,7 +1463,7 @@ The drive slope the law gives at this sample's loose share.
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-bare-side-drive-slope"></a>
@@ -1479,7 +1479,7 @@ Push lost per e-fold of looseness, read from the sample.
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-bare-side-eraser-share"></a>
@@ -1493,7 +1493,7 @@ The share of losses active demethylation (TET) (TET) carries, against the measur
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Equation (Active demethylation (TET) share).** `e = share of bare removal done by the eraser (read backwards from kappa and t)`
 
@@ -1509,7 +1509,7 @@ The held line's amount, observed over the law's expected losses.
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-bare-side-held-bins"></a>
@@ -1523,7 +1523,7 @@ The steady-state maintenance error in bins of domain looseness.
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-bare-side-kappa"></a>
@@ -1537,7 +1537,7 @@ The response kappa used for this sample.
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Equation (Bare-site response to domain looseness).** `kappa = (1 - e) + t`
 
@@ -1553,7 +1553,7 @@ The selectivity on the log scale, with its error.
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-bare-side-lnd-counting-se"></a>
@@ -1567,7 +1567,7 @@ IAM's Law on the unmethylated side (links 2-3, the writer's selection step throu
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-bare-side-lnd-less-nb"></a>
@@ -1581,7 +1581,7 @@ IAM's Law on the unmethylated side (links 2-3, the writer's selection step throu
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-bare-side-lnd-less-nb-law"></a>
@@ -1595,7 +1595,7 @@ IAM's Law on the unmethylated side (links 2-3, the writer's selection step throu
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-bare-side-n-b"></a>
@@ -1609,7 +1609,7 @@ The amount the writer's selection carries at unmethylated CpGs.
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-bare-side-n-h"></a>
@@ -1623,7 +1623,7 @@ The amount on the methylated side.
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-bare-side-score"></a>
@@ -1637,11 +1637,11 @@ The sample's stray writing at unmethylated CpGs over the law's for this sample; 
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Equation (De novo score vs the cell type's reference D (sigma)).** `score = LND_LAW(n_b, L, L_ref) - ln D_sample (positive = more stray writing than the law gives); operating range sqrt(counting se^2 + SD_PERSON_LND_BARE^2)`
 
-**IAM's Law used.** [LND_LAW](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-law), [LND_LEVEL](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-level), [LND_SHIFT](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-lnd-shift), [SD_PERSON_LND_BARE](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-sd-person-lnd-bare). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [LND_LAW](../IAMCell_Instrument_Handbook.md#law-lnd-law), [LND_LEVEL](../IAMCell_Instrument_Handbook.md#law-lnd-level), [LND_SHIFT](../IAMCell_Instrument_Handbook.md#law-lnd-shift), [SD_PERSON_LND_BARE](../IAMCell_Instrument_Handbook.md#law-sd-person-lnd-bare). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-bare-side-t"></a>
@@ -1655,7 +1655,7 @@ How the stray traffic scales with the domain.
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Equation (Stray-traffic power).** `t: exponent of strays on nearby held losses at fixed looseness`
 
@@ -1695,11 +1695,11 @@ Each cell's readings, ranges and flags.
 
 **Equation (Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)).** `EM per cell X over molecules at X's unique held runs: P(y) = pi_X prod Bern(y; 1 - eps_X) + (1 - pi_X) sum_o w_o prod Bern(y; level_o,i law); A_X = eps_X / mean_i T_lab eps(x_i, L_X)  (the laboratory's term inside the expectation, on held calls)`
 
-**IAM's Law used.** [A_CONTROL_FREE](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-a-control-free), [EPS_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [A_CONTROL_FREE](../IAMCell_Instrument_Handbook.md#law-a-control-free), [EPS_DOMAIN](../IAMCell_Instrument_Handbook.md#law-eps-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Equation (Per-cell de novo methylation rate in a mixture).** `same mixture likelihood at X's unique bare runs with X's rate q_X; B_X = q_X / mean_i 1/(1 + D_i), ln D_i = LND_LEVEL + n_b - n_b ln(x_i / l*)`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Equation (Cell-type consistency check (measured cell vs its type's expected profile)).** `d_X = distance of (A_X, B_X) from the type's point in units of its spread`
 
@@ -1715,7 +1715,7 @@ Each cell's readings, ranges and flags.
 
 **Equation (Per-cell de novo methylation rate in a mixture).** `same mixture likelihood at X's unique bare runs with X's rate q_X; B_X = q_X / mean_i 1/(1 + D_i), ln D_i = LND_LEVEL + n_b - n_b ln(x_i / l*)`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-each-cell-cells-held"></a>
@@ -1729,7 +1729,7 @@ Each cell's readings, ranges and flags.
 
 **Equation (Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)).** `EM per cell X over molecules at X's unique held runs: P(y) = pi_X prod Bern(y; 1 - eps_X) + (1 - pi_X) sum_o w_o prod Bern(y; level_o,i law); A_X = eps_X / mean_i T_lab eps(x_i, L_X)  (the laboratory's term inside the expectation, on held calls)`
 
-**IAM's Law used.** [A_CONTROL_FREE](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-a-control-free), [EPS_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [A_CONTROL_FREE](../IAMCell_Instrument_Handbook.md#law-a-control-free), [EPS_DOMAIN](../IAMCell_Instrument_Handbook.md#law-eps-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-each-cell-cells-law-fingerprint"></a>
@@ -1833,11 +1833,11 @@ M, the floor, the reference hold, the law's steady-state maintenance error, the 
 
 **Equation (reference maintenance error from M (before eraser)).** `eps_law = 1 / (1 + g/f)`
 
-**IAM's Law used.** [EPS_LAW](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-law). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [EPS_LAW](../IAMCell_Instrument_Handbook.md#law-eps-law). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Equation (Restore-to-loss odds).** `g/f = (W/2) / (1 - (1 - e^-W)/W)`
 
-**IAM's Law used.** [G_OVER_F](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-g-over-f). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [G_OVER_F](../IAMCell_Instrument_Handbook.md#law-g-over-f). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-iamrcell-not-gathered"></a>
@@ -1865,7 +1865,7 @@ The sample read on IAM's Law at every unit of the genome: angle to the law, fide
 
 **Equation (Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)).** `EM per cell X over molecules at X's unique held runs: P(y) = pi_X prod Bern(y; 1 - eps_X) + (1 - pi_X) sum_o w_o prod Bern(y; level_o,i law); A_X = eps_X / mean_i T_lab eps(x_i, L_X)  (the laboratory's term inside the expectation, on held calls)`
 
-**IAM's Law used.** [A_CONTROL_FREE](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-a-control-free), [EPS_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [A_CONTROL_FREE](../IAMCell_Instrument_Handbook.md#law-a-control-free), [EPS_DOMAIN](../IAMCell_Instrument_Handbook.md#law-eps-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Also records.** `atlas`, `conversion_used`, `counts_file`, `each_cell_status`, `exact_cells`, `html`, `layers_file`, `shares_source`, `shares_used`, `unmatched_cells`, `whole.lab_term`, `writes_conversion`.
 
@@ -1881,7 +1881,7 @@ The Sphere's readings at unmethylated units.
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-law-sphere-chromosomes"></a>
@@ -1903,11 +1903,11 @@ Counted held losses over the law's expected losses in the sample's shares, the l
 
 **Equation (Maintenance error rate at methylated CpGs (observed / law)).** `A = sum_u k_u / sum_u o_u T_lab eps(x_u, L)  (the laboratory's term inside the expectation, on held calls),  eps(x, L) = 1 / (1 + exp(E_hold - Q_cell (1 - L) ln(x / l*))), over firm units with x in 0.05-0.30`
 
-**IAM's Law used.** [A_CONTROL_FREE](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-a-control-free), [EPS_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [A_CONTROL_FREE](../IAMCell_Instrument_Handbook.md#law-a-control-free), [EPS_DOMAIN](../IAMCell_Instrument_Handbook.md#law-eps-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Equation (Domain intercept).** `l* = 1/e: stationary point of n kT l ln l`
 
-**IAM's Law used.** [E_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-domain), [N_HELD](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-n-held), [L_STAR](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-l-star). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [E_DOMAIN](../IAMCell_Instrument_Handbook.md#law-e-domain), [N_HELD](../IAMCell_Instrument_Handbook.md#law-n-held), [L_STAR](../IAMCell_Instrument_Handbook.md#law-l-star). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-law-sphere-jobs"></a>
@@ -1921,7 +1921,7 @@ The Sphere's readings for each family of units (regions, domains), as for the wh
 
 **Equation (Restore balance of held versus lost (per unit, per tissue job, whole)).** `Q = (1 + lost/held)/3 per unit, per job, whole`
 
-**IAM's Law used.** [Q_CELL](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-cell). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [Q_CELL](../IAMCell_Instrument_Handbook.md#law-q-cell). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Equation (All Information Sphere readings per tissue family (jobs)).** `every Information Sphere reading repeated for 14 tissue families`
 
@@ -1935,13 +1935,13 @@ M, the law's steady-state maintenance error, E_hold and the floor this run read 
 
 **Equation (De novo methylation rate at unmethylated CpGs (stray writing)).** `u = 1 / (1 + D(L)) + meter`
 
-**IAM's Law used.** [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Equation (Energy budget per write (ATP free energy in kT)).** `M = DG_ATP / (N_A k_B T) = 54,000 / (8.3145 x 310.15)`
 
 **Equation (Error floor (least error one ATP buys)).** `eps_floor = 1 / (1 + e^M)`
 
-**IAM's Law used.** [FLOOR](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-floor). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [FLOOR](../IAMCell_Instrument_Handbook.md#law-floor). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-law-sphere-law-e-hold"></a>
@@ -1973,7 +1973,7 @@ M, the law's steady-state maintenance error, E_hold and the floor this run read 
 
 **Equation (reference maintenance error from M (before eraser)).** `eps_law = 1 / (1 + g/f)`
 
-**IAM's Law used.** [EPS_LAW](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-law). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [EPS_LAW](../IAMCell_Instrument_Handbook.md#law-eps-law). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-law-sphere-law-floor"></a>
@@ -1985,7 +1985,7 @@ M, the law's steady-state maintenance error, E_hold and the floor this run read 
 
 **Equation (Error floor (least error one ATP buys)).** `eps_floor = 1 / (1 + e^M)`
 
-**IAM's Law used.** [FLOOR](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-floor). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [FLOOR](../IAMCell_Instrument_Handbook.md#law-floor). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-law-sphere-layers"></a>
@@ -2001,7 +2001,7 @@ The Sphere's per-unit layers, stored in the run's sphere file.
 
 **Equation (Restore balance of held versus lost (per unit, per tissue job, whole)).** `Q = (1 + lost/held)/3 per unit, per job, whole`
 
-**IAM's Law used.** [Q_CELL](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-cell). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [Q_CELL](../IAMCell_Instrument_Handbook.md#law-q-cell). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-law-sphere-layers-alarm-law"></a>
@@ -2077,7 +2077,7 @@ The restore balance (1 + lost/held)/3 the sample shows (F07).
 
 **Equation (Restore balance of held versus lost (per unit, per tissue job, whole)).** `Q = (1 + lost/held)/3 per unit, per job, whole`
 
-**IAM's Law used.** [Q_CELL](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-cell). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [Q_CELL](../IAMCell_Instrument_Handbook.md#law-q-cell). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-law-sphere-layers-held-lost-balance-law"></a>
@@ -2167,7 +2167,7 @@ Every Sphere reading over all units together.
 
 **Equation (Retention energy per methylated CpG).** `E_hold,read = kT ln((1 - eps)/eps)`
 
-**IAM's Law used.** [E_OF_EPS](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-of-eps). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [E_OF_EPS](../IAMCell_Instrument_Handbook.md#law-e-of-eps). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-law-sphere-whole-alarm-law"></a>
@@ -2229,7 +2229,7 @@ The angle to the law over the counting floor's angle; the hold alarm.
 
 **Equation (ATP cost per restore (energy per error correction)).** `c such that eps(c M) = eps_read (inverse of the slow-write rule)`
 
-**IAM's Law used.** [COINS_OF_PUSH](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-coins-of-push), [ODDS_OF_PUSH](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-odds-of-push). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [COINS_OF_PUSH](../IAMCell_Instrument_Handbook.md#law-coins-of-push), [ODDS_OF_PUSH](../IAMCell_Instrument_Handbook.md#law-odds-of-push). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-law-sphere-whole-fidelity-law"></a>
@@ -2243,7 +2243,7 @@ The angle to the law over the counting floor's angle; the hold alarm.
 
 **Equation (State fidelity to the law (cos^2)).** `F = cos^2 theta_law`
 
-**IAM's Law used.** [EPS_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain), [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [EPS_DOMAIN](../IAMCell_Instrument_Handbook.md#law-eps-domain), [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-law-sphere-whole-floor-rms"></a>
@@ -2309,7 +2309,7 @@ The sample's balance (1 + lost/held)/3, whole sample.
 
 **Equation (Restore balance of held versus lost (per unit, per tissue job, whole)).** `Q = (1 + lost/held)/3 per unit, per job, whole`
 
-**IAM's Law used.** [Q_CELL](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-cell). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [Q_CELL](../IAMCell_Instrument_Handbook.md#law-q-cell). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-law-sphere-whole-held-lost-balance-law"></a>
@@ -2323,11 +2323,11 @@ The sample's balance (1 + lost/held)/3, whole sample.
 
 **Equation (Restore-to-loss odds).** `g/f = (W/2) / (1 - (1 - e^-W)/W)`
 
-**IAM's Law used.** [G_OVER_F](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-g-over-f). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [G_OVER_F](../IAMCell_Instrument_Handbook.md#law-g-over-f). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Equation (The cell's restore balance).** `Q_cell = (1 + f/g) / 3`
 
-**IAM's Law used.** [Q_CELL](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-q-cell). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [Q_CELL](../IAMCell_Instrument_Handbook.md#law-q-cell). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-law-sphere-whole-held-lost-balance-se"></a>
@@ -2391,11 +2391,11 @@ The same on every molecule, beside the held-only reading.
 
 **Equation (Retention energy per methylated CpG).** `E_hold,read = kT ln((1 - eps)/eps)`
 
-**IAM's Law used.** [E_OF_EPS](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-of-eps). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [E_OF_EPS](../IAMCell_Instrument_Handbook.md#law-e-of-eps). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Equation (reference retention energy).** `E_hold = ln(g/f)`
 
-**IAM's Law used.** [E_HOLD](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-e-hold). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [E_HOLD](../IAMCell_Instrument_Handbook.md#law-e-hold). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-law-sphere-whole-phi"></a>
@@ -2409,7 +2409,7 @@ The share of each ATP kept as hold.
 
 **Equation (Thermodynamic efficiency (share of ATP kept as hold)).** `phi = E_hold / M`
 
-**IAM's Law used.** [PHI_OF_ODDS](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-phi-of-odds). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [PHI_OF_ODDS](../IAMCell_Instrument_Handbook.md#law-phi-of-odds). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-law-sphere-whole-power-factor"></a>
@@ -2423,7 +2423,7 @@ The share of each ATP kept as hold.
 
 **Equation (Bhattacharyya coefficient (power-factor reading)).** `PF = cos theta_law (Bhattacharyya coefficient)`
 
-**IAM's Law used.** [EPS_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain), [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [EPS_DOMAIN](../IAMCell_Instrument_Handbook.md#law-eps-domain), [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-maintenance"></a>
@@ -2763,7 +2763,7 @@ Counted held losses over the law's expected losses in the counter's exact expect
 
 **Equation (Maintenance error rate at methylated CpGs (observed / law)).** `A = sum_u k_u / sum_u o_u T_lab eps(x_u, L)  (the laboratory's term inside the expectation, on held calls),  eps(x, L) = 1 / (1 + exp(E_hold - Q_cell (1 - L) ln(x / l*))), over firm units with x in 0.05-0.30`
 
-**IAM's Law used.** [A_CONTROL_FREE](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-a-control-free), [EPS_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [A_CONTROL_FREE](../IAMCell_Instrument_Handbook.md#law-a-control-free), [EPS_DOMAIN](../IAMCell_Instrument_Handbook.md#law-eps-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-maintenance-maintenance-error-rate-se"></a>
@@ -3103,7 +3103,7 @@ The sample's entropy over the law's reference entropy, CpG by CpG at the sample'
 
 **Equation (Distance to maximum entropy (headroom)).** `headroom = (H_max - H_read) / (H_max - H_ref), H_max = 1 bit per site`
 
-**IAM's Law used.** [EPS_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain), [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [EPS_DOMAIN](../IAMCell_Instrument_Handbook.md#law-eps-domain), [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Also records.** `atlas`, `field_names`, `gauge`, `law`, `reading`, `replaced`, `retired_from_bundle`, `rules`, `shares_used`, `unmatched_cells`.
 
@@ -3157,7 +3157,7 @@ The sample's entropy over the law's reference entropy at the cells' identity CpG
 
 **Equation (Distance to maximum entropy (headroom)).** `headroom = (H_max - H_read) / (H_max - H_ref), H_max = 1 bit per site`
 
-**IAM's Law used.** [EPS_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain), [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [EPS_DOMAIN](../IAMCell_Instrument_Handbook.md#law-eps-domain), [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 **Equation (Sensitivity: entropy shift per 1 % methylation loss).** `d(entropy ratio) / d(1 % loss)`
 
@@ -3175,7 +3175,7 @@ The sample's entropy over the law's reference entropy at the cells' identity CpG
 
 **Equation (Distance to maximum entropy (headroom)).** `headroom = (H_max - H_read) / (H_max - H_ref), H_max = 1 bit per site`
 
-**IAM's Law used.** [EPS_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain), [STRAY_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
+**IAM's Law used.** [EPS_DOMAIN](../IAMCell_Instrument_Handbook.md#law-eps-domain), [STRAY_DOMAIN](../IAMCell_Instrument_Handbook.md#law-stray-domain). Placed on [the gauge](#gauge) with its [operating range](#band).
 
 
 <a id="res-methylation-entropy-identity-level-change"></a>
@@ -5098,4 +5098,4 @@ The run's own record, kept in every bundle: `array_type`, `banner`, `build`, `co
 
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)

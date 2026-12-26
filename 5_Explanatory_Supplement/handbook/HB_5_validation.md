@@ -1,4 +1,4 @@
-[Contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Contents](../IAMCell_Instrument_Handbook.md#contents)
 
 
 
@@ -59,7 +59,7 @@ How every number gets its uncertainty and every test its pass line.
 
 **Beware.** Both samples must go through the same chain, laboratory and counting rules; a change smaller than the two counting bands combined is not a measured move, and low-depth cfDNA widens those bands. The two readings' covariance (same person, same reference, possibly the same run) is not propagated; the band uses the two standard errors as if independent.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-i02"></a>
 ### Group shift (two groups of one series)
@@ -98,7 +98,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **Beware.** As a comparison, its answer moves with the reference group chosen, unlike the per-person reading on the law's gauge; small groups give little power. When both groups are divided by the same reference median the normalization cancels in the Welch statistic; it matters only when the groups use different reference estimates, whose joint uncertainty then has to be carried.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t08"></a>
 ### Blind analysis and pre-registration
@@ -133,7 +133,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **Beware.**  Blindness is a procedure: what counts is the record (sealed test files with their hashes, the order of unmasking, any amendments, every result). Recovery on synthetic samples is not the same as transfer to a new platform or donor population.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t09"></a>
 ### End-to-end simulation (inject and recover)
@@ -168,7 +168,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **Beware.** Synthetic data recover only what the simulation models; a recovery on a plant is a check of the chain, not of the biology of real samples.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t10"></a>
 ### Cross-calibration of two methods (Bland-Altman)
@@ -201,7 +201,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **Beware.** The whole-sample route reads about 6-8% below the sorted-cell route on never-used libraries, a uniform method offset. The offset comes from the mix weights used on a sorted library and disappears when the library's own type is used, but a library-level scatter of about +-0.18 remains, and only 2 of 12 libraries met the written prediction. Limits of agreement and proportional bias are not given; a per-unit ratio needs a nonzero reference of the same dimension, and jackknife blocks must match the unit being compared.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t17"></a>
 ### Measurement uncertainty (GUM)
@@ -232,7 +232,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **Credit.** Joint Committee for Guides in Metrology (2008) JCGM 100:2008, Evaluation of measurement data: Guide to the expression of uncertainty in measurement (GUM 1995 with minor corrections), BIPM
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t18"></a>
 ### Jackknife errors
@@ -267,7 +267,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **Beware.** With few blocks (few markers or low-depth cfDNA) the jackknife error is itself uncertain; blocks must be large enough to carry the correlation between neighboring CpGs.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t23"></a>
 ### Per-unit readings (per-unit system)
@@ -300,7 +300,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **Beware.** A score is only as good as the reference it is divided by; a reading beyond the operating range is an exceedance to re-check.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-h10"></a>
 ### Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)
@@ -329,7 +329,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **Credit.** JCGM 100:2008 (GUM), Type B evaluation
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-s02"></a>
 ### Report safeguards: claim scan, scope, red flags
@@ -360,7 +360,7 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **Credit.** IAM (this work).
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-s03"></a>
 ### The sample's results report: every result in its place, with its gauge and operating range
@@ -402,10 +402,10 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 
 **Beware.** The report shows what the bundle holds; a result the chain does not write on a route is shown as not assessed with its reason, and the showcase runs are the test that every result is written on at least one route.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="tested"></a>
 ## 5.2 What sets each cell type's own level: every input tested
@@ -450,4 +450,4 @@ Each input tested as a source of each cell type's own maintenance level, with th
 | Unused islands (written in no type) | island reference v0, 947 off-array | Does not set the level at the atlas's depth | no link, -0.15 (-0.36 to +0.09); strays 0.48x the writer's rate |
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)

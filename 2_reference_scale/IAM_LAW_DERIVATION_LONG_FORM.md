@@ -230,7 +230,7 @@ WHAT WOULD BREAK IT (each a reading anyone can make on public data; a reading be
 
 ### 1f. Every IAMCell instrument
 
-Each instrument, its equation, the pieces of IAM's Law it calls and how it was tested are in the [Instrument Handbook](../5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md), one entry per instrument.
+Each instrument, its equation, the pieces of IAM's Law it calls and how it was tested are in the [Instrument Handbook](../5_Explanatory_Supplement/IAMCell_Instrument_Handbook.md), one entry per instrument.
 
 ## 2. Step 2: the price
 **(2.1) Landauer.** Resetting a symmetric bit, initially equiprobable, to a standard state over a complete memory cycle, with the memory in contact with a reservoir at fixed positive temperature $T$, requires at least $k_BT\ln2$ of work done on it, dissipated as heat. In the one-molecule gas, compressing from $V$ to $V/2$ takes work $\int_{V/2}^{V}k_BT\,dV'/V'=k_BT\ln2$ done on the gas. **ESTABLISHED** (Landauer 1961; Bennett 1982; measured near the bound by Bérut et al. 2012) / **DERIVED.**

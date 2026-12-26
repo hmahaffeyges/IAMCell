@@ -1,4 +1,4 @@
-[Contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Contents](../IAMCell_Instrument_Handbook.md#contents)
 
 
 <a id="sec-sphere"></a>
@@ -59,7 +59,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Beware.** The expected angle depends on the depth model, so uneven coverage across units must be modeled correctly; the reference here is depth-matched, not the law (the law's angle is a separate reading). The reading is the root mean square of the per-unit angles, which differs from one angle between normalized whole-sample vectors; its null distribution and the definition of a changed region are not given. theta here is the Bhattacharyya angle; the Fisher-Rao geodesic distance on the simplex is 2 theta.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-f02"></a>
 ### Regions changed on the information sphere
@@ -94,7 +94,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Beware.** At low depth the counting allowance is wide and few regions can clear it; array data leave PMD and off-array regions unread.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-f03"></a>
 ### Angle to the law's predicted state, and its alarm over the counting floor
@@ -133,7 +133,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Beware.** The counting angle grows at low depth, so shallow samples can only show large departures; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged); the predicted split uses the sample's own cell shares, so a cell type missing from the atlas biases it. Once the angle is defined, its cosine and square carry no new information; the alarm is its ratio to the counting angle, whose null distribution is not given, and it is undefined when the counting angle is zero. The counting-floor angle's formula and the alarm's null distribution and threshold are not stated in this row, and the law side's own uncertainty (the ATP band, share errors) is not carried into the floor.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-f04"></a>
 ### State fidelity to the law (cos^2)
@@ -172,7 +172,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Beware.** Stray calls are rare, so depth and non-conversion drive the held-versus-stray split; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged). cos^2 theta does not show which way a site moved; direction comes from the signed readings.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-f05"></a>
 ### Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)
@@ -213,7 +213,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Beware.** Low depth lowers the overlap through counting noise alone, so read it beside the counting-floor alarm; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged).
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-f06"></a>
 ### Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle; Bhattacharyya 1943, Rao 1945)
@@ -252,7 +252,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Beware.** These are context, never a score; a cell type missing from the atlas makes the angle to the atlas uninformative for that cell. The angles are unsigned: they say how far, not in which direction.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-f07"></a>
 ### Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)
@@ -289,7 +289,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Beware.** Units with few held molecules give unstable ratios; incomplete conversion inflates the lost mass. Reading the (1 + lost/held)/3 form as the record's restore balance is IAM's identification; Q_cell = (1 + 1/G_OVER_F)/3 = 0.34887 follows from M. Exactly 1/3 is reached only when nothing is lost; at the law's floor it is 1/3 plus a term of order 1e-9.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-f08"></a>
 ### Information Sphere readings per tissue family (Jobs)
@@ -328,7 +328,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Beware.** A tissue family missing from the atlas, or with thin reference data for its layout, cannot be read on its own layout.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t12"></a>
 ### Distance between methylation states (Fisher-Rao, Bhattacharyya)
@@ -363,7 +363,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Beware.** At low depth counting noise alone produces an angle, so read it against the counting floor; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged). The angle on the sphere, the Fisher distance (twice the angle) and the fidelity (the squared cosine) are three expressions of one quantity, not three measurements; any further decomposition into phases needs a stated order, phase convention and normalization and identifies no physical phase by itself.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t16"></a>
 ### Methylation entropy (Shannon entropy)
@@ -394,7 +394,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Beware.** Low depth inflates per-CpG entropy, and array beta values at intermediate levels cannot separate a mixture of cells from mixed molecules.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-v01"></a>
 ### Dyad triple per CpG pair: unmethylated, half-methylated, methylated (U, H, M)
@@ -425,7 +425,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Credit.** Double-stranded (hairpin) methylation dyads: Laird et al., PNAS 101, 204-209 (2004), PMID 14673087; Arand et al., PLoS Genetics 8, e1002750 (2012), PMID 22761581.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-v02"></a>
 ### Suddenness by region (where restores come in bursts rather than steadily)
@@ -452,7 +452,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Credit.** IAM (this work).
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-v03"></a>
 ### Copy-timing lag layer (the extra loss while the new strand waits for its marks)
@@ -483,7 +483,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Credit.** References: Berman et al., Nature Genetics 44, 40-46 (2011), doi:10.1038/ng.969; Zhou et al., Nature Genetics 50, 591-602 (2018), doi:10.1038/s41588-018-0073-4; Hansen et al., Proceedings of the National Academy of Sciences 107, 139-144 (2009), doi:10.1073/pnas.0912402107.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-v04"></a>
 ### ATP free energy by cell type (ATP free energy per type)
@@ -512,7 +512,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Credit.** IAM (this work). One ATP is the ATP hydrolysis free energy under cellular conditions in units of RT.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-v05"></a>
 ### Methyl-donor pressure (SAM/SAH) by tissue
@@ -543,7 +543,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Credit.** IAM (this work).
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)

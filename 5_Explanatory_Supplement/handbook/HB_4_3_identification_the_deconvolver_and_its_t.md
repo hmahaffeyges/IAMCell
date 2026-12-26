@@ -1,4 +1,4 @@
-[Contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Contents](../IAMCell_Instrument_Handbook.md#contents)
 
 
 <a id="sec-deconvolver"></a>
@@ -96,7 +96,7 @@ Which cells are present and in what share. Two Deconvolvers share one order (mas
 
 **Beware.** At the cell level, cell types absent from the mixture are called present in 10-15% of fits, flat with depth, almost all sibling blood types of the background (T-cell subsets, macrophages, erythroid cells); close sibling types should be read with care. A cell type missing from the atlas is spread over its nearest neighbors. Low depth and few marker units widen the jackknife errors. The mixture model assumes every cell type releases DNA of the same kind and reads without bias; cell-specific yield is not modeled. With shares bounded at zero, a cell that is absent sits on the boundary, where the usual error formulas do not hold (the interval in [Small-share credible interval](#row-b03) handles the boundary). The marker matrix's rank after masks is not reported per sample. The rule for reporting only a lineage sum when its members cannot be separated is applied case by case (for example kidney glomerular epithelium in [Small-share credible interval](#row-b03)), not as one frozen rule. With the shares summing to 1 the fit is least squares on the simplex, not plain non-negative least squares; the jackknife's blocks and its behavior for a type at zero share are not stated here. When the reference levels come from the law, the shares and the law readings that use them are not independent; that deconvolution with the atlas's measured levels gives the same shares within error is the check.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b47"></a>
 ### The comparison call on the sequencing atlas v3 (read beside the signed-off call)
@@ -139,7 +139,7 @@ Which cells are present and in what share. Two Deconvolvers share one order (mas
 
 **Beware.** At the cell level, cell types absent from the mixture are called present in 10-15% of fits, flat with depth, almost all sibling blood types of the background (T-cell subsets, macrophages, erythroid cells); close sibling types should be read with care. A cell type missing from the atlas is spread over its nearest neighbors. Low depth and few marker units widen the jackknife errors. The mixture model assumes every cell type releases DNA of the same kind and reads without bias; cell-specific yield is not modeled. With shares bounded at zero, a cell that is absent sits on the boundary, where the usual error formulas do not hold (the interval in [Small-share credible interval](#row-b03) handles the boundary). The marker matrix's rank after masks is not reported per sample. The rule for reporting only a lineage sum when its members cannot be separated is applied case by case (for example kidney glomerular epithelium in [Small-share credible interval](#row-b03)), not as one frozen rule. With the shares summing to 1 the fit is least squares on the simplex, not plain non-negative least squares; the jackknife's blocks and its behavior for a type at zero share are not stated here. When the reference levels come from the law, the shares and the law readings that use them are not independent; that deconvolution with the atlas's measured levels gives the same shares within error is the check.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-r04"></a>
 ### The array Deconvolver: cell-type composition from arrays (IAM-Atlas v2.1)
@@ -181,7 +181,7 @@ Which cells are present and in what share. Two Deconvolvers share one order (mas
 
 **Beware.** A cell type missing from the atlas cannot be found and its signal is spread over the others; arrays cover only part of the marker CpGs, so cell types with few markers on the array are estimated less precisely. The array atlas (IAM-Atlas v2.1) is a separate reference from the 74-type sequencing atlas; a crosswalk between their cell types and the handling of types present in only one are not given in this row.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b41"></a>
 ### Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)
@@ -231,7 +231,7 @@ Which cells are present and in what share. Two Deconvolvers share one order (mas
 
 **Beware.** The calibration line is a straight offset and gain on IAM-Atlas v2.1's levels ([The array's own calibration line (offset and gain before the call)](#row-b45)); no molecule witnesses; 100 effective calls per probe is an operational choice for the witnesses' counting errors (the jackknife errors carry the real spread).
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t33"></a>
 ### Array composition (constrained internal linear combination)
@@ -270,7 +270,7 @@ An internal linear combination gives each cell unit a response of one to itself 
 
 **Beware.** Used on arrays only, not on sequencing; a cell type absent from the array atlas cannot be isolated.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b45"></a>
 ### The array's own calibration line (offset and gain before the call)
@@ -322,7 +322,7 @@ An internal linear combination gives each cell unit a response of one to itself 
 
 **Beware.** Two numbers per array: a platform response that bends (different across the level range, or between Infinium I and II designs) is not removed by a straight line. The fixed probes sit at the two ends of the scale, so the line is pinned at the ends and assumed straight between them.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b02"></a>
 ### Cell-type detection call with false-discovery control (Benjamini-Hochberg q)
@@ -362,7 +362,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Beware.** The z >= 2 and q <= 0.05 cutoffs are analysis conventions, not law-derived values. A cell type absent from the 74-type atlas cannot be called, and its DNA may lift a related type over the bar. Errors that are too small (low depth, few markers, correlated sibling columns) let false calls through. Benjamini-Hochberg controls the false-discovery rate under independence or positive regression dependence (Benjamini and Yekutieli 2001); the 74 shares come from one joint fit and can be negatively correlated where two cells share markers, so that condition is not guaranteed here. The Benjamini-Yekutieli procedure, valid under any dependence, is stricter by the factor H_74 = sum of 1/i for i up to 74 = 4.89, and is the check entered in the sealed test plan. Shares near zero do not have Gaussian errors, so f/se does not give calibrated p-values for Benjamini-Hochberg; the false-call rate on known mixtures is the check.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b03"></a>
 ### Small-share credible interval
@@ -408,7 +408,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Beware.** Kidney glomerular epithelium is never called as a cell because its DNA goes to the tubular sibling; report it at lineage level. The interval depends on the prior and on sampler settings (chain length, burn-in, boundary handling). At 1% shares, the call depends on depth and on the plasma.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b04"></a>
 ### Lineage-level fraction (cell types the reference cannot separate)
@@ -456,7 +456,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Beware.** Glomerular epithelium is resolvable only together with its tubular sibling. In plasma, blood types (granulocytes, colon macrophages, erythroid progenitors, lung interstitial macrophages) carry substantial background shares, so a small organ lineage sits beside a large blood background. The groupings depend on the reference panel and platform in use.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b05"></a>
 ### Cell-type-specific matched filter (signal of one cell, nulling its close relatives)
@@ -503,7 +503,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Beware.** Only siblings that are named are nulled; an unnamed relative or a cell type missing from the atlas can leak into the signal. The covariance is estimated from the reference panel and becomes unstable with few markers or thin reference donors. The weight matrix is the inverse variance times brilliance, not a covariance estimated between markers; a pseudo-inverse is used when the constraint matrix is near-singular, and the rank of X at a sample is not reported.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b06"></a>
 ### Deconvolution goodness of fit (residual, unexplained signal)
@@ -542,7 +542,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Beware.** A per-marker noise term set too small inflates the reduced chi-square and mimics a missing cell type. Allelic and sex-chromosome sites can leave residual that is not a missing cell. Low depth lowers the power to see the orthogonal part. The split into a span part and an orthogonal part is an identity, so its use rests on the noise model: the residuals are standardized by their own variance, not fully whitened, and the degrees of freedom under the share constraints (non-negative, summing to one) are counted, not calibrated. The reduced chi-square needs the overdispersion of methylation counts (row [Copy overdispersion (read-half phi)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24)) and the degrees of freedom lost where a share is held at zero; neither is stated here.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b07"></a>
 ### Platform calibration line (offset and gain of methylation levels)
@@ -589,7 +589,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Beware.** Incomplete bisulfite conversion shifts the offset; check conversion on every run. If the identity-blind channel carries few readings on a run, the offset and gain are poorly pinned. The fit is checked on a synthetic known-answer set, so confirm it on the run's own channel. Because the line is read as a meter and never applied, it is not combined with the laboratory term (row [Laboratory term (instrument calibration to the law)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a11)).
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b09"></a>
 ### Sample identity / purity check (declared cell type vs measured)
@@ -631,7 +631,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Beware.** A declared cell type missing from the atlas will always show as a mismatch. Close siblings can agree at the family level and disagree at the type level; read the family call as well as the type.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b10"></a>
 ### Joint unknown component (reference-free extra column in cfDNA deconvolution)
@@ -677,7 +677,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Beware.** Across 33 reference plasmas the unknown component takes about 3% (1.0-7.4% across arms), with a flat, blood-like profile and no single cell type standing out, with or without the megakaryocyte column; a share of that size is the baseline, not evidence of a missing type. Recovery weakens at a 5% hidden share with only 12 samples; the tool needs many plasmas solved together. An unknown column solved jointly is not unique by itself: it can trade with a mixture of itself and a known column while the shares compensate, so it needs anchors (sites it cannot hold) and bounds, and its rank must be checked. The product f_su u is fixed only up to scale unless u is bounded between 0 and 1 and the shares sum to 1; recovery of a type deliberately left out of the atlas is not reported.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b12"></a>
 ### Read-level cell-of-origin assignment (each cfDNA fragment's cell)
@@ -715,7 +715,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Beware.** cfDNA fragments carry a median of 2 CpG calls in a unit, and the reference held shares of the types overlap at a typical unit, so the best per-fragment posterior reached only 0.43 at the 99.9th percentile; single fragments cannot be named one by one against unit layouts. The data also show granulocytes, the mixture's largest share, missing from the stored-count reference.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b13"></a>
 ### Methylation-level deconvolution with physics-based reference channels
@@ -760,7 +760,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Beware.** A cell without its own value in the atlas dictionary uses the pooled value and is flagged; read those cells with care. Low depth at a cell's classed CpGs leaves the channels thin. A cell type missing from the atlas has no channel. EPS_DOMAIN and STRAY_DOMAIN are per-call probabilities; expected counts are these times each CpG's calls, before conversion effects (row [Conversion correction to the reference's scale (to_ref)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k04)). The level fit and the two channels use the same molecules, so they are correlated and not independent evidence; a joint likelihood is not given.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b14"></a>
 ### Sibling-pair markers
@@ -798,7 +798,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Beware.** Close siblings may share only a few markers with a large difference, and short cfDNA fragments carry few calls at them. Reference profiles from thin donor sets make the marker choice unstable. Markers chosen for their large difference are chosen from the same reference they are scored on, so their difference is biased upward; detection and misclassification have not been measured together on donors outside the atlas.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b15"></a>
 ### Anomalous read detection, then tissue of origin (score first, identify after)
@@ -841,7 +841,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 
 **Beware.** Reference plasma carries more fully written fragments at atlas-wide unmethylated CpGs (9,776 per million) than the tumor sample (5,412-6,791 per million), so a written-fragment count alone does not separate them; this check was not met. In one early-onset colorectal tumor compared with its adjacent tissue at full depth, blocks were seen but the cascade was not. Short fragments with few calls limit run detection.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b16"></a>
 ### Per-cell maintenance methylation fidelity in a mixture (maintenance error rate)
@@ -886,7 +886,7 @@ Scored against the atlas rate, every cell in an EM-seq plasma sample read 1.5-6 
 
 Cells with no runs of their own. The score reads a cell only on runs that no other cell type in the atlas holds, so that every molecule's origin is read and nothing is shared out by the cells' shares (an earlier reading that shared the steady-state maintenance error out by the shares was 10 to 30 times noisier than counting allows in plasma). Blood cells are held wherever almost every tissue is held, so granulocytes and monocytes have no such held runs and read as not assessable, although many of the sample's molecules sit on their own unmethylated runs. This is a limit of the site rule, not of IAM's Law, which gives the expected level at every CpG for every cell. The EM's mixture likelihood is a statistical model: that a cell's error and its share can be told apart, and that calls on one molecule are independent given its origin, are assumptions, not consequences of the site levels. Shares here are molecule fractions, not DNA-mass fractions. Recovery at low abundance with an unnamed cell present is not measured. Above 1 means more steady-state maintenance error than the law gives; the gauge reads that as less fidelity, which is IAM's identification.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b17"></a>
 ### Per-cell de novo methylation rate in a mixture (bare score per cell)
@@ -927,7 +927,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** A cell without its own value in the atlas dictionary uses the pooled value and is flagged. At small shares and low depth a cell's private CpG sites carry few reads. Incomplete bisulfite conversion adds spurious marks at unmethylated sites and lifts the reading.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b18"></a>
 ### Sporadic de novo errors versus coordinated methylation blocks on one read
@@ -970,7 +970,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** The number of CpGs per read is set by the assay, and short cfDNA fragments give few calls and little power. Incomplete bisulfite conversion produces spurious methylated marks that can mimic strays or blocks. Allelic (imprinted) and sex-chromosome sites can carry coordinated patterns that are not new writing. The binomial assumes every CpG on the read has the same independent rate; with unequal rates the count follows a Poisson-binomial, which is wider. A count beyond the tail says nothing about whether the marks sit together on the read; a spatial test, conversion errors and a correction for testing many reads are needed before calling a block coordinated. The binomial null uses one rate 1/(1 + D) for every site of a molecule; with site-dependent D the count is Poisson-binomial, and bisulfite non-conversion and sequencing error (0.2-1 %, the same order as 0.0126) add methylated calls the null does not carry unless the meter is subtracted first. A fixed 1e-3 tail over millions of fragments flags blocks by chance; the false-block rate on unmixed reference libraries is the check.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b19"></a>
 ### Stacked per-cell signal across marker CpGs (brilliance-weighted z)
@@ -1014,7 +1014,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** The weights rest on per-site variances estimated from unique runs; poorly estimated variances distort the stack. Neighboring marker CpGs are correlated and overstate the evidence if treated as independent. Few markers or low depth limit the combined score. The denominator treats the markers as independent; correlation between neighboring markers is not included, so the z can overstate the evidence. The refit without the cell estimates the others' shares and platform line from the same sample, and that estimation error is not propagated.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b20"></a>
 ### Cell-type consistency check (law fingerprint check)
@@ -1055,7 +1055,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** Spread estimates are less reliable for a cell type with few reference donors. A cell missing from the atlas will be assigned to a neighbor and may appear far from it. The law readings are set by the cell type and name the cell well above chance. The distance's metric (Euclidean or with the A-B covariance) and whether the type's own width or the pooled widths (0.04 held, 0.080 bare) are used are not stated in this row; low-coverage cells need their metering variance added.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b21"></a>
 ### Unknown cell type (reference-free deconvolution catch-all column)
@@ -1094,7 +1094,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** The layout solved in the sample is poorly constrained at low depth. The pooled cell value is used when no cell-specific value exists and is flagged. Because the unknown column's layout is solved in the sample it is used on, it can absorb a real discrepancy; whether it recovers a known cell type deliberately left out of the atlas (held-out type, held-out markers) is not tested. Row [Joint unknown component (reference-free extra column in cfDNA deconvolution)](#row-b10)'s unknown column is unconstrained; this column's levels are fixed by the law and only its layout is solved.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b22"></a>
 ### cfDNA fragment size profile (fragmentomics, DELFI short/long ratio)
@@ -1135,7 +1135,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** Library preparation must retain true fragment ends; size selection or end trimming distorts the ratio. Pre-analytical handling of plasma changes the fragment length distribution. The ratio is a measured summary, not a law reading. It is not normalized for coverage per bin, and the firm and loose split uses the same fragments as other fragment readings, so the two are not independent.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b23"></a>
 ### Nucleosome footprint at open chromatin (cfDNA coverage, Griffin-style)
@@ -1176,7 +1176,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** Coverage depth must be high enough to resolve the dip at each cell's runs. Library preparation and the fragment length distribution change the dip shape. A cell type missing from the atlas has no footprint.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b24"></a>
 ### Nucleosome positioning sharpness by domain (fuzziness)
@@ -1215,7 +1215,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** The reading depends on the platform's fragment-end resolution and on enough fragments per domain. Library preparation that alters fragment ends blurs the phasing. 10.4 bp is the DNA helical repeat (the rotational phasing of fragment ends), not the nucleosome repeat of about 165 to 200 bp; x is the measured domain looseness.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b25"></a>
 ### Fragmentomics versus methylation discordance per cell
@@ -1255,7 +1255,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** Both pipelines must run on the same sample. A cell type present in one reference and missing from the other produces discordance that is not a bias of either instrument.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b26"></a>
 ### Mixture check (second lineage above its limit)
@@ -1296,7 +1296,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** The threshold of 0.12 sits just above the largest second-lineage share seen in clean sorted samples (0.112), leaving little margin. The result depends on how lineages are grouped in the atlas. The 0.112 maximum comes from the sorted atlas libraries; the false-alarm rate on new sorted samples is not reported.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b27"></a>
 ### Dominant cell type and its share
@@ -1340,7 +1340,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** Close siblings can split the dominant signal between them; read the lineage share as well. A dominant cell type missing from the atlas will be reported as its nearest neighbor.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b28"></a>
 ### Unmethylated runs where every cell type is methylated (loss side of score first)
@@ -1381,7 +1381,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** Allelic (imprinted) and sex-chromosome sites can carry unmethylated alleles at sites the atlas calls held; exclude them. Short cfDNA fragments carry few calls at maintained methylated sites, so runs of three are rare and depth-limited. A count beyond the expectation is an exceedance to re-check, not a call. A run of unwritten calls at sites every atlas cell holds is counted as loss; an unnamed cell that leaves these sites unmethylated, a correlated loss on one molecule, and a conversion or alignment failure can all give the same run, and they are not separated against each other. The expectation treats calls as independent at T_lab eps_law, while the law's eps is defined for isolated losses between held neighbors; the run expectation is therefore a premise, not derived. Reading lost marks at maintained sites as less fidelity (right of the reference point) is IAM's gauge identification: a maintained methylated site moving toward equal odds adds written entropy; in the field's terms these runs are methylation loss.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b29"></a>
 ### Each cell against the person's own other cells (organ-specific departure)
@@ -1416,7 +1416,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Credit.** IAM (this work)
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b30"></a>
 ### Shared offset of all cells of one sample (sample-level check)
@@ -1451,7 +1451,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Credit.** IAM (this work)
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b31"></a>
 ### Identification preparation (masks, calibration line and read-half noise before the call)
@@ -1488,7 +1488,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b32"></a>
 ### Candidate confirmation by its own evidence (reliability by injection, second method)
@@ -1525,7 +1525,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b33"></a>
 ### Marker confidence map (where the named cells cannot explain the sample)
@@ -1562,7 +1562,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b34"></a>
 ### Candidate witnesses (independent evidence for each called cell before its scores are reported)
@@ -1599,7 +1599,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Prior art.** Reference-atlas deconvolution of plasma cfDNA: the plasma methylation profile is modeled as a linear combination of cell-type profiles at cell-type-specific CpGs (Moss et al. 2018, 25 tissues and cell types); read-level methods (UXM, CelFiE, CelFEER, cfNOMe) benchmarked on in-silico cfDNA, with UXM sensitive to missing markers and cell types in the reference. [what this adds](HB_A_annexes.md#prior-deconvolution)
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b35"></a>
 ### Marker halves: the call on two disjoint halves of the identifying CpGs
@@ -1649,7 +1649,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** Each half has about 1.4 times the error of the whole, so a faint cell can fail to show in one half by chance; that is why the rule asks for at least 1 SE in each half and leaves detection to the full call.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b36"></a>
 ### The Information Sphere's with-and-without test for each candidate cell
@@ -1699,7 +1699,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** A false cell that absorbs a real unnamed cell's genome-wide signal can raise the angle when removed; the family rule requires an independent second witness for that reason. Needs per-cell columns, so at most 40 cells in the expected point.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b37"></a>
 ### The restore balance on a candidate cell's own molecules
@@ -1749,7 +1749,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** The balance is a one-to-one function of the loss rate, so it reads the same molecules as the cell's held score: it is a presence witness, not a second score. Needs at least 30 molecules at the cell's unique held runs. True dyads (both strands of one CpG) need hairpin or duplex bisulfite data; single-strand reads give the balance through the loss rate only.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b38"></a>
 ### Evidence families: the confirmation rule for each candidate cell
@@ -1799,7 +1799,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** Where a family has no witness on the input (no molecules on arrays, no BAM for fragments) it cannot back a cell; the table shows which families were available.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b44"></a>
 ### Is each called cell needed? Its share at its own unmethylated runs
@@ -1839,7 +1839,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** A true cell at a share near its error can fall 2 SE short by chance (about 2.5 % per cell); a cell with fewer than 30 molecules at its own runs is not tested.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b39"></a>
 ### Identification side by side: every tool's finding for each candidate cell
@@ -1889,7 +1889,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** A tool missing on an input leaves its column empty, with the reason.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b40"></a>
 ### Every flagged place side by side, named with its genes
@@ -1939,7 +1939,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** Readings over whole sets (never-marked islands, the Globe's totals, loose and highly methylated domains per cell, fragment runs and blocks) are listed beside the table with their totals until their place-by-place maps join it. The unmethylated runs' z is counting only.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b42"></a>
 ### The nucleosome footprint as a witness of a called cell's presence
@@ -1989,7 +1989,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** Needs fragment ends (BAM); bisulfite shortens fragments, so enzymatic (EM-seq) libraries are preferred; a cell whose unique runs are few gives a wide SE.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-b43"></a>
 ### Fragment places: footprint blocks and size bins, named with their genes
@@ -2039,7 +2039,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Beware.** Footprint blocks have limited power at low depth (about one block in ten for a 0.56 dip at 3x; every block at 30x); size bins read chromatin state, not identity.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)

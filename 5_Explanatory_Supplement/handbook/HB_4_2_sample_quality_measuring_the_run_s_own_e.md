@@ -1,4 +1,4 @@
-[Contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Contents](../IAMCell_Instrument_Handbook.md#contents)
 
 
 <a id="sec-meters"></a>
@@ -70,7 +70,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **Beware.** Bisulfite conversion below 0.98 stops the sample; a file on another genome build is refused with the reason, not silently converted. Read length and duplicates have no limit yet: they are recorded, and a thin or duplicated file carries its own counting uncertainty into every reading.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-a02"></a>
 ### Genetic sex from the molecules
@@ -107,7 +107,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **Beware.** Low depth leaves few chrY calls and can blur the sex bands. A sample between the bands (mixed donors, mosaic loss of chrY, an extra X) is read as unclear, never forced to a sex; a declared sex that disagrees is flagged as a mismatch, not stopped. sex-chromosome sites carry dosage and X-inactivation effects, so this check stays separate from the methylation readings.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-a03"></a>
 ### Per-chromosome CpG coverage
@@ -147,7 +147,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **Beware.** Short chromosomes have few CpGs, so their coverage share is noisy; low-depth or low-input cfDNA libraries leave gaps that can bias entropy and epipolymorphism estimates.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-a04"></a>
 ### Read depth (calls per CpG, per unit)
@@ -189,7 +189,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **Beware.** Units with few calls give unstable methylation fractions; cfDNA depth is often low, so check depth per unit before reading a score.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-k04"></a>
 ### Conversion correction to the reference's scale (to_ref)
@@ -226,7 +226,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **Beware.** With 1 % planted non-conversion and no correction, the islands region, the clock's gain, unused-island strays and the Information Sphere's writes moved by x1.6 to x2.8, while molecule-only readings held within 3 %; that is why the correction is applied. Intake accepts conversion down to 98%, so up to twice that shift is possible. The correction models one error only: unconverted unmethylated cytosines read as methylated (a one-direction error). It does not model over-conversion of methylated cytosines, position-specific errors or CpH methylation, which are separate quantities; a two-direction error model is not tested. For the site levels, q_s comes from a true non-conversion count (unconverted non-CpG cytosines or an unmethylated spike-in) and is not applied when the input carries none (a .pat file carries none). One path still differs: the Information Sphere's writes correction takes its sample rate from marks at islands no reference cell writes, which assumes those islands are truly unwritten and so would remove part of the stray writing that row [Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)](#row-k21) reads; this is open work (WRITES-CONV-ISLAND-Q). The map is linear: it sends a reading equal to the sample's own rate q_s to q_ref and a reading of 1 to 1, which assumes non-conversion adds to every reading as one offset in one direction.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-a05"></a>
 ### Bisulfite non-conversion rate (CpH, lambda spike-in)
@@ -265,7 +265,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **Beware.** CpH calls can be inflated by true non-CpG methylation in neurons and progenitor cells; the lambda spike-in is the cleaner reading when the library carries it.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-a06"></a>
 ### Sequencing T>C error rate
@@ -305,7 +305,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **Beware.** Must be known and subtracted before maintenance or de novo methylation signals are read; it is per run and per basecaller, so it does not carry over between runs. The rate is read at reference-T positions (base quality 20 or more) and stands in for the miscall that can turn a converted CpG back into a C; base-call error depends on quality, cycle and sequence context, and that the stand-in holds in CpG context is not tested.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-a07"></a>
 ### Islands meter (library false-call floor)
@@ -342,7 +342,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **Beware.** A cell type missing from the atlas could methylate an island the atlas treats as never methylated. The meter reads planted non-conversion correctly. Its correction applies to levels; readings that count gains moved up to x2.77 when read without it. No planted check yet covers this correction. The calibration line (slope 1.01, intercept 0.0001) comes from planted non-conversion, not from a physical lambda spike-in; its interval and the number of planted points are not stated here.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-k07"></a>
 ### Pile-up mask
@@ -378,7 +378,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **Beware.** Repeat-rich and collapsed regions are masked, so CpGs there are not read; in very low-depth cfDNA libraries the median depth is small and the mask threshold sits low. The tenfold threshold is fixed in the code; how the readings move with it (for example at 5x and 20x) is not reported. Calls stacked at one unit are counted as reads, not as distinct source molecules, and the mask does not separate position bias from fragment length or sequence context. A shipped, frozen mask list for the reference genome is not used: the mask is computed from each sample's own depth.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-a08"></a>
 ### M-bias / read-end damage
@@ -417,7 +417,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **Beware.** No planted check yet covers read-end damage directly: short cfDNA fragments put a large share of calls near molecule ends, where this artifact concentrates; a library above the end-damage threshold is scored but must not serve as a reference.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-k09"></a>
 ### Variant guard (common-variant CpG mask)
@@ -453,7 +453,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **Beware.** No planted check yet covers a loss place caused by a donor's own homozygous C>T variant at a single CpG, which bisulfite reads as a lost mark. The mask covers common variants only. Check per-CpG counts when one CpG carries most of a place's errors.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-a10"></a>
 ### Split-half reproducibility (noise-corrected)
@@ -490,7 +490,7 @@ Before any biology is read, the chain measures how this run distorts the numbers
 
 **Beware.** At low depth the counting floor dominates and the test has little power; an excess over the floor flags real heterogeneity or a technical issue that needs a re-check, not a conclusion. The two halves are splits of one file's reads, so they can share source molecules (copies of one molecule may fall in both halves); the statistic then measures technical agreement, not independent replicates. Its counting floor uses the level pooled from the same calls, the finite-sample point stated in row [Copy overdispersion (read-half phi)](#row-k24). Identical readings across aligner versions, reference builds and thread counts have not been shown.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-a11"></a>
 ### Laboratory term (instrument calibration to the law)
@@ -533,7 +533,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Beware.** A single reference library carries its laboratory's term to about 7% (median), so one stored reference library per batch should be checked against the law. After the atlas term is applied, 13 of 57 atlas cell types still fall outside +-10% of the law, attributable to low purity, 5hmC signal in neurons, and single-library types. A control-free reading based on the derived law places every atlas type at 0.96-1.19, and the known answers as originally written were not met.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-k11"></a>
 ### Genome build and sex chromosomes
@@ -573,7 +573,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Beware.** Sex-chromosome CpGs (X inactivation in women, Y only in men) are scored separately and should not be compared with autosomal readings; hg38 files must be lifted or re-aligned, not passed through. The build check and the sex check are rules applied before any reading; every count after them is conditional on the build being right and on the reference used.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-k12"></a>
 ### Counting band
@@ -609,7 +609,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Beware.** The counting band is 0.0006 at full atlas depth but 0.015 at the intake floor, up to 13% of the person-to-person variance. This is a lower bound because losses on the same molecule are not independent.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-a13"></a>
 ### Reference integrity and provenance
@@ -645,7 +645,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Credit.** References: Lister et al., Nature 462, 315-322 (2009), doi:10.1038/nature08514.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-k15"></a>
 ### CpG-density standardization
@@ -682,7 +682,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Beware.** Fragment length alone under a uniform law moves the held-error counter by under 1%, while the observed cut-length shift is about -6%. Most of this shift traces to CpG-density composition. Readings on cfDNA without this standardization carry that composition shift. The top class is open above 15 calls per 100 bp. That the standardized error stays put as fragment length changes, on libraries not used to set w_d, is not shown.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-k17"></a>
 ### Atlas column calibration flag
@@ -723,7 +723,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Beware.** 20 of 73 atlas columns are off the law: B cells, breast basal and luminal epithelium, cardiomyocytes, cortical neurons, effector memory CD8 T cells, endometrium epithelium, granulocytes, kidney tubular endothelium, lung bronchus smooth muscle, monocytes, ovary epithelium, pancreatic alpha, beta, delta and duct, pharynx epithelium, prostate smooth muscle, central memory CD4 T cells and thyroid epithelium. Five of them rest on a single library (effector memory CD8, lung bronchus smooth muscle, ovary epithelium, pharynx epithelium, prostate smooth muscle), so their flag carries a wide u. A flag records that a column sits off the law; its cause (purity, donor condition, 5hmC) is a separate reading of the column's own libraries.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-k18"></a>
 ### Library purity rule for coefficients
@@ -759,7 +759,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Beware.** The bar 0.85 is a rule chosen from the measured dilution, not derived. Even above it a residual contamination remains, so a coefficient read at purity 0.85 to 0.90 can sit slightly below the single-type value. Each library's purity is itself an estimate whose uncertainty is not carried into the coefficient.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-k20"></a>
 ### Calibrated uncertainty of each share
@@ -797,7 +797,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Beware.** On the ten-cell plasma known mixture, the headline shares are within about 0.005-0.007 mean absolute error down to 7.3 M molecules, but granulocytes read 0.015-0.021 low and hepatocytes read 0.014 high. Intervals borrowed from the all-cell fit did not cover the true values for monocytes and colon.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-k21"></a>
 ### Plasma all-bare-site background (fully written fragments, unowned by any atlas cell)
@@ -838,7 +838,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Beware.** The per-fragment background is far above the law's independent-stray expectation: in the deep plasma pd01, 9,644 to 10,812 written fragments per million (at the two all-bare unit sets) against 22 to 24 per million expected, roughly 400 to 500 times. Written calls clustered on whole fragments, not scattered single-site strays, so it is not counted as the writer's stray. Masking the megakaryocyte column does not remove it. EM-seq libraries carry it too, so it is not bisulfite chemistry. No atlas cell type owns these fragments, which points to a cell type missing from the atlas. The per-site rate and the per-fragment rate are different quantities and are reported separately.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-k22"></a>
 ### Array dye bias, background and probe-type normalization
@@ -877,7 +877,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Beware.** EPIC v2 is processed through its own route. Uncorrected arrays place the methylated peak too low (the Type II compression), so confirm this stage has run before comparing levels.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-k23"></a>
 ### Array probe and sample quality
@@ -916,7 +916,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Beware.** Arrays cover a fixed subset of CpGs, so samples near the 80% reference-CpG coverage threshold leave gaps in the atlas markers used for deconvolution; probes failing detection p or bead count are lost from scoring. The detection p-value uses a normal background from the negative controls, not minfi's detectionP; the two are not reconciled.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-k24"></a>
 ### Copy overdispersion (read-half phi)
@@ -955,7 +955,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Beware.** On known-answer tests, the measurement met the bar at phi 1.0 and 2.5, but read 0.7% high at phi 1.5, which did not meet the bar. Units require at least 10 calls in each half, so low-depth cfDNA samples supply fewer units. The two halves are random splits of the same library's reads, so phi measures technical overdispersion of the counting (copies, within-unit heterogeneity, meter noise); it is not a comparison of independent biological replicates. The correction (1 - phi/N) is exact for phi = 1 and a first-order form above it, which may be why the known answer at phi 1.5 read 0.7 % high; that check is open. This phi is the read-half overdispersion ratio (1 for pure counting noise), not the law's PHI = 0.1464.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-k25"></a>
 ### Metering uncertainty of every whole-sample reading (counting, and genome-block resampling)
@@ -1005,7 +1005,7 @@ Against batch correction: the field's standard (ComBat and its methylation forms
 
 **Beware.** The genome-block resample reads 0.78-0.80 of the true scatter for the angle readings on the planted Sphere (inside the bar, slightly narrow, as block resampling is with few blocks); the block length (500 units) is set, not derived. The counter's own readings (coupling, loss runs, tiles), the unmethylated side's (D, kappa, n_b, t, the drive slope), Methylation entropy reading and the islands meter take their counting SEs from their own counts in their own stages, built next with planted checks.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)

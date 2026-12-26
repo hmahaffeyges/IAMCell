@@ -31,6 +31,6 @@ IAMCell uses the field's words wherever the field has one. Where an idea is new,
 | **self-tare** | an array's own fixed sites, which every cell type holds alike, used to put its levels on the reference arrays' scale. | normalization |
 | **the one button** | the single command that reads a sample from intake to report. | pipeline run |
 
-The same terms are explained in context in the [IAMCell Primer](IAMCELL_PRIMER.md).
+The same terms are explained in context in the [IAMCell Primer](IAMCell_Primer.md).
 
 [IAMCell Documents](README.md) · [Back to IAMCell](../README.md)

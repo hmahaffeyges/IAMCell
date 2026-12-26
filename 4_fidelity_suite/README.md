@@ -177,7 +177,7 @@ Each row is one thing the chain calculates: the question it answers, its equatio
 | Coupling, loss runs, overdispersion | whether losses fall singly or together, evenly or on a few molecules, and the run's copy noise | [C10](../5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10), [C11](../5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c11), [C12](../5_Explanatory_Supplement/handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c12), [K24](../5_Explanatory_Supplement/handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24) |
 | Angle to the law, power factor | how far its whole record stands from the law's predicted state, in one geometry | [F03](../5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f03), [F05](../5_Explanatory_Supplement/handbook/HB_4_5_the_information_sphere.md#row-f05) |
 
-The equations of state in plain words, calibration and thermodynamics, and the translator between IAMCell's words and the field's are on the [main README](../README.md) and in Part 1 of the [Instrument Handbook](../5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md).
+The equations of state in plain words, calibration and thermodynamics, and the translator between IAMCell's words and the field's are on the [main README](../README.md) and in Part 1 of the [Instrument Handbook](../5_Explanatory_Supplement/IAMCell_Instrument_Handbook.md).
 
 
 </details>

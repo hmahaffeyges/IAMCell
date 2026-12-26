@@ -1,4 +1,4 @@
-[Contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Contents](../IAMCell_Instrument_Handbook.md#contents)
 
 
 
@@ -181,7 +181,7 @@ No specimen is refused for its type. Each word below was sent through the intake
 
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="stages"></a>
 
@@ -252,7 +252,7 @@ This is not stochastic information theory. There, a methylation pattern is a sta
 
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="new"></a>
 ## A.3 New to the field
@@ -294,7 +294,7 @@ This is not stochastic information theory. There, a methylation pattern is a sta
 
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="releases"></a>
 ## A.4 The four releases
@@ -426,7 +426,7 @@ A small software package that anyone can use on its own: the scale's fixed point
 
 **What is new.** Methylation studies compare samples with controls, so the answer moves with the choice of controls and there is no zero and no scale. This package supplies the scale: one sample, one reading, its distance from the reference point and from the bounds, with its uncertainty.
 
-**In this database (2 rows, plus the 50 pieces of IAM's Law in [section 1](../IAMCELL_INSTRUMENT_HANDBOOK.md#law)):** [T23](HB_5_validation.md#row-t23), [H10](HB_5_validation.md#row-h10).
+**In this database (2 rows, plus the 50 pieces of IAM's Law in [section 1](../IAMCell_Instrument_Handbook.md#law)):** [T23](HB_5_validation.md#row-t23), [H10](HB_5_validation.md#row-h10).
 
 **Methods and data credited.** Landauer R. (1961) IBM J. Res. Dev. 5:183; the free energy of ATP hydrolysis in cells (measured band 53.5-61.7 kJ/mol; sources in the record); JCGM 100:2008 (GUM) for the uncertainty and the k = 2 ranges; the SI defining constants (2019).
 
@@ -759,7 +759,7 @@ Methods that do not come from cosmology: the methods of this work first, then ev
 
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="sec-prior"></a>
 ## A.5 Prior art: what the field has, and what this adds
@@ -820,7 +820,7 @@ Methods that do not come from cosmology: the methods of this work first, then ev
 
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="primer"></a>
 ## A.6 The power-grid primer
@@ -874,4 +874,4 @@ The same quantities in a grid operator's terms. *same equation*: the mathematics
 | An island pulling out of step | A section losing synchronism until it trips off. | A collapsing star seen from outside: its clock rate falls toward zero (redshift). | analogy |
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)

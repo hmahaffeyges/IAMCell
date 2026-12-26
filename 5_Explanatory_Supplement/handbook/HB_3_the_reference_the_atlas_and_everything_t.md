@@ -1,4 +1,4 @@
-[Contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Contents](../IAMCell_Instrument_Handbook.md#contents)
 
 
 
@@ -29,7 +29,7 @@ IAMCell carries two atlases. They answer different questions and are used on dif
 Neither atlas is ever used as a control group for a sample. Neither is refitted when a sample is added. Neither decides the route a sample takes: the sample's own evidence does (the cells the Deconvolver finds, its mixture check and the form of the input), and the specimen label is only recorded and compared with what was found.
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="sec-atlas"></a>
 ## 3.2 The atlases and their tools: Atlas_IAMCell v3 (sequencing) and IAM-Atlas v2.1 (arrays)
@@ -116,7 +116,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Beware.** Libraries below purity 0.85 are excluded. A downstream coefficient is set by library purity rather than by the choice of library list, so purity must be checked before any library is added. The megakaryocyte column is a thin pool of single cells from 3 donors. The level m/n treats the calls within a cell type as independent and of equal probability; a CpG with no calls is left empty, not filled. Spread between libraries and donors is carried by the noise maps ([Biological variability per CpG (donor-to-donor)](#row-at05), [Covariance of person differences along the genome](#row-at08)), not by the level, and the level has no prior. This row does not report the atlas's held-out classification error.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at02"></a>
 ### Methylation state per CpG (methylated / unmethylated / intermediate)
@@ -153,7 +153,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Beware.** CpGs with fewer than 10 pooled reads, or without a 3-nat margin between states, are left unclassed, so low-depth regions lose coverage. Allele-specific and imprinted sites sit near one half and call loose unless they are masked first. The bare level here uses LND_LEVEL alone (P_B = 0.016859), not the law's bare level at l* with the sample's bare amount (ln D = LND_LEVEL + n_b, 1/(1 + D) = 0.0126 at kappa 1 and L 0.16); how many calls this choice moves is not reported. p_loose = 1/2, the 3-nat margin and the 10-read minimum are chosen settings, and the classifier's misclassification rates on planted data are not reported.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at03"></a>
 ### Reference methylation level per CpG
@@ -190,7 +190,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Beware.** Reference level is defined on held molecules, which the laboratory term calibrates; on molecules every atlas cell type reads 0.96-1.19 against it. Pooled per-CpG levels of one class are a different quantity: the class boundary puts low CpGs into the held class and high ones into the unmethylated class, so a per-CpG ratio does not test the law. Cells without their own kappa use the pooled value and are flagged. No planted check yet covers the per-CpG ratio against the law. Changes to the law's constants are made in stage_law_constants.py, computed from the law's measured inputs, and the chain's checks are rerun. What each level rests on, separately: the held level is computed from the law given the cell's measured domain looseness x and loose share L; the unmethylated-side level needs, in addition, the cell's measured response kappa (the pooled value, flagged, for a cell without its own); the loose level is the measured layout itself and is never presented as a prediction. The bare equation is written at L = L_ref; the chain's LND_LAW adds ln((1 - L_ref)/(1 - L)) when a sample's loose share differs from its cell's layout share. As x goes to 0 the steady-state maintenance error goes to 0 and ln D grows without bound; the code applies no floor there, and the readings that fit the law use units with x in 0.05 to 0.30 (row [Maintenance error rate at methylated CpGs (observed over the law)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01)). Reading the hold as DNMT1 maintenance and writes as DNMT3A/B de novo methylation is IAM's identification, not derived in this row.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at04"></a>
 ### Laboratory-term calibration of the held-CpG methylation level
@@ -233,7 +233,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Beware.** After the single term, 45 of 57 columns sit within 10% of the law; 13 are flagged, including erythrocyte progenitors (low purity), cortical neurons (5hmC and purity), and naive CD4 and CD8 T cells (one library each). The term measured on the level side (1.046) differs from the error-side term (1.128), so the term must match the quantity being read. The inversion holds only for levels inside 0 to 1. Donor weighting, unequal call counts between libraries and the uncertainty of the term itself are not stated, nor how a negative variance estimate is handled; estimates from split halves of the same libraries share reads and are not independent. The form divides the departure from full methylation by one factor with no additive offset; it assumes the laboratory scales the steady-state maintenance error, as the counter's expectation does (row [Laboratory term (instrument calibration to the law)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a11)).
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at05"></a>
 ### Biological variability per CpG (donor-to-donor)
@@ -275,7 +275,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Beware.** Each half needs at least 10 reads and each segment at least 3 CpGs, so low-depth regions carry no width. Donors were reconstructed from donor traits because no donor identifier exists in the source data, so the donor assignment carries that uncertainty. Because sigma2 is left unfloored, a segment can carry a negative estimate; how such segments enter the width used for scoring, and how many there are, is not stated here.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at06"></a>
 ### Read-half noise per CpG (counting)
@@ -317,7 +317,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Beware.** At low read depth the counting term dominates, and little signal remains to read beyond it. c2 is the analytic counting expectation from the reads in each half, not the observed variance of the differences.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at07"></a>
 ### Borrowed noise for thin cells
@@ -360,7 +360,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Beware.** A thin cell type's width is borrowed from its matched neighbors, not measured on the cell itself; where its own noise departs from theirs, its score will carry that difference.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at08"></a>
 ### Covariance of person differences along the genome
@@ -402,7 +402,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Beware.** Summing correlated neighboring CpGs does not shrink the error as independent averaging would; scores that bin CpGs must use this covariance. Lag is counted in CpGs, not base pairs, so it mixes CpG density with genomic distance.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at09"></a>
 ### Marker informativeness per CpG (brilliance)
@@ -441,7 +441,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Beware.** Informativeness depends on depth: the counting term grows at shallow coverage and lowers every CpG's weight. Brilliance depends on which cell types the atlas holds and on their labels: a CpG unique among the 74 types need not be unique against a cell type the atlas lacks. The highest-contrast CpGs are chosen from the same data they are scored on, so their contrast is biased upward, and uniqueness outside the atlas's own libraries is not tested.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at10"></a>
 ### Cell-type-specific markers (identifiers)
@@ -480,7 +480,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Beware.** Close relatives share most of their layout and may have few CpGs unique to one cell. A cell type missing from the atlas has no markers here.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at11"></a>
 ### PMDs and HMDs (loose and highly methylated domains)
@@ -521,7 +521,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Beware.** Cell types without their own kappa use the pooled value, which is flagged. The window, the 1/e threshold and the 100 kb length define a domain; they are definitions, not measured boundaries. The genome build (hg19) and the order in which regions, the array manifest and masks take precedence are fixed in the code. Whether fragment readings use each fragment's observed ends rather than a window centered on the CpG is not stated.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at12"></a>
 ### Unmethylated regions and DNA methylation valleys (unmethylated runs)
@@ -558,7 +558,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Beware.** Closely related cell types may have few unique runs, leaving little to read their de novo strays and shares on.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at13"></a>
 ### Genomic region (CpG island context)
@@ -598,7 +598,7 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **Beware.** The every-cell-unmethylated set needs at least 50 classed cells at a CpG, so poorly covered CpGs drop out of it.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at14"></a>
 ### Array probe coverage
@@ -645,7 +645,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** Array data cover only the manufacturer's probe set; readings at array-blind sites cannot be made from array samples.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at15"></a>
 ### Fragment-length windows
@@ -682,7 +682,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** Groups assume a 167 bp fragment; shorter fragments carry fewer CpGs together. Fragments run roughly 100 to 220 bp, so a fixed +-83 bp window misstates what one molecule covers.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at16"></a>
 ### Masks
@@ -729,7 +729,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** An allele-specific site the mask misses will read as equal odds; the mask must be applied before any reading.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at29"></a>
 ### Problematic regions set aside (ENCODE Blacklist v2)
@@ -773,7 +773,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** The list is built from sequencing assays generally, not from bisulfite sequencing alone; a few regions it keeps may still misbehave under bisulfite reads, and a few it removes may hold readable CpGs. Arrays use their own list of probes that cannot be placed uniquely.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at17"></a>
 ### Plasma background
@@ -810,7 +810,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** The background must be modeled in each plasma sample before any unmethylated-side score; reading those scores without it places the background on the cells. The all-unmethylated set is defined by the atlas's own cell types, so a per-sample background can absorb real writing by a cell the atlas lacks. That the background and such an unnamed cell can be told apart is not shown on held-out cell types.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at19"></a>
 ### Per-cell reference
@@ -851,7 +851,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** Cell types without their own kappa use the pooled value, which is flagged. Each cell's unique runs and the other cells' levels there are compiled from the atlas's own libraries; masks estimated on separate samples, and how many cell types keep unique runs after them, are not reported. Reading X against the other cells' law levels assumes the law holds for every other cell there; a wrong background level moves X's reading, and that sensitivity is not reported.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at20"></a>
 ### Laboratory-split map
@@ -894,7 +894,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** A regional pattern, rather than a uniform shift, would need a per-region calibration. d is a per-CpG level difference while the person widths are kept on log scales (SD_PERSON_LN_HELD, SD_PERSON_LND_BARE); how the person variance is carried onto the level scale is not stated in this row.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at21"></a>
 ### Simulation set (synthetic plasma)
@@ -937,7 +937,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** The synthetic samples are made from the atlas's own cell types and noise maps, so recovery of a cell type missing from the atlas is not tested this way. The synthetic samples follow the chain's own generator, so recovery here shows recovery under that generator only. Misspecified generators (extra cell types, correlated molecules, batch shifts) are not tested.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at23"></a>
 ### Packaging and deposit
@@ -975,7 +975,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** Check each file's sha256 before reading.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at24"></a>
 ### Constitutively methylated background
@@ -1016,7 +1016,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** The reading covers the whole mixture, not one cell type. With consensus required in 50 of 74 types, up to 24 types may be unclassed at a CpG. Held CpGs at different looseness carry different law levels, so the background's expected error depends on the mixture's composition; the largest possible effect of composition is not quantified.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at25"></a>
 ### Atlas dictionary (one entry per cell type)
@@ -1059,7 +1059,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** No planted check yet covers unique scoring sets for five cell types, including adipocytes and CD4 and CD8 T cells; four cell types rely on marks shared with their nearest relative and one on marks shared with two. The nearest relatives, layouts and looseness context are estimates from the atlas's libraries and carry their uncertainty; the dictionary is version 1, and entries for cell types without their own value use the pooled value, which is flagged.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at26"></a>
 ### Law fingerprint per library
@@ -1096,7 +1096,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** Libraries that fail the purity rule are excluded (149 of 156 kept).
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at27"></a>
 ### Signal stacking with brilliance weights
@@ -1135,7 +1135,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** Cell types with few markers gain little from stacking. The stacked signal's null mean and spread are taken from the sample refitted without the cell; the weights are fixed from the atlas (brilliance), not optimized, and their own estimation error is not propagated. Absent long fragments simply contribute nothing; whether size bins compare across library protocols is not tested. The weights are fixed atlas weights, not inverse-variance weights, so the stack is not the minimum-variance combination; the detection limit of S_X is not stated here.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-at28"></a>
 ### Fragment channel: size, footprint, fuzziness
@@ -1176,7 +1176,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Prior art.** cfDNA fragmentation: the window protection score maps nucleosome footprints and informs tissue of origin (Snyder et al. 2016); genome-wide fragment-size profiles in 5 Mb windows detect cancer (DELFI, Cristiano et al. 2019); Griffin and related nucleosome-profiling tools. [what this adds](HB_A_annexes.md#prior-fragmentomics)
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t01"></a>
 ### Posterior reference for arrays (Markov chain Monte Carlo, No-U-Turn sampler)
@@ -1211,7 +1211,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** Cell types with few libraries or a single source get wide posterior intervals; this is the array atlas only, not the sequencing atlas. Prior sensitivity and convergence diagnostics of the posterior are not given in this row.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-av01"></a>
 ### IAM-Atlas v2.1: per-site level of 79 cell types (the array reference)
@@ -1254,7 +1254,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** Arrays read the sites their probes cover; the rest of each cell's identity is invisible to them ([Array probe coverage](#row-at14), [Array-blind regions](HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g09)). Where a cell's sources never measured a site the value is blank, never imputed.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-av02"></a>
 ### IAM-Atlas v2.1: the 95 % range of every reference value
@@ -1295,7 +1295,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** The range is the reference's own uncertainty; the spread between people is AV03.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-av03"></a>
 ### IAM-Atlas v2.1: donor spread per site (the next person, not only the average)
@@ -1338,7 +1338,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** Cells with few donors carry a wide or unstable spread.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-av04"></a>
 ### IAM-Atlas v2.1: convergence certificate and observation count at every value
@@ -1379,7 +1379,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** R-hat certifies the sampler, not the sources.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-av05"></a>
 ### IAM-Atlas v2.1: the site table and its genome keys
@@ -1418,7 +1418,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** Probes the annotation does not place have no key.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-av06"></a>
 ### IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)
@@ -1459,7 +1459,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** The layout is the genome's address, not the order a cell holds (that is the Information Sphere).
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-av07"></a>
 ### IAM-Atlas v2.1: sex-chromosome sites
@@ -1496,7 +1496,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Credit.** IAM-Atlas v2.1 (this work); probe positions from the Illumina HM450K and EPIC manifests.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-av08"></a>
 ### IAM-Atlas v2.1: the measured line from array levels to sequencing levels
@@ -1537,7 +1537,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** A straight line misses the S-shape by up to 0.08 at the low end; the forward platform response carries the curve.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-av09"></a>
 ### IAM-Atlas v2.1: the reference band of the CpG-island and domain readings on sequencing
@@ -1574,7 +1574,7 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Beware.** A measured band, not a law level.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-av10"></a>
 ### IAM-Atlas v2.1: uncertainty maps (where the atlas is unsure)
@@ -1615,10 +1615,10 @@ No planted check yet covers a v3 array route. The law's constants live in stage_
 
 **Credit.** IAM-Atlas v2.1 (this work); posterior spreads from the atlas fit.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="sec-atlasfiles"></a>
 ## 3.3 The atlas, Atlas_IAMCell v3, layer by layer and file by file
@@ -1645,7 +1645,7 @@ The atlas is fetched from Zenodo (tools/fetch_atlas_v3.py; each archive checked 
 | `top` | the atlas README and the manifest of every file (sha256, rows, CpG range) | AT23 (Packaging and deposit) | 1 | 0 MB |
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="sec-lib"></a>
 ## 3.4 The references the instrument reads
@@ -1679,7 +1679,7 @@ Each reference below is something the instrument reads to measure a sample: what
 Each reference's files, sizes and checksums are in the instrument's reference manifest, which the instrument checks before every run.
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="sec-external"></a>
 ## 3.5 References outside the repository
@@ -1699,4 +1699,4 @@ Files and software the chain reads that are not carried in the repository: where
 | Atlas_IAMCell_v3 (14 archives: tier0 and tier1 layers) | sequencing reference atlas | The sequencing atlas: 74 cell types at every one of 28.2 million hg19 CpGs, with the law's level, the counts, the noise maps, the covariance, the masks and the background (Part 3.2). | stage_iamcell_atlas, stage_seq_atlas (Deconvolver reference v3), stage_law_sphere, stage_atlas_layers, stage_percell_law, stage_where | tools/fetch_atlas_v3.py (resumable; each archive against SHA256SUMS.txt), then IAMCELL_ATLAS=<folder> |
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)

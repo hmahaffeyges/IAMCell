@@ -1,4 +1,4 @@
-[Contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Contents](../IAMCell_Instrument_Handbook.md#contents)
 
 
 <a id="sec-globe"></a>
@@ -72,7 +72,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** Low-coverage regions break runs and pull clustering toward chance; the random-arrangement baseline is set for 10-CpG blocks, so other block sizes need their own baseline. For independent z scores of equal variance the ratio c is 1; the 1.0103 divisor is the measured value of c under random arrangement of the sample's own departures, and its uncertainty is not stated. The 3-standard-deviation cut is a rule, not a derived threshold.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-g02"></a>
 ### Epimutation load (stochastic epigenetic mutations, SEM load)
@@ -107,7 +107,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** The share depends on the per-site spread used for the z-scores, and low depth inflates extreme values at thinly covered sites. For Gaussian z the share beyond 3 is 0.27 %; overdispersed counts raise that baseline.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-g03"></a>
 ### Overdispersion of maintenance error between regions
@@ -144,7 +144,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** Regions with few held opportunities add noise to the sum; conversion artifacts concentrated in some regions can mimic clustering.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-g04"></a>
 ### Scale spectrum of the methylation departure map (pseudo-C_l / MASTER, Hivon et al. 2002)
@@ -184,7 +184,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** The coverage mask (low-coverage and blacklisted regions) couples scales and must be corrected; sparse array coverage leaves large masked areas. The spectrum depends on how the genome is laid out as a map. Its null must preserve local genomic structure and the mask; whether the block shuffle does so, and error control for regions chosen after looking, are not shown. The genome is one-dimensional; the spectrum is of the departure map as laid out on the sphere, so it depends on that layout.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-g05"></a>
 ### Differentially methylated blocks (genome globe; on X/Y separately)
@@ -221,7 +221,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** X and Y must be read separately because of dosage and X inactivation, which differ between female and male samples; thin coverage leaves blocks unable to clear the line. The family-wise method and its level are not stated in this row.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-g07"></a>
 ### Differentially methylated places (DMRs), FDR-controlled with loss/gain direction
@@ -261,7 +261,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** The expectation depends on the deconvolved mixture, so a cell type missing from the atlas produces false calls; low depth limits which places can be called. Neighboring places are positively correlated through co-methylation; for one-sided tests on positively correlated statistics this is the positive regression dependence under which Benjamini-Hochberg holds (Benjamini and Yekutieli 2001), approximately here since the counts are not normal. The Benjamini-Yekutieli procedure, valid under any dependence, is the stricter check entered in the sealed test plan.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-g08"></a>
 ### Nearest gene, promoter/body, CpG context (island/shore/shelf/open sea)
@@ -303,7 +303,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** Labels depend on the genome build and annotation set used, which must match the sample's alignment. Gene, promoter and island labels need fixed annotation releases; any enrichment test on them needs the eligible background, and nearby sites are correlated. A call threshold is not a detection limit unless its power is stated.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-g09"></a>
 ### Array-blind regions
@@ -343,7 +343,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** On array data these places are invisible; only bisulfite sequencing reads them.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-g10"></a>
 ### Per-CpG detection limit at sequencing depth
@@ -381,7 +381,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** At low depth few places can be called at all, and bisulfite non-conversion raises the background against which gains are called.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-g12"></a>
 ### Region families (copy timing, clock, islands, domains runs)
@@ -421,7 +421,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** Region-family calls depend on external annotation tracks and on PMD calling, which needs depth; a cell family missing from the atlas cannot be sorted.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-g13"></a>
 ### Windows of changed co-methylation and run lengths (2 kb and 10 kb)
@@ -460,7 +460,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** Needs reads with several CpGs, so short cfDNA fragments and low depth thin the windows; partially converted reads create artificial runs.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-g14"></a>
 ### Changed places vs reference chance-call allowance
@@ -503,7 +503,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** Low depth leaves many sites unable to clear the allowance. The allowance is not given as a formula in this row.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-g15"></a>
 ### Morphology of methylation-departure regions (Minkowski functionals)
@@ -545,7 +545,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** The result depends on the excursion threshold and on masked low-coverage regions breaking patches apart. The functionals depend on the chosen genome-to-sphere layout: equal pixel areas do not preserve genomic distance. Repeating with altered chromosome order and orientation, and comparing with direct genomic statistics, is not done.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-g16"></a>
 ### Large-scale tilt of the departure map (monopole, dipole)
@@ -584,7 +584,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** The dipole follows chrX, so female and male samples differ by X inactivation alone; read sex-chromosome structure separately. The multipoles depend on how the chromosomes are laid out on the sphere; invariance under reordering is not shown.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t02"></a>
 ### Equal-area genome map (HEALPix pixelization)
@@ -619,7 +619,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** Low-coverage and array-blind regions leave holes in the map that must be masked.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t04"></a>
 ### Null tests (shuffled and sign-flipped)
@@ -652,7 +652,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** Simple shuffling ignores correlation between neighboring CpGs; use the block-shuffle null where clustering is tested.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t05"></a>
 ### Scale of departures along the genome (angular power spectrum, MASTER)
@@ -685,7 +685,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** Sparse coverage leaves large masked areas that limit the scales that can be read.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t06"></a>
 ### Shape of departing regions (Minkowski functionals)
@@ -720,7 +720,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** Depends on the excursion threshold and on the coverage mask.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t11"></a>
 ### Mean and large-scale tilt of the departure map (monopole, dipole)
@@ -753,7 +753,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** Female and male samples differ on X through X inactivation; read X and Y separately.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t20"></a>
 ### False discovery rate (Benjamini-Hochberg)
@@ -784,7 +784,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** Neighboring CpGs are correlated, so called places cluster and a count of places overstates the number of independent changes; low depth limits which places can be called. The Benjamini-Hochberg procedure controls the false-discovery rate under independence or positive dependence among tests; with correlated neighboring sites this is assumed, not shown. Paired readings from one person share person, reference and technical sources and are not independent because the visits differ.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t21"></a>
 ### Mitotic clock CpGs (epiTOC2)
@@ -813,7 +813,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** Not every sample covers all clock CpGs after filtering, and array versions differ in which clock CpGs they carry.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t22"></a>
 ### Replication timing (Repli-seq)
@@ -844,7 +844,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** The timing domains come from reference cell lines and may not match every cell type read.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t32"></a>
 ### Block-shuffle null
@@ -875,7 +875,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** The answer depends on the block size, which must exceed the correlation length.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t34"></a>
 ### Index of dispersion
@@ -904,7 +904,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** In cfDNA or bulk mixtures, cell-type composition alone raises dispersion; read after deconvolution.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-t35"></a>
 ### Within-person comparison of two samples (difference imaging)
@@ -937,7 +937,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Beware.** Only CpGs covered in both samples can be compared, and differences in depth or bisulfite conversion between the two runs appear as change.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)

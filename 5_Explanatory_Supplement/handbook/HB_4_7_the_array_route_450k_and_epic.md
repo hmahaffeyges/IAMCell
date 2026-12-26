@@ -1,4 +1,4 @@
-[Contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Contents](../IAMCell_Instrument_Handbook.md#contents)
 
 
 <a id="sec-arrays"></a>
@@ -61,7 +61,7 @@ The same readings on methylation arrays.
 
 **Beware.** The EPIC v2 route through SeSAMe has no planted check yet. A declared platform that does not match the IDAT header is refused. Arrays near the 80% reference-CpG coverage threshold carry fewer atlas markers. The checks are rules. Background and dye correction are those of methylprep (noob, then nonlinear dye-bias correction; row [Array dye bias, background and probe-type normalization](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k22)); the manifests, thresholds and tested software versions are those named in the code and the inputs list.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-r02"></a>
 ### noob background and dye-bias calibration; SNP-probe array noise read
@@ -100,7 +100,7 @@ The same readings on methylation arrays.
 
 **Beware.** SNP probes report genotype, not methylation, and are used only as a noise read; background parameters are fitted per array batch, so mixed batches need the correction run per batch.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-r03"></a>
 ### Array noise index and gate
@@ -140,7 +140,7 @@ The same readings on methylation arrays.
 
 **Beware.** The gate's acceptable range comes from the laboratory's own reference-array batch, so a laboratory with few reference arrays has a less certain gate. The clusters at 0, 0.5 and 1 are genotypes (allele balance), not methylation states. The noise threshold comes from the laboratory's own reference arrays, not from the array's own controls.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-r05"></a>
 ### Reference methylome for arrays (IAM-Atlas v2.1, 79 types): how the array route uses it
@@ -181,7 +181,7 @@ The same readings on methylation arrays.
 
 **Beware.** Types built from few donors or a single source carry less certain reference levels; any cell type not among the 79 cannot be identified from arrays.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-r06"></a>
 ### Normalized methylation entropy at identity CpGs (arrays)
@@ -222,7 +222,7 @@ The same readings on methylation arrays.
 
 **Beware.** Arrays read methylation fraction differently from bisulfite sequencing, so array and sequencing entropy ratios are not interchangeable; few identity CpGs on the array for a cell type widen the reading. The array transfer is a measured per-platform calibration, so the reference here is derived given that measured transfer.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-r07"></a>
 ### Spatial clustering of departures (arrays)
@@ -262,7 +262,7 @@ The same readings on methylation arrays.
 
 **Beware.** Array probes are sparse and unevenly spaced, so neighbor definitions and the power to see clustering vary across the genome. Array coverage is a non-random mask; it must be carried through the clustering baseline, and a fitted line used here needs its residual and prediction errors and a test outside the source batches.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-r09"></a>
 ### Array globe of per-CpG departure from atlas
@@ -301,7 +301,7 @@ The same readings on methylation arrays.
 
 **Beware.** Blocks of ten array probes can span very different genomic distances; a bulk sample's departures mix all its cells, so the display is not a per-cell reading.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-r10"></a>
 ### Fisher-Rao distance from the expected reference state (arrays)
@@ -341,7 +341,7 @@ The same readings on methylation arrays.
 
 **Beware.** Arrays report an averaged beta per probe with no read-level information, so the distance cannot separate within-molecule structure; site groups with few probes give unstable distances. A distance shows displacement only; it does not say which enzyme moved it.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-r11"></a>
 ### Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law)
@@ -382,7 +382,7 @@ The same readings on methylation arrays.
 
 **Beware.** The array transfer must be measured per platform and batch; a large angle to the law is a reason to re-check the run, not a reading about the cells.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-r12"></a>
 ### Derived physics in the array readings (law levels through the array transfer, pooled sites)
@@ -423,7 +423,7 @@ The same readings on methylation arrays.
 
 **Beware.** Arrays have few probes per island for many islands and no read-level information, so pooled island levels are coarser than sequencing. Pooled intensities carry no fragment order, no joint strand status and no isolated-loss conditioning, so the per-molecule readings cannot be made on arrays; what survives is level-based, and recovery against paired sequencing of the same samples is not shown.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-r13"></a>
 ### Array self-tare: the array's own fixed sites put its levels on the reference arrays' scale
@@ -471,7 +471,7 @@ The same readings on methylation arrays.
 
 **Beware.** Assumes a straight map per design between the fixed-low and fixed-high anchors; a curved response between them is not corrected (the forward array transfer is the route for that). The fixed sites come from blood purified groups (GSE110554), so a tissue that methylates one of them would move its anchor slightly.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="row-j03"></a>
 ### Foreign DNA template fit, arrays
@@ -502,7 +502,7 @@ The same readings on methylation arrays.
 
 **Credit.** References: Caggiano et al., Nature Communications 12, 2717 (2021), doi:10.1038/s41467-021-22901-x; Moss et al., Nature Communications 9, 5068 (2018), doi:10.1038/s41467-018-07466-6; Sun et al., Proceedings of the National Academy of Sciences 112,  (2015), doi:10.1073/pnas.1508736112.
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)

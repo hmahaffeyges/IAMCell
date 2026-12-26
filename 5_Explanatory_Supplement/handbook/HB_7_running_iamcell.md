@@ -1,4 +1,4 @@
-[Contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Contents](../IAMCell_Instrument_Handbook.md#contents)
 
 
 
@@ -133,4 +133,4 @@ Every planted check can be run in parallel. `tools/run_checks.py --names W1,W2,.
 The chain map is made by running the one button under tools/chain_trace.py on one sample of each route (specimen and input format): python3 tools/chain_trace.py --trace-dir DIR -- <the run_sample.py options>. The tracer only watches. It records every chain function in the order first called, with its caller; every file opened or looked for, with the function responsible; every outside program; every printed line; and every bundle section with its status and reason. trace.json is the input of the map and the flowchart.
 
 
-[Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)

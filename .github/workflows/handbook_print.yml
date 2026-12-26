@@ -4,7 +4,7 @@ name: handbook-print
 on:
   workflow_dispatch:
   push:
-    paths: ["5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.md", "5_Explanatory_Supplement/handbook/**"]
+    paths: ["5_Explanatory_Supplement/IAMCell_Instrument_Handbook.md", "5_Explanatory_Supplement/handbook/**"]
 permissions:
   contents: write
 jobs:
@@ -24,16 +24,16 @@ jobs:
           details > summary { display: none; } details { display: block; }
           @page { size: Letter; margin: 0.7in; }
           CSS
-          pandoc $RUNNER_TEMP/whole.md -f gfm+attributes -t html5 -s --metadata title="IAMCell Instrument Handbook" --css print.css --embed-resources -o $RUNNER_TEMP/IAMCELL_INSTRUMENT_HANDBOOK.html --resource-path=$RUNNER_TEMP
+          pandoc $RUNNER_TEMP/whole.md -f gfm+attributes -t html5 -s --metadata title="IAMCell Instrument Handbook" --css print.css --embed-resources -o $RUNNER_TEMP/IAMCell_Instrument_Handbook.html --resource-path=$RUNNER_TEMP
       - name: Printable PDF
         run: |
-          google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer --print-to-pdf=$RUNNER_TEMP/IAMCELL_INSTRUMENT_HANDBOOK.pdf file://$RUNNER_TEMP/IAMCELL_INSTRUMENT_HANDBOOK.html
+          google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer --print-to-pdf=$RUNNER_TEMP/IAMCell_Instrument_Handbook.pdf file://$RUNNER_TEMP/IAMCell_Instrument_Handbook.html
           ls -la $RUNNER_TEMP/*.pdf $RUNNER_TEMP/*.html
       - name: Commit beside the parts
         run: |
-          cp $RUNNER_TEMP/IAMCELL_INSTRUMENT_HANDBOOK.pdf $RUNNER_TEMP/IAMCELL_INSTRUMENT_HANDBOOK.html 5_Explanatory_Supplement/
+          cp $RUNNER_TEMP/IAMCell_Instrument_Handbook.pdf $RUNNER_TEMP/IAMCell_Instrument_Handbook.html 5_Explanatory_Supplement/
           git config user.name "$(git log -1 --format=%an)"; git config user.email "$(git log -1 --format=%ae)"
-          git add 5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.pdf 5_Explanatory_Supplement/IAMCELL_INSTRUMENT_HANDBOOK.html
+          git add 5_Explanatory_Supplement/IAMCell_Instrument_Handbook.pdf 5_Explanatory_Supplement/IAMCell_Instrument_Handbook.html
           git diff --cached --quiet || { git commit -q -m "The whole Handbook in one file: printable PDF and single-page HTML"; git push -q; }
       - uses: actions/upload-artifact@v4
-        with: {name: handbook-print, path: "${{ runner.temp }}/IAMCELL_INSTRUMENT_HANDBOOK.*"}
+        with: {name: handbook-print, path: "${{ runner.temp }}/IAMCell_Instrument_Handbook.*"}
