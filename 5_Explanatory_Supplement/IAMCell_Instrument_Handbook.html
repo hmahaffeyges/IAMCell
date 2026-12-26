@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-28e29b24b0d4b622; law module c36e05ab2970bc75). One of the three
+ad4a267ef397be0b; law module c36e05ab2970bc75). One of the three
 instrument documents, with the book and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -4111,7 +4111,7 @@ region (PMD vs non-PMD)?</td>
 <td><a href="#row-at08">Covariance of person differences along the
 genome</a></td>
 <td>How far along the genome does the correlation between people&#39;s
-deviations from the reference level persist — are nearby CpGs&#39;
+deviations from the reference level persist: are nearby CpGs&#39;
 person-to-person differences correlated, or does each site behave
 independently?</td>
 <td>MEASURED</td>
@@ -4326,7 +4326,7 @@ Law.</p>
 <p><strong>What it does.</strong> This is the atlas itself: the per-CpG,
 per-cell-type methylation calls that give the Globe its addresses, cell
 type by cell type, CpG by CpG. It is the layout the law is read on, not
-a law output — the loose share and domain looseness used downstream come
+a law output: the loose share and domain looseness used downstream come
 from this table, and the deconvolution reference draws directly on it.
 Megakaryocytes sit here as an ordinary column because they are a large
 component of cfDNA and were previously splitting their signal across
@@ -4403,7 +4403,7 @@ from the atlas laboratory.</p>
 bisulfite-sequencing count data (methylated and total reads per CpG per
 cell type) pooled from a specific library set with a specific purity
 cut; it is a fact of the sample and the laboratory&#39;s library collection,
-not something IAM&#39;s Law predicts — the law reads reference levels and
+not something IAM&#39;s Law predicts: the law reads reference levels and
 domain looseness off this layout, it does not generate the counts.</p>
 <p><strong>In the chain.</strong> the atlas build code (published with
 the atlas)</p>
@@ -5085,9 +5085,9 @@ person differences along the genome</h3>
 <p><strong>Read against.</strong> CALIBRATION: covariance of person
 differences measured by role from the noise maps</p>
 <p><strong>Question.</strong> How far along the genome does the
-correlation between people&#39;s deviations from the reference level persist
-— are nearby CpGs&#39; person-to-person differences correlated, or does each
-site behave independently?</p>
+correlation between people&#39;s deviations from the reference level
+persist: are nearby CpGs&#39; person-to-person differences correlated, or
+does each site behave independently?</p>
 <p><strong>Purpose.</strong> Measures how far along the genome people&#39;s
 departures from the reference level stay correlated (from 1 to 100 CpGs
 apart), so that errors on summed or binned CpGs (domains, PMDs,
@@ -5107,7 +5107,7 @@ methylation levels across people at one CpG predicts the scatter at a
 nearby CpG, checked at separations from 1 up to 100 CpGs. It matters
 because any time CpGs are summed or binned into a domain, a PMD, or a
 cfDNA deconvolution score, correlated person-to-person noise means the
-errors do not shrink the way independent averaging would promise — the
+errors do not shrink the way independent averaging would promise: the
 real noise covariance has to be used instead, the way the
 correlated-noise-across-pixels problem is handled in cosmic microwave
 background maps (CMB noise covariance, credited to cosmology&#39;s
@@ -5168,7 +5168,7 @@ cohort-level error estimation (step 3.2).</p>
 <p><strong>Why it is measured, not derived.</strong> this is a
 person-to-person difference property (how the cohort&#39;s deviations from
 the reference co-vary) compounded with a fact of genome organization
-(domain and PMD structure along the sequence) — IAM&#39;s Law supplies the
+(domain and PMD structure along the sequence): IAM&#39;s Law supplies the
 single-cell reference and the spread around it, not how deviations from
 that reference correlate between individuals at different genomic
 positions</p>
@@ -8000,7 +8000,7 @@ autosome half of Q0.4 are written as rules, not fitted limits, because
 they are correctness conditions, not statistical ones: a mis-read line
 or a CpG index built on the wrong genome assembly does not shift a
 reading by some bounded error, it points every count at the wrong site,
-so there is no threshold to tune around it — the file must stop.
+so there is no threshold to tune around it: the file must stop.
 build_named checks the filename before any line is parsed so a
 wrong-build file is named for what it is rather than only failing
 silently deep inside the index-range scan. The conversion floor (0.98)
@@ -8032,7 +8032,7 @@ after a GEO folder listing once handed back an hg38 file ahead of its
 hg19 sibling; and a GEO fetch (geo_pat) that filters out filenames
 declaring another build before picking a sample&#39;s .pat file
 automatically. These are intake robustness and provenance safeguards
-around standard field practice, not a new quality statistic — the row&#39;s
+around standard field practice, not a new quality statistic: the row&#39;s
 own law_use is &#39;none&#39; because it sits upstream of any Law-level claim,
 and the equation field&#39;s other accepted-input paths (aligned BAM, a
 named per-site table, raw reads through alignment) are not present in
@@ -8163,7 +8163,7 @@ separate from the methylation readings.</p>
 <h3 id="per-chromosome-cpg-coverage">Per-chromosome CpG coverage</h3>
 <p><strong>Basis:</strong> MEASURED</p>
 <p><strong>Read against.</strong> NONE: Plain sequencing/annotation
-measurement—no IAM law piece, calibration, or statistic involved; basis
+measurement, no IAM law piece, calibration, or statistic involved; basis
 explicitly &quot;MEASURED&quot;.</p>
 <p><strong>Question.</strong> What share of the annotated CpG sites on
 each chromosome received at least one bisulfite-sequencing call, and are
@@ -8211,7 +8211,7 @@ quantity.</p>
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-a03">the
 Decoder, A03</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
-runs intake coverage and depth QC as a matter of course — ENCODE&#39;s WGBS
+runs intake coverage and depth QC as a matter of course: ENCODE&#39;s WGBS
 standards, conversion-rate checks from non-CpG cytosines or a lambda
 spike-in (Lister et al. 2009), and alignment-level coverage reporting
 from Bismark or bwa-meth are all routine before any methylation call is
@@ -8221,9 +8221,9 @@ reading.&#39; What it adds, as implemented, is a specific comparison: rather
 than a fixed per-chromosome depth floor, it measures each autosome&#39;s
 share of the chain&#39;s own atlas v2.1 marker sites carrying a value
 against the run&#39;s own median autosome share, so a library that is
-uniformly thin (and otherwise fine) passes while one read only in part —
-covering some chromosomes and not others, as happened when a run stored
-in genome order was read from its first chunks only — is caught and
+uniformly thin (and otherwise fine) passes while one read only in part
+(covering some chromosomes and not others, as happened when a run stored
+in genome order was read from its first chunks only) is caught and
 refused with a stated reason before Stage Q2 or any per-CpG reading
 runs.</p>
 <p><strong>In power-system terms.</strong> <em>Observability check:
@@ -8311,7 +8311,7 @@ reference point is printed with a detection limit set by the sample
 itself.</p>
 <p><strong>In power-system terms.</strong> <em>Dynamic ratings</em>
 (analogy). Just as ratings move with ambient temperature and wind, the
-operating range here moves with the sample&#39;s read depth — a thinly read
+operating range here moves with the sample&#39;s read depth: a thinly read
 sample gets a wider band. In the grid, ratings move with ambient
 temperature and wind; here the reference bands move with the sample&#39;s
 read depth, so a thinly read sample gets a wider band.</p>
@@ -8373,8 +8373,8 @@ bisulfite conversion efficiency, a property of the instrument/protocol
 run, not a quantity IAM&#39;s Law derives from M, DG_ATP, or the cell&#39;s
 layout</p>
 <p><strong>Why it is built this way.</strong> q_s and q_ref are both
-calibration properties of a laboratory&#39;s bisulfite chemistry — how much
-unconverted cytosine survives — not quantities the law derives from M,
+calibration properties of a laboratory&#39;s bisulfite chemistry (how much
+unconverted cytosine survives) not quantities the law derives from M,
 DG_ATP or a cell&#39;s layout; the module&#39;s own law_use is explicitly
 &#39;none&#39;. The linear form follows from the forward model for a single CpG:
 an unmethylated site reads methylated with probability q, so an observed
@@ -8388,8 +8388,8 @@ biased by a laboratory offset. It is applied only to level and
 gain-counting readings, not to readings built from agreement within one
 molecule (steady-state maintenance error, coupling, run structure),
 because those already cancel most of a shared background and were
-measured to move under 3% for 1% planted non-conversion — correcting
-them too would add noise without removing bias.</p>
+measured to move under 3% for 1% planted non-conversion: correcting them
+too would add noise without removing bias.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k04">the
 Decoder, K04</a>.</p>
@@ -8901,7 +8901,7 @@ checks are rerun.</p>
 choice, not a law-derived one: the law supplies reference levels and
 held/stray statistics for CpGs by domain looseness and a cell&#39;s loose
 share, but it has no term for where bisulfite-conversion or end-repair
-chemistry corrupts calls near a molecule&#39;s physical terminus — that is a
+chemistry corrupts calls near a molecule&#39;s physical terminus, that is a
 property of library preparation and sequencing platform, not of the
 encoding surface the law describes. Comparing the lone-loss rate at 1-2
 calls from the end against 4-6 calls isolates a positional artifact from
@@ -8914,8 +8914,8 @@ molecules. The threshold is fixed from a calibration record across
 multiple sorted libraries and laboratories rather than fit to the sample
 at hand, because the question asked is whether this library&#39;s own
 chemistry can be trusted as a reference, not whether this sample differs
-from one. Without the check, end-repair or over-conversion artifacts —
-worst in short cfDNA fragments — could pass as real de novo
+from one. Without the check, end-repair or over-conversion artifacts
+(worst in short cfDNA fragments) could pass as real de novo
 demethylation. The law&#39;s constants are computed from its measured inputs
 and live in stage_law_constants.py; changes to them are made there,
 after which the chain&#39;s checks are rerun.</p>
@@ -9127,16 +9127,16 @@ WGBS QC conventions), and cosmology&#39;s half-mission/split-half null test
 (Planck Collaboration 2020) is the named source method: split the data
 in two, keep only noise in the difference, and measure the noise floor
 from the data themselves. This row applies that same split-half logic to
-one sample&#39;s own sequencing reads — the file&#39;s own two independently
-read halves, compared per CpG island or 50-CpG block, or per CpG pixel
-in the v3 path — rather than to donor halves pooled across a reference
-atlas, which is what the method-family record credits at the
-atlas-construction rows. What this row adds is doing the comparison with
-a variance-stabilizing angle distance rather than a raw level
-difference, dividing out each unit&#39;s own depth-dependent counting floor
-rather than a single fixed threshold, and reporting the excess over that
-floor (halves_excess) in quadrature, all on the raw read-out, before any
-law scoring or deconvolution is applied to the sample.</p>
+one sample&#39;s own sequencing reads (the file&#39;s own two independently read
+halves, compared per CpG island or 50-CpG block, or per CpG pixel in the
+v3 path) rather than to donor halves pooled across a reference atlas,
+which is what the method-family record credits at the atlas-construction
+rows. What this row adds is doing the comparison with a
+variance-stabilizing angle distance rather than a raw level difference,
+dividing out each unit&#39;s own depth-dependent counting floor rather than
+a single fixed threshold, and reporting the excess over that floor
+(halves_excess) in quadrature, all on the raw read-out, before any law
+scoring or deconvolution is applied to the sample.</p>
 <p><strong>In power-system terms.</strong> <em>main meter against check
 meter</em> (same job). Revenue metering installs a check meter beside
 the main meter and compares their difference with what their accuracy
@@ -9375,7 +9375,7 @@ tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/bl
 Decoder, K11</a>.</p>
 <p><strong>What is new against the field.</strong> Calling sex from
 chrX/chrY read share against an autosome baseline is already routine in
-the field — minfi&#39;s getSex does this for arrays, and the same logic is
+the field: minfi&#39;s getSex does this for arrays, and the same logic is
 standard for sequencing coverage. ENCODE&#39;s WGBS data standard already
 sets the conversion-rate floor this intake gate borrows for its own
 conversion check, cited directly in the code; the .pat molecule format
@@ -9583,12 +9583,12 @@ to credit here beyond the field&#39;s general intake and QC discipline
 (ENCODE WGBS standards, alignment and conversion-rate checks noted
 elsewhere in this database). What this row adds, on top of that general
 practice, is scope and consequence: it ties the hash check explicitly to
-the whole IAMCell instrument suite — no CpG methylation call,
-methylation entropy, epipolymorphism, or deconvolution share is emitted
-from a run whose reference files do not match the manifest — making the
-gate a hard upstream precondition for every law reading in the chain
-rather than a side log entry. The code shown implements that scope for
-the Atlas_IAMCell_v3 tables specifically; whether the same hard refusal
+the whole IAMCell instrument suite (no CpG methylation call, methylation
+entropy, epipolymorphism, or deconvolution share is emitted from a run
+whose reference files do not match the manifest) making the gate a hard
+upstream precondition for every law reading in the chain rather than a
+side log entry. The code shown implements that scope for the
+Atlas_IAMCell_v3 tables specifically; whether the same hard refusal
 governs the alignment-time genome build and conversion reference is not
 shown in the functions this row names.</p>
 <p><strong>In power-system terms.</strong> <em>meter calibration and
@@ -10020,7 +10020,7 @@ plasma.</p>
 <code>Two comparisons at the CpGs every atlas cell keeps unmethylated (all-bare), each against the law. Per site: written_calls_per_million = 1e6 x written calls / calls, against law_stray_per_million = 1e6 x mean STRAY_DOMAIN(x, L, kappa) over the same calls (of order 10^4 per million at a typical layout). Per fragment: written fragments per million (fragments with at least 4 calls at all-bare CpGs, at least half of them written), against the law&#39;s expectation if every site strayed independently at its own STRAY_DOMAIN level (22 to 24 per million fragments in the deep plasma pd01). excess = observed - law expected, with its counting standard error; whole_fragment_written_share = the share of written calls that sit on fully written fragments.</code></p>
 <p><strong>What it does.</strong> This row flags a standing excess of
 plasma cfDNA fragments that come back fully methylated at CpG sites
-which every atlas cell&#39;s address keeps unmethylated — addresses with no
+which every atlas cell&#39;s address keeps unmethylated: addresses with no
 owning cell type in the deconvolution atlas. The observed load, on the
 order of 10,000 written fragments per million, sits far above the 22 to
 24 per million fragments that independent single-site strays (the
@@ -10044,7 +10044,7 @@ written calls and fully written fragments at CpGs every cell keeps
 unmethylated, beside the law&#39;s stray level.</p>
 <p><strong>Why it is built this way.</strong> STRAY_DOMAIN is the
 physics-set baseline: the law&#39;s own writer&#39;s one-step selection error at
-an unmethylated address, carrying nothing fitted to plasma — it depends
+an unmethylated address, carrying nothing fitted to plasma: it depends
 only on the site&#39;s domain looseness, the sample&#39;s loose share and each
 cell&#39;s kappa, the same quantities the chain already reads elsewhere.
 Comparing the observed written rate at all-bare addresses to that
@@ -10062,7 +10062,7 @@ calls.</p>
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k21">the
 Decoder, K21</a>.</p>
 <p><strong>What is new against the field.</strong> Masking sites no
-instrument can safely call — sex chromosomes, allele-linked CpGs — is
+instrument can safely call (sex chromosomes, allele-linked CpGs) is
 already standard field practice, and the method-family record pairs this
 row with the CMB&#39;s foreground-template approach (Planck Collaboration
 2020): remove what a known structure dominates, then model what remains
@@ -10070,7 +10070,7 @@ with its own template rather than discard it. The field already treats
 plasma cfDNA fragments as readable objects (fragmentomics). What this
 row adds is the address: reading the written rate specifically at
 genome-wide CpGs where every cell type in the deconvolution atlas agrees
-the site is kept bare — addresses with no owning cell type at all — and
+the site is kept bare (addresses with no owning cell type at all) and
 comparing that rate to the law&#39;s own derived writer-stray expectation
 (STRAY_DOMAIN) rather than to any control plasma. The large excess over
 that reference point is what identifies a standing, unowned background
@@ -10125,7 +10125,7 @@ dye bias, background and probe-type normalization</h3>
 <p><strong>Basis:</strong> ESTABLISHED</p>
 <p><strong>Read against.</strong> CALIBRATION: Raw IDAT intensities
 corrected using sample&#39;s own control/out-of-band probes (noob) and
-probe-type normalization — a measured calibration, not IAM&#39;s Law.</p>
+probe-type normalization: a measured calibration, not IAM&#39;s Law.</p>
 <p><strong>Question.</strong> How are raw IDAT intensities from the
 array corrected for dye bias, optical background and the two
 probe-chemistry designs before any methylation fraction is computed?</p>
@@ -10272,7 +10272,7 @@ law quantity.</p>
 <p><strong>How it works.</strong> This row is the chain&#39;s Stage 0 intake
 gate (stage_0_intake.py), run once per IDAT pair before any methylation
 call, deconvolution, or law-based reading exists, and it calls none of
-IAM&#39;s Law&#39;s pieces or derived quantities — it is a file- and
+IAM&#39;s Law&#39;s pieces or derived quantities: it is a file- and
 probe-quality screen on raw array signal, upstream of the law. Step by
 step: step_0_3_integrity_hash computes the SHA-256 of both Grn and Red
 IDAT files and compares file size and hash against prior intakes of the
@@ -10293,7 +10293,7 @@ against a corrupted or duplicated transmission, which no downstream
 statistic can detect once it is treated as real data. The
 bisulfite-conversion, hybridization and extension control probes test
 the chemistry steps that, if they fail, make a CpG&#39;s measured intensity
-indistinguishable from noise — reading a failed-chemistry probe as a
+indistinguishable from noise: reading a failed-chemistry probe as a
 methylation call would hand the Locator and the Deconvolver a number
 with no relation to the true CpG state. Detection p-value and bead count
 are per-probe signal-strength and replicate-count checks; folding them
@@ -10307,11 +10307,11 @@ measured.</p>
 exercises the HM450 reference-CpG coverage sub-gate (Step 0.7b)
 directly: a bundled 450K IDAT pair is run end to end, Stage 0.7b
 quarantines the array for too few of the EPIC-specific neutrophil sites,
-and the run must exit 2 and write nothing — that is the known answer
-this check reads. E1 exercises the overall Stage 0 decision gate (Step
-0.9, PROCEED) end to end on a bundled EPIC pair, confirming the gate
-runs and advances a passing sample, but it does not plant a failure on
-any individual sub-check.</p>
+and the run must exit 2 and write nothing, that is the known answer this
+check reads. E1 exercises the overall Stage 0 decision gate (Step 0.9,
+PROCEED) end to end on a bundled EPIC pair, confirming the gate runs and
+advances a passing sample, but it does not plant a failure on any
+individual sub-check.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-k23">the
 Decoder, K23</a>.</p>
@@ -12399,7 +12399,7 @@ broader lineage family of that top type; agree/disagree = the check&#39;s
 output flag</p>
 <p><strong>What it does.</strong> Before any methylation-entropy or
 epipolymorphism scoring is trusted, the pipeline has to know which cell
-it is actually looking at — deconvolution first, scoring second. This
+it is actually looking at: deconvolution first, scoring second. This
 check catches a mislabeled, swapped, or contaminated sample by comparing
 what was declared against what the Deconvolver&#39;s CpG-methylation-based
 identification actually recovers as the dominant type and family, so a
@@ -13269,7 +13269,7 @@ pooled over marker CpG sites&#39;, &#39;i&#39;: &quot;index running over the cel
 marker CpG sites&quot;, &#39;y_i&#39;: &#39;observed methylation signal at site i (e.g.
 methylated-read fraction from bisulfite sequencing of the cfDNA)&#39;,
 &#39;p_others,i&#39;: &quot;expected signal at site i under the competing (&#39;not X&#39;)
-cell-type model&quot;, &#39;w_i&#39;: &quot;brilliance weight for site i — how much that
+cell-type model&quot;, &#39;w_i&#39;: &quot;brilliance weight for site i: how much that
 site&#39;s evidence is trusted relative to its own noise&quot;, &#39;var_i&#39;:
 &#39;variance of the signal at site i across unique sequencing runs&#39;}</p>
 <p><strong>What it does.</strong> Any single marker CpG is too noisy on
@@ -13287,7 +13287,7 @@ not from a methylation-specific method.</p>
 <p><strong>IAM&#39;s Law used.</strong> none: this is a
 detection/aggregation statistic over raw per-site methylation evidence
 (brilliance-weighted stacking, credited to cosmology&#39;s stacked-map
-practice), computed before any IAM&#39;s Law scoring is applied — it feeds
+practice), computed before any IAM&#39;s Law scoring is applied: it feeds
 the per-cell evidence pool that a later Law step reads, but calls no law
 constant or law function itself</p>
 <p><strong>Why it is built this way.</strong> A cell too faint at any
@@ -13323,7 +13323,7 @@ that cell, to give one detection score.</p>
 <p><strong>Other inputs.</strong> y_i (observed per-site methylated-read
 fraction from bisulfite sequencing), p_others,i (expected signal under
 the alternative cell-type model), var_i (per-site variance across unique
-runs), w_i/brilliance (a precision weight per marker site) — all drawn
+runs), w_i/brilliance (a precision weight per marker site): all drawn
 from the per-marker evidence table (unique-run entries), none from the
 law module</p>
 <p><strong>What it produces.</strong> <a href="#res-cell-shares-confirmation-z">Each called cell&#39;s own stacked
@@ -13638,7 +13638,7 @@ methylation entropy or epipolymorphism is scored. It is the
 address-finding step: deconvolve first, then score each cell on the law,
 per the instrument&#39;s own ordering of identity before performance.</p>
 <p><strong>IAM&#39;s Law used.</strong> none: this is an atlas/address
-(Globe) step, not a Information Sphere score — identity is established
+(Globe) step, not a Information Sphere score: identity is established
 from coverage-dip geometry at unmethylated runs, not from M, EPS_LAW, or
 any LND/E_DOMAIN function; law scoring is applied afterward, per cell,
 once shares are fixed</p>
@@ -13686,7 +13686,7 @@ references</p>
 <p><strong>Why it is measured, not derived.</strong> Coverage depth,
 fragment protection, and dip shape at open-chromatin loci are properties
 of the sequencing instrument, library preparation, and fragment-length
-distribution of the plasma sample itself — IAM&#39;s Law gives reference
+distribution of the plasma sample itself: IAM&#39;s Law gives reference
 levels and hold/stray behavior for methylation state, not fragmentomic
 coverage geometry, so this footprint and its least-squares mixture fit
 must be measured from the assay, not generated from M or EPS_LAW.</p>
@@ -13873,7 +13873,7 @@ plasma mixture sample</p>
 disagreement between two separate measurement pipelines (a fragmentomics
 assay and a methylation-deconvolution pipeline) applied to one sample;
 it reflects the sample&#39;s fragment/methylation data and the behavior of
-two distinct instruments, not a quantity IAM&#39;s Law generates — the law
+two distinct instruments, not a quantity IAM&#39;s Law generates: the law
 gives per-CpG hold and stray reference physics, not cross-platform
 agreement between independent technologies.</p>
 <p><strong>What it produces.</strong> <a href="#res-fragment-channel-f4">Fragments versus methylation</a>.</p>
@@ -15309,7 +15309,7 @@ reference level, given the sample&#39;s deconvolved cell-type mixture?</td>
 losses on held reads</a></td>
 <td>On reads that are predominantly methylated (maintenance-methylated,
 held reads), what fraction of interior CpGs flanked by two methylated
-calls are themselves unmethylated — i.e., what is the observed rate of
+calls are themselves unmethylated: i.e., what is the observed rate of
 isolated lost-methylation calls?</td>
 <td>MEASURED</td>
 </tr>
@@ -15340,9 +15340,9 @@ operating range?</td>
 <tr>
 <td><a href="#row-e03">Distance to maximum entropy (headroom)</a></td>
 <td>How much of the distance to the maximum possible methylation entropy
-— every CpG site at equal odds — still separates a site&#39;s (or domain&#39;s,
-or deconvolved cell type&#39;s) measured entropy from the law-given
-reference level?</td>
+(every CpG site at equal odds) still separates a site&#39;s (or domain&#39;s, or
+deconvolved cell type&#39;s) measured entropy from the law-given reference
+level?</td>
 <td>DERIVED</td>
 </tr>
 <tr>
@@ -15411,8 +15411,8 @@ lose for each e-fold of looseness in its domain?</td>
 <td><a href="#row-d07">Stray hypermethylation at never-marked CpG
 islands (array and off-array)</a></td>
 <td>How much stray methylation writing builds up at CpG islands that
-stay unmethylated across every reference cell type — whether or not the
-array even probes them — measured against the law&#39;s bare level?</td>
+stay unmethylated across every reference cell type (whether or not the
+array even probes them) measured against the law&#39;s bare level?</td>
 <td>DERIVED</td>
 </tr>
 <tr>
@@ -15476,7 +15476,7 @@ by region?</td>
 <tr>
 <td><a href="#row-c14">PMD fraction (loose share L)</a></td>
 <td>What fraction of the genome falls inside partially methylated
-domains (PMDs) — the loosely held share of the methylome, as opposed to
+domains (PMDs): the loosely held share of the methylome, as opposed to
 the tightly maintained share?</td>
 <td>DERIVED</td>
 </tr>
@@ -15693,8 +15693,8 @@ measurement choice forced by biology: active demethylation (TET)&#39;s share
 of bare clean-up and the traffic power of strays near losses are
 properties of each cell type&#39;s own enzymes, not something the law can
 supply, so the code reads a cell&#39;s own value from the atlas dictionary
-and falls back to a pooled value, flagged, only when that cell has none
-— never silently. Working in log space lets the per-bin fit weight by
+and falls back to a pooled value, flagged, only when that cell has none:
+never silently. Working in log space lets the per-bin fit weight by
 stray counts without biasing the ratio the way averaging raw stray
 probabilities would. The operating half-width combines the fit&#39;s own
 counting uncertainty with the measured person-to-person width at k = 2
@@ -15707,7 +15707,7 @@ tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/bl
 Decoder, D01</a>.</p>
 <p><strong>What is new against the field.</strong> The field already
 estimates maintenance and de novo rates directly from hairpin-bisulfite
-data against observation — Laird and colleagues&#39; maintenance-efficiency
+data against observation: Laird and colleagues&#39; maintenance-efficiency
 estimate at one locus, and later per-site failure-of-maintenance rates
 with bisulfite-error correction (credited here, family de_novo,
 alongside Riggs- and Pfeifer-style models of de novo rates at
@@ -15717,7 +15717,7 @@ itself: the writer&#39;s one-step selection curve 1/(1+D(L)) is derived from
 ATP&#39;s free energy and the cell&#39;s temperature with no fitted intercept,
 scaled by the sample&#39;s own domain looseness and PMD fraction, and read
 per sample against that curve rather than against a control group or
-another donor&#39;s measured rate — with the cell&#39;s own enzymatic response
+another donor&#39;s measured rate: with the cell&#39;s own enzymatic response
 read from the atlas and flagged, never silently assumed, when it is
 missing.</p>
 <p><strong>In power-system terms.</strong> <em>mis-operations against
@@ -15888,7 +15888,7 @@ error rate (raw), interior lone losses on held reads</h3>
 the law)</a> reads it against the law</p>
 <p><strong>Question.</strong> On reads that are predominantly methylated
 (maintenance-methylated, held reads), what fraction of interior CpGs
-flanked by two methylated calls are themselves unmethylated — i.e., what
+flanked by two methylated calls are themselves unmethylated: i.e., what
 is the observed rate of isolated lost-methylation calls?</p>
 <p><strong>Purpose.</strong> The raw count behind the maintenance error
 reading: the observed rate of isolated unmethylated CpGs between two
@@ -15918,7 +15918,7 @@ accumulate, molecule by molecule, library-wide, into a running
 isolated-loss count and a running opportunity count; dividing the first
 by the second gives this row&#39;s number, carried in the sample record&#39;s
 maintenance-count entry. No law constant, no cell-type share and no
-domain-looseness term enters this step — it is pure counting at the
+domain-looseness term enters this step: it is pure counting at the
 single-CpG, whole-molecule, whole-sample resolution. The law&#39;s own
 reference point, the steady-state maintenance error IAM&#39;s Law predicts
 before any eraser activity (0.04454 per site in the law module, derived
@@ -15951,10 +15951,10 @@ the reference point, and its known ratio when the per-call loss is set
 to 1.3 times the law&#39;s steady-state maintenance error. That check
 exercises the same division this row performs, but as an already-given
 input to the downstream law comparison, not as the output of running the
-molecule-by-molecule counting itself — the read-once counter&#39;s molecule
-classification and isolated-loss rule — against a planted set of CpG
-call patterns with a known isolated-loss count. No planted check yet
-covers running that counting code directly on planted molecule lines and
+molecule-by-molecule counting itself (the read-once counter&#39;s molecule
+classification and isolated-loss rule) against a planted set of CpG call
+patterns with a known isolated-loss count. No planted check yet covers
+running that counting code directly on planted molecule lines and
 checking the recovered raw rate.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-c02">the
@@ -15965,10 +15965,10 @@ al. 2004; Genereux et al. 2005; Fu et al. 2010) estimate a per-site
 failure-of-maintenance rate from isolated unmethylated calls on
 otherwise-methylated reads, and the proportion-discordant-reads style of
 read-level counting, credited on this row, counts discordant calls on
-individual reads in the same spirit. This row&#39;s raw count — isolated
-losses over opportunities on held molecules — is the same measurement
-the field already makes; it adds nothing of its own at this step. Where
-this instrument differs is one level downstream, not here: instead of
+individual reads in the same spirit. This row&#39;s raw count (isolated
+losses over opportunities on held molecules) is the same measurement the
+field already makes; it adds nothing of its own at this step. Where this
+instrument differs is one level downstream, not here: instead of
 comparing the count to a baseline fitted from data, as the
 hairpin-bisulfite and discordant-read literature does, a separate
 reading divides it by a reference steady-state maintenance error derived
@@ -15998,7 +15998,7 @@ law (the maintenance error rate row).</p>
 sample)</a>; <a href="#res-maintenance-count-held-e-call">Steady-state
 maintenance error per call</a>; <a href="#res-maintenance-count-held-err">Steady-state maintenance error
 per site (measured)</a>.</p>
-<p><strong>Credit.</strong> PDR (Landau 2014) nearest — read-level
+<p><strong>Credit.</strong> PDR (Landau 2014) nearest: read-level
 discordant-call counting style borrowed from the
 proportion-discordant-reads approach. References: Kang et al., Genome
 Biology 18, 53 (2017), doi:10.1186/s13059-017-1191-5; Loyfer et al.,
@@ -16233,9 +16233,9 @@ the reference point, and an exceedance is a flag to re-check.</p>
 <p><strong>Equation.</strong>
 <code>score = D_law / D_sample = exp(LND_LAW(n_b, L, L_ref) - ln D_sample) (1 = the law; above 1 = more stray writing); exceedance when |ln score| &gt; OPERATING_HALFWIDTH(counting se, SD_PERSON_LND_BARE) = 2 sqrt(se^2 + SD^2) (k = 2)</code></p>
 <p><strong>What it does.</strong> This reading scores a sample&#39;s de novo
-methylation — the stray CpG writing the law attributes to the writer&#39;s
-one-step selection error rather than to maintenance hold — against the
-ln D the law predicts for that cell type&#39;s own loose share. A positive
+methylation (the stray CpG writing the law attributes to the writer&#39;s
+one-step selection error rather than to maintenance hold) against the ln
+D the law predicts for that cell type&#39;s own loose share. A positive
 score means the sample carries more stray writing (more de novo
 activity, e.g. DNMT3A/B-driven) than the reference level set by layout
 alone; the sigma denominator folds in both sequencing counting noise and
@@ -16323,7 +16323,7 @@ entropy (headroom)</h3>
 entropy against law-given ceiling and reference entropy level (H_ref)
 from IAM&#39;s Law.</p>
 <p><strong>Question.</strong> How much of the distance to the maximum
-possible methylation entropy — every CpG site at equal odds — still
+possible methylation entropy (every CpG site at equal odds) still
 separates a site&#39;s (or domain&#39;s, or deconvolved cell type&#39;s) measured
 entropy from the law-given reference level?</p>
 <p><strong>Purpose.</strong> Measures headroom: how much of the distance
@@ -16333,9 +16333,9 @@ component.</p>
 <p><strong>Equation.</strong>
 <code>headroom = (H_max - H_read) / (H_max - H_ref), H_max = 1 bit per site</code></p>
 <p><strong>What it does.</strong> Methylation entropy reports how mixed
-a CpG site&#39;s methylation pattern is across sequencing reads — this is
-the field&#39;s borrowed use of information theory&#39;s measure of uncertainty
-(Shannon entropy, Claude Shannon, 1948) — reaching its peak of 1 bit per
+a CpG site&#39;s methylation pattern is across sequencing reads, this is the
+field&#39;s borrowed use of information theory&#39;s measure of uncertainty
+(Shannon entropy, Claude Shannon, 1948), reaching its peak of 1 bit per
 site only when methylated and unmethylated reads are equally likely, the
 equal-odds condition IAM&#39;s Law marks as the full surface, the
 system-collapse boundary. Headroom tells a reviewer how far a site, a
@@ -16349,7 +16349,7 @@ de novo stray level at one CpG</strong> (<code>STRAY_DOMAIN</code>).</p>
 <p><strong>Why it is built this way.</strong> The ceiling at 1 bit per
 site is not fitted: it is the entropy of equal odds, which the law
 identifies with CEILING_EPS = 1/2, the full surface where every identity
-site has lost its distinguishing hold or bareness — the physics sets
+site has lost its distinguishing hold or bareness: the physics sets
 where maximum disorder sits, not a chosen cutoff. The reference entropy
 E is computed by exact binomial enumeration over the sample&#39;s own call
 count, not a smooth approximation, because the plug-in entropy estimator
@@ -16359,7 +16359,7 @@ bias inside the reference rather than letting it leak into headroom as a
 spurious shift. Standard errors are built from residuals summed per
 pixel, not per CpG, because CpGs on the same pixel share molecules (the
 same reads), so treating their counting noise as independent would
-understate the true uncertainty — a ratio-estimator (delta-method) form
+understate the true uncertainty: a ratio-estimator (delta-method) form
 on pixel sums carries that structure correctly. Headroom is scaled
 against the law&#39;s own reference entropy rather than a cross-sample
 control average, so a reviewer reads distance-to-collapse off a derived
@@ -16381,7 +16381,7 @@ is read against: instead of a fitted landscape or a control cohort&#39;s
 mean, the reference entropy comes from IAM&#39;s Law&#39;s own steady-state
 maintenance error and stray level at each CpG&#39;s domain looseness,
 computed by exact enumeration at the sample&#39;s own depth, and headroom
-reports the fraction of the law-to-ceiling distance that remains — for a
+reports the fraction of the law-to-ceiling distance that remains: for a
 single site, a region family, or one deconvolved cell-type component,
 rather than for a difference between two groups of samples.</p>
 <p><strong>In power-system terms.</strong> <em>Margin to the limit in
@@ -16441,16 +16441,16 @@ question, how much a kept bit costs.</p>
 <p><strong>IAM&#39;s Law used.</strong> Calls <strong>Retention energy from
 an observed error</strong> (<code>E_OF_EPS</code>).</p>
 <p><strong>How it works.</strong> It reads the sample&#39;s own steady-state
-maintenance error — the share of interior calls on qualifying held
+maintenance error: the share of interior calls on qualifying held
 molecules that come back unmethylated (err over opp, from the molecule
 counter or the atlas v3 pixel counts in reading_v3), at CpG, unit
 (island or 50-CpG block), region or whole-sample resolution, in the
 sample&#39;s own cell shares. From that steady-state maintenance error h it
 forms the odds held over lost, (1 - h)/h, and takes the natural log:
-kicks_held = ln((1 - h)/h), in kT — the same equation as the law
-module&#39;s function for energy from an observed error, ln((1 - eps)/eps),
-though the stage code writes it inline rather than calling that function
-by name. The per-unit or per-pixel value is carried as the layer
+kicks_held = ln((1 - h)/h), in kT: the same equation as the law module&#39;s
+function for energy from an observed error, ln((1 - eps)/eps), though
+the stage code writes it inline rather than calling that function by
+name. The per-unit or per-pixel value is carried as the layer
 kicks_held; the whole-sample and per-region values sit under the
 record&#39;s whole and jobs blocks, pooling err and opp across the set
 before the ratio and the log, with pile-up units masked out first.
@@ -16482,18 +16482,17 @@ Decoder, C04</a>.</p>
 reads methylation in energetic terms: Landauer&#39;s bound (Landauer 1961)
 gives the generic cost of a held bit, and Sanchez and Mackenzie (2016
 PLoS One; 2023 Scientific Reports) apply the k_B T ln2 Landauer bound
-directly to cytosine methylation changes — credit both. informME
+directly to cytosine methylation changes: credit both. informME
 (Jenkinson et al. 2017, Nature Genetics) already reports an energy
 landscape and entropy from whole-genome bisulfite data, but its energies
 are Ising parameters fitted to each dataset, not derived from a physical
 ATP. This row&#39;s reading instead reports the energy of an observed error
 with exactly the same logarithmic form used to derive the law&#39;s own
-reference energy — applied once to one ATP&#39;s drive through the
-slow-write rule, giving the reference with nothing fitted, and again to
-the sample&#39;s own steady-state maintenance error — so sample and
-reference sit on one derived kT scale rather than a fitted landscape or
-a generic bound, reported per CpG, per unit, per region and
-whole-sample.</p>
+reference energy (applied once to one ATP&#39;s drive through the slow-write
+rule, giving the reference with nothing fitted, and again to the
+sample&#39;s own steady-state maintenance error) so sample and reference sit
+on one derived kT scale rather than a fitted landscape or a generic
+bound, reported per CpG, per unit, per region and whole-sample.</p>
 <p><strong>In power-system terms.</strong> <em>ELI the ICE man: C
 (capacitor)</em> (analogy). Capacitor: current leads voltage. In the
 cell, the held record stores the potential, and the restore flow arrives
@@ -16938,7 +16937,7 @@ hypomethylation. Knowing where these regions are is the atlas step that
 has to happen before any site is scored on the law.</p>
 <p><strong>IAM&#39;s Law used.</strong> none: this is region/address
 identification (atlas, per rule 7) from sequencing counts and genome
-annotation, not a law-scored reading — no law_pieces are called</p>
+annotation, not a law-scored reading: no law_pieces are called</p>
 <p><strong>How it works.</strong> Two compartments are read inside
 stage_entropy_law.read beside the identity reading. CpG islands are the
 CpGs whose Information Sphere unit is an island pixel (the unit map
@@ -17287,7 +17286,7 @@ hypermethylation at never-marked CpG islands (array and off-array)</h3>
 (bare EPS_LAW level), per chain and basis fields.</p>
 <p><strong>Question.</strong> How much stray methylation writing builds
 up at CpG islands that stay unmethylated across every reference cell
-type — whether or not the array even probes them — measured against the
+type (whether or not the array even probes them) measured against the
 law&#39;s bare level?</p>
 <p><strong>Purpose.</strong> Reads stray de novo writing at CpG islands
 that every reference cell type keeps unmethylated, including islands no
@@ -17359,7 +17358,7 @@ bus-fed versus single-feeder entry is about CpG-dense tiles versus
 isolated CpGs, a different quantity. Its &#39;floor&#39; entry is 1/(1 + e^M)
 for one ATP, not the stray-write term 1/(1 + D). How the system is
 performing against the physics model, with each reading judged against
-its own noise — the island&#39;s power-factor reading is the angle between
+its own noise: the island&#39;s power-factor reading is the angle between
 the sample&#39;s state and the law&#39;s state, and the balance split reads how
 much of a departure is the whole island record moving together versus
 one job acting alone. How the system is performing against the physics
@@ -17732,7 +17731,7 @@ reading.</p>
 <p><strong>In power-system terms.</strong> <em>Cold load pickup</em>
 (analogy). Restoring a section that has been out a long time produces a
 big angle and a surge on close; on the cell side, a stretch that lost
-many marks at once gets restored in a burst — the grid counterpart to
+many marks at once gets restored in a burst: the grid counterpart to
 losses piling onto a minority of molecules rather than spreading evenly
 across all of them.</p>
 <p><strong>Other inputs.</strong> Per-molecule loss counts from
@@ -17841,7 +17840,7 @@ independent-outage expectation; common-mode outages against the
 independent-outage expectation</em> (analogy). As an operator compares
 observed common-mode trips to what separate, independent outage rates
 would predict, this expectation is the independent-outage baseline
-against which neighboring CpG co-loss is measured — a reading of 1 means
+against which neighboring CpG co-loss is measured: a reading of 1 means
 the losses behave like independent outages. Every quantity as a fraction
 of its base: a 230 kV bus and a 13.8 kV feeder both read 1.00 pu at
 nominal. In the same way, every IAM score is read as a fraction of its
@@ -18097,7 +18096,7 @@ highly methylated domains)</a>), not by the error counted here.</p>
 boundary at the law&#39;s l* = 1/e (the field cuts PMDs by fitted
 segmentation)</p>
 <p><strong>Question.</strong> What fraction of the genome falls inside
-partially methylated domains (PMDs) — the loosely held share of the
+partially methylated domains (PMDs): the loosely held share of the
 methylome, as opposed to the tightly maintained share?</p>
 <p><strong>Purpose.</strong> Reads the share of the sample&#39;s genome held
 loosely (in PMDs), the layout term that enters every reference the law
@@ -18340,7 +18339,7 @@ in the data</p>
 <p><strong>Why it is measured, not derived.</strong> the identity and
 count of the 163 epiTOC2 CpGs, and the held/gain split at each, is a
 fact of the published clock&#39;s genomic annotation (epiTOC2, Teschendorff
-2020) and of which sites the sequencing run actually covers (+/-25) —
+2020) and of which sites the sequencing run actually covers (+/-25):
 IAM&#39;s Law supplies reference levels and hold/stray behavior generically,
 it does not pick out which 163 specific CpGs define this clock or how
 many of them a given sample covers</p>
@@ -18684,8 +18683,8 @@ rms angle that depth-driven sampling noise alone would produce?</td>
 <tr>
 <td><a href="#row-f02">Regions changed on the information
 sphere</a></td>
-<td>How many methylation regions — contiguous groups of CpG sites — show
-a departure from reference that exceeds what sampling chance alone would
+<td>How many methylation regions (contiguous groups of CpG sites) show a
+departure from reference that exceeds what sampling chance alone would
 produce?</td>
 <td>DERIVED</td>
 </tr>
@@ -18885,8 +18884,8 @@ the information sphere</h3>
 <p><strong>Read against.</strong> DERIVED: regions&#39; departures from the
 law&#39;s level, judged by the operating range (metering plus
 person-to-person width)</p>
-<p><strong>Question.</strong> How many methylation regions — contiguous
-groups of CpG sites — show a departure from reference that exceeds what
+<p><strong>Question.</strong> How many methylation regions (contiguous
+groups of CpG sites) show a departure from reference that exceeds what
 sampling chance alone would produce?</p>
 <p><strong>Purpose.</strong> Counts how many methylation regions depart
 from the expected state by more than counting alone gives, saying how
@@ -19608,7 +19607,7 @@ law directly rather than fitting a kinetic model to them.</p>
 <p><strong>In power-system terms.</strong> <em>balance of a record
 (zero-sequence share)</em> (same equation). Q = 2/3 means the
 zero-sequence part carries as much as the balanced part: the vector at
-45 degrees to (1,1,1) — on the cell side, this is the restore balance of
+45 degrees to (1,1,1): on the cell side, this is the restore balance of
 a record.</p>
 <p><strong>Other inputs.</strong> hairpin-bisulfite reads (Laird 2004
 method)</p>
@@ -19773,9 +19772,9 @@ the difference would be that a type&#39;s own level follows from its own
 measured ATP through the derived law, instead of being calibrated per
 type; the test so far does not support that alone.</p>
 <p><strong>In power-system terms.</strong> <em>One ATP (one ATP)</em>
-(analogy). One dispatched correction packet — here the packet size
-itself is read as varying from one cell type to another, rather than
-being a single fixed size.</p>
+(analogy). One dispatched correction packet: here the packet size itself
+is read as varying from one cell type to another, rather than being a
+single fixed size.</p>
 <p><strong>Other inputs.</strong> DG_ATP by tissue (literature)</p>
 <p><strong>What it produces.</strong> <a href="#res-sphere-inputs-coin-by-type">ATP free energy by cell
 type</a>.</p>
@@ -19891,8 +19890,8 @@ hold-error would predict?</td>
 <tr>
 <td><a href="#row-g04">Scale spectrum of the methylation departure map
 (pseudo-C_l / MASTER, Hivon et al. 2002)</a></td>
-<td>At which genomic scales — fine CpG-to-CpG patches versus broad
-domains such as PMDs — does the departure from the derived reference
+<td>At which genomic scales (fine CpG-to-CpG patches versus broad
+domains such as PMDs) does the departure from the derived reference
 level show real spatial structure rather than scatter consistent with
 chance?</td>
 <td>DERIVED</td>
@@ -19941,9 +19940,9 @@ expected to occur by chance across the windows surveyed?</td>
 <tr>
 <td><a href="#row-g12">Region families (copy timing, clock, islands,
 domains runs)</a></td>
-<td>How many genomic places fall into each region family — copy-timing
-domains, clock CpGs, CpG islands, domain runs — within each cell
-family&#39;s layout?</td>
+<td>How many genomic places fall into each region family (copy-timing
+domains, clock CpGs, CpG islands, domain runs) within each cell family&#39;s
+layout?</td>
 <td>DERIVED</td>
 </tr>
 <tr>
@@ -19967,7 +19966,7 @@ can be trusted as a real change rather than noise?</td>
 <td><a href="#row-g15">Morphology of methylation-departure regions
 (Minkowski functionals)</a></td>
 <td>Beyond how much of the genome departs from its reference methylation
-level, what shape do the departure regions take — how much area do they
+level, what shape do the departure regions take: how much area do they
 cover, how long is their boundary, and how many separate patches are
 there?</td>
 <td>DERIVED</td>
@@ -20261,19 +20260,18 @@ clustering from sampling noise.</p>
 <p><strong>Equation.</strong>
 <code>C = sum_b (k_b - eps_b o_b)^2 / sum_b eps_b (1 - eps_b) o_b, eps_b = eps(x_b, L)</code></p>
 <p><strong>What it does.</strong> This instrument asks whether
-maintenance methylation error — the lost marks at held CpGs
-(unmethylated calls where the cell keeps the mark) left by DNMT1
-maintenance copying — is spread evenly across the genome the way
-independent equal-odds (binomial) noise would predict, or whether it
-clusters into particular 1,000-CpG regions, as seen in partially
-methylated domains. It compares each region&#39;s observed held count k_b
-against the error level the law assigns that region (eps_b), and sums
-the squared mismatches scaled by the binomial variance each region
-should have. A value near 1 says the region-to-region spread matches
-sampling noise around the law&#39;s own hold-error expectation; a value well
-above 1 flags true biological clustering of maintenance error, relevant
-to epipolymorphism and entropy readings taken from bisulfite sequencing
-data.</p>
+maintenance methylation error, the lost marks at held CpGs (unmethylated
+calls where the cell keeps the mark) left by DNMT1 maintenance copying,
+is spread evenly across the genome the way independent equal-odds
+(binomial) noise would predict, or whether it clusters into particular
+1,000-CpG regions, as seen in partially methylated domains. It compares
+each region&#39;s observed held count k_b against the error level the law
+assigns that region (eps_b), and sums the squared mismatches scaled by
+the binomial variance each region should have. A value near 1 says the
+region-to-region spread matches sampling noise around the law&#39;s own
+hold-error expectation; a value well above 1 flags true biological
+clustering of maintenance error, relevant to epipolymorphism and entropy
+readings taken from bisulfite sequencing data.</p>
 <p><strong>IAM&#39;s Law used.</strong> Calls <strong>Reference maintenance
 error at one CpG</strong> (<code>EPS_DOMAIN</code>).</p>
 <p><strong>Why it is built this way.</strong> If every held CpG is
@@ -20340,8 +20338,8 @@ al. 2002)</h3>
 <p><strong>Basis:</strong> DERIVED</p>
 <p><strong>Read against.</strong> DERIVED: spectrum of the map of
 departures from the law (ratio to the law&#39;s white level)</p>
-<p><strong>Question.</strong> At which genomic scales — fine CpG-to-CpG
-patches versus broad domains such as PMDs — does the departure from the
+<p><strong>Question.</strong> At which genomic scales (fine CpG-to-CpG
+patches versus broad domains such as PMDs) does the departure from the
 derived reference level show real spatial structure rather than scatter
 consistent with chance?</p>
 <p><strong>Purpose.</strong> Gives the scale spectrum of the departure
@@ -20656,12 +20654,12 @@ relative to a CpG island</p>
 <p><strong>What it does.</strong> This is the address label for a CpG
 site: which gene it sits near, whether it falls in a promoter or gene
 body, and what CpG-density neighborhood it occupies. Reviewers use this
-to read methylation biology correctly — promoter CpG islands behave
+to read methylation biology correctly: promoter CpG islands behave
 differently from gene-body CpGs or open-sea CpGs under maintenance
 methylation by DNMT1, de novo methylation by DNMT3A/B, and TET
 demethylation, and PMDs are defined relative to this same domain
 context. It is the locator layer that sits beside, not inside, the
-performance score — identify by the address, score by the
+performance score: identify by the address, score by the
 performance.</p>
 <p><strong>IAM&#39;s Law used.</strong> none: this is address/location
 annotation (nearest gene, promoter versus body, CpG
@@ -20877,8 +20875,8 @@ families (copy timing, clock, islands, domains runs)</h3>
 <p><strong>Read against.</strong> DERIVED: region families&#39; departures
 from the law&#39;s level, counted by family</p>
 <p><strong>Question.</strong> How many genomic places fall into each
-region family — copy-timing domains, clock CpGs, CpG islands, domain
-runs — within each cell family&#39;s layout?</p>
+region family (copy-timing domains, clock CpGs, CpG islands, domain
+runs) within each cell family&#39;s layout?</p>
 <p><strong>Purpose.</strong> Sorts places into region families
 (replication-timing domains, clock CpGs, CpG islands, PMD runs) within
 each cell family&#39;s layout, so the law reading applies the right layout
@@ -21062,9 +21060,9 @@ state is counted only when it stands above the assay&#39;s background.</p>
 <p><strong>Equation.</strong>
 <code>&#39;changed places found&#39; only above the type&#39;s reference chance-call allowance</code></p>
 <p><strong>What it does.</strong> This is a filtering step for calling
-genuine switched CpG sites — places where maintenance methylation by
+genuine switched CpG sites (places where maintenance methylation by
 DNMT1 was lost, or de novo methylation by DNMT3A/B or TET demethylation
-produced a real state change — out of the noisy background of bisulfite
+produced a real state change) out of the noisy background of bisulfite
 sequencing. Only sites whose switched-call count clears the cell type&#39;s
 reference chance-call allowance are kept as real findings, so the
 allowance acts as the noise floor below which a switch cannot be told
@@ -21149,7 +21147,7 @@ of methylation-departure regions (Minkowski functionals)</h3>
 from the law</p>
 <p><strong>Question.</strong> Beyond how much of the genome departs from
 its reference methylation level, what shape do the departure regions
-take — how much area do they cover, how long is their boundary, and how
+take: how much area do they cover, how long is their boundary, and how
 many separate patches are there?</p>
 <p><strong>Purpose.</strong> Describes the shape of departure regions
 (area, boundary length, number of patches), separating domain-level
@@ -21168,7 +21166,7 @@ connectivity count (patches minus holes) of the excursion set, i.e. the
 map the way a partially methylated domain (PMD) boundary map is read:
 not just how much of the genome has moved from its reference level, but
 whether that departure forms a few large contiguous domains, many
-scattered small patches, or something with holes — a topology on top of
+scattered small patches, or something with holes: a topology on top of
 the usual methylation entropy or epipolymorphism counts. That shape
 distinguishes genuine domain-level departure (e.g. PMD-like excursions)
 from scattered CpG-level noise with the same total area, which single
@@ -22067,8 +22065,8 @@ difference?</td>
 level 1 − eps, bare-site level 1/(1+D), angle to the law)</a></td>
 <td>Once a given methylation array&#39;s own hybridization line and probe
 noise are folded in, what held (methylated) and bare (unmethylated) CpG
-levels does IAM&#39;s Law predict, and how far off that predicted line — in
-angle — does the array&#39;s own island and shore readings actually
+levels does IAM&#39;s Law predict, and how far off that predicted line (in
+angle) does the array&#39;s own island and shore readings actually
 fall?</td>
 <td>MEASURED BY ROLE</td>
 </tr>
@@ -22076,8 +22074,8 @@ fall?</td>
 <td><a href="#row-r12">Derived physics in the array readings (law levels
 through the array transfer, pooled sites)</a></td>
 <td>Once a methylation array&#39;s pooled-site (island) beta values are
-available, what law-domain levels — hold fraction, stray fraction,
-held-ATP count — do they give for each island, without comparing to a
+available, what law-domain levels (hold fraction, stray fraction,
+held-ATP count) do they give for each island, without comparing to a
 control cohort?</td>
 <td>DERIVED</td>
 </tr>
@@ -22245,9 +22243,9 @@ correcting the systematic dye bias between probe designs before
 rescaling to the array&#39;s own layout. The SNP probes are genotype
 controls rather than CpG sites, so their scatter is read as a direct
 estimate of this array&#39;s intrinsic noise floor, not as any methylation
-signal. Everything that follows — maintenance methylation by DNMT1, de
+signal. Everything that follows (maintenance methylation by DNMT1, de
 novo methylation by DNMT3A/B, entropy or epipolymorphism statistics,
-deconvolution of cfDNA — depends on beta values that have already passed
+deconvolution of cfDNA) depends on beta values that have already passed
 through this correction, so it has to be settled first and is strictly a
 fluorescence-to-beta conversion, not a biological measurement.</p>
 <p><strong>IAM&#39;s Law used.</strong> none: this is pre-processing that
@@ -22414,7 +22412,7 @@ laboratory&#39;s own batch of reference arrays; units (bits) are as given by
 the array software</p>
 <p><strong>Why it is measured, not derived.</strong> The noise index is
 a property of this particular array platform and this particular
-laboratory&#39;s reference-array batch — probe hybridization noise and
+laboratory&#39;s reference-array batch: probe hybridization noise and
 batch-to-batch spread are instrument/laboratory calibration facts, not a
 cell-biology quantity that follows from M = DG_ATP/(N_A k_B T); IAM&#39;s
 Law has no term for array hybridization noise, so it cannot supply this
@@ -22518,7 +22516,7 @@ per-type beta values and their person-to-person and lab-to-lab spread
 come from real array measurements pooled across many donors and studies;
 IAM&#39;s Law derives the reference point and operating range from M and a
 cell&#39;s layout, but it cannot generate the empirical array ruler itself
-or the between-person/between-lab variation around it — that is a
+or the between-person/between-lab variation around it, that is a
 property of the sample population and a calibration of the array
 platform/laboratory.</p>
 <p><strong>What it produces.</strong> <a href="#res-reference">The
@@ -22651,8 +22649,8 @@ reference level, read off the array; neighboring probes: array probes
 close together in genomic coordinate, used to test for clumping rather
 than independence</p>
 <p><strong>What it does.</strong> This asks whether the departures
-measured at array CpG probes — stray writing at unmethylated sites or
-shortfall at held, methylated sites — bunch up along the genome into
+measured at array CpG probes (stray writing at unmethylated sites or
+shortfall at held, methylated sites) bunch up along the genome into
 domains, the signature of partially methylated domains and other
 block-structured methylation loss, instead of scattering as independent
 single-site noise. Clumped departures point to coordinated domain-level
@@ -22949,8 +22947,8 @@ line and probe noise are a measured-by-role platform calibration, per
 <p><strong>Question.</strong> Once a given methylation array&#39;s own
 hybridization line and probe noise are folded in, what held (methylated)
 and bare (unmethylated) CpG levels does IAM&#39;s Law predict, and how far
-off that predicted line — in angle — does the array&#39;s own island and
-shore readings actually fall?</p>
+off that predicted line (in angle) does the array&#39;s own island and shore
+readings actually fall?</p>
 <p><strong>Purpose.</strong> Carries the law&#39;s predicted held-site level
 (1 - eps) and unmethylated-site level (1/(1 + D)) through a specific
 array&#39;s own hybridization line and noise, and reports the angle by which
@@ -23019,7 +23017,7 @@ hybridization line (dye bias, probe design, island/shore chemistry) and
 its noise floor are a calibration of that particular
 instrument/platform/batch. IAM&#39;s Law supplies the expected held- and
 bare-site reference levels, but it cannot predict how a specific array&#39;s
-chemistry distorts or adds noise to those levels — that transfer has to
+chemistry distorts or adds noise to those levels, that transfer has to
 be measured per platform.</p>
 <p><strong>What it produces.</strong> <a href="#res-array-law-projection">Angle to the law&#39;s predicted state
 (arrays)</a>.</p>
@@ -23039,8 +23037,8 @@ pooled sites)</h3>
 EPS_LAW and domain functions (EPS_DOMAIN, FLOOR/CEILING) rather than a
 control cohort. No planted check yet covers this.</p>
 <p><strong>Question.</strong> Once a methylation array&#39;s pooled-site
-(island) beta values are available, what law-domain levels — hold
-fraction, stray fraction, held-ATP count — do they give for each island,
+(island) beta values are available, what law-domain levels (hold
+fraction, stray fraction, held-ATP count) do they give for each island,
 without comparing to a control cohort?</p>
 <p><strong>Purpose.</strong> Plans to pool the array probes in each CpG
 island through the islands meter and read the law&#39;s domain levels (hold
@@ -33098,8 +33096,8 @@ equal odds.</td>
 <tr>
 <td><a href="#row-c02">Maintenance error rate (raw), interior lone
 losses on held reads</a></td>
-<td>PDR (Landau 2014) nearest — read-level discordant-call counting
-style borrowed from the proportion-discordant-reads approach.</td>
+<td>PDR (Landau 2014) nearest: read-level discordant-call counting style
+borrowed from the proportion-discordant-reads approach.</td>
 <td>The raw count behind the maintenance error reading: the observed
 rate of isolated unmethylated CpGs between two methylated neighbors on
 held molecules, which the law-based reading then divides by the law&#39;s
