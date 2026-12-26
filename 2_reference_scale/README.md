@@ -146,7 +146,7 @@ One word on the term: in textbook physics, "equation of state" usually describes
 1. **Read one sample without a control group.** The reference point, floor and ceiling come from the free energy of ATP and the cell's temperature, so your answer does not move with the controls you happened to choose. The laboratory term and the operating widths are measured once on reference material, as a meter's calibration certificate, not chosen per study. *(the hold, the floor, the ceiling)*
 2. **Compare laboratories, platforms and years on one scale.** A laboratory enters as one measured term, the same for every cell type, so sequencing and arrays, your laboratory and another, meet on one physical scale. *(one ATP; the laboratory term)*
 3. **Score every cell in a blood draw, not just the mixture.** Each cell type found in plasma is read on the law at its own neighborhood, including cell types for which no reference cohort exists anywhere. *(the neighborhood, the unmethylated side)*
-4. **See direction, not just abnormality.** A reading is more writing (toward the ceiling) or less writing (toward the floor), with its distance from the reference point and its distance to the ceiling. *(the gauge)*
+4. **See direction, not just abnormality.** A reading is less fidelity (toward the ceiling) or more fidelity (toward the floor), with its distance from the reference point and its distance to the ceiling. *(the gauge)*
 5. **Ask why the methylome sits where it does, not only where.** Why a maintained site holds 95.5 %, why islands stay clear (a stray mark about 1 call in 59), why partially methylated domains begin at 1/e: segmentation thresholds become constants. *(the hold, the unmethylated side, the neighborhood)*
 6. **Put an energy on fidelity.** 3.07 k_BT holds each mark, 14.6 % of every ATP: methylation connects to metabolism (ATP state, methyl-donor supply) as a cost you can compute. *(the price of fidelity)*
 7. **Follow one person over time with a narrower band than between people.** One sixth of person-to-person variance is the person's own, from the double helix; it cancels when a person is compared with themself, so a change is judged against a narrower range than a comparison between two different people (for two samples, five thirds of W² instead of two W²; still wider than one sample against the law alone, since both samples carry their own five sixths). *(the person)*
@@ -237,7 +237,7 @@ Every equation below is algebra once the identifications it names are granted. T
 | 4 | **The price of fidelity** | 3.066 k_BT; φ = 0.1464 | Put an energy and an efficiency on keeping the record: 3.066 k_BT (7.91 kJ/mol) per mark, 14.6 % of each ATP. | 24 instruments |
 | 5 | **The neighborhood** | l* = 1/e = 0.3679 | Give every CpG its own expected level from its own neighborhood, and draw the boundary of loose (partially methylated) domains at a constant, 1/e, instead of a segmentation threshold someone chose. | 49 instruments |
 | 6 | **The unmethylated side** | ln D = 4.066 (1 in 59) | Know why CpG islands stay clear and how often a stray mark should appear on them: the expected level of every unmethylated CpG, from the same M, so a gain of methylation is read against physics and not against a control group. | 52 instruments |
-| 7 | **The ceiling** | ε = 1/2 | Know the right end of every gauge: how far a cell can go toward more writing. | 23 instruments |
+| 7 | **The ceiling** | ε = 1/2 | Know the right end of every gauge: how far a cell can go toward less fidelity. | 23 instruments |
 | 8 | **The person** | 1/6 of the person width | Follow one person over time, or compare one organ with the same person's other cells, with a narrower band than between two different people: the person's own share cancels (for two samples, five thirds of W² instead of two W²; with six or more of the person's own cells, narrower than one sample against the law). | 4 instruments |
 | 9 | **The restore balance (the dyad); its form is Koide's** | Q = 0.3489 | Read a cell's record the way an operator reads a grid: one number between ⅓ (every loss restored) and ⅔ (equal odds) that says where the restore loop stands, the same balance at every scale of the law. | 14 instruments |
 
@@ -261,7 +261,7 @@ $$\varepsilon_{floor} = \frac{1}{1 + e^{M}} = 8.0471e-10$$
 **What it does.** It is the left end of the scale. No reading falls below it: one ATP cannot buy a smaller error. On the restore balance (equation 9) the floor sits at (1 + ε_floor/(1 − ε_floor))/3 = (1 + e^{−M})/3 = 0.3333333336, a hair above ⅓ (exact; the shorter (1 + ε_floor)/3 differs only at the 19th decimal).
 **Tag.** DERIVED given I1 and I4 (the two-state odds of a free-energy gap of M).
 
-**What it lets you do.** Know the left end of every gauge before you read anything. A reading cannot fall below the floor: one ATP cannot buy a smaller error. Left of 1 is a tighter record than the law's, toward the floor; right of 1 is more writing, toward equal odds.
+**What it lets you do.** Know the left end of every gauge before you read anything. A reading cannot fall below the floor: one ATP cannot buy a smaller error. Left of 1 is a tighter record than the law's, toward the floor; right of 1 is less fidelity, toward equal odds.
 
 **How it works, step by step.** One ATP can make a mark e^M = 1.243e+09 times more likely to stay than to go. The best error one ATP can buy is therefore 1/(1 + e^M) = 8.047e-10. On the maintenance gauge the floor sits at 8.047e-10 / 0.04454 = 1.81e-08 of the reference point: in practice, zero.
 
@@ -275,7 +275,7 @@ $$\frac{g}{f} = \frac{W/2}{1 - (1 - e^{-W})/W} = 21.4528$$
 So a maintained methylated CpG carries the steady-state maintenance error
 $$\varepsilon_{law} = \frac{1}{1 + g/f} = 0.0445379\quad\Rightarrow\quad \text{level} = 1-\varepsilon_{law} = 95.55\,\%$$
 **What it is.** The reference point of the scale: the level a maintained site must hold, predicted from physics, not read from control samples (95.55 % at the nominal ATP; 95.5 to 96.1 % across the ATP band 53.5–61.7 kJ/mol).
-**What it does.** It is the "1" of every maintenance reading. A sample's maintenance error rate is read as its measured error over this one (through its laboratory term): 1 = as the law predicts; above 1 = more writing toward the ceiling; below 1 = less writing toward the floor.
+**What it does.** It is the "1" of every maintenance reading. A sample's maintenance error rate is read as its measured error over this one (through its laboratory term): 1 = as the law predicts; above 1 = less fidelity toward the ceiling; below 1 = more fidelity toward the floor.
 **Tag.** DERIVED given I1 and I2; the first-passage algebra itself is exact.
 
 **What it lets you do.** Know what a maintained CpG must read, in any cell, from physics: 95.55 % methylated. This is the reference point (the 1 on every maintenance gauge), and the operating range around it, so one sample is read against the law and not against other people.
@@ -345,7 +345,7 @@ $$\varepsilon_{ceiling} = \tfrac12$$
 **What it does.** It is the right end of the scale. Right of the reference point means **more** writing, filling toward the full surface (the direction of rising entropy on the cell's surface); cancer sits there and has not lost its identity, and beyond the ceiling is system collapse (both IAM identifications, to be tested on tumor data; long form 1e.24).
 **Tag.** DERIVED: the sudden limit of the slow-write rule (odds 1).
 
-**What it lets you do.** Know the right end of every gauge: how far a cell can go toward more writing. A reading's distance to the ceiling says how much of its identity surface is still held; cancer sits right of 1 and keeps its identity.
+**What it lets you do.** Know the right end of every gauge: how far a cell can go toward less fidelity. A reading's distance to the ceiling says how much of its identity surface is still held; cancer sits right of 1 and keeps its identity.
 
 **How it works, step by step.** At the ceiling every identity site sits at equal odds, error 1/2: the full surface written. On the maintenance gauge it sits at 0.5 / 0.04454 = 11.2 times the reference error (before the laboratory term). The gauge therefore runs floor (1.8e-08) – reference point (1) – ceiling (11.2), every mark computed, none set from samples.
 
@@ -474,7 +474,7 @@ Each instrument reads one piece of the law at the sample's own quantities (its o
 | PHI_OF_ODDS(ODDS) | `log(ODDS) / M` | Ln(odds) / M: the share of each ATP a sample delivers as hold |
 | Q_BARE(NB) | `(1 + exp(-LND_LEVEL - NB)) / 3` | (1 + 1/D)/3 for the unmethylated record |
 | SHARED_OFFSET_HALFWIDTH(SE, W, K) | `2 * exp(0.5 * log(SE ** 2 + PERSON_SHARE * W ** 2 + (1 - PERSON_SHARE) * W ** 2 / K))` | 2 sqrt(SE^2 + (1/6) W^2 + (5/6) W^2 / K), k = 2 |
-| STRAY_DOMAIN(X, L, KAPPA) | `1 / (1 + exp(LND_LEVEL + KAPPA * Q_CELL * (1 - L) * (1 - log(X / L_STAR))))` | 1/(1 + D) at an unmethylated CpG of domain looseness x in a cell of PMD fraction L: the expected rate of de novo marks where the cell keeps CpGs unmethylated. More strays than this is more writing (right of 1) |
+| STRAY_DOMAIN(X, L, KAPPA) | `1 / (1 + exp(LND_LEVEL + KAPPA * Q_CELL * (1 - L) * (1 - log(X / L_STAR))))` | 1/(1 + D) at an unmethylated CpG of domain looseness x in a cell of PMD fraction L: the expected rate of de novo marks where the cell keeps CpGs unmethylated. More strays than this is less fidelity (right of 1) |
 | WITHIN_PERSON_HALFWIDTH(SE, W, K) | `2 * exp(0.5 * log(SE ** 2 + (1 - PERSON_SHARE) * W ** 2 * (1 + 1 / K)))` | 2 sqrt(SE^2 + (5/6) W^2 (1 + 1/K)), k = 2 |
 
 [This part in the printed law module](IAMCELL_LAW_MODULE.md#part-9)

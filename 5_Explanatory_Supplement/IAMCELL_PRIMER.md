@@ -13,7 +13,7 @@
 **So the methylome can be measured, like temperature.** Because the law fixes the scale, a sample gets a reading on a gauge:
 - **1** is where a well-kept record sits.
 - The **normal operating range** around 1 is ordinary person-to-person variation.
-- A reading **to the right** of that range is a measured departure toward more writing. Tumors and cancer cells read there.
+- A reading **to the right** of that range is a measured departure toward less fidelity. Tumors and cancer cells read there.
 
 **No cohorts. No controls.** Today, methylation research compares a sample with a control group, so the answer depends on which controls were picked. IAMCell reads each sample against the law itself. One sample is enough, every laboratory uses the same scale, and the same person can be read again later against their own earlier reading.
 
@@ -158,15 +158,15 @@ That is how methylation research works today: a sample is compared with controls
    floor ............... 1, a well-kept record ............... ceiling
    the least error one                                   every identity spot
    ATP can buy                                          at equal odds
-        <---- less writing          |          more writing ---->
+        <---- more fidelity          |          less fidelity ---->
 ```
 
 A single sample gets a reading: how far it sits from 1 and how far from the ceiling, with its uncertainty. That shift from comparing to measuring is a new field, the **physical metrology of the methylome**: the same science that defines the meter and the kilogram, applied to the cell's record.
 
 **Reading the gauge.** The scale doesn't say "good" or "bad." It says how the record is being run.
 - **Near 1:** a record kept the way physics says a healthy cell keeps it.
-- **To the left:** fewer errors, less writing, toward the floor.
-- **To the right:** more writing, more disorder, toward the ceiling. Tumors and cancer cells sit here. They don't fall apart; they write more, filling their record while keeping their identity.
+- **To the left:** fewer errors, more fidelity, toward the floor.
+- **To the right:** less fidelity, more disorder, toward the ceiling. Tumors and cancer cells sit here. They don't fall apart; they write more, filling their record while keeping their identity.
 
 ## 7. What changes for the field
 
@@ -204,7 +204,7 @@ An operator watches a grid against its ratings, not against the neighbor's grid.
 
 **Every cell in a blood draw.** Cells all over the body shed DNA into the blood. IAMCell sorts it by cell type and measures each one on the law, including cell types for which no reference group exists anywhere. A change in one organ can show up in a routine draw.
 
-**Direction, not just "abnormal."** A reading says more writing or less, how far from 1 and how far from the ceiling.
+**Direction, not just "abnormal."** A reading says less fidelity or less, how far from 1 and how far from the ceiling.
 
 **One person over time.** Because a person's own share cancels against themselves, changes are judged on a narrower range than comparisons between people. That suits following a treatment, or watching for a return.
 

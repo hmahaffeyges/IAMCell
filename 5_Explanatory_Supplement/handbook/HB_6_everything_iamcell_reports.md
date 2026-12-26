@@ -14,7 +14,7 @@ Every reading on the law is a ratio: what the sample shows over what the law exp
 - **1, the reference point**: the law's expected state for that cell type, a maintenance error of 0.04454 at the reference looseness, each CpG at its own value ([EPS_LAW](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-law), [EPS_DOMAIN](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-eps-domain)).
 - **The ceiling** (right end): every identity CpG at equal odds, the full writing surface ([CEILING_EPS](../IAMCELL_INSTRUMENT_HANDBOOK.md#law-ceiling-eps)). On the entropy reading it sits at 3.03; on the maintenance error rate at 0.5 / eps_pred(L), between 6.68 and 12.42 depending on the sample's looseness.
 
-**Direction.** Right of 1 is more writing than the reference point, moving toward the full surface. A tumor reads right of 1 and keeps its identity: it writes more; it does not lose who it is. Left of 1 is less writing, toward the floor.
+**Direction.** Right of 1 is less fidelity than the reference point, moving toward the full surface. A tumor reads right of 1 and keeps its identity: it writes more; it does not lose who it is. Left of 1 is more fidelity, toward the floor.
 
 
 [Back to contents](../IAMCELL_INSTRUMENT_HANDBOOK.md#contents)
@@ -1631,7 +1631,7 @@ The amount on the methylated side.
 
 `bare_side.score` · sequencing
 
-The sample's stray writing at unmethylated CpGs over the law's for this sample; 1 on the law, right of 1 more writing (D01).
+The sample's stray writing at unmethylated CpGs over the law's for this sample; 1 on the law, right of 1 less fidelity (D01).
 
 **Computed by.** [Stray writing rate at unmethylated CpGs (1/(1+D))](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d01); [De novo methylation rate on IAM's Law (D_law / D, with its operating range)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d03).
 
@@ -2431,7 +2431,7 @@ The share of each ATP kept as hold.
 
 `maintenance` · sequencing
 
-Steady-state maintenance errors over the law's expectation for this mixture, each cell at its own layout; 1 on the law, right of 1 more writing (C01).
+Steady-state maintenance errors over the law's expectation for this mixture, each cell at its own layout; 1 on the law, right of 1 less fidelity (C01).
 
 **Computed by.** [Bisulfite non-conversion rate (CpH, lambda spike-in)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a05); [Sequencing T>C error rate](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a06); [Islands meter (library false-call floor)](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a07); [M-bias / read-end damage](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a08); [Maintenance error rate (raw), interior lone losses on held reads](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c02); [Retention energy per methylated CpG](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c04).
 
@@ -2757,7 +2757,7 @@ The steady-state maintenance error the law expects at this sample's layout.
 
 `maintenance.maintenance_error_rate` · sequencing
 
-Counted held losses over the law's expected losses in the counter's exact expectation; 1 on the law, right of 1 more writing.
+Counted held losses over the law's expected losses in the counter's exact expectation; 1 on the law, right of 1 less fidelity.
 
 **Computed by.** [Maintenance error rate at methylated CpGs (observed over the law)](HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c01).
 
@@ -3379,7 +3379,7 @@ The sample's PMD fraction, the loose share of its genome (C14).
 
 `array_globe` · sequencing and arrays
 
-Each site's departure from its expected state in reference widths, oriented as the gauge reads (positive = more writing), laid on the array sky; blocks whose departure exceeds the false-discovery cut are called, with their genes (R09).
+Each site's departure from its expected state in reference widths, oriented as the gauge reads (positive = less fidelity), laid on the array sky; blocks whose departure exceeds the false-discovery cut are called, with their genes (R09).
 
 **Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_everything_t.md#row-av06).
 
@@ -3411,7 +3411,7 @@ Blocks of 10 neighboring sites whose departure passes the false-discovery cut (z
 
 `array_globe.blocks_changed_by` · arrays
 
-Changed blocks split right of the expected state (more writing) and left.
+Changed blocks split right of the expected state (less fidelity) and left.
 
 **Computed by.** [IAM-Atlas v2.1: the array sky order (every site's place on the HEALPix sphere)](HB_3_the_reference_the_atlas_and_everything_t.md#row-av06).
 
@@ -3565,7 +3565,7 @@ Blocks whose departure from the law exceeds the false-discovery cut and the oper
 
 `globe.blocks_changed_by` · sequencing
 
-Changed blocks split right of the law (more writing) and left (less), by chromosome.
+Changed blocks split right of the law (less fidelity) and left (less), by chromosome.
 
 **Computed by.** [Array globe of per-CpG departure from atlas](HB_4_7_the_array_route_450k_and_epic.md#row-r09).
 
