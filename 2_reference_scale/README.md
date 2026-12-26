@@ -94,6 +94,30 @@ One number per laboratory is too stiff to hide anything: a laboratory whose read
 
 </details>
 
+<a id="testing-on-the-law"></a>
+
+## Testing a reading against the law: synthetic samples and the arithmetic on paper
+
+<details><summary><b>Show: Testing a reading against the law: synthetic samples and the arithmetic on paper</b></summary>
+
+
+Every reading on IAM's Law is a ratio: what the sample shows over what the law expects for the same cell type, at the same CpGs. A reading can sit away from 1 for two different reasons: the cell is away from the law, or the reading counts something the law does not describe. The second must be ruled out before the first is claimed, and it can be ruled out without any real sample.
+
+**Test 1: the re-draw (does the code do its own arithmetic?).** Take the sample's own molecules and redraw every call that the reading selects at exactly the value the reading's expectation uses, then read the result. It must read 1 within its counting interval. A pass shows the counting and the expectation agree; it cannot show that the reading selects the right sites, because the re-draw inherits the reading's own assumption about which sites follow which part of the law.
+
+**Test 2: the law copy (does the reading select the right sites?).** Take the sample's own molecules (the same positions, lengths and copy counts) and redraw every call at the law's own level for that CpG in that cell type, from the atlas's law layer: a held CpG at the law's steady-state maintenance error, an unmethylated CpG at the writer's stray level 1/(1 + D), a loose CpG at one half. Each molecule first draws its cell of origin from the sample's shares. The copy obeys the law at every CpG by construction and keeps the real mix of held, unmethylated and loose sites. Any reading of it that is not 1 within its counting interval is reading something other than the law. The generator is the chain's own [`tools/plant_law_copy.py`](../IAMCell_Instrument/chain/tools/plant_law_copy.py), written independently of the readings it tests.
+
+**The arithmetic on paper (why selection matters so much).** A held-error reading compares losses at held CpGs with the law's steady-state maintenance error ε, a few percent. Suppose a share f of the calls it counts are at CpGs the cell does not hold, which lose at a rate r instead of ε. The reading then sits near
+
+$$A \approx 1 + f\,(r/\varepsilon - 1).$$
+
+With ε near 0.03 and a non-held CpG near one half, r/ε is about 16, so f = 1.3 % of misplaced calls lifts the reading by about 20 %. A held-error reading is therefore only as good as its list of maintained methylated sites, and the law copy is how that list is tested.
+
+**The order of tests for any new reading on the law.** (1) the re-draw reads 1; (2) the law copy reads 1; (3) the known-answer samples read inside their operating range; only then (4) a real sample's distance from 1 is reported as the cell's.
+
+
+</details>
+
 ## Methods from other fields and from this work
 
 <details><summary><b>Show: Methods from other fields and from this work</b></summary>

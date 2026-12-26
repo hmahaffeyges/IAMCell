@@ -362,7 +362,8 @@
 
 </details>
 
-- [5.2 What sets each cell type's own level: every input tested](handbook/HB_5_validation.md#tested)
+- [5.2 Testing a reading against the law: synthetic samples and the arithmetic on paper](handbook/HB_5_validation.md#testing_on_the_law)
+- [5.3 What sets each cell type's own level: every input tested](handbook/HB_5_validation.md#tested)
 
 **[6. Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#part-6)**
 
