@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-6d72bef9b019f76f; law module b2a9b6eab04ae6bc). One of the three
+8a69eb0e5d57d7c6; law module b2a9b6eab04ae6bc). One of the three
 instrument documents, with the book and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -1525,7 +1525,7 @@ mixture.</strong> Each cell type found in plasma is read on the law at
 its own neighborhood, including cell types for which no reference cohort
 exists anywhere. <em>(the neighborhood, the unmethylated side)</em></li>
 <li><strong>See direction, not just abnormality.</strong> A reading is
-more writing (toward the ceiling) or less writing (toward the floor),
+less fidelity (toward the ceiling) or more fidelity (toward the floor),
 with its distance from the reference point and its distance to the
 ceiling. <em>(the gauge)</em></li>
 <li><strong>Ask why the methylome sits where it does, not only
@@ -1579,7 +1579,7 @@ for that cell type;</li>
 <li><strong>the ceiling</strong> on the right: the full surface, every
 identity site at equal odds.</li>
 </ul>
-<p>A reading right of 1 means more writing than the reference point,
+<p>A reading right of 1 means less fidelity than the reference point,
 toward the full surface (the direction of rising entropy on the cell&#39;s
 surface). Tumors read there, and they keep their identity. A reading
 outside the operating range around 1 is an exceedance: it is re-checked
@@ -1960,12 +1960,12 @@ Where the 1 comes from: the law sets the level, the atlas gives the
 layout</h2>
 <p>Every reading on IAMCell&#39;s gauge is a ratio: what the sample shows,
 divided by what IAM&#39;s Law says that same cell must show. A reading of 1
-is the law&#39;s point. Left of 1 is less writing on the cell&#39;s surface,
-down to the floor; right of 1 is more writing, toward rising entropy, up
-to the ceiling where every identity site is at equal odds. This section
-explains exactly where the denominator, the 1, comes from, because it is
-the single most important difference between IAMCell and the way the
-field reads methylation today.</p>
+is the law&#39;s point. Left of 1 is more fidelity on the cell&#39;s surface,
+down to the floor; right of 1 is less fidelity, toward rising entropy,
+up to the ceiling where every identity site is at equal odds. This
+section explains exactly where the denominator, the 1, comes from,
+because it is the single most important difference between IAMCell and
+the way the field reads methylation today.</p>
 <h3 id="on-sequencing-the-1-always-comes-from-iams-law">On sequencing,
 the 1 always comes from IAM&#39;s Law</h3>
 <p>For every sequenced sample (whole-genome bisulfite or enzymatic
@@ -2022,11 +2022,11 @@ of Loyfer et al. 2023: 74 cell types at every one of the genome&#39;s
 <ol type="1">
 <li><strong>Identity: the layout.</strong> Which CpGs each cell type
 keeps methylated, which it keeps unmethylated, which it leaves loose,
-and how loose each domain is (<span class="math inline"><em>x</em></span>, read over 250 neighboring CpGs).
-The law needs this layout to compute its level: the same law gives a
-different expected error at a CpG in a tight domain than in a loose one,
-so the law cannot be applied until the layout is known. This is the
-atlas&#39;s main job.</li>
+and how loose each domain is (<span class="math inline"><em>x</em></span>, the share of loose CpGs among
+classed CpGs within ±125 kb). The law needs this layout to compute its
+level: the same law gives a different expected error at a CpG in a tight
+domain than in a loose one, so the law cannot be applied until the
+layout is known. This is the atlas&#39;s main job.</li>
 <li><strong>Identification.</strong> The Deconvolver names the cells in
 a sample, and their shares, by comparing the sample&#39;s molecules with
 each cell type&#39;s layout. Identification is by address (which sites),
@@ -2125,7 +2125,7 @@ from M: ln D = E_hold + 1 = 4.07 at the turning point, rising as the
 sample&#39;s loose share falls. That is why islands stay clear, with a stray
 mark about 1 call in 59 or fewer.</li>
 <li><strong>The ceiling.</strong> Every identity site at equal odds: the
-full surface written. Right of the reference point means more writing,
+full surface written. Right of the reference point means less fidelity,
 toward rising entropy; tumors sit there and keep their identity.</li>
 <li><strong>The person.</strong> The double helix (no mark, one or two)
 gives one sixth of person-to-person variance, which a person carries
@@ -2138,7 +2138,7 @@ operator reads the balance of a grid.</li>
 </ol>
 <p>In practice the reference point, the floor and the ceiling come from
 physics. One sample, measured cell by cell, gets a position on a fixed
-scale with its uncertainty: how much more or less writing than the law
+scale with its uncertainty: how much more or more fidelity than the law
 predicts, and how far from either end.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="thermo"></a></p>
@@ -2282,7 +2282,7 @@ methylated domains)</td>
 <tr>
 <td>Maintenance error rate on the law</td>
 <td>how well its maintained methylated sites keep their marks, against
-the law&#39;s expected losses (1 on the law, right of 1 more writing); its
+the law&#39;s expected losses (1 on the law, right of 1 less fidelity); its
 retention energy in k_BT</td>
 <td><a href="#row-c01">C01</a>, <a href="#row-c04">C04</a>, <a href="#row-b16">B16</a></td>
 </tr>
@@ -2527,7 +2527,7 @@ settings and run details beside them.</p>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit 3dbc9e745
+<p>Counted from the instrument&#39;s code and outputs at commit c955dfee9
 each time the documents are built.</p>
 <table>
 <thead>
@@ -2739,7 +2739,7 @@ purified cell types (sequencing) or 79 (arrays).</td>
 <tr>
 <td><strong>maintenance reading</strong></td>
 <td>a cell&#39;s steady-state maintenance error read against IAM&#39;s Law, as a
-ratio: 1 at the reference point, left of 1 less writing, right of 1
+ratio: 1 at the reference point, left of 1 more fidelity, right of 1
 more.</td>
 <td>maintenance error rate, against control samples</td>
 </tr>
@@ -3533,7 +3533,7 @@ point (the full surface) (<code>CEILING_EPS</code>)</h4>
 <p><strong>Equation.</strong> <code>CEILING_EPS = 1 / 2</code> = 0.5</p>
 <p><strong>What it means.</strong> The right end of the gauge: every
 identity CpG at equal odds (error 1/2), the full writing surface.
-Readings right of 1 mean more writing than the reference point, moving
+Readings right of 1 mean less fidelity than the reference point, moving
 toward this ceiling. A tumor reads here and keeps its identity: it
 writes more, it does not lose who it is. On the entropy reading the full
 surface sits at 3.03; on the maintenance error rate at 0.5 /
@@ -3870,7 +3870,7 @@ de novo stray level at one CpG (<code>STRAY_DOMAIN</code>)</h4>
 <p><strong>What it means.</strong> 1/(1 + D) at an unmethylated CpG of
 domain looseness x in a cell of PMD fraction L: the expected rate of de
 novo marks where the cell keeps CpGs unmethylated. More strays than this
-is more writing (right of 1).</p>
+is less fidelity (right of 1).</p>
 <p><strong>Instruments that use it.</strong> <a href="#row-k15">CpG-density standardization</a>; <a href="#row-k21">Plasma all-bare-site background (fully written
 fragments, unowned by any atlas cell)</a>; <a href="#row-k22">Array dye
 bias, background and probe-type normalization</a>; <a href="#row-at11">PMDs and HMDs (loose and highly methylated
@@ -3973,8 +3973,9 @@ GSE186458). Public, with every file&#39;s checksum: <a href="https://doi.org/10.
 <li><strong>What it holds.</strong> For every CpG and cell type: the
 counts read (<span class="math inline"><em>m</em></span> and <span class="math inline"><em>n</em></span>); the state on the law (kept
 methylated, kept unmethylated, or loose), chosen by likelihood where the
-field cuts at 0.2 and 0.8; the domain looseness <span class="math inline"><em>x</em></span> over 250 neighboring CpGs, with
-partially methylated domains bounded at the law&#39;s <span class="math inline"><em>l</em><sup>*</sup> = 1/<em>e</em></span> rather
+field cuts at 0.2 and 0.8; the domain looseness <span class="math inline"><em>x</em></span>, the share of loose CpGs among
+classed CpGs within ±125 kb, with partially methylated domains bounded
+at the law&#39;s <span class="math inline"><em>l</em><sup>*</sup> = 1/<em>e</em></span> rather
 than by a fitted segmentation; the law&#39;s level at that site and cell
 (the law layer); the noise maps that separate the person from the
 counting; masks for sex chromosomes and allele-linked CpGs, so an
@@ -6362,7 +6363,7 @@ maintenance error there is not one flat number: it depends on how loose
 the domain around each CpG is in each cell, so the reference is computed
 CpG by CpG and mixed in the cells actually present. Dividing by the
 laboratory term puts the reading on the law&#39;s scale, with 1 the
-reference point and more writing to the right. The operating range
+reference point and less fidelity to the right. The operating range
 combines the sample&#39;s own counting uncertainty with the person-to-person
 width, so an exceedance is beyond both.</p>
 <p><strong>How it was tested.</strong> W_ATLAS_LAYERS plants
@@ -6539,8 +6540,8 @@ either misnamed or departs from its type. Reading the reference
 libraries with the same functions that read the sample makes the
 comparison like with like. At A = 1 the held numbers return the law
 module&#39;s E_HOLD, PHI and L_STAR exactly, so the type points are on the
-law&#39;s own scale. Positive departures are right of the type&#39;s point, more
-writing.</p>
+law&#39;s own scale. Positive departures are right of the type&#39;s point, less
+fidelity.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-at26">the
 Decoder, AT26</a>.</p>
@@ -12869,8 +12870,8 @@ washed out by forcing deconvolution first.</p>
 read on cell-free DNA: it first finds fragments whose block of
 methylation states departs from what the law predicts beyond its
 counting band, as lost marks at held CpGs (steady-state maintenance
-error) or gained marks at bare CpGs (stray writing). Both are more
-writing on the cell&#39;s surface and read right of the reference point. It
+error) or gained marks at bare CpGs (stray writing). Both are less
+fidelity on the cell&#39;s surface and read right of the reference point. It
 counts whole runs on a single fragment rather than single sites. Only a
 flagged fragment is then handed to tissue-of-origin assignment, matched
 to the atlas cell type whose layout its remaining CpG pattern fits.
@@ -12972,7 +12973,7 @@ reference error at that cell&#39;s layout?</p>
 <p><strong>Purpose.</strong> Scores each cell type identified in a
 mixture by dividing its own maintenance error by the law&#39;s reference
 error at its PMD fraction and domain looseness, giving a reading on the
-law&#39;s scale (1 the reference point, right of 1 more writing) for every
+law&#39;s scale (1 the reference point, right of 1 less fidelity) for every
 cell in plasma without reference samples.</p>
 <p><strong>Equation.</strong>
 <code>EM per cell X over molecules at X&#39;s unique held runs: P(y) = pi_X prod Bern(y; 1 - eps_X) + (1 - pi_X) sum_o w_o prod Bern(y; level_o,i law); A_X = eps_X / mean_i T_lab eps(x_i, L_X)  (the laboratory&#39;s term inside the expectation, on held calls)</code></p>
@@ -12980,10 +12981,10 @@ cell in plasma without reference samples.</p>
 cells present, the molecules at each cell&#39;s unique runs are separated by
 a mixture fit, and the cell&#39;s own maintenance error is divided by the
 law&#39;s reference error at its own PMD fraction and domain looseness
-(after the laboratory&#39;s term). 1 is the reference point; above 1 is more
-writing; far left is the floor, the most faithful record one ATP can buy
-(no reading falls below it). This is IAMCell&#39;s answer in plasma: each
-cell scored on the law, with no reference samples.</p>
+(after the laboratory&#39;s term). 1 is the reference point; above 1 is less
+fidelity; far left is the floor, the most faithful record one ATP can
+buy (no reading falls below it). This is IAMCell&#39;s answer in plasma:
+each cell scored on the law, with no reference samples.</p>
 <p><strong>IAM&#39;s Law used.</strong> Calls <strong>Maintenance error rate
 on the law (control-free)</strong> (<code>A_CONTROL_FREE</code>);
 <strong>Reference maintenance error at one CpG</strong>
@@ -12993,7 +12994,7 @@ does not come out of unmixing: only X holds there, so other cells&#39;
 molecules are recognizable and are modeled at their own law levels. The
 fitted rate and the law&#39;s rate are both per call, so like is compared
 with like. 1 is the law&#39;s reference point; above 1 reads right of it,
-more writing toward the full surface. No control samples enter.</p>
+less fidelity toward the full surface. No control samples enter.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b16">the
 Decoder, B16</a>.</p>
@@ -13010,7 +13011,7 @@ job). On a shared bus, each feeder&#39;s measured losses are compared with
 what its own loading should lose. Each cell found in a mixture has its
 own maintenance error read at the runs only it holds and divided by the
 law&#39;s error at its own loose share and looseness: 1 is the reference
-point, right of 1 is more writing.</p>
+point, right of 1 is less fidelity.</p>
 <p><strong>Other inputs.</strong> the sample&#39;s observed maintenance
 error; x, the domain looseness around each CpG (atlas v3 layer); L, the
 sample&#39;s PMD fraction (loose share); T_lab, the laboratory&#39;s calibration
@@ -13057,7 +13058,7 @@ given its origin, are assumptions, not consequences of the site levels.
 Shares here are molecule fractions, not DNA-mass fractions. Recovery at
 low abundance with an unnamed cell present is not measured. Above 1
 means more steady-state maintenance error than the law gives; the gauge
-reads that as more writing, which is IAM&#39;s identification.</p>
+reads that as less fidelity, which is IAM&#39;s identification.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b17"></a></p>
 <h3 id="per-cell-de-novo-methylation-rate-in-a-mixture-bare-score-per-cell">Per-cell
@@ -13092,7 +13093,7 @@ unmethylated CpGs are the writer&#39;s (DNMT3A/B) selection errors, and the
 law sets their rate through ln D at the domain&#39;s looseness. The meter
 removes the laboratory&#39;s false marks (incomplete conversion) without
 removing the law&#39;s own strays, so the score reads the cell and not the
-chemistry. 1 is the law&#39;s reference point; above 1 is more writing.</p>
+chemistry. 1 is the law&#39;s reference point; above 1 is less fidelity.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b17">the
 Decoder, B17</a>.</p>
@@ -14079,7 +14080,7 @@ score-first reading.</p>
 <p><strong>What it does.</strong> This is the loss side of scoring: at
 CpGs the atlas calls methylated in every cell type, a run of unwritten
 calls on one fragment is a run of lost marks. Lost marks at maintained
-sites are more writing on the cell&#39;s surface, toward the full surface,
+sites are less fidelity on the cell&#39;s surface, toward the full surface,
 not a loss of identity, so they read right of the reference point.
 Counting these runs per million fragments and placing the law&#39;s
 eps_law-based expectation beside them lets a reviewer see whether a
@@ -14161,7 +14162,7 @@ run, and they are not separated against each other. The expectation
 treats calls as independent at T_lab eps_law, while the law&#39;s eps is
 defined for isolated losses between held neighbors; the run expectation
 is therefore a premise, not derived. Reading lost marks at maintained
-sites as more writing (right of the reference point) is IAM&#39;s gauge
+sites as less fidelity (right of the reference point) is IAM&#39;s gauge
 identification: a maintained methylated site moving toward equal odds
 adds written entropy; in the field&#39;s terms these runs are methylation
 loss.</p>
@@ -14203,7 +14204,7 @@ cell, within one sample.</p>
 the person-to-person variance a person carries across all their cells.
 It cancels when a person is compared with themself, so an organ&#39;s cell
 is read against the same person&#39;s other cells with a narrower and
-correct range, without a cohort. A departure above is more writing than
+correct range, without a cohort. A departure above is less fidelity than
 the person&#39;s own cells.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-b29">the
@@ -15774,8 +15775,9 @@ mark cell identity, over the entropy expected at the reference point for
 the sample&#39;s own cell mixture. Low entropy means each identity CpG sits
 near fully methylated or unmethylated; writing toward equal odds raises
 it. The expected entropy comes from the law&#39;s level at every CpG
-weighted by the Deconvolver&#39;s shares; on main the code still reads the
-older atlas levels, and the law&#39;s levels join with the wiring edit.</p>
+weighted by the Deconvolver&#39;s shares; the code reads them from the
+atlas&#39;s law layer (the law&#39;s level per CpG and cell type), never from
+control samples or measured atlas levels.</p>
 <p><strong>IAM&#39;s Law used.</strong> Calls <strong>One ATP in thermal
 kicks</strong> (<code>M</code>); <strong>Upper fixed point (the full
 surface)</strong> (<code>CEILING_EPS</code>).</p>
@@ -15789,7 +15791,7 @@ their reference level sits near a fixed point (held or unmethylated),
 where writing toward equal odds shows most clearly; a CpG classed loose
 in some cell would mix layout with performance. Standard errors are
 summed per pixel because CpGs within a pixel share molecules. The gauge
-follows the law: 1 at the reference point, right of 1 more writing
+follows the law: 1 at the reference point, right of 1 less fidelity
 toward the full surface (every identity CpG at equal odds, printed as
 ratio_at_full_surface), and the lower fixed point printed as
 ratio_at_floor.</p>
@@ -16245,10 +16247,10 @@ bare amount kappa Q_cell (1 - L) and the layout shift ln((1 - L_ref)/(1
 share. Using the sample&#39;s own L and the cell&#39;s own kappa means a looser
 sample or a cell with a different eraser balance is not mistaken for
 extra writing. The ratio D_law / D puts the reading on the gauge: 1 is
-the law&#39;s reference point and right of 1 is more writing toward the full
-surface. The operating range has two parts: counting error, derived from
-the sample&#39;s own stray counts, and the person-to-person width of ln D,
-measured once across purified donors; without both, a sampling
+the law&#39;s reference point and right of 1 is less fidelity toward the
+full surface. The operating range has two parts: counting error, derived
+from the sample&#39;s own stray counts, and the person-to-person width of ln
+D, measured once across purified donors; without both, a sampling
 fluctuation or ordinary person-to-person variation would be read as an
 exceedance.</p>
 <p><strong>How it was tested.</strong> The planted check W4 in
@@ -16271,8 +16273,8 @@ methylator phenotype, Toyota et al. 1999). In both, the reference is
 data. This row computes the expected de novo selectivity for this sample
 from the law, at its own PMD fraction and its cell type&#39;s layout, and
 reports one sample&#39;s distance from that reference point with a stated
-operating range, without any control group. A reading right of 1 is more
-writing than the law gives; the cell keeps its identity.</p>
+operating range, without any control group. A reading right of 1 is less
+fidelity than the law gives; the cell keeps its identity.</p>
 <p><strong>In power-system terms.</strong> <em>mis-operation exceedance
 alarm, in standard deviations</em> (same job). A relay class whose
 false-operation rate runs above expectation by more than its uncertainty
@@ -17281,14 +17283,14 @@ type — whether or not the array even probes them — measured against the
 law&#39;s bare level?</p>
 <p><strong>Purpose.</strong> Reads stray de novo writing at CpG islands
 that every reference cell type keeps unmethylated, including islands no
-array probes, against the law&#39;s bare level; a reading right of 1 is more
-writing than the reference point at CpGs no reference cell writes.</p>
+array probes, against the law&#39;s bare level; a reading right of 1 is less
+fidelity than the reference point at CpGs no reference cell writes.</p>
 <p><strong>Equation.</strong>
 <code>u at islands unmethylated in every reference type (all, off-array) against the law&#39;s bare level</code></p>
 <p><strong>What it does.</strong> At CpG islands every reference cell
 type keeps unmethylated, including islands the arrays cannot see, the
 expected de novo methylation is the law&#39;s stray level. A reading right
-of 1 here is more writing than the reference point at CpGs no reference
+of 1 here is less fidelity than the reference point at CpGs no reference
 cell writes.</p>
 <p><strong>IAM&#39;s Law used.</strong> Calls <strong>Reference de novo
 stray level at one CpG</strong> (<code>STRAY_DOMAIN</code>).</p>
@@ -17304,12 +17306,16 @@ returns the level read (k/n), the law&#39;s level, their ratio (observed
 over the law&#39;s, with a standard error from residuals per pixel), for all
 such CpGs and for the subset the arrays do not probe (the atlas sites
 layer&#39;s array column equals 0). The islands meter is printed beside it,
-not removed.</p>
+not removed: island marks are taken as a false-call rate only for the
+signed-off sequencing call&#39;s input, as it was signed off; every other
+reading takes non-conversion from a true count (non-CpG cytosines or a
+lambda spike-in), so the marks read at never-marked islands are stray
+writing, read against the law.</p>
 <p><strong>Why it is built this way.</strong> An island that no
 reference cell type methylates is where any written mark is stray
 writing by the de novo writer; the law gives its expected level, 1/(1 +
 D), from M and the layout, so the reading is the sample&#39;s stray writing
-over the law&#39;s. A reading right of 1 is more writing than the reference
+over the law&#39;s. A reading right of 1 is less fidelity than the reference
 point, at sites no reference cell writes, which is where island writing
 in tumors shows. Defining the set by all atlas cell types, not only the
 found ones, keeps a cell that legitimately methylates an island from
@@ -17398,9 +17404,9 @@ resampling of the sample&#39;s own sites.</p>
 maintenance-methylation error at held (methylated, DNMT1-maintained)
 CpGs into a sigma score against the law&#39;s reference held-error level, so
 a reviewer can see whether a sample&#39;s holding fidelity sits on the
-reference or has moved toward more writing. The spread behind that sigma
-is estimated by resampling the sample&#39;s own sites, leaving one out at a
-time (the jackknife, credited to Quenouille and Tukey), rather than
+reference or has moved toward less fidelity. The spread behind that
+sigma is estimated by resampling the sample&#39;s own sites, leaving one out
+at a time (the jackknife, credited to Quenouille and Tukey), rather than
 assumed from a textbook error model. Because eps_ref comes from IAM&#39;s
 Law rather than a cohort average, the alarm reports distance from a
 measured first-principles prediction, not from a control group.</p>
@@ -18910,7 +18916,7 @@ and control groups; a region changes only relative to the chosen
 controls. Here each region of one sample is read against the law&#39;s own
 maintenance error rate, with a stated operating range from counting and
 a measured person width, and its direction is read on the gauge (more or
-less writing). No planted check yet covers a per-tissue-family
+more fidelity). No planted check yet covers a per-tissue-family
 maintenance error rate read against a physical reference point. The
 region map itself (the family where a pixel departs most) is an address,
 not a score.</p>
@@ -19039,8 +19045,8 @@ for that domain&#39;s looseness, expressed as a squared overlap between the
 two distributions?</p>
 <p><strong>Purpose.</strong> Gives state fidelity to the law, the
 squared overlap between a CpG&#39;s held-versus-stray split and the split
-IAM&#39;s Law predicts at that domain&#39;s looseness, so movement toward more
-writing shows before bulk entropy summaries move.</p>
+IAM&#39;s Law predicts at that domain&#39;s looseness, so movement toward less
+fidelity shows before bulk entropy summaries move.</p>
 <p><strong>Equation.</strong> <code>F = cos^2 theta_law</code></p>
 <p><strong>What it does.</strong> This score checks whether a CpG&#39;s
 actual balance of maintenance-held methylation versus stray, de
@@ -19052,7 +19058,7 @@ probability vectors (quantum state fidelity, credit Jozsa 1994;
 equivalently the Bhattacharyya/Hellinger affinity, credit Bhattacharyya
 1943), repurposed here for held-versus-stray CpG splits instead of
 wavefunctions. A high value means the site&#39;s held/stray balance tracks
-the law; a falling value flags sites moving toward more writing (right
+the law; a falling value flags sites moving toward less fidelity (right
 of the reference point) before that departure shows up in bulk
 methylation entropy or epipolymorphism summaries.</p>
 <p><strong>IAM&#39;s Law used.</strong> Calls <strong>Reference maintenance
@@ -19512,8 +19518,8 @@ law&#39;s stray level carry little entropy; every step toward equal odds
 raises it, up to 1 bit at the full surface. Comparing with the law&#39;s
 expected entropy at the same calls removes the plug-in bias that makes
 any finite sample look more ordered than it is, so a ratio of 1 means
-the sample writes as the law predicts and values above 1 mean more
-writing, right of the reference point. Using the sample&#39;s own
+the sample writes as the law predicts and values above 1 mean less
+fidelity, right of the reference point. Using the sample&#39;s own
 overdispersion keeps copy noise from being read as writing.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t16">the
@@ -19680,8 +19686,8 @@ domains, but against the law&#39;s level without this layer.</p>
 <p><strong>Why it is built this way.</strong> Loss of methylation
 concentrates in late-replicating domains as cells divide. If that is a
 timing effect of the restore, it belongs in the expectation, not in the
-departure: otherwise every late domain of a dividing cell reads as more
-writing. Building it from the copier lag keeps it physical (a time
+departure: otherwise every late domain of a dividing cell reads as less
+fidelity. Building it from the copier lag keeps it physical (a time
 budget for restoring), with copy timing as a measured input rather than
 a fitted correction.</p>
 <p><strong>How it was tested.</strong> No planted check yet covers this
@@ -20080,7 +20086,7 @@ stage_globe_v3.departures gives each Information Sphere pixel read (at
 least 20 calls) a counting z on its own side of equal odds: at held
 pixels x = unmethylated calls with expected share 1 - e, at unmethylated
 pixels x = methylated calls with expected share e, z = (x - n
-s)/sqrt(phi n s (1 - s)), positive = more writing. The read pixels are
+s)/sqrt(phi n s (1 - s)), positive = less fidelity. The read pixels are
 put in genome order and clustering computes c = var(sqrt(L) x mean z
 over runs of L consecutive pixels)/var(z) for L = 10, divided by its
 mean over 20 free shuffles (C), and for L = 100 divided by its mean over
@@ -20193,7 +20199,7 @@ rule is kept so the reading is recognizable, but sigma is replaced by an
 exact tail under the law&#39;s own null, so a pixel&#39;s extremity is judged
 against what counting and ordinary person variation can produce at its
 own depth, not against the spread of a cohort. Splitting right and left
-reads the gauge&#39;s direction: extreme pixels with more writing (toward
+reads the gauge&#39;s direction: extreme pixels with less fidelity (toward
 the full surface) and with less. Because the null states the share it
 allows, the load has a reference value for one sample.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
@@ -20204,9 +20210,9 @@ mutations and the epigenetic mutation load are established (usually a
 value beyond a fixed spread of a cohort&#39;s distribution at that CpG). The
 field&#39;s definition needs a cohort. New: the load of one sample against
 the law&#39;s expected point and an exact counting-and-person null, split
-into more and less writing. The field compares, so its answer moves with
-the controls it chooses; here the reference is fixed by the law, so one
-sample gets a distance with its uncertainty and no control group is
+into more and more fidelity. The field compares, so its answer moves
+with the controls it chooses; here the reference is fixed by the law, so
+one sample gets a distance with its uncertainty and no control group is
 needed.</p>
 <p><strong>In power-system terms.</strong> <em>state estimator
 chi-square bad-data test (normalized residuals)</em> (analogy). the
@@ -20267,7 +20273,7 @@ error, the counts of steady-state maintenance errors per pixel scatter
 binomially around the law&#39;s expectation: index 1. An index above 1 says
 some pixels lose more than others beyond counting, which is clustering
 of maintenance error by region. Comparing with the law&#39;s point and with
-the sample&#39;s own level separates a uniform shift (more writing
+the sample&#39;s own level separates a uniform shift (less fidelity
 everywhere) from uneven writing; subtracting the copy overdispersion
 keeps PCR copies from being read as biology.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
@@ -20356,7 +20362,7 @@ power-spectrum decomposition and the null itself are a statistical test,
 not a reading of the law</p>
 <p><strong>How it works.</strong> Measures at which genomic scales
 departures carry structure. The counting z of every Information Sphere
-pixel read (positive = more writing) is placed on an equal-area HEALPix
+pixel read (positive = less fidelity) is placed on an equal-area HEALPix
 map (NSIDE 128) in genome order and summed per sky pixel with a
 1/sqrt(count) weight (stage_globe_v3.paint). sky_statistics computes the
 pseudo angular power spectrum of the cut sky (unread sky pixels masked,
@@ -20464,8 +20470,8 @@ blocks_changed, blocks_changed_on_XY, blocks_changed_by (right and left:
 called, beyond operating limit, p cut, by chromosome). The pixel map can
 be written to a file. Resolution: pixel (an island or 50 CpGs).</p>
 <p><strong>Why it is built this way.</strong> Counting calls in both
-directions reads the whole gauge: right is more writing toward the full
-surface, left is less writing toward the floor. False discoveries are
+directions reads the whole gauge: right is less fidelity toward the full
+surface, left is more fidelity toward the floor. False discoveries are
 controlled per direction and side because held and unmethylated pixels
 have different nulls (person width in ln of the unmethylated share, or
 in ln D). X and Y are counted apart because their dosage differs between
@@ -20482,8 +20488,8 @@ directions, with an operating-range flag and X and Y kept apart. The
 field compares, so its answer moves with the controls it chooses; here
 the reference is fixed by the law, so one sample gets a distance with
 its uncertainty and no control group is needed. The direction of each
-call is read on the gauge: right of the reference point is more writing,
-left is less writing.</p>
+call is read on the gauge: right of the reference point is less
+fidelity, left is more fidelity.</p>
 <p><strong>In power-system terms.</strong> <em>alarm: losses above
 expected plus meter tolerance; one-line diagram with alarms by
 substation; The count of sections out of their expected state on the
@@ -20568,7 +20574,7 @@ the bundle; the full list goes to a file. A variant guard marks places
 where one or two CpGs carry the change.</p>
 <p><strong>Why it is built this way.</strong> Reading against the law&#39;s
 expected point in the sample&#39;s own shares removes the need for controls.
-Two sides are needed because more writing shows differently at the two
+Two sides are needed because less fidelity shows differently at the two
 kinds of CpG: lost marks at held CpGs and stray marks at unmethylated
 ones. The person width (SD_PERSON_LN_HELD, SD_PERSON_LND_BARE, measured
 once) keeps ordinary person variation from being called; the sample&#39;s
@@ -21166,7 +21172,7 @@ describe the geometry of methylation-departure excursion sets; it is not
 a law computation and calls no law_module function</p>
 <p><strong>How it works.</strong> Describes the shape of the departing
 regions on the Globe map (stage_globe_v3.morphology). The pixel
-departures z (counting standard units, positive = more writing) are
+departures z (counting standard units, positive = less fidelity) are
 painted on the HEALPix map in genome order (NSIDE 128) and converted to
 ring order. At five thresholds on the law&#39;s scale (-2, -1, 0, 1, 2; 0 =
 the law&#39;s point), minkowski computes V0, the share of read sky pixels
@@ -21204,7 +21210,7 @@ analysis. No prior use in DNA methylation analysis has been identified.
 New here: the morphology of one sample&#39;s departures from the law on a
 genome-order equal-area map, assessed against its own null from 20
 shuffles. The thresholds sit on the law&#39;s scale, so a region &quot;above 1&quot;
-means more writing than the law&#39;s point by one standard unit, not more
+means less fidelity than the law&#39;s point by one standard unit, not more
 than the sample&#39;s mean.</p>
 <p><strong>In cosmology.</strong> <em>Minkowski functionals of the
 temperature map (Planck&#39;s tests of isotropy and statistics)</em>.</p>
@@ -21265,7 +21271,7 @@ is a map-summary statistic, not a law computation.</p>
 <p><strong>How it works.</strong> Measures the overall offset and the
 largest-scale tilt of the Globe map (stage_globe_v3.tilt). Over the read
 sky pixels of the genome-order HEALPix map (pixel departures in counting
-standard units, positive = more writing), it fits by least squares the
+standard units, positive = less fidelity), it fits by least squares the
 constant and the three direction cosines (x, y, z of each pixel&#39;s
 center): the constant is the monopole, the length of the three-vector
 the dipole amplitude, its direction the dipole direction in degrees.
@@ -21274,7 +21280,7 @@ Nulls: the monopole against 50 random sign flips of the sky values
 of the sky values (beyond their maximum). The law&#39;s value is 0 for both.
 Output: globe.tilt. Resolution: whole map.</p>
 <p><strong>Why it is built this way.</strong> A shift of the whole
-sample (more writing everywhere, or a laboratory offset) shows as a
+sample (less fidelity everywhere, or a laboratory offset) shows as a
 monopole; a gradient along the genome order shows as a dipole. Reading
 both beside the finer readings (the spectrum&#39;s bands start at l = 2)
 lets a reader see whether many regional departures are one global shift.
@@ -21763,7 +21769,7 @@ concentrates there in dividing cells. Splitting the loss by timing tells
 a uniform loss from a timing-linked one. Timing differs between cell
 families, so the family&#39;s own thirds are used. The expectation is the
 law&#39;s held level, so a late domain that loses more than the law allows
-is read as more writing; the copy-timing lag itself is not part of the
+is read as less fidelity; the copy-timing lag itself is not part of the
 expectation.</p>
 <p><strong>How it was tested.</strong> No planted check yet covers the
 copy-timing groups. They share the Locator&#39;s null and reading, tested by
@@ -21872,8 +21878,8 @@ method</p>
 <p><strong>Why it is built this way.</strong> For independent counts at
 a known probability the index is 1. Against the law&#39;s own probability it
 asks two things at once (level and spread); around the sample&#39;s own
-level it asks only about spread, so the two together separate &#39;more
-writing everywhere&#39; from &#39;uneven writing&#39;. The fourth-moment standard
+level it asks only about spread, so the two together separate &#39;less
+fidelity everywhere&#39; from &#39;uneven writing&#39;. The fourth-moment standard
 error gives the index its own uncertainty, so &#39;above 1&#39; is a stated
 distance, not a judgment.</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
@@ -21929,15 +21935,15 @@ pixel, the departing shares d = xa/na - xb/nb are compared with a
 two-sided counting test at the pooled share, with the larger of the two
 samples&#39; overdispersions and no person width (one person).
 Benjamini-Hochberg 5 % per side. Output:
-globe.pair.sides.&lt;loss|gain&gt;: compared, called, more writing in
-this sample, less writing in this sample, p cut.</p>
+globe.pair.sides.&lt;loss|gain&gt;: compared, called, less fidelity in
+this sample, more fidelity in this sample, p cut.</p>
 <p><strong>Why it is built this way.</strong> Subtracting a matched
 earlier sample cancels everything constant in the person: their own
 layout, genotype and the person&#39;s share of the person-to-person width.
 What remains is change. No person width enters because both samples come
 from one person; counting and copy noise are the only nulls. Placing
 both on the law&#39;s side keeps the direction readable on the gauge (more
-or less writing).</p>
+or more fidelity).</p>
 <p><strong>The code.</strong> How the code carries this out, how it is
 tested and how to change it: <a href="https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-t35">the
 Decoder, T35</a>.</p>
@@ -23908,14 +23914,14 @@ held score is the fitted per-call loss over the law&#39;s per-call loss; the
 unmethylated-side score is the cell&#39;s stray rate, less the sample&#39;s
 meter, over the law&#39;s stray level 1/(1 + D). On the gauge, the floor
 1/(1 + e^M) is far to the left, 1 is the law&#39;s reference point, and
-readings to the right mean more writing toward the full surface where
+readings to the right mean less fidelity toward the full surface where
 every identity site is equal odds. Shares are already fractions of the
 sample.</p>
 <p><strong>Why it is built this way.</strong> Dividing by the law&#39;s own
 reference makes every score dimensionless and comparable across
 readings, cells and laboratories, and gives it a fixed zero and scale
 from physics: 1 means the cell writes as the law predicts, a value right
-of 1 means more writing, and how far right is read against the ceiling.
+of 1 means less fidelity, and how far right is read against the ceiling.
 Without a common base, scores in different units (error rates, ln D,
 per-million counts) could not be placed on one gauge. Power engineers
 use the same device: quantities as fractions of a defined base make
@@ -24387,10 +24393,10 @@ equal odds, the full writing surface (<a href="#law-ceiling-eps">CEILING_EPS</a>
 at 3.03; on the maintenance error rate at 0.5 / eps_pred(L), between
 6.68 and 12.42 depending on the sample&#39;s looseness.</li>
 </ul>
-<p><strong>Direction.</strong> Right of 1 is more writing than the
+<p><strong>Direction.</strong> Right of 1 is less fidelity than the
 reference point, moving toward the full surface. A tumor reads right of
 1 and keeps its identity: it writes more; it does not lose who it is.
-Left of 1 is less writing, toward the floor.</p>
+Left of 1 is more fidelity, toward the floor.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="refpoint"></a></p>
 <h2 id="62-how-the-reference-point-1-is-set-step-by-step">6.2 How the
@@ -26191,7 +26197,7 @@ range</a>.</p>
 side)</h5>
 <p><code>bare_side.score</code> · sequencing</p>
 <p>The sample&#39;s stray writing at unmethylated CpGs over the law&#39;s for
-this sample; 1 on the law, right of 1 more writing (D01).</p>
+this sample; 1 on the law, right of 1 less fidelity (D01).</p>
 <p><strong>Computed by.</strong> <a href="#row-d01">Stray writing rate
 at unmethylated CpGs (1/(1+D))</a>; <a href="#row-d03">De novo
 methylation rate on IAM&#39;s Law (D_law / D, with its operating
@@ -26883,8 +26889,8 @@ range</a>.</p>
 (whole sample)</h4>
 <p><code>maintenance</code> · sequencing</p>
 <p>Steady-state maintenance errors over the law&#39;s expectation for this
-mixture, each cell at its own layout; 1 on the law, right of 1 more
-writing (C01).</p>
+mixture, each cell at its own layout; 1 on the law, right of 1 less
+fidelity (C01).</p>
 <p><strong>Computed by.</strong> <a href="#row-a05">Bisulfite
 non-conversion rate (CpH, lambda spike-in)</a>; <a href="#row-a06">Sequencing T&gt;C error rate</a>; <a href="#row-a07">Islands meter (library false-call floor)</a>; <a href="#row-a08">M-bias / read-end damage</a>; <a href="#row-c02">Maintenance error rate (raw), interior lone losses on
 held reads</a>; <a href="#row-c04">Retention energy per methylated
@@ -27143,7 +27149,7 @@ non-conversion rate (CpH, lambda spike-in)</a>; <a href="#row-a06">Sequencing T&
 IAM&#39;s Law</h5>
 <p><code>maintenance.maintenance_error_rate</code> · sequencing</p>
 <p>Counted held losses over the law&#39;s expected losses in the counter&#39;s
-exact expectation; 1 on the law, right of 1 more writing.</p>
+exact expectation; 1 on the law, right of 1 less fidelity.</p>
 <p><strong>Computed by.</strong> <a href="#row-c01">Maintenance error
 rate at methylated CpGs (observed over the law)</a>.</p>
 <p><strong>Equation (Maintenance error rate at methylated CpGs (observed
@@ -27668,9 +27674,9 @@ share L)</a>.</p>
 where on the genome the sample departs</h4>
 <p><code>array_globe</code> · sequencing and arrays</p>
 <p>Each site&#39;s departure from its expected state in reference widths,
-oriented as the gauge reads (positive = more writing), laid on the array
-sky; blocks whose departure exceeds the false-discovery cut are called,
-with their genes (R09).</p>
+oriented as the gauge reads (positive = less fidelity), laid on the
+array sky; blocks whose departure exceeds the false-discovery cut are
+called, with their genes (R09).</p>
 <p><strong>Computed by.</strong> <a href="#row-av06">IAM-Atlas v2.1: the
 array sky order (every site&#39;s place on the HEALPix sphere)</a>.</p>
 <p><strong>Also records.</strong> <code>block_sites</code>,
@@ -27698,7 +27704,7 @@ array sky order (every site&#39;s place on the HEALPix sphere)</a>.</p>
 <h5 id="array-blocks-changed-by-direction">Array blocks changed, by
 direction</h5>
 <p><code>array_globe.blocks_changed_by</code> · arrays</p>
-<p>Changed blocks split right of the expected state (more writing) and
+<p>Changed blocks split right of the expected state (less fidelity) and
 left.</p>
 <p><strong>Computed by.</strong> <a href="#row-av06">IAM-Atlas v2.1: the
 array sky order (every site&#39;s place on the HEALPix sphere)</a>.</p>
@@ -27839,8 +27845,8 @@ differences)).</strong> <code>array globe of differences</code></p>
 <p><a id="res-globe-blocks-changed-by"></a></p>
 <h5 id="blocks-changed-by-direction">Blocks changed, by direction</h5>
 <p><code>globe.blocks_changed_by</code> · sequencing</p>
-<p>Changed blocks split right of the law (more writing) and left (less),
-by chromosome.</p>
+<p>Changed blocks split right of the law (less fidelity) and left
+(less), by chromosome.</p>
 <p><strong>Computed by.</strong> <a href="#row-r09">Array globe of
 per-CpG departure from atlas</a>.</p>
 <p><strong>Equation (Where the array departs (genome globe of
@@ -32230,7 +32236,7 @@ mixture (maintenance error rate)</a></td>
 <td>Scores each cell type identified in a mixture by dividing its own
 maintenance error by the law&#39;s reference error at its PMD fraction and
 domain looseness, giving a reading on the law&#39;s scale (1 the reference
-point, right of 1 more writing) ...</td>
+point, right of 1 less ...</td>
 </tr>
 <tr>
 <td><a href="#row-b17">Per-cell de novo methylation rate in a mixture
@@ -33215,7 +33221,7 @@ islands (array and off-array)</a></td>
 level is IAM&#39;s.</td>
 <td>Reads stray de novo writing at CpG islands that every reference cell
 type keeps unmethylated, including islands no array probes, against the
-law&#39;s bare level; a reading right of 1 is more writing than the
+law&#39;s bare level; a reading right of 1 is less fidelity than the
 reference point at CpGs no ...</td>
 </tr>
 <tr>
@@ -33371,7 +33377,7 @@ Bhattacharyya coefficient / Hellinger affinity (Bhattacharyya,
 1943).</td>
 <td>Gives state fidelity to the law, the squared overlap between a CpG&#39;s
 held-versus-stray split and the split IAM&#39;s Law predicts at that
-domain&#39;s looseness, so movement toward more writing shows before bulk
+domain&#39;s looseness, so movement toward less fidelity shows before bulk
 entropy summaries move.</td>
 </tr>
 <tr>
@@ -33800,7 +33806,8 @@ cited by Laird et al. 2004; daughter de novo rate about 0.07 after
 conversion correction, Fu et al. 2010).</p>
 <p><strong>IAMCell adds.</strong> IAM&#39;s Law derives the reference stray
 level at every unmethylated CpG, 1/(1 + D), from M and the cell&#39;s
-layout; more strays than the law gives is more writing (right of 1).</p>
+layout; more strays than the law gives is less fidelity (right of
+1).</p>
 <p><strong>Sources.</strong> Laird et al., PNAS (2004); Fu et al., Ann
 Appl Stat 4(2) (2010)</p>
 <p><a id="prior-entropy"></a></p>
@@ -33955,7 +33962,7 @@ the cell&#39;s slow close at x = 2M keeps 21.45 restores per loss.</td>
 <td>Every point at equal odds: no set point anywhere, and the state
 estimator gets nothing from it.</td>
 <td>Every identity site at equal odds: the full surface. Readings right
-of 1 mean more writing, filling toward it. A tumor sits right of 1 as
+of 1 mean less fidelity, filling toward it. A tumor sits right of 1 as
 the cell&#39;s new writing surface; it has not lost its identity.</td>
 <td>analogy</td>
 </tr>
