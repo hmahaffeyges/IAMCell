@@ -3225,7 +3225,7 @@ The sample's entropy over the law's at identity CpGs; 1 on the law, the full sur
 
 **Equation (Normalized methylation entropy at cell-identity CpGs).** `the entropy ratio = mean_i H(beta_i) / mean_i H(e_i), identity sites i; H(b) = -b log2 b - (1 - b) log2(1 - b); e_i = sum_g f_g mu_g,i (mu from the law x layout once the dictionary is built)`
 
-**Equation (Ceiling (equal odds at every identity site)).** `every identity site at a coin flip: eps = 1/2, H = 1 bit`
+**Equation (Ceiling (equal odds at every identity site)).** `every identity site at equal odds: eps = 1/2, H = 1 bit`
 
 
 <a id="res-methylation-entropy-identity-ratio-se"></a>
@@ -3565,7 +3565,7 @@ Blocks whose departure from the law exceeds the false-discovery cut and the oper
 
 `globe.blocks_changed_by` · sequencing
 
-Changed blocks split right of the law (less fidelity) and left (less), by chromosome.
+Changed blocks split right of the law (less fidelity) and left (more fidelity), by chromosome.
 
 **Computed by.** [Array globe of per-CpG departure from atlas](HB_4_7_the_array_route_450k_and_epic.md#row-r09).
 

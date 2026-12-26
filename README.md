@@ -96,7 +96,7 @@ IAMCell uses the field's words wherever the field has one. Where the idea is new
 | **power-system terms** | operating range, rating, load, power factor and angle are used beside the field's terms because the record behaves like a driven grid, paid continuously, with losses and restores. | none (analogy) |
 | **instrument** | a measurement procedure that returns a value traceable to a physical reference, with its uncertainty (the metrology sense); IAMCell's readings and scores are each made by one. | tool, pipeline step |
 | **the Deconvolver** | IAMCell's reference-based deconvolution: which cell types' DNA is in the sample and in what shares, with 95 % intervals, from the atlas's 74 purified cell types (sequencing) or 79 (arrays). | reference-based cell-type deconvolution |
-| **maintenance reading** | a cell's steady-state maintenance error read against IAM's Law, as a ratio: 1 at the reference point, left of 1 more fidelity, right of 1 more. | maintenance error rate, against control samples |
+| **maintenance reading** | a cell's steady-state maintenance error read against IAM's Law, as a ratio: 1 at the reference point, left of 1 more fidelity, right of 1 less fidelity. | maintenance error rate, against control samples |
 | **de novo reading** | a cell's writing at sites it keeps unmethylated, read against IAM's Law the same way. | de novo methylation rate |
 | **methylation entropy reading** | the disorder of a cell's methylation at its identity sites, read against IAM's Law. | methylation entropy |
 | **clustering reading** | whether departures from the law gather in particular regions of the genome rather than spread evenly. | differentially methylated regions |
@@ -206,7 +206,7 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 
 ## IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit 89acc264f each time the documents are built.
+Counted from the instrument's code and outputs at commit 4ff78df18 each time the documents are built.
 
 | | Count |
 |---|---:|

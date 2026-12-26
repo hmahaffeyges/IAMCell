@@ -82,7 +82,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F02](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f02).
 
-**What is new against the field.** The field reports tissue-of-origin or region-level methylation differences between case and control groups; a region changes only relative to the chosen controls. Here each region of one sample is read against the law's own maintenance error rate, with a stated operating range from counting and a measured person width, and its direction is read on the gauge (more or more fidelity). No planted check yet covers a per-tissue-family maintenance error rate read against a physical reference point. The region map itself (the family where a pixel departs most) is an address, not a score.
+**What is new against the field.** The field reports tissue-of-origin or region-level methylation differences between case and control groups; a region changes only relative to the chosen controls. Here each region of one sample is read against the law's own maintenance error rate, with a stated operating range from counting and a measured person width, and its direction is read on the gauge (less or more fidelity). No planted check yet covers a per-tissue-family maintenance error rate read against a physical reference point. The region map itself (the family where a pixel departs most) is an address, not a score.
 
 **In power-system terms.** *alarm count: sections off their expected state beyond metering tolerance* (same job). The operator counts how many sections sit off their expected state by more than the meters' tolerance. The count of regions departing beyond the counting floor says how many places moved before each is scored on the law.
 
@@ -275,9 +275,9 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, F07](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-f07).
 
-**What is new against the field.** The held-versus-lost balance of a record, (1 + lost/held)/3, read on every unit of the genome against the law's own value: 1/3 is a fully held record, 2/3 a equal-odds write, and the law's maintained hold sits at Q_cell between them.
+**What is new against the field.** The held-versus-lost balance of a record, (1 + lost/held)/3, read on every unit of the genome against the law's own value: 1/3 is a fully held record, 2/3 an equal-odds write, and the law's maintained hold sits at Q_cell between them.
 
-**In power-system terms.** *zero-sequence against balanced split* (same equation). A three-phase reading split into its balanced and zero-sequence parts: a fully held record is the balanced end (1/3), a equal-odds write the other end (2/3). Treating the cell's record this way is a mapping, not a result.
+**In power-system terms.** *zero-sequence against balanced split* (same equation). A three-phase reading split into its balanced and zero-sequence parts: a fully held record is the balanced end (1/3), an equal-odds write the other end (2/3). Treating the cell's record this way is a mapping, not a result.
 
 **Other inputs.** the law's constants only (from M)
 
@@ -378,7 +378,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What it does.** Shannon entropy of the per-CpG methylation state, normalized; the basis of the entropy readings.
 
-**IAM's Law used.** the upper fixed point (every identity CpG equal odds) is its maximum
+**IAM's Law used.** the upper fixed point (every identity CpG at equal odds) is its maximum
 
 **Why it is built this way.** Entropy reads writing directly: a held CpG at the law's error and an unmethylated CpG at the law's stray level carry little entropy; every step toward equal odds raises it, up to 1 bit at the full surface. Comparing with the law's expected entropy at the same calls removes the plug-in bias that makes any finite sample look more ordered than it is, so a ratio of 1 means the sample writes as the law predicts and values above 1 mean less fidelity, right of the reference point. Using the sample's own overdispersion keeps copy noise from being read as writing.
 

@@ -204,7 +204,7 @@ An operator watches a grid against its ratings, not against the neighbor's grid.
 
 **Every cell in a blood draw.** Cells all over the body shed DNA into the blood. IAMCell sorts it by cell type and measures each one on the law, including cell types for which no reference group exists anywhere. A change in one organ can show up in a routine draw.
 
-**Direction, not just "abnormal."** A reading says less fidelity or less, how far from 1 and how far from the ceiling.
+**Direction, not just "abnormal."** A reading says less fidelity or more, how far from 1 and how far from the ceiling.
 
 **One person over time.** Because a person's own share cancels against themselves, changes are judged on a narrower range than comparisons between people. That suits following a treatment, or watching for a return.
 

@@ -1,6 +1,6 @@
 # IAMCell Instrument Handbook
 
-*Generated from the project's single record (fingerprint 81dcb1bbf8546eba; law module c36e05ab2970bc75). One of the three instrument documents, with the book and the Decoder.*
+*Generated from the project's single record (fingerprint 28e29b24b0d4b622; law module c36e05ab2970bc75). One of the three instrument documents, with the book and the Decoder.*
 
 <a id="contents"></a>
 ## Contents
@@ -1092,7 +1092,7 @@ A methylated CpG is not a stored bit sitting still. It is a record kept alive by
 8. **The person.** The double helix (no mark, one or two) gives one sixth of person-to-person variance, which a person carries across all their cells; it cancels when a person is compared with themself.
 9. **The restore balance.** Held and lost marks at a site balance at 0.3489, between 1/3 (nothing lost) and 2/3 (equal odds): one number that says how a cell's record is being kept, read the way an operator reads the balance of a grid.
 
-In practice the reference point, the floor and the ceiling come from physics. One sample, measured cell by cell, gets a position on a fixed scale with its uncertainty: how much more or more fidelity than the law predicts, and how far from either end.
+In practice the reference point, the floor and the ceiling come from physics. One sample, measured cell by cell, gets a position on a fixed scale with its uncertainty: how much less or more fidelity than the law predicts, and how far from either end.
 
 
 [Back to contents](#contents)
@@ -1222,7 +1222,7 @@ Counted from the chain's code and records each time this Handbook is built. **Th
 
 ### IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit 89acc264f each time the documents are built.
+Counted from the instrument's code and outputs at commit 4ff78df18 each time the documents are built.
 
 | | Count |
 |---|---:|
@@ -1267,7 +1267,7 @@ IAMCell uses the field's words wherever the field has one. Where the idea is new
 | **power-system terms** | operating range, rating, load, power factor and angle are used beside the field's terms because the record behaves like a driven grid, paid continuously, with losses and restores. | none (analogy) |
 | **instrument** | a measurement procedure that returns a value traceable to a physical reference, with its uncertainty (the metrology sense); IAMCell's readings and scores are each made by one. | tool, pipeline step |
 | **the Deconvolver** | IAMCell's reference-based deconvolution: which cell types' DNA is in the sample and in what shares, with 95 % intervals, from the atlas's 74 purified cell types (sequencing) or 79 (arrays). | reference-based cell-type deconvolution |
-| **maintenance reading** | a cell's steady-state maintenance error read against IAM's Law, as a ratio: 1 at the reference point, left of 1 more fidelity, right of 1 more. | maintenance error rate, against control samples |
+| **maintenance reading** | a cell's steady-state maintenance error read against IAM's Law, as a ratio: 1 at the reference point, left of 1 more fidelity, right of 1 less fidelity. | maintenance error rate, against control samples |
 | **de novo reading** | a cell's writing at sites it keeps unmethylated, read against IAM's Law the same way. | de novo methylation rate |
 | **methylation entropy reading** | the disorder of a cell's methylation at its identity sites, read against IAM's Law. | methylation entropy |
 | **clustering reading** | whether departures from the law gather in particular regions of the genome rather than spread evenly. | differentially methylated regions |
@@ -1566,7 +1566,7 @@ Every irreversible write of a record pays at least k_B T ln 2 per bit on the nea
 
 **Equation.** `Q_CELL = (1 + 1 / G_OVER_F) / 3` = 0.348871
 
-**What it means.** The restore balance of a maintained record, (1 + losses/restores)/3 = 0.3489. It runs from 1/3 for a perfectly held record to 2/3 for a equal-odds write, and the law's maintained hold sits just above 1/3. The Information Sphere reads it per unit of the genome.
+**What it means.** The restore balance of a maintained record, (1 + losses/restores)/3 = 0.3489. It runs from 1/3 for a perfectly held record to 2/3 for an equal-odds write, and the law's maintained hold sits just above 1/3. The Information Sphere reads it per unit of the genome.
 
 **Instruments that use it.** [Split-half reproducibility (noise-corrected)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-a10); [Array dye bias, background and probe-type normalization](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k22); [Copy overdispersion (read-half phi)](handbook/HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k24); [Reference methylation level per CpG](handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at03); [Cell-type consistency check (law fingerprint check)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20); [Push lost per e-fold of domain looseness (drive slope)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c07); [Restore balance of the unmethylated record](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-d08); [Loss over-dispersion across molecules](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c10); [PMD fraction (loose share L)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c14); [Retention energy per CpG (map, kT)](handbook/HB_4_4_readings_on_iam_s_law_maintenance_de_nov.md#row-c20); [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](handbook/HB_4_5_the_information_sphere.md#row-f01); [Angle to the reference atlas; angle between law and atlas (Fisher–Rao angle; Bhattacharyya 1943, Rao 1945)](handbook/HB_4_5_the_information_sphere.md#row-f06); [Held-versus-lost methylation balance (per CpG unit, per tissue job, whole methylome)](handbook/HB_4_5_the_information_sphere.md#row-f07); [Windows of changed co-methylation and run lengths (2 kb and 10 kb)](handbook/HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g13); [Group shift (two groups of one series)](handbook/HB_5_validation.md#row-i02)
 
