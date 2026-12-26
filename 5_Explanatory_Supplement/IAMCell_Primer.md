@@ -1,10 +1,3 @@
-![IAMCell: the early universe beside a black hole, a fertilized egg's zinc spark beside the genome](figures/iamcell_banner.jpg)
-
-<sub>Fidelity begins and entropy ends: a new record and a saturating one, in the sky and in the cell: the early universe beside a black hole, a fertilized egg's zinc spark beside the genome (an analogy).</sub><br>
-<sub><sub>Planck 2018 CMB map (SMICA), ESA and the Planck Collaboration; zinc spark: illustration after Duncan et al. 2016, Sci Rep 6:24737; the genome: the IAM Sequencing Atlas, 28.2 million CpGs on a HEALPix sphere.</sub></sub>
-
-# IAMCell Primer
-
 ![IAMCell: Physics of Informational Fidelity, Metrology of the Methylome](figures/iamcell_logo.jpg)
 
 <sub>The IAMCell mark: the double helix is the gauge between two extremes, a spark of light above (a fresh record) and a black hole below (saturation).</sub>
