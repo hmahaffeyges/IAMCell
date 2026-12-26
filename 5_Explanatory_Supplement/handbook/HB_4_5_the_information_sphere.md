@@ -9,7 +9,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 | Row | Question | Basis |
 |---|---|---|
 | [Methylation-pattern distance from the depth-matched reference (Fisher-Rao distance, Rao 1945)](#row-f01) | How far does the sample's observed per-unit methylated/unmethylated read distribution sit, in information-geometric angle, from the distribution expected at this sample's sequencing depth, relative to the rms angle that depth-driven sampling noise alone would produce? | STATISTICS |
-| [Regions changed on the information sphere](#row-f02) | How many methylation regions — contiguous groups of CpG sites — show a departure from reference that exceeds what sampling chance alone would produce? | DERIVED |
+| [Regions changed on the information sphere](#row-f02) | How many methylation regions (contiguous groups of CpG sites) show a departure from reference that exceeds what sampling chance alone would produce? | DERIVED |
 | [Angle to the law's predicted state, and its alarm over the counting floor](#row-f03) | At each CpG, how far does the observed methylated-versus-unmethylated split sit, in angular distance, from the split IAM's Law predicts for that CpG's domain, and has that distance crossed the angle set by the counting floor? | DERIVED |
 | [State fidelity to the law (cos^2)](#row-f04) | How closely does a CpG site's held-versus-stray methylation split match the split IAM's Law predicts for that domain's looseness, expressed as a squared overlap between the two distributions? | DERIVED |
 | [Overlap with the law's predicted state (power factor; Bhattacharyya coefficient)](#row-f05) | How much of the sample's methylation state overlaps the state IAM's Law predicts, on a 0 to 1 scale? | DERIVED |
@@ -68,7 +68,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Read against.** DERIVED: regions' departures from the law's level, judged by the operating range (metering plus person-to-person width)
 
-**Question.** How many methylation regions — contiguous groups of CpG sites — show a departure from reference that exceeds what sampling chance alone would produce?
+**Question.** How many methylation regions (contiguous groups of CpG sites) show a departure from reference that exceeds what sampling chance alone would produce?
 
 **Purpose.** Counts how many methylation regions depart from the expected state by more than counting alone gives, saying how many places moved before each is scored on the law.
 
@@ -417,7 +417,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What is new against the field.** Hairpin-bisulfite sequencing (Laird et al. 2004) and dyad-level maintenance analysis exist in the field, mostly in cell lines and mouse stem cells. New, once built: the human dyad shares read against the law's derived expectation, cell type by cell type. No claim is made until it is built. The difference would be that the expectation for the half-methylated share comes from the derived restore odds, so a human sample's dyads test the law directly rather than fitting a kinetic model to them.
 
-**In power-system terms.** *balance of a record (zero-sequence share)* (same equation). Q = 2/3 means the zero-sequence part carries as much as the balanced part: the vector at 45 degrees to (1,1,1) — on the cell side, this is the restore balance of a record.
+**In power-system terms.** *balance of a record (zero-sequence share)* (same equation). Q = 2/3 means the zero-sequence part carries as much as the balanced part: the vector at 45 degrees to (1,1,1): on the cell side, this is the restore balance of a record.
 
 **Other inputs.** hairpin-bisulfite reads (Laird 2004 method)
 
@@ -504,7 +504,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **What is new against the field.** Tissue ATP free energies are published (the law module cites Lehninger and tissue measurements). New: a method to carry a type's own ATP free energy through every derived law value. No claim beyond the tool is made, because the test has not met its bar. If per-type data become available, the difference would be that a type's own level follows from its own measured ATP through the derived law, instead of being calibrated per type; the test so far does not support that alone.
 
-**In power-system terms.** *One ATP (one ATP)* (analogy). One dispatched correction packet — here the packet size itself is read as varying from one cell type to another, rather than being a single fixed size.
+**In power-system terms.** *One ATP (one ATP)* (analogy). One dispatched correction packet: here the packet size itself is read as varying from one cell type to another, rather than being a single fixed size.
 
 **Other inputs.** DG_ATP by tissue (literature)
 

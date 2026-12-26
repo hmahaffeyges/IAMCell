@@ -16,8 +16,8 @@ The same readings on methylation arrays.
 | [Spatial clustering of departures (arrays)](#row-r07) | On array platforms, do identity-site departures from the reference level clump together along the genome into domains, rather than occurring independently probe-to-probe? | STATISTICS |
 | [Array globe of per-CpG departure from atlas](#row-r09) | At each CpG probed on the methylation array, how far does the measured methylation level sit from its atlas reference, expressed in reference widths and summarized in blocks of ten consecutive sites? | STATISTICS |
 | [Fisher-Rao distance from the expected reference state (arrays)](#row-r10) | On a methylation array platform, which CpG site groups have moved away from the derived reference methylation level, measured as a distance in the natural geometry of probability rather than a flat difference? | DERIVED |
-| [Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law)](#row-r11) | Once a given methylation array's own hybridization line and probe noise are folded in, what held (methylated) and bare (unmethylated) CpG levels does IAM's Law predict, and how far off that predicted line — in angle — does the array's own island and shore readings actually fall? | MEASURED BY ROLE |
-| [Derived physics in the array readings (law levels through the array transfer, pooled sites)](#row-r12) | Once a methylation array's pooled-site (island) beta values are available, what law-domain levels — hold fraction, stray fraction, held-ATP count — do they give for each island, without comparing to a control cohort? | DERIVED |
+| [Array-transfer projection of the law (held-site level 1 − eps, bare-site level 1/(1+D), angle to the law)](#row-r11) | Once a given methylation array's own hybridization line and probe noise are folded in, what held (methylated) and bare (unmethylated) CpG levels does IAM's Law predict, and how far off that predicted line (in angle) does the array's own island and shore readings actually fall? | MEASURED BY ROLE |
+| [Derived physics in the array readings (law levels through the array transfer, pooled sites)](#row-r12) | Once a methylation array's pooled-site (island) beta values are available, what law-domain levels (hold fraction, stray fraction, held-ATP count) do they give for each island, without comparing to a control cohort? | DERIVED |
 | [Array self-tare: the array's own fixed sites put its levels on the reference arrays' scale](#row-r13) | Does this array read its levels on the same scale as the reference arrays, and if not, what straight map per probe design brings it there, using only sites whose level is fixed in every cell type? | MEASURED |
 | [Foreign DNA template fit, arrays](#row-j03) | Does a template not in the atlas explain part of the sample? | statistics |
 
@@ -76,7 +76,7 @@ The same readings on methylation arrays.
 
 **Equation.** `noob background and dye-bias; beta = I_meth / (I_meth + I_unmeth + 100); then the run's own tare (Stage T)`
 
-**What it does.** This step turns raw IDAT fluorescence into the beta value used everywhere downstream as the per-CpG methylation read-out, by stripping background signal (noob) and correcting the systematic dye bias between probe designs before rescaling to the array's own layout. The SNP probes are genotype controls rather than CpG sites, so their scatter is read as a direct estimate of this array's intrinsic noise floor, not as any methylation signal. Everything that follows — maintenance methylation by DNMT1, de novo methylation by DNMT3A/B, entropy or epipolymorphism statistics, deconvolution of cfDNA — depends on beta values that have already passed through this correction, so it has to be settled first and is strictly a fluorescence-to-beta conversion, not a biological measurement.
+**What it does.** This step turns raw IDAT fluorescence into the beta value used everywhere downstream as the per-CpG methylation read-out, by stripping background signal (noob) and correcting the systematic dye bias between probe designs before rescaling to the array's own layout. The SNP probes are genotype controls rather than CpG sites, so their scatter is read as a direct estimate of this array's intrinsic noise floor, not as any methylation signal. Everything that follows (maintenance methylation by DNMT1, de novo methylation by DNMT3A/B, entropy or epipolymorphism statistics, deconvolution of cfDNA) depends on beta values that have already passed through this correction, so it has to be settled first and is strictly a fluorescence-to-beta conversion, not a biological measurement.
 
 **IAM's Law used.** none: this is pre-processing that produces the beta value the law later scores; it corrects raw array fluorescence and platform dye chemistry, it does not read a methylation hold-state, so no EPS_DOMAIN/LND_DOMAIN/E_DOMAIN call applies here
 
@@ -134,7 +134,7 @@ The same readings on methylation arrays.
 
 **Other inputs.** SNP control-probe beta values and their three expected cluster centers (0, 0.5, 1), as output by the array platform; the acceptable spread (reference range) is set from the laboratory's own batch of reference arrays; units (bits) are as given by the array software
 
-**Why it is measured, not derived.** The noise index is a property of this particular array platform and this particular laboratory's reference-array batch — probe hybridization noise and batch-to-batch spread are instrument/laboratory calibration facts, not a cell-biology quantity that follows from M = DG_ATP/(N_A k_B T); IAM's Law has no term for array hybridization noise, so it cannot supply this number.
+**Why it is measured, not derived.** The noise index is a property of this particular array platform and this particular laboratory's reference-array batch: probe hybridization noise and batch-to-batch spread are instrument/laboratory calibration facts, not a cell-biology quantity that follows from M = DG_ATP/(N_A k_B T); IAM's Law has no term for array hybridization noise, so it cannot supply this number.
 
 **Credit.** SNP probes as genotype and sample-quality controls: Heiss and Just, Clinical Epigenetics 10, 73 (2018), PMID 29881472.
 
@@ -173,7 +173,7 @@ The same readings on methylation arrays.
 
 **Other inputs.** 79 reference cell/tissue types; 21 source studies; array platform beta values; chain_key atlas_v21
 
-**Why it is measured, not derived.** These per-site, per-type beta values and their person-to-person and lab-to-lab spread come from real array measurements pooled across many donors and studies; IAM's Law derives the reference point and operating range from M and a cell's layout, but it cannot generate the empirical array ruler itself or the between-person/between-lab variation around it — that is a property of the sample population and a calibration of the array platform/laboratory.
+**Why it is measured, not derived.** These per-site, per-type beta values and their person-to-person and lab-to-lab spread come from real array measurements pooled across many donors and studies; IAM's Law derives the reference point and operating range from M and a cell's layout, but it cannot generate the empirical array ruler itself or the between-person/between-lab variation around it, that is a property of the sample population and a calibration of the array platform/laboratory.
 
 **What it produces.** [The reference used](HB_6_everything_iamcell_reports.md#res-reference); [Sequencing atlas used](HB_6_everything_iamcell_reports.md#res-reference-atlas-v3); [Calibration terms used](HB_6_everything_iamcell_reports.md#res-reference-calibrated-terms); [Reference files checked](HB_6_everything_iamcell_reports.md#res-reference-files-checked); [Atlas columns on the law](HB_6_everything_iamcell_reports.md#res-reference-law-calibration); [References refused](HB_6_everything_iamcell_reports.md#res-reference-refused).
 
@@ -238,7 +238,7 @@ The same readings on methylation arrays.
 **Equation.** `the departure score (as G01) on array departures`  
 *Symbols:* C_array: clustering score for array-measured departures; C_G01: the departure-score formula defined in row [Spatial clustering of departures (entropy side, whole genome, own cell)](HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g01); d_i^array: departure of CpG probe i from its reference level, read off the array; neighboring probes: array probes close together in genomic coordinate, used to test for clumping rather than independence
 
-**What it does.** This asks whether the departures measured at array CpG probes — stray writing at unmethylated sites or shortfall at held, methylated sites — bunch up along the genome into domains, the signature of partially methylated domains and other block-structured methylation loss, instead of scattering as independent single-site noise. Clumped departures point to coordinated domain-level departure (maintenance or de novo methylation failing together across a stretch of CpGs), which matters for epipolymorphism and for domain-aware deconvolution of mixed samples such as cfDNA.
+**What it does.** This asks whether the departures measured at array CpG probes (stray writing at unmethylated sites or shortfall at held, methylated sites) bunch up along the genome into domains, the signature of partially methylated domains and other block-structured methylation loss, instead of scattering as independent single-site noise. Clumped departures point to coordinated domain-level departure (maintenance or de novo methylation failing together across a stretch of CpGs), which matters for epipolymorphism and for domain-aware deconvolution of mixed samples such as cfDNA.
 
 **IAM's Law used.** none: this is a spatial-statistics computation (spatial autocorrelation) layered on top of departure values that are themselves defined by the law (as in row [Spatial clustering of departures (entropy side, whole genome, own cell)](HB_4_6_the_globe_and_the_locator_where_along_th.md#row-g01)); the law module has no spatial-weighting or clustering function of its own, so nothing here reads from the law pieces directly.
 
@@ -350,7 +350,7 @@ The same readings on methylation arrays.
 
 **Read against.** CALIBRATION: Array's own hybridization line and probe noise are a measured-by-role platform calibration, per "basis".
 
-**Question.** Once a given methylation array's own hybridization line and probe noise are folded in, what held (methylated) and bare (unmethylated) CpG levels does IAM's Law predict, and how far off that predicted line — in angle — does the array's own island and shore readings actually fall?
+**Question.** Once a given methylation array's own hybridization line and probe noise are folded in, what held (methylated) and bare (unmethylated) CpG levels does IAM's Law predict, and how far off that predicted line (in angle) does the array's own island and shore readings actually fall?
 
 **Purpose.** Carries the law's predicted held-site level (1 - eps) and unmethylated-site level (1/(1 + D)) through a specific array's own hybridization line and noise, and reports the angle by which the array's island and shore readings fall off that line, so a platform or batch issue is seen before any CpG is read for exceedance.
 
@@ -374,7 +374,7 @@ The same readings on methylation arrays.
 
 **Derivation.** Derived in the long form: 1e.6 (The reference point: the maintained hold, from M alone); 1e.11 (D rises with the cell's loose share: one ATP budget). Every number from M = ΔG_ATP/(N_A k_B T) and the cell's own layout.
 
-**Why it is measured, not derived.** The array's hybridization line (dye bias, probe design, island/shore chemistry) and its noise floor are a calibration of that particular instrument/platform/batch. IAM's Law supplies the expected held- and bare-site reference levels, but it cannot predict how a specific array's chemistry distorts or adds noise to those levels — that transfer has to be measured per platform.
+**Why it is measured, not derived.** The array's hybridization line (dye bias, probe design, island/shore chemistry) and its noise floor are a calibration of that particular instrument/platform/batch. IAM's Law supplies the expected held- and bare-site reference levels, but it cannot predict how a specific array's chemistry distorts or adds noise to those levels, that transfer has to be measured per platform.
 
 **What it produces.** [Angle to the law's predicted state (arrays)](HB_6_everything_iamcell_reports.md#res-array-law-projection).
 
@@ -391,7 +391,7 @@ The same readings on methylation arrays.
 
 **Read against.** DERIVED: Levels are derived through EPS_LAW and domain functions (EPS_DOMAIN, FLOOR/CEILING) rather than a control cohort. No planted check yet covers this.
 
-**Question.** Once a methylation array's pooled-site (island) beta values are available, what law-domain levels — hold fraction, stray fraction, held-ATP count — do they give for each island, without comparing to a control cohort?
+**Question.** Once a methylation array's pooled-site (island) beta values are available, what law-domain levels (hold fraction, stray fraction, held-ATP count) do they give for each island, without comparing to a control cohort?
 
 **Purpose.** Plans to pool the array probes in each CpG island through the islands meter and read the law's domain levels (hold fraction, stray fraction, held-ATP count) directly, placing array readings on the same operating range and exceedance scale as sequencing without a control cohort.
 

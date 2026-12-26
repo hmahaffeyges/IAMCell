@@ -11,16 +11,16 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 | [Spatial clustering of departures (entropy side, whole genome, own cell)](#row-g01) | Do the cell's methylation-entropy departures from the reference level clump together along the genome, or are they scattered independently CpG by CpG? | DERIVED |
 | [Epimutation load (stochastic epigenetic mutations, SEM load)](#row-g02) | What share of CpG sites or windows carry a methylation departure so extreme (beyond three standard deviations from the reference) that it counts as a stochastic epigenetic mutation rather than ordinary sample spread? | DERIVED |
 | [Overdispersion of maintenance error between regions](#row-g03) | Across 1,000-CpG regions, does the held (maintenance-methylated) error cluster more than binomial sampling around the law's own expected hold-error would predict? | DERIVED |
-| [Scale spectrum of the methylation departure map (pseudo-C_l / MASTER, Hivon et al. 2002)](#row-g04) | At which genomic scales — fine CpG-to-CpG patches versus broad domains such as PMDs — does the departure from the derived reference level show real spatial structure rather than scatter consistent with chance? | DERIVED |
+| [Scale spectrum of the methylation departure map (pseudo-C_l / MASTER, Hivon et al. 2002)](#row-g04) | At which genomic scales (fine CpG-to-CpG patches versus broad domains such as PMDs) does the departure from the derived reference level show real spatial structure rather than scatter consistent with chance? | DERIVED |
 | [Differentially methylated blocks (genome globe; on X/Y separately)](#row-g05) | Of the blocks (and their underlying 1,000-CpG regions) on the genome globe, how many have a held methylation error or level that departs beyond the family-wise significance line, counted separately for the X and Y chromosomes? | DERIVED |
 | [Differentially methylated places (DMRs), FDR-controlled with loss/gain direction](#row-g07) | At each genomic place, does the observed methylation count depart from the expectation set by the sample's sequencing depth and cell-type mixture, and after controlling the false discovery rate across all places tested, is that departure a loss or a gain? | DERIVED |
 | [Nearest gene, promoter/body, CpG context (island/shore/shelf/open sea)](#row-g08) | For a given CpG site, which gene is it nearest to, is it in a promoter or gene body, and what kind of CpG-density neighborhood (island, shore, shelf, open sea) does it sit in? | ESTABLISHED |
 | [Array-blind regions](#row-g09) | Which CpG positions in the genome carry no 450K or EPIC array probe at all, so methylation there can only be read by sequencing? | ESTABLISHED |
 | [Per-CpG detection limit at sequencing depth](#row-g10) | At a given per-site sequencing coverage, how many methylated (or unmethylated) read counts at a CpG are needed before a loss or gain of methylation can be called with confidence, and how many such calls are expected to occur by chance across the windows surveyed? | DERIVED |
-| [Region families (copy timing, clock, islands, domains runs)](#row-g12) | How many genomic places fall into each region family — copy-timing domains, clock CpGs, CpG islands, domain runs — within each cell family's layout? | DERIVED |
+| [Region families (copy timing, clock, islands, domains runs)](#row-g12) | How many genomic places fall into each region family (copy-timing domains, clock CpGs, CpG islands, domain runs) within each cell family's layout? | DERIVED |
 | [Windows of changed co-methylation and run lengths (2 kb and 10 kb)](#row-g13) | Which 2 kb and 10 kb genomic windows show co-methylation coupling or run lengths of consecutive methylation calls that fall outside the bulk distribution, flagging epivariation? | DERIVED |
 | [Changed places vs reference chance-call allowance](#row-g14) | At a CpG site, does the count of switched methylation calls (methylated-to-unmethylated or the reverse, relative to the reference) exceed the chance-call allowance set for that cell type, so the switch can be trusted as a real change rather than noise? | MEASURED BY ROLE |
-| [Morphology of methylation-departure regions (Minkowski functionals)](#row-g15) | Beyond how much of the genome departs from its reference methylation level, what shape do the departure regions take — how much area do they cover, how long is their boundary, and how many separate patches are there? | DERIVED |
+| [Morphology of methylation-departure regions (Minkowski functionals)](#row-g15) | Beyond how much of the genome departs from its reference methylation level, what shape do the departure regions take: how much area do they cover, how long is their boundary, and how many separate patches are there? | DERIVED |
 | [Large-scale tilt of the departure map (monopole, dipole)](#row-g16) | Across the genome mapped onto the globe, what is the overall mean departure from the reference level (the monopole) and is there a large-scale directional tilt in that departure (the dipole), with chrX showing the sex difference? | DERIVED |
 | [Equal-area genome map (HEALPix pixelization)](#row-t02) | Is change clustered along the genome or scattered? | STATISTICS |
 | [Null tests (shuffled and sign-flipped)](#row-t04) | Would this reading appear with no real signal? | STATISTICS |
@@ -122,7 +122,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Equation.** `C = sum_b (k_b - eps_b o_b)^2 / sum_b eps_b (1 - eps_b) o_b, eps_b = eps(x_b, L)`
 
-**What it does.** This instrument asks whether maintenance methylation error — the lost marks at held CpGs (unmethylated calls where the cell keeps the mark) left by DNMT1 maintenance copying — is spread evenly across the genome the way independent equal-odds (binomial) noise would predict, or whether it clusters into particular 1,000-CpG regions, as seen in partially methylated domains. It compares each region's observed held count k_b against the error level the law assigns that region (eps_b), and sums the squared mismatches scaled by the binomial variance each region should have. A value near 1 says the region-to-region spread matches sampling noise around the law's own hold-error expectation; a value well above 1 flags true biological clustering of maintenance error, relevant to epipolymorphism and entropy readings taken from bisulfite sequencing data.
+**What it does.** This instrument asks whether maintenance methylation error, the lost marks at held CpGs (unmethylated calls where the cell keeps the mark) left by DNMT1 maintenance copying, is spread evenly across the genome the way independent equal-odds (binomial) noise would predict, or whether it clusters into particular 1,000-CpG regions, as seen in partially methylated domains. It compares each region's observed held count k_b against the error level the law assigns that region (eps_b), and sums the squared mismatches scaled by the binomial variance each region should have. A value near 1 says the region-to-region spread matches sampling noise around the law's own hold-error expectation; a value well above 1 flags true biological clustering of maintenance error, relevant to epipolymorphism and entropy readings taken from bisulfite sequencing data.
 
 **IAM's Law used.** Calls **Reference maintenance error at one CpG** (`EPS_DOMAIN`).
 
@@ -153,7 +153,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Read against.** DERIVED: spectrum of the map of departures from the law (ratio to the law's white level)
 
-**Question.** At which genomic scales — fine CpG-to-CpG patches versus broad domains such as PMDs — does the departure from the derived reference level show real spatial structure rather than scatter consistent with chance?
+**Question.** At which genomic scales (fine CpG-to-CpG patches versus broad domains such as PMDs) does the departure from the derived reference level show real spatial structure rather than scatter consistent with chance?
 
 **Purpose.** Gives the scale spectrum of the departure map from the derived reference level, telling at which genomic scales (fine CpG patches or broad domains such as PMDs) departures have real spatial structure.
 
@@ -277,7 +277,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 **Equation.** `nearest gene, promoter (TSS +/- 2 kb) / body / intergenic; island / shore / shelf / open sea`  
 *Symbols:* pos(CpG) = genomic coordinate of the site; TSS(g) = transcription start site of gene g; 2kb = promoter window used; island/shore/shelf/open sea = standard CpG-density annotation bands relative to a CpG island
 
-**What it does.** This is the address label for a CpG site: which gene it sits near, whether it falls in a promoter or gene body, and what CpG-density neighborhood it occupies. Reviewers use this to read methylation biology correctly — promoter CpG islands behave differently from gene-body CpGs or open-sea CpGs under maintenance methylation by DNMT1, de novo methylation by DNMT3A/B, and TET demethylation, and PMDs are defined relative to this same domain context. It is the locator layer that sits beside, not inside, the performance score — identify by the address, score by the performance.
+**What it does.** This is the address label for a CpG site: which gene it sits near, whether it falls in a promoter or gene body, and what CpG-density neighborhood it occupies. Reviewers use this to read methylation biology correctly: promoter CpG islands behave differently from gene-body CpGs or open-sea CpGs under maintenance methylation by DNMT1, de novo methylation by DNMT3A/B, and TET demethylation, and PMDs are defined relative to this same domain context. It is the locator layer that sits beside, not inside, the performance score: identify by the address, score by the performance.
 
 **IAM's Law used.** none: this is address/location annotation (nearest gene, promoter versus body, CpG island/shore/shelf/open sea), a fact of the genome and its annotation, not a performance read off IAM's Law
 
@@ -390,7 +390,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Read against.** DERIVED: region families' departures from the law's level, counted by family
 
-**Question.** How many genomic places fall into each region family — copy-timing domains, clock CpGs, CpG islands, domain runs — within each cell family's layout?
+**Question.** How many genomic places fall into each region family (copy-timing domains, clock CpGs, CpG islands, domain runs) within each cell family's layout?
 
 **Purpose.** Sorts places into region families (replication-timing domains, clock CpGs, CpG islands, PMD runs) within each cell family's layout, so the law reading applies the right layout to each place.
 
@@ -475,7 +475,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Equation.** `'changed places found' only above the type's reference chance-call allowance`
 
-**What it does.** This is a filtering step for calling genuine switched CpG sites — places where maintenance methylation by DNMT1 was lost, or de novo methylation by DNMT3A/B or TET demethylation produced a real state change — out of the noisy background of bisulfite sequencing. Only sites whose switched-call count clears the cell type's reference chance-call allowance are kept as real findings, so the allowance acts as the noise floor below which a switch cannot be told apart from conversion or sequencing error. This protects downstream work (entropy, epipolymorphism, deconvolution) from being populated by artifacts of the assay rather than true changes in methylation state.
+**What it does.** This is a filtering step for calling genuine switched CpG sites (places where maintenance methylation by DNMT1 was lost, or de novo methylation by DNMT3A/B or TET demethylation produced a real state change) out of the noisy background of bisulfite sequencing. Only sites whose switched-call count clears the cell type's reference chance-call allowance are kept as real findings, so the allowance acts as the noise floor below which a switch cannot be told apart from conversion or sequencing error. This protects downstream work (entropy, epipolymorphism, deconvolution) from being populated by artifacts of the assay rather than true changes in methylation state.
 
 **IAM's Law used.** none: this is a chance-call allowance set from sequencing/conversion error behavior, not a reading of M, G_OVER_F, EPS_LAW or any other law-module quantity; the row's own law_link marks it 'not the law: measured allowance'
 
@@ -512,14 +512,14 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Read against.** DERIVED: shapes of regions departing from the law
 
-**Question.** Beyond how much of the genome departs from its reference methylation level, what shape do the departure regions take — how much area do they cover, how long is their boundary, and how many separate patches are there?
+**Question.** Beyond how much of the genome departs from its reference methylation level, what shape do the departure regions take: how much area do they cover, how long is their boundary, and how many separate patches are there?
 
 **Purpose.** Describes the shape of departure regions (area, boundary length, number of patches), separating domain-level departures such as PMD-like excursions from scattered CpG-level departures with the same area.
 
 **Equation.** `Minkowski functionals (area, boundary length, Euler characteristic) of the region where |z| > threshold`  
 *Symbols:* z = per-CpG or per-domain deviation of observed methylation from the reference level; threshold = cutoff applied to |z| to define an excursion set; Area = fraction of the mapped region inside the excursion set; Boundary length = total perimeter separating excursion from non-excursion sequence; Euler characteristic = connectivity count (patches minus holes) of the excursion set, i.e. the 'number of regions'
 
-**What it does.** This treats the methylation-departure map the way a partially methylated domain (PMD) boundary map is read: not just how much of the genome has moved from its reference level, but whether that departure forms a few large contiguous domains, many scattered small patches, or something with holes — a topology on top of the usual methylation entropy or epipolymorphism counts. That shape distinguishes genuine domain-level departure (e.g. PMD-like excursions) from scattered CpG-level noise with the same total area, which single summary statistics (mean deviation, fraction exceeding threshold) cannot tell apart.
+**What it does.** This treats the methylation-departure map the way a partially methylated domain (PMD) boundary map is read: not just how much of the genome has moved from its reference level, but whether that departure forms a few large contiguous domains, many scattered small patches, or something with holes: a topology on top of the usual methylation entropy or epipolymorphism counts. That shape distinguishes genuine domain-level departure (e.g. PMD-like excursions) from scattered CpG-level noise with the same total area, which single summary statistics (mean deviation, fraction exceeding threshold) cannot tell apart.
 
 **IAM's Law used.** none: a statistical morphology method borrowed from cosmology (characterizing CMB temperature-fluctuation excursion-set shape) and repurposed here to describe the geometry of methylation-departure excursion sets; it is not a law computation and calls no law_module function
 

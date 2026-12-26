@@ -605,7 +605,7 @@ Detection uses stage_deconv_tools.look_elsewhere together with deconv_tools.cell
 **Equation.** `the declared cell word against the Deconvolver's top type and family`  
 *Symbols:* declared_cell_type = the cell/tissue label submitted with the sample; Deconvolver.top_type = the highest-weight cell type returned by the atlas-based deconvolution; Deconvolver.top_family = the broader lineage family of that top type; agree/disagree = the check's output flag
 
-**What it does.** Before any methylation-entropy or epipolymorphism scoring is trusted, the pipeline has to know which cell it is actually looking at — deconvolution first, scoring second. This check catches a mislabeled, swapped, or contaminated sample by comparing what was declared against what the Deconvolver's CpG-methylation-based identification actually recovers as the dominant type and family, so a label error doesn't get carried forward into reference-level comparisons downstream.
+**What it does.** Before any methylation-entropy or epipolymorphism scoring is trusted, the pipeline has to know which cell it is actually looking at: deconvolution first, scoring second. This check catches a mislabeled, swapped, or contaminated sample by comparing what was declared against what the Deconvolver's CpG-methylation-based identification actually recovers as the dominant type and family, so a label error doesn't get carried forward into reference-level comparisons downstream.
 
 **IAM's Law used.** none: this is a chain/identity rule, not a law reading - it only compares a declared label against the Deconvolver's inferred top type and family; it computes no IAM's Law, reference level, or operating-range quantity
 
@@ -984,11 +984,11 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 **Purpose.** Stacks weak evidence across all of a candidate cell type's marker CpGs, each weighted by its precision, into one combined detection score for whether that cell's signature is present in a plasma mixture.
 
 **Equation.** `z_X = sum_i w_i (y_i - p_others,i) / sqrt(sum_i w_i^2 var_i), w_i = brilliance`  
-*Symbols:* {'z_X': 'stacked detection statistic for cell type X, pooled over marker CpG sites', 'i': "index running over the cell type's marker CpG sites", 'y_i': 'observed methylation signal at site i (e.g. methylated-read fraction from bisulfite sequencing of the cfDNA)', 'p_others,i': "expected signal at site i under the competing ('not X') cell-type model", 'w_i': "brilliance weight for site i — how much that site's evidence is trusted relative to its own noise", 'var_i': 'variance of the signal at site i across unique sequencing runs'}
+*Symbols:* {'z_X': 'stacked detection statistic for cell type X, pooled over marker CpG sites', 'i': "index running over the cell type's marker CpG sites", 'y_i': 'observed methylation signal at site i (e.g. methylated-read fraction from bisulfite sequencing of the cfDNA)', 'p_others,i': "expected signal at site i under the competing ('not X') cell-type model", 'w_i': "brilliance weight for site i: how much that site's evidence is trusted relative to its own noise", 'var_i': 'variance of the signal at site i across unique sequencing runs'}
 
 **What it does.** Any single marker CpG is too noisy on its own to call a cell type present in a cfDNA mixture, so this stacks the weak evidence from many sites into one combined score, each site weighted by how reliable (brilliant) its own signal is. It is the pooling step that follows deconvolution's address-finding: once reads are assigned to a candidate cell type (the atlas step), this collects the methylation evidence across that cell type's marker sites into a single per-cell detection number before any scoring against the reference level is attempted. The weighting-and-stacking idea is carried over from cosmology's practice of stacking many individually sub-threshold signals to recover a collective detection (stacked maps), not from a methylation-specific method.
 
-**IAM's Law used.** none: this is a detection/aggregation statistic over raw per-site methylation evidence (brilliance-weighted stacking, credited to cosmology's stacked-map practice), computed before any IAM's Law scoring is applied — it feeds the per-cell evidence pool that a later Law step reads, but calls no law constant or law function itself
+**IAM's Law used.** none: this is a detection/aggregation statistic over raw per-site methylation evidence (brilliance-weighted stacking, credited to cosmology's stacked-map practice), computed before any IAM's Law scoring is applied: it feeds the per-cell evidence pool that a later Law step reads, but calls no law constant or law function itself
 
 **Why it is built this way.** A cell too faint at any one marker can show when every marker is added with its sign. The weights never depend on the sample's own levels, because a weight built from the data correlates with the residual it multiplies and biases z. Refitting without k is the conservative choice: only signal the other cells cannot take counts for k.
 
@@ -1004,7 +1004,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **In power-system terms.** *detection of a small hidden injection from its residual signature* (same job (link weak: for review)). A small unmetered generator is found by projecting the estimator's residuals onto that generator's sensitivity pattern across many measurements. The other cells are fitted first, and what remains is summed over one cell's marker CpGs, each weighted by how well it sees that cell, to give one detection score.
 
-**Other inputs.** y_i (observed per-site methylated-read fraction from bisulfite sequencing), p_others,i (expected signal under the alternative cell-type model), var_i (per-site variance across unique runs), w_i/brilliance (a precision weight per marker site) — all drawn from the per-marker evidence table (unique-run entries), none from the law module
+**Other inputs.** y_i (observed per-site methylated-read fraction from bisulfite sequencing), p_others,i (expected signal under the alternative cell-type model), var_i (per-site variance across unique runs), w_i/brilliance (a precision weight per marker site): all drawn from the per-marker evidence table (unique-run entries), none from the law module
 
 **What it produces.** [Each called cell's own stacked evidence (z)](HB_6_everything_iamcell_reports.md#res-cell-shares-confirmation-z); [Per-cell tool readings](HB_6_everything_iamcell_reports.md#res-deconv-tools-cells); [The Information Sphere](HB_6_everything_iamcell_reports.md#res-law-sphere).
 
@@ -1152,7 +1152,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **What it does.** This measures how deeply protected or dipped the cfDNA coverage is across each cell type's open-chromatin unmethylated runs, giving a nucleosome-footprint signature per cell type. Fitting plasma coverage as a mixture of these signatures (least squares) recovers the cell-of-origin shares before anything about methylation entropy or epipolymorphism is scored. It is the address-finding step: deconvolve first, then score each cell on the law, per the instrument's own ordering of identity before performance.
 
-**IAM's Law used.** none: this is an atlas/address (Globe) step, not a Information Sphere score — identity is established from coverage-dip geometry at unmethylated runs, not from M, EPS_LAW, or any LND/E_DOMAIN function; law scoring is applied afterward, per cell, once shares are fixed
+**IAM's Law used.** none: this is an atlas/address (Globe) step, not a Information Sphere score: identity is established from coverage-dip geometry at unmethylated runs, not from M, EPS_LAW, or any LND/E_DOMAIN function; law scoring is applied afterward, per cell, once shares are fixed
 
 **How it works.** For each atlas cell, its unique unmethylated runs (open in that cell alone; the atlas's per-cell runs) give run centers. footprint counts fragment midpoints within +/-73 bp of a center (half a 147 bp nucleosome core) against midpoints in flanks 1,000-3,000 bp away on both sides, per bp: footprint = 1 - center density / flank density, with an error from the two Poisson counts. Because each cell's runs are open in that cell only, the least-squares design is the identity, so each cell's share is its non-negative footprint over the sum of footprints. Needs an hg19 paired-end BAM. Output fragment_channel.F2 per cell: runs, center and flank fragments, footprint and error, share. Resolution: fragment midpoints at run centers, per cell.
 
@@ -1166,7 +1166,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Other inputs.** cfDNA sequencing coverage tracks (platform: sequencing, route: plasma/mixtures); open-chromatin / bare-run coordinates from the atlas (at:[Unmethylated regions and DNA methylation valleys (unmethylated runs)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at12)); least-squares fit of observed plasma dip against per-cell footprint references
 
-**Why it is measured, not derived.** Coverage depth, fragment protection, and dip shape at open-chromatin loci are properties of the sequencing instrument, library preparation, and fragment-length distribution of the plasma sample itself — IAM's Law gives reference levels and hold/stray behavior for methylation state, not fragmentomic coverage geometry, so this footprint and its least-squares mixture fit must be measured from the assay, not generated from M or EPS_LAW.
+**Why it is measured, not derived.** Coverage depth, fragment protection, and dip shape at open-chromatin loci are properties of the sequencing instrument, library preparation, and fragment-length distribution of the plasma sample itself: IAM's Law gives reference levels and hold/stray behavior for methylation state, not fragmentomic coverage geometry, so this footprint and its least-squares mixture fit must be measured from the assay, not generated from M or EPS_LAW.
 
 **What it produces.** [Nucleosome footprint](HB_6_everything_iamcell_reports.md#res-fragment-channel-f2); [Footprint places](HB_6_everything_iamcell_reports.md#res-fragment-channel-f2-places).
 
@@ -1245,7 +1245,7 @@ Cells with no runs of their own. The score reads a cell only on runs that no oth
 
 **Other inputs.** footprint_share (fragmentomics/nucleosome-footprint pipeline, stage_fragments.py, fragment channel); deconvolver_share (methylation deconvolution against the atlas, node at:[Unmethylated regions and DNA methylation valleys (unmethylated runs)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at12)); both computed on the same plasma mixture sample
 
-**Why it is measured, not derived.** Delta_X is the disagreement between two separate measurement pipelines (a fragmentomics assay and a methylation-deconvolution pipeline) applied to one sample; it reflects the sample's fragment/methylation data and the behavior of two distinct instruments, not a quantity IAM's Law generates — the law gives per-CpG hold and stray reference physics, not cross-platform agreement between independent technologies.
+**Why it is measured, not derived.** Delta_X is the disagreement between two separate measurement pipelines (a fragmentomics assay and a methylation-deconvolution pipeline) applied to one sample; it reflects the sample's fragment/methylation data and the behavior of two distinct instruments, not a quantity IAM's Law generates: the law gives per-CpG hold and stray reference physics, not cross-platform agreement between independent technologies.
 
 **What it produces.** [Fragments versus methylation](HB_6_everything_iamcell_reports.md#res-fragment-channel-f4).
 
