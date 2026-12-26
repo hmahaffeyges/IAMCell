@@ -1412,10 +1412,12 @@ detail</a></li>
 <li><a href="#stages">A.2 Stages of identification and measurement,
 beside Planck and the CMB</a></li>
 <li><a href="#new">A.3 New to the field</a></li>
-<li><a href="#releases">A.4 The four releases</a></li>
-<li><a href="#sec-prior">A.5 Prior art: what the field has, and what
+<li><a href="#cmbtools">A.4 Methods carried over from
+cosmic-microwave-background analysis</a></li>
+<li><a href="#releases">A.5 The four releases</a></li>
+<li><a href="#sec-prior">A.6 Prior art: what the field has, and what
 this adds</a></li>
-<li><a href="#primer">A.6 The power-grid primer</a></li>
+<li><a href="#primer">A.7 The power-grid primer</a></li>
 </ul>
 <p><strong><a href="#part-i">I. Index</a></strong></p>
 <ul>
@@ -30929,8 +30931,236 @@ observer&#39;s form.</li>
 </ul>
 </blockquote>
 <p><a href="#contents">Back to contents</a></p>
+<p><a id="cmbtools"></a></p>
+<h2 id="a4-methods-carried-over-from-cosmic-microwave-background-analysis">A.4
+Methods carried over from cosmic-microwave-background analysis</h2>
+<p>Cosmologists turned a noisy map of the microwave sky into precise
+numbers by comparing it, pixel by pixel and scale by scale, with what
+theory predicts. IAMCell reads a methylome the same way: the sample is
+the map and IAM&#39;s Law is the theory. Each row is a step of that analysis
+that runs in IAMCell, what it is here, and when it runs.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>CMB analysis step</th>
+<th>In IAMCell</th>
+<th>When it runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Foundations</td>
+<td>Spherical harmonic decomposition (incl. E/B polarization)</td>
+<td>The angular power spectrum of the sample&#39;s departure map along the
+genome: at which scale departures from the law sit, single CpGs,
+regions, domains or chromosome arms</td>
+<td>every sequenced sample with per-CpG counts</td>
+</tr>
+<tr>
+<td>Foundations</td>
+<td>Monopole, dipole, quadrupole, low-l</td>
+<td>Monopole and dipole of the departure map: the sample&#39;s overall shift
+from the law and any large-scale tilt, removed before regions are
+read</td>
+<td>every genome-map reading</td>
+</tr>
+<tr>
+<td>Foundations</td>
+<td>Cosmic variance</td>
+<td>Person-to-person spread per site, measured once from donors; it sets
+the width of the operating range around 1, never the 1 itself</td>
+<td>every reading&#39;s operating range</td>
+</tr>
+<tr>
+<td>Instrument</td>
+<td>Bandpass calibration</td>
+<td>Conversion meters: non-conversion on CpH, the lambda spike-in where
+present and the islands meter; each library&#39;s chemical response measured
+on its own calls</td>
+<td>every sequenced sample, before any reading</td>
+</tr>
+<tr>
+<td>Instrument</td>
+<td>Gain calibration / drift</td>
+<td>The laboratory term: one calibration number per laboratory, the same
+for every cell type</td>
+<td>every reading on the law</td>
+</tr>
+<tr>
+<td>Instrument</td>
+<td>Scanning strategy</td>
+<td>Read depth, coverage per chromosome and the pile-up mask: the
+coverage pattern of the run</td>
+<td>intake, every sample</td>
+</tr>
+<tr>
+<td>Time-ordered data to maps</td>
+<td>TOD analysis</td>
+<td>Reproducible alignment from raw reads to molecule files with a fixed
+aligner</td>
+<td>raw-read (FASTQ) input</td>
+</tr>
+<tr>
+<td>Time-ordered data to maps</td>
+<td>De-glitching and data cuts</td>
+<td>Molecule-end damage (M-bias), duplicate removal, the pile-up mask
+and the variant guard: bad calls cut before any reading</td>
+<td>every sequenced sample</td>
+</tr>
+<tr>
+<td>Time-ordered data to maps</td>
+<td>Noise modeling (1/f, correlated)</td>
+<td>Read-half noise: the sample&#39;s own measurement noise, from two halves
+of its reads</td>
+<td>every sequenced sample</td>
+</tr>
+<tr>
+<td>Time-ordered data to maps</td>
+<td>Transfer functions</td>
+<td>The counter&#39;s exact expectation: the law is passed through the same
+counting rule as the data, so the pipeline&#39;s own filtering cancels
+out</td>
+<td>every reading on molecules</td>
+</tr>
+<tr>
+<td>Pixelization</td>
+<td>HEALPix pixelization</td>
+<td>Equal-area pixelization of the genome (HEALPix), so every region
+weighs the same in the map and in its statistics</td>
+<td>every sample with counts</td>
+</tr>
+<tr>
+<td>Pixelization</td>
+<td>Masks and apodization</td>
+<td>Masks: the sex chromosomes, chrM, allele-specific sites and the
+ENCODE blacklist set aside from per-CpG readings</td>
+<td>every per-CpG reading</td>
+</tr>
+<tr>
+<td>Pixelization</td>
+<td>Cut-sky mode coupling, pseudo-C_l, MASTER</td>
+<td>Mode-coupling correction for the masked parts of the genome
+(MASTER)</td>
+<td>every genome-map reading</td>
+</tr>
+<tr>
+<td>Power spectra</td>
+<td>Pseudo-C_l on masked sky</td>
+<td>Pseudo-C_ℓ power spectrum on the masked genome</td>
+<td>every genome-map reading</td>
+</tr>
+<tr>
+<td>Power spectra</td>
+<td>Bandpowers</td>
+<td>Binned bandpowers of the genome-map power spectrum</td>
+<td>every genome-map reading</td>
+</tr>
+<tr>
+<td>Likelihoods</td>
+<td>Covariance matrices</td>
+<td>Covariance: person-to-person covariance along the genome, a block
+bootstrap along the genome in the cell-share call, and each sample&#39;s
+metering uncertainty</td>
+<td>every reading with an uncertainty</td>
+</tr>
+<tr>
+<td>Likelihoods</td>
+<td>End-to-end simulations</td>
+<td>End-to-end simulations: a simulation set, inject-and-recover tests
+and planted known answers</td>
+<td>every test of the instrument</td>
+</tr>
+<tr>
+<td>Likelihoods</td>
+<td>Null tests</td>
+<td>Null tests: shuffled and sign-flipped maps, the read-half null and
+planted checks</td>
+<td>genome map, noise, every test</td>
+</tr>
+<tr>
+<td>Theory engines</td>
+<td>Boltzmann solvers (CAMB/CLASS)</td>
+<td>IAM&#39;s Law as the theory engine: every expected level comes from the
+ATP drive M and the cell&#39;s own layout, so the 1 comes from physics, not
+from control samples</td>
+<td>every reading on the law</td>
+</tr>
+<tr>
+<td>Theory engines</td>
+<td>Recombination physics</td>
+<td>The law&#39;s microphysics: M, the restore-to-loss odds, the
+steady-state maintenance error and the lower fixed point</td>
+<td>inside every expected level</td>
+</tr>
+<tr>
+<td>Theory engines</td>
+<td>Line-of-sight integration</td>
+<td>Domain looseness, integrated over ±125 kb around each CpG</td>
+<td>every expected level</td>
+</tr>
+<tr>
+<td>Inference</td>
+<td>Tension metrics</td>
+<td>Tension checks: the identification read side by side with the
+sample&#39;s label (label check)</td>
+<td>every sample</td>
+</tr>
+<tr>
+<td>Polarization</td>
+<td>E/B separation</td>
+<td>Two independent modes of one record, read separately: the methylated
+side (maintenance) and the unmethylated side (de novo writing)</td>
+<td>every reading</td>
+</tr>
+<tr>
+<td>Non-Gaussianity</td>
+<td>Minkowski functionals / topology</td>
+<td>Minkowski functionals of the departure map: the shape of where
+departures cluster</td>
+<td>every genome-map reading</td>
+</tr>
+<tr>
+<td>Isotropy</td>
+<td>Look-elsewhere discipline</td>
+<td>False-discovery control (Benjamini-Hochberg) inside cell calling and
+the Locator</td>
+<td>cell calling and the Locator</td>
+</tr>
+<tr>
+<td>External</td>
+<td>Joint likelihoods with shared covariance</td>
+<td>A covariance shared by the cells of one person: the shared offset of
+all cells of one sample, and each cell read against the person&#39;s own
+cells</td>
+<td>every sample with two or more cells</td>
+</tr>
+<tr>
+<td>Computation</td>
+<td>Public compressed likelihoods</td>
+<td>Public compressed products: the published atlases and each sample&#39;s
+results file</td>
+<td>every release</td>
+</tr>
+<tr>
+<td>Computation</td>
+<td>Blinding</td>
+<td>Blinding: every test&#39;s bars written before the result; sealed
+tests</td>
+<td>every test</td>
+</tr>
+<tr>
+<td>Computation</td>
+<td>Reproducibility discipline</td>
+<td>Reproducibility: one source for every document, commit gates, a
+replication folder and Zenodo deposits</td>
+<td>always</td>
+</tr>
+</tbody>
+</table>
+<p><a href="#contents">Back to contents</a></p>
 <p><a id="releases"></a></p>
-<h2 id="a4-the-four-releases">A.4 The four releases</h2>
+<h2 id="a5-the-four-releases">A.5 The four releases</h2>
 <p>The work is released as four linked records, each with its own DOI,
 and the IAMCell repository has one folder for each. Every row of this
 database belongs to exactly one of them; the build refuses a row that
@@ -31775,6 +32005,11 @@ separate a mixture against measured references and stop at the shares.
 This one uses a physically derived reference, and after identifying the
 cells it reads each one&#39;s maintenance and de novo writing on the law,
 which is what plasma-based detection of a single organ needs.</p>
+<p><strong>Methods from cosmology.</strong> Every
+cosmic-microwave-background analysis step that runs in IAMCell, with
+what it is here and when it runs, is listed in the Instrument Handbook,
+annex A.4, Methods carried over from cosmic-microwave-background
+analysis.</p>
 <p><strong>In this database (48 rows):</strong> <a href="#row-k20">K20</a>, <a href="#row-b01">B01</a>, <a href="#row-b47">B47</a>, <a href="#row-r04">R04</a>, <a href="#row-b41">B41</a>, <a href="#row-t33">T33</a>, <a href="#row-b45">B45</a>, <a href="#row-b02">B02</a>, <a href="#row-b03">B03</a>, <a href="#row-b04">B04</a>, <a href="#row-b05">B05</a>, <a href="#row-b06">B06</a>, <a href="#row-b07">B07</a>, <a href="#row-b09">B09</a>, <a href="#row-b10">B10</a>, <a href="#row-b12">B12</a>, <a href="#row-b13">B13</a>, <a href="#row-b14">B14</a>, <a href="#row-b15">B15</a>, <a href="#row-b16">B16</a>, <a href="#row-b17">B17</a>, <a href="#row-b18">B18</a>, <a href="#row-b19">B19</a>, <a href="#row-b20">B20</a>, <a href="#row-b21">B21</a>, <a href="#row-b22">B22</a>, <a href="#row-b23">B23</a>, <a href="#row-b24">B24</a>, <a href="#row-b25">B25</a>, <a href="#row-b26">B26</a>, <a href="#row-b27">B27</a>, <a href="#row-b28">B28</a>, <a href="#row-b29">B29</a>, <a href="#row-b30">B30</a>, <a href="#row-b31">B31</a>, <a href="#row-b32">B32</a>, <a href="#row-b33">B33</a>, <a href="#row-b34">B34</a>, <a href="#row-b35">B35</a>, <a href="#row-b36">B36</a>, <a href="#row-b37">B37</a>, <a href="#row-b38">B38</a>, <a href="#row-b44">B44</a>, <a href="#row-b39">B39</a>, <a href="#row-b40">B40</a>, <a href="#row-b42">B42</a>, <a href="#row-b43">B43</a>, <a href="#row-j03">J03</a>.</p>
 <p><strong>Methods and data credited.</strong> Reference-based
 deconvolution: Moss J. et al. (2018) Nat. Commun. 9:5068 (meth_atlas);
@@ -33770,7 +34005,7 @@ the current report builder lacks it.</td>
 </table>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="sec-prior"></a></p>
-<h2 id="a5-prior-art-what-the-field-has-and-what-this-adds">A.5 Prior
+<h2 id="a6-prior-art-what-the-field-has-and-what-this-adds">A.6 Prior
 art: what the field has, and what this adds</h2>
 <p><a id="prior-deconvolution"></a></p>
 <h3 id="deconvolution">Deconvolution</h3>
@@ -33859,7 +34094,7 @@ fragment ends).</p>
 Cristiano et al., Nature 570:385 (2019); Doebley et al. (Griffin)</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="primer"></a></p>
-<h2 id="a6-the-power-grid-primer">A.6 The power-grid primer</h2>
+<h2 id="a7-the-power-grid-primer">A.7 The power-grid primer</h2>
 <p>The same quantities in a grid operator&#39;s terms. <em>same
 equation</em>: the mathematics is identical; <em>analogy</em>: a
 picture, not a result; <em>method</em>: the same engineering
