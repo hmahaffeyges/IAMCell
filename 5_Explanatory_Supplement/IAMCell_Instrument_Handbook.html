@@ -1481,25 +1481,33 @@ for a sample, each linked to the instrument that computes it.</li>
 Planck&#39;s, what is new to the field, the releases, prior art and the
 power-grid primer.</li>
 </ol>
-<p><strong>The repository</strong> carries the same instrument as four
-releases: | Folder | Release | What it is | The field&#39;s word | What only
-IAMCell does | |---|---|---|---|---| | <code>1_atlases/</code> | IAMCell
-Atlases | Atlas_IAMCell v3 (sequencing) and IAM-Atlas v2.1 (arrays) |
-reference methylation atlas | each CpG carries the law&#39;s state and
-level; noise maps separate the person from the counting; birthmarks are
-graded by uniqueness | | <code>2_reference_scale/</code> | IAMCell
-Reference Scale | the law module, its equations and their checks | none
-(nearest: a reference standard) | the floor, the reference point and the
-ceiling from ATP and temperature, with no controls | |
-<code>3_deconvolution_suite/</code> | IAMCell Deconvolution Suite | the
-Deconvolver and its tools, one procedure for sequencing and arrays |
-reference-based cell-type deconvolution | identification in Planck&#39;s
-order: masks, a calibration line, weighting, the call with an
-unknown-cell column, confirmation across independent evidence, an
-interval on every share | | <code>4_fidelity_suite/</code> | IAMCell
-Fidelity Suite | the one button: intake, the meters, every reading and
-the report | pipeline or workflow | every reading on the law&#39;s scale,
-cell by cell, with its uncertainty, from one sample |</p>
+<p><strong>The repository</strong> carries one instrument, the chain,
+whole in one folder, and four releases that describe its parts. Folders
+1 to 4 are guides that link into the chain; they hold no second copy of
+its code. | Folder | Release | What it is | The field&#39;s word | What only
+IAMCell does | |---|---|---|---|---| | <code>IAMCell_Instrument/</code>
+| the chain | the whole instrument: one program, run from one button
+(<code>chain/interface/run_sample.py</code>), that uses all four parts
+below together | pipeline or workflow | one sample in; every reading on
+the law&#39;s scale, cell by cell, with its uncertainty | |
+<code>1_atlases/</code> | IAMCell Atlases | Atlas_IAMCell v3
+(sequencing) and IAM-Atlas v2.1 (arrays) | reference methylation atlas |
+each CpG carries the law&#39;s state and level; noise maps separate the
+person from the counting; birthmarks are graded by uniqueness | |
+<code>2_reference_scale/</code> | IAMCell Reference Scale | the law
+module, its equations and their checks | none (nearest: a reference
+standard) | the floor, the reference point and the ceiling from ATP and
+temperature, with no controls | | <code>3_deconvolution_suite/</code> |
+IAMCell Deconvolution Suite | the Deconvolver and its tools, one
+procedure for sequencing and arrays | reference-based cell-type
+deconvolution | identification in Planck&#39;s order: masks, a calibration
+line, weighting, the call with an unknown-cell column, confirmation
+across independent evidence, an interval on every share | |
+<code>4_fidelity_suite/</code> | IAMCell Fidelity Suite | the readings:
+intake, the meters, every reading and the report (code in
+<code>IAMCell_Instrument/</code>) | methylation scoring and quality
+control | every reading on the law&#39;s scale, cell by cell, with its
+uncertainty, from one sample |</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="lets"></a></p>
 <h2 id="13-what-knowing-the-equations-of-state-lets-you-do">1.3 What
@@ -32388,7 +32396,9 @@ comes, for the whole sample and for every cell type found in it, a
 reading on the reference scale with its uncertainty: how far it sits
 from the reference point 1, from the lower bound and from the upper
 bound. It requires the other three releases and lists them as
-dependencies.</p>
+dependencies. Its code is the chain itself, kept whole in
+<code>IAMCell_Instrument/</code>; this folder is a guide that links into
+it and holds no second copy.</p>
 <p><strong>What it contains.</strong></p>
 <ul>
 <li><strong>Intake and meters</strong>: file, genome build and sex
