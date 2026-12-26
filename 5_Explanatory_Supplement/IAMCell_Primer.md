@@ -5,8 +5,6 @@
 <sub><sub>Original artwork for IAMCell.</sub></sub>
 
 
-*What IAMCell measures, why it can, and what that opens up. For physicists, biologists, engineers and anyone curious.*
-
 ---
 
 ## IAMCell in one minute
