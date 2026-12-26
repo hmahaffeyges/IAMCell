@@ -1,5 +1,5 @@
 # The law module: the equations of state of the methylome
-**IAMCell: Physics of Informational Fidelity & Metrology in the Methylome — a study sheet**
+**IAMCell: Physics of Informational Fidelity & Metrology of the Methylome — a study sheet**
 
 *Every value of the law below is computed from the instrument's law module; none is typed. Measured values quoted beside them are given with their sources. The full derivations, with every step and argument, are in the long form ([IAM_LAW_DERIVATION_LONG_FORM.md](IAM_LAW_DERIVATION_LONG_FORM.md), in this folder); `IAMCell_equations.py` and `iam_law_checks.py`, beside it, reproduce every number.*
 

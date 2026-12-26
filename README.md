@@ -1,3 +1,5 @@
+![IAMCell: Physics of Informational Fidelity, Metrology of the Methylome](5_Explanatory_Supplement/figures/iamcell_logo.jpg)
+
 ![IAMCell: the early universe beside a black hole, a fertilized egg's zinc spark beside the genome](5_Explanatory_Supplement/figures/iamcell_banner.jpg)
 
 <sub>Fidelity begins and entropy ends: a new record and a saturating one, in the sky and in the cell: the early universe beside a black hole, a fertilized egg's zinc spark beside the genome (an analogy).</sub><br>
@@ -5,7 +7,7 @@
 
 **IAMPerformance Inter-Domain Research Institute**
 
-# IAMCell: Physics of Informational Fidelity & Metrology in the Methylome
+# IAMCell: Physics of Informational Fidelity & Metrology of the Methylome
 
 ### IAM's Law: Informational Actualization and the Mach of the Methylome
 
@@ -16,6 +18,10 @@ IAMCell measures DNA methylation as what it physically is: not a static mark, bu
 We offer the field a physically derived reference scale for DNA methylation: an energy scale in units of k_BT whose fixed points (a lower bound, a reference point and an upper bound) are computed from the free energy of ATP hydrolysis and the cell's temperature, not set from control samples. Its values are traceable to the SI's defining constants and stated with their uncertainty, and each laboratory enters only through a measured calibration term. The scale follows from a candidate physical law, the foundation of the Informational Actualization Model; we call its application a physical metrology of the methylome. Most research focuses on location; ours focuses on performance. Where the field asks what and where, we ask how and why. Instead of only looking for answers in what has already been recorded, we are asking questions no one has asked before.
 
 ## Why this matters
+
+![IAM's Universe: a zoom from the cell to one CpG](5_Explanatory_Supplement/figures/iam_ill_universe.png)
+
+<sub>**IAM's Universe.** From a whole cell down to a single CpG, and what IAMCell reads at every scale.</sub>
 
 **A record that has to be paid for.** Most of the field knows DNA methylation as marks that are written and then copied. Physics sees something more: a record that is lost continuously and restored continuously, paid for as it goes, the way computer memory is refreshed or a quantum bit is error-corrected. Landauer showed in 1961 that settling one bit costs at least *k*<sub>B</sub>*T* ln 2, and this was verified directly in 2012 (Bérut et al., *Nature* 483, 187). Jacobson showed in 1995 that the same thermodynamics, applied at horizons, yields Einstein's field equations as an equation of state (*Phys. Rev. Lett.* 75, 1260). IAM's Law, a candidate law of physics offered here for test, names the surface where the price is paid: for the cell, the chromatin at 310 K, with one ATP of one ATP. *Established:* Landauer, Jacobson. *Candidate law:* IAM's Law. *Derived from it:* everything below.
 
@@ -211,7 +217,7 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 
 ## IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit e5ca1348d each time the documents are built.
+Counted from the instrument's code and outputs at commit f9c043e4c each time the documents are built.
 
 | | Count |
 |---|---:|

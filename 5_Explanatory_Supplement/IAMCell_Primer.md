@@ -5,6 +5,13 @@
 
 # IAMCell Primer
 
+![IAMCell: Physics of Informational Fidelity, Metrology of the Methylome](figures/iamcell_logo.jpg)
+
+<sub>The IAMCell mark: the double helix is the gauge between two extremes, a spark of light above (a fresh record) and a black hole below (saturation).</sub>
+
+<sub><sub>Original artwork for IAMCell.</sub></sub>
+
+
 *What IAMCell measures, why it can, and what that opens up. For physicists, biologists, engineers and anyone curious.*
 
 ---
@@ -162,6 +169,13 @@ Body temperature is known to a fraction of a percent. The in-cell free energy of
 
 ### The same ratio outside the cell
 
+![The Double Helix Nebula, seen in infrared by Spitzer](figures/photo_double_helix_nebula.jpg)
+
+<sub>**A double helix in the sky.** The Double Helix Nebula near the heart of the Milky Way, about 25,000 light-years away, seen in infrared by Spitzer: the same shape the cell writes its record on.</sub>
+
+<sub><sub>Image: NASA/JPL-Caltech/M. Morris (UCLA).</sub></sub>
+
+
 The ratio is not specific to biology. Any system that keeps a record against thermal noise has an M: the energy it spends on one ordering act divided by the thermal energy at its own temperature.
 
 | System | What it spends to keep order | What it is measured against |
@@ -306,6 +320,11 @@ The chain uses all four parts together on every sample. Its code lives whole in 
 IAMCell stands on others' work and credits it gladly. From **methylation research**: the atlas measurements, the chemistry for reading tags, and sorting a mixed sample against reference cell types. From **cosmology**: the tools built to pull a faint signal out of a noisy sky, such as dividing a sphere into equal pixels, split-half noise maps, masks and end-to-end simulations. From **electrical engineering and metrology**: supply, losses, ratings, and the rule that every number carries its uncertainty.
 
 **What's new here:** IAM's Law and its nine equations of state; a fixed scale with a floor, a reference point and a ceiling; the law's level at every spot of the atlas; reading one sample without controls; measuring each cell type found in blood on the law; and one calibration number per laboratory.
+
+![The twisting pair: Ningishzida's staff, Moses' bronze serpent and the DNA double helix](figures/iam_ill_serpentstaff.png)
+
+<sub>**The twisting pair.** A coil around an upright, carried across four thousand years: Ningishzida's serpent staff from Mesopotamia, Moses and the bronze serpent, and the methylated DNA double helix that IAMCell reads today.</sub>
+
 
 ## 12. Where to go next
 

@@ -7,7 +7,7 @@
 
 **[1. Introduction](#part-1)**
 
-- [1.1 IAMCell: Physics of Informational Fidelity and Metrology in the Methylome](#masthead)
+- [1.1 IAMCell: Physics of Informational Fidelity and Metrology of the Methylome](#masthead)
 - [1.2 How this Handbook and the repository are laid out](#guide)
 - [1.3 What knowing the equations of state lets you do](#lets)
 - [1.4 What IAMCell is, and how one sample is read](#intro)
@@ -816,7 +816,7 @@
 
 <a id="masthead"></a>
 
-## 1.1 IAMCell: Physics of Informational Fidelity and Metrology in the Methylome
+## 1.1 IAMCell: Physics of Informational Fidelity and Metrology of the Methylome
 
 *IAMPerformance Inter-Domain Research Institute*
 
@@ -1223,7 +1223,7 @@ Counted from the chain's code and records each time this Handbook is built. **Th
 
 ### IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit e5ca1348d each time the documents are built.
+Counted from the instrument's code and outputs at commit f9c043e4c each time the documents are built.
 
 | | Count |
 |---|---:|
