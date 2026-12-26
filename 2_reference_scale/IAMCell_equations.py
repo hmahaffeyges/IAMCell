@@ -32,7 +32,7 @@ COSMIC_TELEMETRY = dict(   # the cosmic numbers the script prints beside the cel
 )
 
 # ---------------------------------------------------------------------------------------------------------------------------------
-# 0. TELEMETRY (GENERATED from the chain's law module, fingerprint b2a9b6eab04ae6bc, itself generated from the IAM-Web law nodes):
+# 0. TELEMETRY (GENERATED from the chain's law module, fingerprint c36e05ab2970bc75, itself generated from the IAM-Web law nodes):
 #    the measured inputs from outside, with their sources. These are the ONLY numbers the cell's derivation takes from outside.
 # ---------------------------------------------------------------------------------------------------------------------------------
 TELEMETRY = dict(
@@ -62,7 +62,7 @@ def law(DG_ATP=TELEMETRY["DG_ATP"][0], T=TELEMETRY["T_CELL"][0]):
     L['PHI'] = L['E_HOLD'] / L['M']   # [DERIVED] the share of each ATP delivered as hold (book p6_08 sec:middle_candidate)
     L['PHI_COMPACT'] = math.log(L['M']) / L['M']   # [DERIVED (approximation)] the strong-push compact form of PHI, within 1 %; printed beside PHI, never instead (book p
     L['Q_CELL'] = (1 + 1 / L['G_OVER_F']) / 3   # [DERIVED given the IAM identification] the restore balance for one restore, (1 + lost/held)/3 (book p4_15a)
-    L['N_TYPICAL'] = 2 * L['PHI']   # [DERIVED given a measured input] the domain law's amount at the typical cell: both strands of a CpG pair are restored, each
+    L['N_TYPICAL'] = 2 * L['PHI']   # [NUMERICAL AGREEMENT (Q_CELL (1 - L) at the typical cell)] the domain law's amount at the typical cell, 0.2928 kT per e-fold of looseness. The amount
     L['BALANCE_AT_FLOOR'] = (1 + math.exp(-L['M'])) / 3   # [DERIVED] the floor in balance units (Q - 1/3 = e^(-E/kT)/3) (book p4_15a)
     L['BALANCE_AT_COIN_FLIP'] = 2 / 3   # [DERIVED] a sudden write: one restore per loss, the coin flip (book p4_15a)
     L['PUMP_CEILING'] = 1 / 3   # [DERIVED] a paid pump keeps at most 1/3 of what it pays (book p6_02)
@@ -76,6 +76,8 @@ def law(DG_ATP=TELEMETRY["DG_ATP"][0], T=TELEMETRY["T_CELL"][0]):
     return L
 
 LAW0 = law()
+
+_LAW_TAGS = {'M': 'DERIVED', 'FLOOR': 'DERIVED', 'W': 'DERIVED', 'G_OVER_F': 'DERIVED', 'EPS_LAW': 'DERIVED', 'E_HOLD': 'DERIVED', 'PHI': 'DERIVED', 'PHI_COMPACT': 'DERIVED (approximation)', 'Q_CELL': 'DERIVED given the IAM identification', 'N_TYPICAL': 'NUMERICAL AGREEMENT (Q_CELL (1 - L) at the typical cell)', 'BALANCE_AT_FLOOR': 'DERIVED', 'BALANCE_AT_COIN_FLIP': 'DERIVED', 'PUMP_CEILING': 'DERIVED', 'PERSON_SHARE': 'DERIVED', 'CEILING_EPS': 'DERIVED', 'DEDW_2M': 'DERIVED', 'DE_DC': 'DERIVED', 'DRIVE_COEF': 'DERIVED given the IAM identification', 'L_STAR': 'DERIVED', 'LND_LEVEL': 'DERIVED', 'ATLAS_TERM_LAW': "MEASURED BY ROLE (the atlas laboratory's term on held calls; consistent with 1)", 'DG_ATP': 'MEASURED', 'KAPPA_POOLED': 'MEASURED BY ROLE (pooled, for cells without their own)', 'K_B': 'ESTABLISHED', 'N_A': 'ESTABLISHED', 'SD_PERSON_LND_BARE': 'MEASURED BY ROLE (person-to-person width of ln D, bare side)', 'SD_PERSON_LN_HELD': 'MEASURED BY ROLE', 'T_CELL': 'MEASURED'}   # GENERATED from the law module (one source)
 
 # Law functions (GENERATED from the law module's FUNCTIONS; numpy-vectorized; L defaults to the law at the measured inputs)
 def A_CONTROL_FREE(RATE, EPS, law_=None):
@@ -322,7 +324,6 @@ def law_angle(b, e):
     b, e = np.clip(np.asarray(b, float), 0, 1), np.clip(np.asarray(e, float), 0, 1)
     th = np.arccos(np.clip(np.sqrt(b * e) + np.sqrt((1 - b) * (1 - e)), -1.0, 1.0)); t = float(np.sqrt(np.mean(th ** 2)))
     return t, math.cos(t) ** 2, math.cos(t)
-_LAW_TAGS = {'M': 'DERIVED', 'FLOOR': 'DERIVED', 'W': 'DERIVED', 'G_OVER_F': 'DERIVED', 'EPS_LAW': 'DERIVED', 'E_HOLD': 'DERIVED', 'PHI': 'DERIVED', 'PHI_COMPACT': 'DERIVED (approximation)', 'Q_CELL': 'DERIVED given the IAM identification', 'N_TYPICAL': 'DERIVED given a measured input', 'BALANCE_AT_FLOOR': 'DERIVED', 'BALANCE_AT_COIN_FLIP': 'DERIVED', 'PUMP_CEILING': 'DERIVED', 'PERSON_SHARE': 'DERIVED', 'CEILING_EPS': 'DERIVED', 'DEDW_2M': 'DERIVED', 'DE_DC': 'DERIVED', 'DRIVE_COEF': 'DERIVED given the IAM identification', 'L_STAR': 'DERIVED', 'LND_LEVEL': 'DERIVED', 'ATLAS_TERM_LAW': "MEASURED BY ROLE (the atlas laboratory's term on held calls; consistent with 1)", 'DG_ATP': 'MEASURED', 'KAPPA_POOLED': 'MEASURED BY ROLE (pooled, for cells without their own)', 'K_B': 'ESTABLISHED', 'N_A': 'ESTABLISHED', 'SD_PERSON_LND_BARE': 'MEASURED BY ROLE (person-to-person width of ln D, bare side)', 'SD_PERSON_LN_HELD': 'MEASURED BY ROLE', 'T_CELL': 'MEASURED'}   # the law module's own tag for each derived value
 
 # ---------------------------------------------------------------------------------------------------------------------------------
 EXAMPLES = dict(   # the example and observational values the printout uses beyond the inputs table, each with its source; printed at the start of a run

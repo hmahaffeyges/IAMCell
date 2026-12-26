@@ -216,7 +216,7 @@ Every equation below is algebra once the identifications it names are granted. T
 | I2 | **The hold is a driven first passage.** A maintained mark is held against thermal kicks by a constant paid push. | First-passage times under a constant drift (drift–diffusion); the sudden limit gives odds 1. | That the restore is a passage driven by w = 2M to completion and the loss the undriven passage over the same coordinate, with each rate the inverse of its mean passage time, so the restore-to-loss odds are the slow-write rule's u_0/u_w at w = 2M. |
 | I3 | **The restore balance has Koide's form.** Q = (1 + lost/held)/3. | The form (1 + x)/3 with bounds 1/3 and 2/3 is Koide's relation for the charged-lepton masses (Y. Koide, Lett. Nuovo Cimento 34, 201 (1982); Phys. Lett. B 120, 161 (1983)), read geometrically by R. Foot (1994). | That the same form is the held-plus-lost balance of one restore, and that its value at the cell, Q_cell, is the strength of the domain term. |
 | I4 | **The held energy has Boltzmann's two-state form.** E = k_BT ln((1 − ε)/ε). | Boltzmann's two-state odds in equilibrium. | That the driven steady state's restore-to-loss odds play the role of the two-state odds, so that ln(odds) is the energy held per mark. |
-| I5 | **Both strands of a CpG pair are held.** Each strand of a CpG dyad is restored by its own transfer, each holding φ of its ATP. | The CpG dyad and maintenance at hemimethylated sites (DNMT1 with UHRF1). | That the pair answers its domain at twice one strand's kept share, n = 2φ (each strand restored independently, measured on single cells read on both strands). |
+| I5 | **Each strand of a CpG pair is restored on its own.** Each strand of a CpG dyad is restored by its own transfer and holds φ of its ATP, so the pair's held odds are one strand's. | The CpG dyad and maintenance at hemimethylated sites (DNMT1 with UHRF1). | That restores are counted per strand: at sites every cell holds, the two strands act independently (measured on single cells read on both strands). The domain amount is Q_cell (1 − L); at the typical cell it equals 2φ numerically, not as an identity. |
 | I6 | **Two removals on the unmethylated side.** A stray mark is removed by the paid restore and by active demethylation (TET), and stray writing follows the local losses. | TET-mediated active demethylation. | That the removal answers the domain at κ times the methylated side. |
 | I7 | **The nearest surface pays.** Every irreversible record is written on its nearest encoding surface at that surface's temperature, at least k_BT ln 2 per bit. | Landauer's bound (1961); the horizon thermodynamics of section 8. | That the chromatin is the cell's encoding surface, as the horizon is the universe's (section 8). |
 
@@ -423,7 +423,7 @@ $$Q_{cell} = \frac{1 + \text{lost}/\text{held}}{3} = \frac{1 + 1/(g/f)}{3} = 0.3
 | PHI | `E_HOLD / M` | 0.146408 | the share of each ATP delivered as hold |
 | PHI_COMPACT | `log(M) / M` | 0.145254 | the strong-push compact form of PHI, within 1 %; printed beside PHI, never instead |
 | Q_CELL | `(1 + 1 / G_OVER_F) / 3` | 0.348871 | the restore balance for one restore, (1 + lost/held)/3 |
-| N_TYPICAL | `2 * PHI` | 0.292815 | the domain law's amount at the typical cell: both strands of a CpG pair are restored, each by its own transfer, and each holds PHI of its ATP, so the pair holds 2 PHI |
+| N_TYPICAL | `2 * PHI` | 0.292815 | the domain law's amount at the typical cell, 0.2928 kT per e-fold of looseness. The amount's rule is Q_CELL (1 - L) (derived, met blind); 2 PHI is its value at the typical loose share L = 0.16, a numerical agreement, not an identity. The 2 is not the CpG pair: each strand is restored by its own transfer |
 | BALANCE_AT_FLOOR | `(1 + exp(-M)) / 3` | 0.333333 | the floor in balance units (Q - 1/3 = e^(-E/kT)/3) |
 | BALANCE_AT_COIN_FLIP | `2 / 3` | 0.666667 | a sudden write: one restore per loss, equal odds |
 | PUMP_CEILING | `1 / 3` | 0.333333 | a paid pump keeps at most 1/3 of what it pays |
@@ -541,10 +541,10 @@ IAM's Law makes the same first-law statement for every surface that holds a reco
 
 ### What the cell's equations rest on
 
-The cell's equations of state use only the first law at the cell's own surface, with the free energy of ATP and the cell's temperature, together with the identifications named at each section's tag (I1 to I7: one ATP; the hold as a driven first passage; the Koide form of the balance; Boltzmann's two-state form of the held energy; one ATP per CpG pair; two removals on the unmethylated side; the nearest surface pays) and the cell's measured layout. The record constraint behind the cosmic history E(a) = e^(1−1/a) is an **IAM IDENTIFICATION** (a premise), stated as such in the long-form derivation; the cell's equations do not use it.
+The cell's equations of state use only the first law at the cell's own surface, with the free energy of ATP and the cell's temperature, together with the identifications named at each section's tag (I1 to I7: one ATP; the hold as a driven first passage; the Koide form of the balance; Boltzmann's two-state form of the held energy; one restore per strand; two removals on the unmethylated side; the nearest surface pays) and the cell's measured layout. The record constraint behind the cosmic history E(a) = e^(1−1/a) is an **IAM IDENTIFICATION** (a premise), stated as such in the long-form derivation; the cell's equations do not use it.
 
 
-*Generated from the instrument's law module (fingerprint b2a9b6eab04ae6bc); every number is computed, none typed.*
+*Generated from the instrument's law module (fingerprint c36e05ab2970bc75); every number is computed, none typed.*
 
 [This part in the printed law module](IAMCELL_LAW_MODULE.md#part-12)
 
