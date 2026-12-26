@@ -21,6 +21,10 @@ For comparison, the array references the field uses give a single average level 
 
 **The atlas is calibrated, not adjusted.** The instrument carries a calibration of each atlas column against IAM's Law (`IAMCell_Instrument/chain/Runtime Matrices/Atlas_Law_Calibration`). It flags columns whose own libraries read off the law, for example from impure libraries or 5-hydroxymethylcytosine, and attaches that flag to every result that names the cell. It never changes a reading, and it cannot move the reference point, which is derived from the drive of one ATP, not fitted to any group of samples. The atlas files on Zenodo are not altered by it. The folder's README gives the rule, the 173 library readings it is built from, and a short recipe that rebuilds it.
 
+![IAM's Universe](../5_Explanatory_Supplement/figures/iam_ill_universe.png)
+
+<sub>**IAM's Universe:** from the cell to one CpG, and what IAMCell reads at each scale.</sub>
+
 *Terms used here are defined in the glossary on the main README.*
 
 ## IAMCell beside current practice

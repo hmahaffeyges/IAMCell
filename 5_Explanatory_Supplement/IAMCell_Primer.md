@@ -22,19 +22,41 @@
 
 **No cohorts. No controls.** Today, methylation research compares a sample with a control group, so the answer depends on which controls were picked. IAMCell reads each sample against the law itself. One sample is enough, every laboratory uses the same scale, and the same person can be read again later against their own earlier reading.
 
+![IAM's Universe: a zoom from the cell to one CpG](figures/iam_ill_universe.png)
+
+<sub>**IAM's Universe.** Zoom from a whole cell down to a single CpG: the power plant, the drive, the hardware, the nucleosome, the islands and the open sea, and the bit itself. At every scale, IAMCell has an instrument reading it.</sub>
+
+
 ---
 
 ## 1. The record on your DNA
 
+![A methylated DNA molecule](figures/photo_methylated_dna.jpg)
+
+<sub>**The record itself.** A DNA molecule carrying a methyl group on the C of a CpG, on both strands: one stored bit of the methylome (5-methylcytosine, in the field's word).</sub>
+
+<sub><sub>Image: Christoph Bock, Max Planck Institute for Informatics, CC BY-SA 3.0 (Wikimedia Commons).</sub></sub>
+
+
 Every cell in your body carries the same DNA, the same 3-billion-letter instruction book. Yet a liver cell and a brain cell could hardly be more different. Each one knows which pages to use because of the tags written on top of the DNA. A tag sits at a spot where the letter C is followed by G (a **CpG**) and works like a sticky note: *don't read this page here.* There are about 28 million such spots, and the full set of tags is called the **methylome**. It is how a cell remembers what it is.
 
 For decades, research has asked **where** the tags are, and which spots change in disease. IAMCell asks something new: **how and why** the record is kept, and **what it costs** to keep it.
+
+![A cell is a programmable chip](figures/iam_ill_chipstack.png)
+
+<sub>**A cell is a programmable chip.** The genome is the program library, the methylation pattern is the configuration, each methyl tag is a memory bit, and chromatin with its enzymes is the hardware. IAM's Law is the hardware test.</sub>
+
 
 ## 2. A record that runs on power
 
 The tags don't stay put. Heat jiggles them off, every copy of the DNA starts without them, and enzymes knock some loose. The cell keeps writing them back, using energy, all the time.
 
 That's exactly how a computer's memory works. Each bit in a memory chip leaks away, so the chip rewrites every bit many times a second, around the clock. Cut the power and the memory is gone. The methylome is the same: not a printed page, but a **program that is always running**, kept alive by a steady supply of fuel.
+
+![A memory that runs on power](figures/iam_panel_memory.png)
+
+<sub>**A memory that runs on power.** Like a computer's DRAM, every methyl mark leaks away to heat and is refreshed, here by the enzyme DNMT1, paid for in ATP. IAM's Law sets the price of that refresh, and the price sets the error rate.</sub>
+
 
 ## 3. IAM's Law
 
@@ -43,6 +65,11 @@ In 1961, Rolf Landauer at IBM showed that settling one bit of information always
 **IAM's Law** says where and how a living cell pays that price: on its own DNA, at its own temperature (310 K, body temperature), with the energy of one ATP. Divide one ATP's energy by the thermal energy at body temperature and you get **M** = 20.94. Every equation of state starts from that one number (section 4).
 
 Two measured inputs go in: the energy of one ATP and body temperature. Everything that follows is derived from them, the way the gas laws follow from a few constants.
+
+![The hardware test: error rate against supply voltage](figures/iam_ill_hardwaretest.png)
+
+<sub>**The hardware test.** A chip's datasheet states its bit error rate at a given supply voltage and temperature. IAM's Law does the same for the methylome, from the floor to the ceiling, with the cell's own measured ATP marked.</sub>
+
 
 ## 4. M, the Mach of the methylome
 
@@ -72,6 +99,11 @@ Two measured physical quantities go in, and nothing is fitted to biological data
 
 Because the denominator is the body's own temperature, M belongs to the organism, not to ATP alone. A dog runs at about 38.5 °C (311.65 K); with the same ATP its M is 20.84, a little lower than a human's 20.94, because the same energy stands fewer thermal kicks above a warmer bath. Mach works the same way: the same speed in warmer air is a lower Mach number.
 
+![The cell's grid in volts](figures/iam_ill_volts.png)
+
+<sub>**The cell's grid in volts.** Divide each energy by Faraday's constant and the cell reads like a power system: a millivolt noise floor, a hold on every mark, a supply per ATP. M is simply supply over noise.</sub>
+
+
 ### Three things, not two
 
 Three different things are involved, and keeping them apart prevents most misreadings:
@@ -98,6 +130,11 @@ Landauer showed that settling one bit of a record costs at least k<sub>B</sub>T 
 | The share of each ATP that ends up as hold | ln(g/f) / M | 0.146 (measured 0.147) |
 
 Change M and every line of the table changes with it. That is why the gauge has a fixed reference point that no group of control samples sets. The floor is the left end of every gauge: readings to the left of 1 move toward it, toward fewer errors and a more faithful record, and no reading can pass it. The right end is the ceiling, where every identity site sits at equal odds.
+
+![A controlled close: the ramped RC charge](figures/iam_ill_controlledclose.png)
+
+<sub>**A controlled close.** The same equation as charging a capacitor through a resistor: switch on suddenly and half the energy burns, ramp up slowly and almost all is kept. The cell's restore runs on that ramp, at x = 2M.</sub>
+
 
 ### What M is not
 
@@ -153,6 +190,11 @@ An equation of state says how a system must behave given its basic conditions. F
 
 Each one is derived in full, with a script that recomputes it, in the repository's reference scale.
 
+![Datasheet: the human methylome](figures/iam_ill_datasheet.png)
+
+<sub>**Datasheet: the human methylome.** The methylome read as a memory chip, with its pins and its ratings. Every row says whether it is counted, measured, established or derived.</sub>
+
+
 ## 6. Comparing versus measuring: the thermometer
 
 Picture checking for a fever without a thermometer. All you can do is touch foreheads and compare. Is this one warmer than the others? It depends on whose foreheads you picked.
@@ -173,6 +215,11 @@ A single sample gets a reading: how far it sits from 1 and how far from the ceil
 - **To the left:** fewer errors, more fidelity, toward the floor.
 - **To the right:** less fidelity, more disorder, toward the ceiling. Tumors and cancer cells sit here. They don't fall apart; they write more, filling their record while keeping their identity.
 
+![Regulation against disturbance](figures/iam_ill_regulation.png)
+
+<sub>**Regulation against disturbance.** With the cell's supply, nearly every point on the board stays on schedule. Without it, every point drifts to equal odds and the record says nothing at all.</sub>
+
+
 ## 7. What changes for the field
 
 Methylation research has leaned on statistics for good reasons. Measuring the record destroys it, so each sample is one frozen snapshot. Most samples grind many cell types together. A single cell yields very little to read. And the cell's own machinery is noisy, so even identical cells differ.
@@ -188,7 +235,17 @@ Those limits stay. What changes is what a reading is compared against:
 
 The field found, correctly, that the methylome is a probability distribution. IAM's Law says **which** distribution. The statistics turn out to be physics.
 
+![One program, many machines](figures/iam_ill_samegenome.png)
+
+<sub>**One program, many machines.** Every cell carries the same genome; its methylation pattern decides which cell it becomes. In blood, the Deconvolver reads which cells sent their DNA, and the law reads how well each one held its code.</sub>
+
+
 ## 8. Running a cell is like running a power grid
+
+![One law, two circuits](figures/iam_panel_twocircuits.png)
+
+<sub>**One law, two circuits.** A powered memory cell and the methylome, part by part: supply, regulator, stored charge, leakage, meter. And what a grid operator would check, including a brownout.</sub>
+
 
 A power grid and a cell solve the same problem: keep a system running steadily, all the time, while losses happen everywhere and have to be made up as they occur.
 
@@ -200,6 +257,11 @@ A power grid and a cell solve the same problem: keep a system running steadily, 
 | Line losses as heat | 85 % | The share of each ATP released as heat |
 
 An operator watches a grid against its ratings, not against the neighbor's grid. IAMCell watches a cell's record the same way: against its physical ratings, not against a control group.
+
+![IAMCell in grid language](figures/iam_ill_gridtable.png)
+
+<sub>**IAMCell in grid language.** Every instrument said the way a power system operator would say it, each marked as the same equation or an analogy.</sub>
+
 
 ## 9. What this makes possible
 
@@ -214,6 +276,8 @@ An operator watches a grid against its ratings, not against the neighbor's grid.
 **One person over time.** Because a person's own share cancels against themselves, changes are judged on a narrower range than comparisons between people. That suits following a treatment, or watching for a return.
 
 **Energy you can compute.** Fidelity gets a price in energy and efficiency, so the methylome connects directly to metabolism.
+
+**A new lens for cancer research.** Altered methylation turns up in nearly every cancer studied, and until now every finding has been a comparison: tumor against normal tissue, one cohort against another. A physical scale changes the question. A tumor's record lands on the same gauge as a healthy cell's, in absolute terms. A blood draw shows which tissues are shedding DNA and how well each one is holding its code. And one person can be followed against their own earlier reading, through treatment and after it. Fidelity becomes something you can measure, price in energy and track over time: exactly what a field needs to turn a pattern into a mechanism.
 
 **Questions nobody has asked yet.** Every new measuring instrument, from the microscope to the telescope, showed things its builders never imagined.
 
@@ -231,6 +295,13 @@ The chain uses all four parts together on every sample. Its code lives whole in 
 **What it reads:** Illumina methylation arrays (450K, EPIC, EPIC v2) and bisulfite or enzymatic (EM-seq) sequencing, including RRBS and cell-free DNA from blood plasma. Over the past year it has been built and tested on public data from many laboratories: purified cell types and tissues, whole blood, tumors with matched normal tissue, plasma, and cells whose maintenance machinery was blocked by a drug.
 
 ## 11. Where it comes from
+
+![The star-forming region Messier 78, seen by Euclid](figures/photo_euclid_m78_banner.jpg)
+
+<sub>**From the sky to the cell.** The tools that pull faint signals out of a noisy sky, equal-area pixels, split-half noise maps, masks, now read the methylome.</sub>
+
+<sub><sub>Messier 78: ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre (CEA Paris-Saclay), G. Anselmi, CC BY-SA 3.0 IGO; cropped.</sub></sub>
+
 
 IAMCell stands on others' work and credits it gladly. From **methylation research**: the atlas measurements, the chemistry for reading tags, and sorting a mixed sample against reference cell types. From **cosmology**: the tools built to pull a faint signal out of a noisy sky, such as dividing a sphere into equal pixels, split-half noise maps, masks and end-to-end simulations. From **electrical engineering and metrology**: supply, losses, ratings, and the rule that every number carries its uncertainty.
 
@@ -255,5 +326,11 @@ Everything is open: the law, the code and the data. Read it, run it, try to brea
 - **Equation of state:** a law that says how a system must behave given its basic conditions.
 - **Deconvolution:** working out which cell types a mixed sample came from.
 - **Metrology:** the science of measurement.
+
+![A view through a light microscope](figures/photo_microscope.jpg)
+
+<sub>**Look for yourself.** Every number here can be checked, every line of code run.</sub>
+
+<sub><sub>Photo: Heath W. Mahaffey.</sub></sub>
 
 [IAMCell Documents](README.md) · [Glossary](GLOSSARY.md) · [Back to IAMCell](../README.md)

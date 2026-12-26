@@ -21,6 +21,14 @@ A small software package that anyone can use on its own: the scale's fixed point
 
 **What is new.** Methylation studies compare samples with controls, so the answer moves with the choice of controls and there is no zero and no scale. This package supplies the scale: one sample, one reading, its distance from the reference point and from the bounds, with its uncertainty.
 
+![The hardware test](../5_Explanatory_Supplement/figures/iam_ill_hardwaretest.png)
+
+<sub>**The hardware test:** the error rate IAM's Law sets at each supply voltage, floor to ceiling.</sub>
+
+![Datasheet: the human methylome](../5_Explanatory_Supplement/figures/iam_ill_datasheet.png)
+
+<sub>**Datasheet: the human methylome,** every value computed from the equations of state in this folder.</sub>
+
 *Terms used here are defined in the glossary on the main README.*
 
 ## IAMCell beside current practice

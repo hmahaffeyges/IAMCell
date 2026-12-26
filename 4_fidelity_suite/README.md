@@ -24,6 +24,14 @@ A suite, in the field's word (as in wgbstools); a reference measurement procedur
 
 **The fragment channel, from the same press.** With an aligned paired-end BAM of the library (`--fragment-bam` beside `--pat`, or `--bam` alone), the one button also reads where and how the DNA was cut: the fragment size profile (short 100-150 bp against long 151-220 bp; Cristiano et al. 2019), the nucleosome footprint at open chromatin (Snyder et al. 2016; Doebley et al. 2022) and the sharpness of nucleosome positioning. Each is read with established nucleosome geometry (147 bp core, 167 bp fragment) and organized by IAM's Law: in firm and loose regions, split at l* = 1/e by each region's looseness on the atlas. Each cell's fragment pattern is checked against its methylation on the same molecules, a second channel from the same DNA. The readings also test whether nucleosome positioning follows the domain's looseness; every fragment reading is checked on planted data with a known answer. With a methylation-only file the channel says it needs the BAM and gives no number.
 
+![A memory that runs on power](../5_Explanatory_Supplement/figures/iam_panel_memory.png)
+
+<sub>**A memory that runs on power:** what the Fidelity Suite reads, a record held against heat and refreshed with ATP.</sub>
+
+![Regulation against disturbance](../5_Explanatory_Supplement/figures/iam_ill_regulation.png)
+
+<sub>**Regulation against disturbance:** the gauge reads how close a sample's board sits to the law's schedule.</sub>
+
 *Terms used here are defined in the glossary on the main README.*
 
 ## IAMCell beside current practice
