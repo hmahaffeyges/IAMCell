@@ -800,9 +800,10 @@
 - [A.1 Every input, option and route in detail](handbook/HB_A_annexes.md#sec-inputs-detail)
 - [A.2 Stages of identification and measurement, beside Planck and the CMB](handbook/HB_A_annexes.md#stages)
 - [A.3 New to the field](handbook/HB_A_annexes.md#new)
-- [A.4 The four releases](handbook/HB_A_annexes.md#releases)
-- [A.5 Prior art: what the field has, and what this adds](handbook/HB_A_annexes.md#sec-prior)
-- [A.6 The power-grid primer](handbook/HB_A_annexes.md#primer)
+- [A.4 Methods carried over from cosmic-microwave-background analysis](handbook/HB_A_annexes.md#cmbtools)
+- [A.5 The four releases](handbook/HB_A_annexes.md#releases)
+- [A.6 Prior art: what the field has, and what this adds](handbook/HB_A_annexes.md#sec-prior)
+- [A.7 The power-grid primer](handbook/HB_A_annexes.md#primer)
 
 **[I. Index](handbook/HB_I_index.md#part-i)**
 

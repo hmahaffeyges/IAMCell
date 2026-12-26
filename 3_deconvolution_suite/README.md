@@ -20,6 +20,8 @@ Reference-based cell-type deconvolution, in the field's terms; component separat
 
 **What is new.** Existing deconvolvers (meth_atlas, UXM, CelFiE, CelFEER, cfNOMe, MetDecode, EpiDISH, methylCC, MethylResolver) separate a mixture against measured references and stop at the shares. This one uses a physically derived reference, and after identifying the cells it reads each one's maintenance and de novo writing on the law, which is what plasma-based detection of a single organ needs.
 
+**Methods from cosmology.** Every cosmic-microwave-background analysis step that runs in IAMCell, with what it is here and when it runs, is listed in the Instrument Handbook, annex A.4, Methods carried over from cosmic-microwave-background analysis.
+
 ![One program, many machines](../5_Explanatory_Supplement/figures/iam_ill_samegenome.png)
 
 <sub>**One program, many machines:** the same genome, many cell types, and the mixture the Deconvolver unmixes.</sub>

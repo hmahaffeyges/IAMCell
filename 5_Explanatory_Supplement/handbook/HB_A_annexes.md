@@ -296,8 +296,48 @@ This is not stochastic information theory. There, a methylation pattern is a sta
 
 [Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
+<a id="cmbtools"></a>
+## A.4 Methods carried over from cosmic-microwave-background analysis
+
+Cosmologists turned a noisy map of the microwave sky into precise numbers by comparing it, pixel by pixel and scale by scale, with what theory predicts. IAMCell reads a methylome the same way: the sample is the map and IAM's Law is the theory. Each row is a step of that analysis that runs in IAMCell, what it is here, and when it runs.
+
+| Area | CMB analysis step | In IAMCell | When it runs |
+|---|---|---|---|
+| Foundations | Spherical harmonic decomposition (incl. E/B polarization) | The angular power spectrum of the sample's departure map along the genome: at which scale departures from the law sit, single CpGs, regions, domains or chromosome arms | every sequenced sample with per-CpG counts |
+| Foundations | Monopole, dipole, quadrupole, low-l | Monopole and dipole of the departure map: the sample's overall shift from the law and any large-scale tilt, removed before regions are read | every genome-map reading |
+| Foundations | Cosmic variance | Person-to-person spread per site, measured once from donors; it sets the width of the operating range around 1, never the 1 itself | every reading's operating range |
+| Instrument | Bandpass calibration | Conversion meters: non-conversion on CpH, the lambda spike-in where present and the islands meter; each library's chemical response measured on its own calls | every sequenced sample, before any reading |
+| Instrument | Gain calibration / drift | The laboratory term: one calibration number per laboratory, the same for every cell type | every reading on the law |
+| Instrument | Scanning strategy | Read depth, coverage per chromosome and the pile-up mask: the coverage pattern of the run | intake, every sample |
+| Time-ordered data to maps | TOD analysis | Reproducible alignment from raw reads to molecule files with a fixed aligner | raw-read (FASTQ) input |
+| Time-ordered data to maps | De-glitching and data cuts | Molecule-end damage (M-bias), duplicate removal, the pile-up mask and the variant guard: bad calls cut before any reading | every sequenced sample |
+| Time-ordered data to maps | Noise modeling (1/f, correlated) | Read-half noise: the sample's own measurement noise, from two halves of its reads | every sequenced sample |
+| Time-ordered data to maps | Transfer functions | The counter's exact expectation: the law is passed through the same counting rule as the data, so the pipeline's own filtering cancels out | every reading on molecules |
+| Pixelization | HEALPix pixelization | Equal-area pixelization of the genome (HEALPix), so every region weighs the same in the map and in its statistics | every sample with counts |
+| Pixelization | Masks and apodization | Masks: the sex chromosomes, chrM, allele-specific sites and the ENCODE blacklist set aside from per-CpG readings | every per-CpG reading |
+| Pixelization | Cut-sky mode coupling, pseudo-C_l, MASTER | Mode-coupling correction for the masked parts of the genome (MASTER) | every genome-map reading |
+| Power spectra | Pseudo-C_l on masked sky | Pseudo-C_ℓ power spectrum on the masked genome | every genome-map reading |
+| Power spectra | Bandpowers | Binned bandpowers of the genome-map power spectrum | every genome-map reading |
+| Likelihoods | Covariance matrices | Covariance: person-to-person covariance along the genome, a block bootstrap along the genome in the cell-share call, and each sample's metering uncertainty | every reading with an uncertainty |
+| Likelihoods | End-to-end simulations | End-to-end simulations: a simulation set, inject-and-recover tests and planted known answers | every test of the instrument |
+| Likelihoods | Null tests | Null tests: shuffled and sign-flipped maps, the read-half null and planted checks | genome map, noise, every test |
+| Theory engines | Boltzmann solvers (CAMB/CLASS) | IAM's Law as the theory engine: every expected level comes from the ATP drive M and the cell's own layout, so the 1 comes from physics, not from control samples | every reading on the law |
+| Theory engines | Recombination physics | The law's microphysics: M, the restore-to-loss odds, the steady-state maintenance error and the lower fixed point | inside every expected level |
+| Theory engines | Line-of-sight integration | Domain looseness, integrated over ±125 kb around each CpG | every expected level |
+| Inference | Tension metrics | Tension checks: the identification read side by side with the sample's label (label check) | every sample |
+| Polarization | E/B separation | Two independent modes of one record, read separately: the methylated side (maintenance) and the unmethylated side (de novo writing) | every reading |
+| Non-Gaussianity | Minkowski functionals / topology | Minkowski functionals of the departure map: the shape of where departures cluster | every genome-map reading |
+| Isotropy | Look-elsewhere discipline | False-discovery control (Benjamini-Hochberg) inside cell calling and the Locator | cell calling and the Locator |
+| External | Joint likelihoods with shared covariance | A covariance shared by the cells of one person: the shared offset of all cells of one sample, and each cell read against the person's own cells | every sample with two or more cells |
+| Computation | Public compressed likelihoods | Public compressed products: the published atlases and each sample's results file | every release |
+| Computation | Blinding | Blinding: every test's bars written before the result; sealed tests | every test |
+| Computation | Reproducibility discipline | Reproducibility: one source for every document, commit gates, a replication folder and Zenodo deposits | always |
+
+
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
+
 <a id="releases"></a>
-## A.4 The four releases
+## A.5 The four releases
 
 The work is released as four linked records, each with its own DOI, and the IAMCell repository has one folder for each. Every row of this database belongs to exactly one of them; the build refuses a row that does not.
 
@@ -480,6 +520,8 @@ Reference-based cell-type deconvolution, in the field's terms; component separat
 - **Platform calibration** between sequencing and arrays.
 
 **What is new.** Existing deconvolvers (meth_atlas, UXM, CelFiE, CelFEER, cfNOMe, MetDecode, EpiDISH, methylCC, MethylResolver) separate a mixture against measured references and stop at the shares. This one uses a physically derived reference, and after identifying the cells it reads each one's maintenance and de novo writing on the law, which is what plasma-based detection of a single organ needs.
+
+**Methods from cosmology.** Every cosmic-microwave-background analysis step that runs in IAMCell, with what it is here and when it runs, is listed in the Instrument Handbook, annex A.4, Methods carried over from cosmic-microwave-background analysis.
 
 **In this database (48 rows):** [K20](HB_4_2_sample_quality_measuring_the_run_s_own_e.md#row-k20), [B01](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b01), [B47](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b47), [R04](HB_4_3_identification_the_deconvolver_and_its_t.md#row-r04), [B41](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41), [T33](HB_4_3_identification_the_deconvolver_and_its_t.md#row-t33), [B45](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b45), [B02](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b02), [B03](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b03), [B04](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b04), [B05](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b05), [B06](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b06), [B07](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b07), [B09](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09), [B10](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b10), [B12](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b12), [B13](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b13), [B14](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b14), [B15](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b15), [B16](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b16), [B17](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b17), [B18](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b18), [B19](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b19), [B20](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b20), [B21](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b21), [B22](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b22), [B23](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b23), [B24](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b24), [B25](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b25), [B26](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b26), [B27](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b27), [B28](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b28), [B29](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b29), [B30](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b30), [B31](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b31), [B32](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b32), [B33](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b33), [B34](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b34), [B35](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b35), [B36](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b36), [B37](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b37), [B38](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b38), [B44](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b44), [B39](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b39), [B40](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b40), [B42](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b42), [B43](HB_4_3_identification_the_deconvolver_and_its_t.md#row-b43), [J03](HB_4_7_the_array_route_450k_and_epic.md#row-j03).
 
@@ -762,7 +804,7 @@ Methods that do not come from cosmology: the methods of this work first, then ev
 [Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="sec-prior"></a>
-## A.5 Prior art: what the field has, and what this adds
+## A.6 Prior art: what the field has, and what this adds
 
 <a id="prior-deconvolution"></a>
 ### Deconvolution
@@ -823,7 +865,7 @@ Methods that do not come from cosmology: the methods of this work first, then ev
 [Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
 <a id="primer"></a>
-## A.6 The power-grid primer
+## A.7 The power-grid primer
 
 The same quantities in a grid operator's terms. *same equation*: the mathematics is identical; *analogy*: a picture, not a result; *method*: the same engineering practice.
 
