@@ -1,6 +1,7 @@
 ![IAMCell: the early universe beside a black hole, a fertilized egg's zinc spark beside the genome](5_Explanatory_Supplement/figures/iamcell_banner.jpg)
 
-<sub>Fidelity begins and entropy ends: a new record and a saturating one, in the sky and in the cell: the early universe beside a black hole, a fertilized egg's zinc spark beside the genome (an analogy). Planck 2018 CMB map (SMICA), ESA and the Planck Collaboration; zinc spark: illustration after Duncan et al. 2016, Sci Rep 6:24737; the genome: the IAM Sequencing Atlas, 28.2 million CpGs on a HEALPix sphere.</sub>
+<sub>Fidelity begins and entropy ends: a new record and a saturating one, in the sky and in the cell: the early universe beside a black hole, a fertilized egg's zinc spark beside the genome (an analogy).</sub><br>
+<sub><sub>Planck 2018 CMB map (SMICA), ESA and the Planck Collaboration; zinc spark: illustration after Duncan et al. 2016, Sci Rep 6:24737; the genome: the IAM Sequencing Atlas, 28.2 million CpGs on a HEALPix sphere.</sub></sub>
 
 **IAMPerformance Inter-Domain Research Institute**
 
@@ -210,7 +211,7 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 
 ## IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit 07696ea47 each time the documents are built.
+Counted from the instrument's code and outputs at commit 1339caf4b each time the documents are built.
 
 | | Count |
 |---|---:|

@@ -1,3 +1,8 @@
+![IAMCell: the early universe beside a black hole, a fertilized egg's zinc spark beside the genome](figures/iamcell_banner.jpg)
+
+<sub>Fidelity begins and entropy ends: a new record and a saturating one, in the sky and in the cell: the early universe beside a black hole, a fertilized egg's zinc spark beside the genome (an analogy).</sub><br>
+<sub><sub>Planck 2018 CMB map (SMICA), ESA and the Planck Collaboration; zinc spark: illustration after Duncan et al. 2016, Sci Rep 6:24737; the genome: the IAM Sequencing Atlas, 28.2 million CpGs on a HEALPix sphere.</sub></sub>
+
 # IAMCell Primer
 
 *What IAMCell measures, why it can, and what that opens up. For physicists, biologists, engineers and anyone curious.*
