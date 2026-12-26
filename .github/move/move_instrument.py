@@ -29,6 +29,7 @@ R = [   # order matters: the longest, most specific forms first
 ]
 def newpath(p):
     assert p.startswith(OLD), p
+    if p == OLD + "IAMCELL_INSTRUMENT_README.md": return "IAMCell_Instrument/README.md"   # the instrument's own README, generated from IAM-Web
     q = "IAMCell_Instrument/" + p[len(OLD):]
     return q.replace("chain/MethylPhys_Interface/", "chain/interface/")
 files = [l.strip() for l in open(LIST) if l.strip()]
