@@ -1,14 +1,6 @@
 ![IAMCell: Physics of Informational Fidelity, Metrology of the Methylome](5_Explanatory_Supplement/figures/iamcell_logo.jpg)
 
-![IAMCell: the early universe beside a black hole, a fertilized egg's zinc spark beside the genome](5_Explanatory_Supplement/figures/iamcell_banner.jpg)
-
-<sub>Fidelity begins and entropy ends: a new record and a saturating one, in the sky and in the cell: the early universe beside a black hole, a fertilized egg's zinc spark beside the genome (an analogy).</sub><br>
-<sub><sub>Planck 2018 CMB map (SMICA), ESA and the Planck Collaboration; zinc spark: illustration after Duncan et al. 2016, Sci Rep 6:24737; the genome: the IAM Sequencing Atlas, 28.2 million CpGs on a HEALPix sphere.</sub></sub>
-
-**IAMPerformance Inter-Domain Research Institute**
-
 # IAMCell: Physics of Informational Fidelity & Metrology of the Methylome
-
 ### IAM's Law: Informational Actualization and the Mach of the Methylome
 
 > **New here?** Start with the [IAMCell Primer](5_Explanatory_Supplement/IAMCell_Primer.md) ([as a web page](https://hmahaffeyges.github.io/IAMCell/5_Explanatory_Supplement/IAMCell_Primer.html)): what IAMCell measures, how and why, in plain language for physicists, biologists, engineers and anyone curious. Terms are defined in the [glossary](5_Explanatory_Supplement/GLOSSARY.md).
@@ -35,6 +27,12 @@ We offer the field a physically derived reference scale for DNA methylation: an 
 ## Two uses of IAMCell
 
 IAMCell has two uses. **Measuring a sample:** each cell is placed on the law's scale, its distance from 1 is read against the normal operating range, and the genes blocked on the unmethylated side are named, for early detection of departure. **Asking questions of the methylome itself:** because the law fixes the scale from physics, a question about how the record is kept becomes a measurement with an uncertainty rather than a comparison between groups, and anyone can ask it of their own data. Each page below is one question IAMCell has answered: the question, how it was answered, the result with its standing (derived, measured, or open), what it teaches, and where it may matter. See [what IAMCell has taught us](5_Explanatory_Supplement/what_we_learned/README.md), and [how each kind of sample is read](5_Explanatory_Supplement/HOW_EACH_SAMPLE_IS_READ.md): every path a sample can take, each instrument in the order it runs, linked to its Handbook row.
+
+![IAMCell: the early universe beside a black hole, a fertilized egg's zinc spark beside the genome](5_Explanatory_Supplement/figures/iamcell_banner.jpg)
+
+<sub>Fidelity begins and entropy ends: a new record and a saturating one, in the sky and in the cell: the early universe beside a black hole, a fertilized egg's zinc spark beside the genome (an analogy).</sub><br>
+<sub><sub>Planck 2018 CMB map (SMICA), ESA and the Planck Collaboration; zinc spark: illustration after Duncan et al. 2016, Sci Rep 6:24737; the genome: the IAM Sequencing Atlas, 28.2 million CpGs on a HEALPix sphere.</sub></sub>
+
 
 ## IAMCell beside current practice
 
