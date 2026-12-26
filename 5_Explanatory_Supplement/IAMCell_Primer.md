@@ -219,12 +219,14 @@ An operator watches a grid against its ratings, not against the neighbor's grid.
 
 ## 10. What IAMCell is made of
 
-Four parts, each with its own permanent public record so anyone can cite it, download it and check it:
+IAMCell is one instrument: a single program, called the chain, run from one button. It has four parts, and each part has its own permanent public record so anyone can cite it, download it and check it:
 
 1. **The atlases (the maps).** The **sequencing atlas v3** covers 74 cell types at all 28 million spots, built mostly on the open data of Loyfer and colleagues (Nature, 2023). At every spot it adds the level IAM's Law says that spot should read. The **array atlas v2.1** does the same for Illumina methylation arrays.
 2. **The reference scale (the ruler).** The physics as a small program: the nine equations of state, computed from ATP and temperature.
 3. **The Deconvolution Suite (the sorter).** Works out which cell types a sample's DNA came from, and how much from each, with a margin of error on every share.
-4. **The Fidelity Suite (the instrument).** One sample in; out comes a reading for the whole sample and for every cell type found in it, each with its uncertainty.
+4. **The Fidelity Suite (the readings).** One sample in; out comes a reading for the whole sample and for every cell type found in it, each with its uncertainty.
+
+The chain uses all four parts together on every sample. Its code lives whole in one folder of the repository, `IAMCell_Instrument`; the four part folders are guides that point into it and hold no second copy.
 
 **What it reads:** Illumina methylation arrays (450K, EPIC, EPIC v2) and bisulfite or enzymatic (EM-seq) sequencing, including RRBS and cell-free DNA from blood plasma. Over the past year it has been built and tested on public data from many laboratories: purified cell types and tissues, whole blood, tumors with matched normal tissue, plasma, and cells whose maintenance machinery was blocked by a drug.
 

@@ -842,13 +842,14 @@ It offers the field a physically derived reference scale for DNA methylation: an
 6. **[Everything IAMCell reports](handbook/HB_6_everything_iamcell_reports.md#gauge)**: the gauge and the operating range, then every result the chain writes for a sample, each linked to the instrument that computes it.
 7. **[Annexes](handbook/HB_A_annexes.md#stages)**: the stages beside Planck's, what is new to the field, the releases, prior art and the power-grid primer.
 
-**The repository** carries the same instrument as four releases:
+**The repository** carries one instrument, the chain, whole in one folder, and four releases that describe its parts. Folders 1 to 4 are guides that link into the chain; they hold no second copy of its code.
 | Folder | Release | What it is | The field's word | What only IAMCell does |
 |---|---|---|---|---|
+| `IAMCell_Instrument/` | the chain | the whole instrument: one program, run from one button (`chain/interface/run_sample.py`), that uses all four parts below together | pipeline or workflow | one sample in; every reading on the law's scale, cell by cell, with its uncertainty |
 | `1_atlases/` | IAMCell Atlases | Atlas_IAMCell v3 (sequencing) and IAM-Atlas v2.1 (arrays) | reference methylation atlas | each CpG carries the law's state and level; noise maps separate the person from the counting; birthmarks are graded by uniqueness |
 | `2_reference_scale/` | IAMCell Reference Scale | the law module, its equations and their checks | none (nearest: a reference standard) | the floor, the reference point and the ceiling from ATP and temperature, with no controls |
 | `3_deconvolution_suite/` | IAMCell Deconvolution Suite | the Deconvolver and its tools, one procedure for sequencing and arrays | reference-based cell-type deconvolution | identification in Planck's order: masks, a calibration line, weighting, the call with an unknown-cell column, confirmation across independent evidence, an interval on every share |
-| `4_fidelity_suite/` | IAMCell Fidelity Suite | the one button: intake, the meters, every reading and the report | pipeline or workflow | every reading on the law's scale, cell by cell, with its uncertainty, from one sample |
+| `4_fidelity_suite/` | IAMCell Fidelity Suite | the readings: intake, the meters, every reading and the report (code in `IAMCell_Instrument/`) | methylation scoring and quality control | every reading on the law's scale, cell by cell, with its uncertainty, from one sample |
 
 
 [Back to contents](#contents)

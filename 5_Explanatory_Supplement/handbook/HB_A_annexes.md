@@ -576,7 +576,7 @@ Methods that do not come from cosmology: the methods of this work first, then ev
 
 **IAMCell Fidelity Suite: physical-metrology software for single-sample measurement of DNA methylation maintenance and de novo fidelity, cell by cell, from sequencing and array data including plasma cfDNA**
 
-A suite, in the field's word (as in wgbstools); a reference measurement procedure, in metrology's. One sample goes in (WGBS or targeted sequencing molecule files, or array intensity files); out comes, for the whole sample and for every cell type found in it, a reading on the reference scale with its uncertainty: how far it sits from the reference point 1, from the lower bound and from the upper bound. It requires the other three releases and lists them as dependencies.
+A suite, in the field's word (as in wgbstools); a reference measurement procedure, in metrology's. One sample goes in (WGBS or targeted sequencing molecule files, or array intensity files); out comes, for the whole sample and for every cell type found in it, a reading on the reference scale with its uncertainty: how far it sits from the reference point 1, from the lower bound and from the upper bound. It requires the other three releases and lists them as dependencies. Its code is the chain itself, kept whole in `IAMCell_Instrument/`; this folder is a guide that links into it and holds no second copy.
 
 **What it contains.**
 - **Intake and meters**: file, genome build and sex checks, conversion and sequencing-error rates, read-end damage, duplicates and copy overdispersion, depth, variant and pile-up masks, the counting band, and each laboratory's single calibration term; array control probes, background and dye bias.
