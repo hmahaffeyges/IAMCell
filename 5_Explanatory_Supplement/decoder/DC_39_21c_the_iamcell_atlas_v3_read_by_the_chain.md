@@ -817,7 +817,7 @@ claim_scan(text, dataset_labels). Every sentence of the rendered report against 
 Walks the bundle's nested records with their paths.
 
 ### stage_report_safeguards.py::development
-development(o, text). Every reading the bundle labels development must carry the word in the paragraph that names it; each unlabelled one is listed.
+development(o, text). Every reading the bundle labels development must carry the word in the paragraph that names it; each unlabeled one is listed.
 
 ### stage_report_safeguards.py::scope
 scope(o, text). The scope lines the report must carry (specimen, platform, research use only, not a diagnostic test, the laboratory term's provenance); missing lines are listed.

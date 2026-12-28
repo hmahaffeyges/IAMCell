@@ -125,7 +125,7 @@ IAMCell uses the field's words wherever the field has one. Where the idea is new
 
 Counted from the chain's code at each release ([details in the Handbook](5_Explanatory_Supplement/IAMCell_Instrument_Handbook.md#numbers)).
 
-- **The code:** 117 modules; 1,497 functions plus 167 inner helpers; 23,597 lines of code and 4,375 lines of in-code documentation; 126 planted checks, each a sample with a known answer the chain must recover.
+- **The code:** 117 modules; 1,498 functions plus 167 inner helpers; 23,620 lines of code and 4,381 lines of in-code documentation; 126 planted checks, each a sample with a known answer the chain must recover.
 - **What goes in:** 90 options of the one button, 5 routes into it, and 216 reference files, each linked to the instruments that read it.
 - **What comes out:** 406 reportable results, 314 on the sequencing route and 152 on the array route (some on both). By kind: 78 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options. Beside them, 263 settings and run details.
 - **What is described:** 203 instruments and tools; 50 pieces of IAM's Law.
@@ -215,7 +215,7 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 
 ## IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit 45e680e9d each time the documents are built.
+Counted from the instrument's code and outputs at commit 68f216bba each time the documents are built.
 
 | | Count |
 |---|---:|
@@ -237,7 +237,7 @@ Counted from the instrument's code and outputs at commit 45e680e9d each time the
 | Settings and run details | 263 |
 | Modules | 117 |
 | Public functions | 1,051 |
-| Lines of code | 23,597 |
+| Lines of code | 23,620 |
 
 ## Published data (Zenodo)
 
@@ -629,7 +629,7 @@ IAMCell keeps adding readings on IAM's Law. Each candidate below is a per-found-
 3. **Per-cell restore balance.** The restore balance (1 + lost/held)/3 measured on each found cell's own molecules and read against the law's Q_cell = 0.3489. *Rests on:* Q_CELL and BALANCE_OF_EPS from M.
 4. **Per-cell fragment readings.** Fragment length and nucleosome footprint used as further channels of the same fit, as Planck uses several frequency maps, so each cell is separated on two physical properties at once. *Rests on:* the joint fit of shares and readings on the law's levels. *Credit:* fragmentomics: Cristiano et al. 2019 (DELFI); Snyder et al. 2016 (nucleosome footprints).
 5. **Per-cell location.** Where along the genome each found cell's extra writing sits and which genes it covers: the Globe read for each found cell. *Rests on:* the law's level at every CpG (EPS_DOMAIN, STRAY_DOMAIN) on the Globe's 28.2 million CpGs.
-6. **Per-cell division count.** The mitotic clock read for each found cell on the law's scale. *Rests on:* the de novo side's stray level from M. *Credit:* epiTOC2: Teschendorff 2020.
+6. **Per-cell division count.** The mitotic clock read for each found cell on the law's scale Folded: the published clock is the known answer of per-cell copy noise, not a separate reading.. *Rests on:* the de novo side's stray level from M. *Credit:* epiTOC2: Teschendorff 2020.
 
 ### Methods
 
