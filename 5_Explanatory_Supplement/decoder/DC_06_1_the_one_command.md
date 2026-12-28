@@ -62,7 +62,7 @@ Everything else is read by the stages.
 truncated IDAT: each must stop with a named reason, never a traceback. Release checks V1 to V10 run the one command end to end.
 
 ### run_sample.py::_site_counts
-The islands meter on atlas v3's never-marked islands (unchanged) and the epiTOC2 clock CpGs from stage_entropy_law.clock_cpgs, both as CpG numbers; the older atlas's probe key is no longer read.
+The islands meter on atlas v3's never-marked islands, the epiTOC2 clock CpGs from stage_entropy_law.clock_cpgs (both as CpG numbers), and, as signed off, the islands meter on the array-keyed islands region (`islands_signed`: stage_metaa_atlas.territory_sets keyed to CpG numbers through atlas/v2.1/sites_sequencing_key.parquet). The signed-off laboratory correction reads only `islands_signed`; every law reading keeps the rule that island marks are never taken as non-conversion.
 
 ### run_sample.py::_bio_root
 Finds the `Biological_Physics` folder by walking up from this file until it finds the instrument's own folder, rather than by

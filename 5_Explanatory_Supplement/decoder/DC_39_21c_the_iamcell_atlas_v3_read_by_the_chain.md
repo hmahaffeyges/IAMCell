@@ -440,6 +440,8 @@ The map is painted before the clustering; the measured monopole and dipole are f
 
 Places: the 300 strongest called pixels in each direction go into the record (globe.places: unit, direction, side, z) for the where table; every called pixel stays in the map file.
 
+**Changed blocks (as signed off).** Each read pixel's score z (the sample's count against the law's expected point, counting with the sample's overdispersion) is standardized by the sample's own spread, z' = (z - median z) / (1.4826 MAD z), and a pixel is called changed when |z'| is beyond the normal family-wise line at 5 % over the pixels read (about 5.2 to 5.3 at 120,000 to 460,000 pixels); right and left are counted apart. Bundle keys `globe.blocks_changed`, `globe.blocks_changed_by`, `globe.block_rule` (median, MAD, line). The count against the law's counting null with one shared person width is kept beside as development (`globe.blocks_changed_law_null_development`): it is not a departure count, because each healthy pixel sits at its own level around the law's point and at depth almost every pixel passes that null. Healthy false-call rate of the signed-off rule: median 97 of about 81,000 blocks (0.12 %), range 5 to 1,391.
+
 ### stage_globe_v3.py::overdispersion
 Reads steady-state maintenance errors and their opportunities per pixel and the law's steady-state maintenance error there. Law piece: `EPS_LAB` (the laboratory's term enters on held molecules). Index of dispersion against the law's point and around the sample's own level, its standard error from the binomial fourth moment, and rho, the between-pixel squared coefficient of variation (0 when losses are independent), also beyond the sample's copy overdispersion. Keys `globe.overdispersion_between_pixels.*`.
 
