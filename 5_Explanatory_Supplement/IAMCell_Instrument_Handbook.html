@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-df32ae54f1ef35ae; law module c36e05ab2970bc75). One of the three
+cb325c0f0c9b1fe1; law module c36e05ab2970bc75). One of the three
 instrument documents, with the book and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -2445,11 +2445,11 @@ molecule by molecule.</p>
 <p><a id="numbers"></a></p>
 <h3 id="iamcell-by-the-numbers">IAMCell by the numbers</h3>
 <p>Counted from the chain&#39;s code and records each time this Handbook is
-built. <strong>The code:</strong> 117 modules; 1,498 functions (1,051
-public, the rest internal helpers of their module), plus 167 small
-helpers defined inside other functions; 23,620 lines of code, 4,381
-lines of documentation inside the code and 915 comment lines (blank
-lines not counted). <strong>The checks:</strong> 126 planted checks:
+built. <strong>The code:</strong> 117 modules; 1,503 functions (1,055
+public, the rest internal helpers of their module), plus 168 small
+helpers defined inside other functions; 23,687 lines of code, 4,393
+lines of documentation inside the code and 916 comment lines (blank
+lines not counted). <strong>The checks:</strong> 127 planted checks:
 each builds a sample whose right answer is known (cells at set shares, a
 steady-state maintenance error set on the law, a planted departure),
 runs the chain&#39;s own functions on it and passes only if the chain
@@ -2482,12 +2482,12 @@ settings and run details beside them.</p>
 <tr>
 <td>the instruments (stage modules)</td>
 <td>63</td>
-<td>892</td>
-<td>688</td>
+<td>896</td>
+<td>691</td>
 <td>61</td>
-<td>12,039</td>
-<td>2,822</td>
-<td>494</td>
+<td>12,080</td>
+<td>2,829</td>
+<td>495</td>
 </tr>
 <tr>
 <td>the one button and the report</td>
@@ -2502,11 +2502,11 @@ settings and run details beside them.</p>
 <tr>
 <td>the planted checks</td>
 <td>14</td>
-<td>230</td>
-<td>144</td>
-<td>57</td>
-<td>4,102</td>
-<td>709</td>
+<td>231</td>
+<td>145</td>
+<td>58</td>
+<td>4,128</td>
+<td>714</td>
 <td>120</td>
 </tr>
 <tr>
@@ -2532,17 +2532,17 @@ settings and run details beside them.</p>
 <tr>
 <td><strong>Total</strong></td>
 <td><strong>117</strong></td>
-<td><strong>1,498</strong></td>
-<td><strong>1,051</strong></td>
-<td><strong>167</strong></td>
-<td><strong>23,620</strong></td>
-<td><strong>4,381</strong></td>
-<td><strong>915</strong></td>
+<td><strong>1,503</strong></td>
+<td><strong>1,055</strong></td>
+<td><strong>168</strong></td>
+<td><strong>23,687</strong></td>
+<td><strong>4,393</strong></td>
+<td><strong>916</strong></td>
 </tr>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit c28de6ef2
+<p>Counted from the instrument&#39;s code and outputs at commit acb087ac7
 each time the documents are built.</p>
 <table>
 <thead>
@@ -2598,7 +2598,7 @@ each time the documents are built.</p>
 </tr>
 <tr>
 <td>Planted checks</td>
-<td style="text-align: right;">126</td>
+<td style="text-align: right;">127</td>
 </tr>
 <tr>
 <td>Options of the one button</td>
@@ -2622,11 +2622,11 @@ each time the documents are built.</p>
 </tr>
 <tr>
 <td>Public functions</td>
-<td style="text-align: right;">1,051</td>
+<td style="text-align: right;">1,055</td>
 </tr>
 <tr>
 <td>Lines of code</td>
-<td style="text-align: right;">23,620</td>
+<td style="text-align: right;">23,687</td>
 </tr>
 </tbody>
 </table>
@@ -20482,7 +20482,11 @@ counting error and the person width, k = 2), and counts them on the
 autosomes, chrX and chrY. Output: globe.blocks (pixels read),
 blocks_changed, blocks_changed_on_XY, blocks_changed_by (right and left:
 called, beyond operating limit, p cut, by chromosome). The pixel map can
-be written to a file. Resolution: pixel (an island or 50 CpGs).</p>
+be written to a file. Resolution: pixel (an island or 50 CpGs). Called
+by the signed-off block rule: each pixel&#39;s score against the law&#39;s point
+is standardized by the sample&#39;s own median and MAD and called beyond a
+normal family-wise line at 5 %; a sample with no change calls about 0.1
+% of blocks at every depth.</p>
 <p><strong>Why it is built this way.</strong> Counting calls in both
 directions reads the whole gauge: right is less fidelity toward the full
 surface, left is more fidelity toward the floor. False discoveries are
