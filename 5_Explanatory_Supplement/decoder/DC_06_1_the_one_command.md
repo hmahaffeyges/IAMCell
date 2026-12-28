@@ -132,6 +132,8 @@ On a sequenced sample Methylation entropy reading is not read: the sample's cell
 
 The sequencing branch is one record: status NOT_RUN, naming Maintenance reading against the law on the sequencing atlas v3 (each_cell) as the reading that scores a sequenced cell.
 
+### run_sample.py::_law_sphere_mask
+Chooses the cells the Information Sphere's expected point is built from. Input: the share stage's shares and the bundle so far. On sequencing it reads the sequencing atlas v3 call (`cell_shares_v3`): its called cells; for each called cell below `MASK_FLOOR_HALVES` (0.08) the half-samples check (`confirmation.halves`) must show it in both halves; the Deconvolver's tools' lineage groups (`deconv_tools.lineages`) merge tied cells into the largest member at the summed share; the kept shares are rescaled to the incoming total. Returns the shares and a record (`law_sphere.mask`: rule, incoming, v3_called, kept, used, found_not_scored). Without a v3 call, or when nothing is kept, the shares pass through unchanged (applied: false). Known answers: sorted and diluted CD4 copies from 0.5x to 10x and sorted granulocytes read exactly as with the cells fixed; a 0.05 colon cell in a 5x mixture is below detection and reported as found, not scored.
 ### run_sample.py::_law_sphere
 Decision D3: the Deconvolver's tools receive the islands meter's counts when the laboratory correction ran. Decision D8: after identification by address, apply_set_aside zeroes the set-aside CpGs in the per-CpG counter and the pixel counts are rebuilt from it, so the Information Sphere, the Locator, the Globe, methylation entropy and the unmethylated side read without them; the record is written to bundle key set_aside and handed to the atlas-layer readings.
 
@@ -143,6 +145,7 @@ The bundle has no 'development' section. Every reading the one button runs is it
 
 Order: the Deconvolver's shares (Stage D21), the Deconvolver's tools, the atlas-layer tools, then each cell on IAM's Law (stage_percell_law.read), its fingerprint and within-person readings, then the mixture's maintenance reading, which uses each cell's score. The tools that let each cell be seen come before it is scored.
 
+The Information Sphere's mask (which cells build the expected point): on sequencing, the cells the sequencing atlas v3 call names, with a cell below a 0.08 share kept only when it shows in both half-samples, cells the sample's own lineage groups tie together merged into the group's largest member at the group's summed share, and the kept shares rescaled to the incoming total (`_law_sphere_mask`). Every other cell the call found is reported under `law_sphere.mask.found_not_scored`, never dropped silently. Where there is no v3 call (arrays) the shares are used as they come. The signed-off sequencing call is unchanged and stays the reported call.
 ### run_sample.py::_build
 `--build`: the chain builds a reference instead of reading a sample. `info-sphere` (development): the information sphere's layout from a
 matrix of levels (sites x cell types), with its report (variance kept, sky covered and masked, distance agreement, edge ratio, and each named
