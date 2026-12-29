@@ -192,7 +192,7 @@ The equations of state in plain words, calibration and thermodynamics, and the t
 
 ## Its instruments
 
-113 instruments, in the Handbook's sections. Each section opens with a click; each instrument links to its row in the Handbook.
+114 instruments, in the Handbook's sections. Each section opens with a click; each instrument links to its row in the Handbook.
 
 
 <details>
@@ -330,7 +330,7 @@ The equations of state in plain words, calibration and thermodynamics, and the t
 </details>
 
 <details>
-<summary><b>Statistics and uncertainty</b> (9 instruments) &#9654;</summary>
+<summary><b>Statistics and uncertainty</b> (10 instruments) &#9654;</summary>
 
 - [Within-person change between two samples](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-i01) — in use
 - [Group shift (two groups of one series)](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-i02) — in use
@@ -341,6 +341,7 @@ The equations of state in plain words, calibration and thermodynamics, and the t
 - [Jackknife errors](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t18) — in use
 - [Report safeguards: claim scan, scope, red flags](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-s02) — in use
 - [The sample's results report: every result in its place, with its gauge and operating range](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-s03) — in use
+- [Depth readability: each reading against its measured depth floor](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-s04) — in use
 
 </details>
 
@@ -387,7 +388,7 @@ Methods that do not come from cosmology: the methods of this work first, then ev
 | **Reading the genome the arrays cannot see** | this work | the sequencing readings cover all 28.2 million CpGs; arrays read about 0.8 million. The chain flags where an array is blind, so the absence of an array call is not read as absence of change, and it reads stray writing at CpG islands that every cell type keeps unmethylated, including 3,101 islands with no array probe at all; the Globe and the Locator read departures across the whole genome, inside partially methylated domains and repeats where arrays have few probes | array studies read only probed sites; whole-genome reading on the law is new | this work |
 | **The Locator: where the writing departs, read four ways and named** | this work; DMR calling and FDR control from the field | the Locator answers where: it turns a sample's departures from the law into named places in the genome, in four ways, each read against IAM's Law with false discoveries controlled (Benjamini-Hochberg 5 %) and its own detection limit printed. (1) BY PLACE: every pixel of the genome map, the loss side at CpGs the cell holds and the gain side at CpGs it keeps unmethylated, against the law's level for the cells found at the sample's shares; counting noise with the sample's own overdispersion and the person-to-person width; each place carries a loss or gain direction. (2) BY REGION FAMILY: groups of pixels read together, so a change too weak at one CpG shows across a region: replication-timing domains (late and early, for each cell family), the epiTOC2 mitotic-clock sites, CpG islands one by one and in runs of 100; a person's shift moves a whole group together, so it is modeled as one shift. (3) BY WINDOW, ALONG SINGLE MOLECULES: in 2 kb and 10 kb windows, whether losses cluster on the same molecule (coupling, and runs of 2, 3 and 4 or more) against independent sites each at its own steady-state maintenance error; clustered loss is a different signature from scattered loss. (4) NAMING: every called place is named from the gene library carried with the chain: nearest gene and distance, promoter or gene body, island, shore, shelf or open sea, and whether any array probe covers it; places no array can see are counted. A variant guard marks places where a common genetic variant creates or destroys the CpG, so genetics is not read as methylation. Because it reads the whole genome, it finds departing blocks far from genes, inside partially methylated domains and repeats, and names the gene nearest to each (an address, not a claim that the block regulates that gene). | the field calls differentially methylated regions between groups of samples, against controls; reading one sample's places against the law, on single molecules and by region family, with every place named and array-blind places counted, is new | Benjamini & Hochberg 1995 JRSS B 57:289; Teschendorff 2020 Genome Med 12:56 (epiTOC2) |
 
-99 instruments:
+100 instruments:
 
 | Instrument | Where its method comes from | What it does here |
 |---|---|---|
@@ -490,6 +491,7 @@ Methods that do not come from cosmology: the methods of this work first, then ev
 | [Cross-calibration of two methods (Bland-Altman)](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t10) | Two methods read on the same objects and their differences studied: Bland J.M. & Altman D.G. | Points two routes to one reading at the same samples (Bland-Altman) and treats a uniform offset between them as a calibration error of the method, not as anything about the cells. |
 | [Measurement uncertainty (GUM)](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-t17) | Joint Committee for Guides in Metrology (2008) JCGM 100:2008, Evaluation of measurement data: Guide to the expression of uncertainty in measurement (GUM 1995 with minor corrections), BIPM | Applies the Guide to the expression of uncertainty in measurement to every verdict, with expanded uncertainty at coverage factor k = 2, so each result is judged against its bar within its stated uncertainty. |
 | [Report safeguards: claim scan, scope, red flags](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-s02) | IAM (this work). | Was in the earlier report (report_v3: claim scan, red flags, scope); the current report builder lacks it. |
+| [Depth readability: each reading against its measured depth floor](../5_Explanatory_Supplement/handbook/HB_5_validation.md#row-s04) | IAM (this work). | Each reading's floor is the lowest depth at which it stayed inside its normal operating range on four sorted libraries of normal blood cells cut to cfDNA length and thinned to 10, 5, 2, 1 and 0.5 calls per CpG; clock sites use the counting ... |
 
 
 </details>

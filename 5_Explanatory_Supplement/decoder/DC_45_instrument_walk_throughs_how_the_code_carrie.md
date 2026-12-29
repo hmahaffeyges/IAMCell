@@ -1839,4 +1839,13 @@ On planted data with a platform line, the jackknife alone came out about 6% low 
 
 **How to change or replicate it.** CLAIM_SCAN and red_flags in report_v3.py; the v4 checks in report_v4.py; the rebuilt report's builder (private). Re-run release_check_v4.py. The list of forbidden words is one regular expression shared by the v3 and v4 builders, so a change made there applies to both. The scope statement and the red flags must be rebuilt in the report generated from the report specification, each with a planted claim that must be caught; release_check_v4.py is then re-run (V4 and V11 check the report's sections and explained stops).
 
+<a id="walk-s04"></a>
+### S04. Depth readability: each reading against its measured depth floor
+
+**How the code carries it out.** stage_depth_readability.read in the one button before the report: each reading on the table that the bundle carries, its floor, readable yes/no; cells under 30 molecules listed NOT ASSESSABLE.
+
+**How the code is tested.** On the 24 stored depth-ladder bundles the marks agree with the depths where all four libraries stayed in range (clock sites, mixture check, Methylation entropy reading whole and regions domains by their recorded rules); on the current known answers no value changes and every mark is listed.
+
+**How to change or replicate it.** change a floor in the readability table (depth_floors.json) with its new measured depth ladder
+
 [Contents](README.md) · [Previous](DC_44_sequencing_intake_and_stage_q2.md)

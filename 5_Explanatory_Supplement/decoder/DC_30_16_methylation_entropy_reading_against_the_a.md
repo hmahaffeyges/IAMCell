@@ -244,8 +244,7 @@ Each cell's Methylation entropy reading divided by its own healthy prediction, a
 The state of one cell's Methylation entropy reading against that cell's healthy width measured on the array atlas v2.1's own donors read by the one command (`Runtime Matrices/Met_A_Widths/donor_widths_v1.json`): Normal within 1 plus or minus k widths, k = t(0.975, n - 1) x sqrt(1 + 1/n) for its n donors (the prediction interval for one new reading), else above or below Normal, with the distance from 1 in widths. 1 is the middle; a cell whose donors read their middle more than 2 widths from 1 carries that note and is not commissioned. Given only at a share the cell held among its donors (share_min); below it the row says the width is not measured there. Arrays only. Its synthetic: the third new-people test, met.
 
 ### stage_metaa_atlas.py::_sorted_route
-
-True when the specimen's words choose the sorted-sample route (isolated, sorted or purified cells, of a named cell or none). The words choose only the route; which cell is read comes from the IAM-Deconvolver.
+The commissioning gate's test for a sorted sample: one cell type by the sample's own evidence (stage_0_intake.mixture_check on the call's found cells), never by its label. It takes the bundle; a bare specimen string is not enough to decide and returns False.
 
 ### stage_metaa_atlas.py::metaa_status
 

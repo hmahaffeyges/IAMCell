@@ -23,6 +23,7 @@ How every number gets its uncertainty and every test its pass line.
 | [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](#row-h10) | How far do the floor, the reference point and the ceiling move across the measured range of the ATP free energy? | derived values at a measured input's band |
 | [Report safeguards: claim scan, scope, red flags](#row-s02) | Does every report claim only what its readings support? | rule |
 | [The sample's results report: every result in its place, with its gauge and operating range](#row-s03) | What did this sample show, on every one of IAMCell's results, and where does each reading sit against the law and against the same person? | rule |
+| [Depth readability: each reading against its measured depth floor](#row-s04) | Is this sample deep enough for each reading to resolve its distance from the law's derived point? | None |
 
 <a id="row-i01"></a>
 ### Within-person change between two samples
@@ -401,6 +402,40 @@ The normalization step is removed. Instead, the group shift is stated as the dif
 **Credit.** IAM (this work). Uncertainty bands follow the Guide to the Expression of Uncertainty in Measurement (JCGM 100:2008).
 
 **Beware.** The report shows what the bundle holds; a result the chain does not write on a route is shown as not assessed with its reason, and the showcase runs are the test that every result is written on at least one route.
+
+[Back to contents](../IAMCell_Instrument_Handbook.md#contents)
+
+<a id="row-s04"></a>
+### Depth readability: each reading against its measured depth floor
+
+**Basis:** None
+
+**Question.** Is this sample deep enough for each reading to resolve its distance from the law's derived point?
+
+**Equation.** `depth = calls / 28,217,448 (calls per hg19 CpG); a reading is readable when depth >= its floor; a cell is NOT ASSESSABLE when its molecules n < 30`  
+*Symbols:* {'calls': "the sample's own measured calls", 'floor': "the reading's depth floor on the readability table", 'n': "molecules read at the cell's own runs"}
+
+**What it does.** Each reading's floor is the lowest depth at which it stayed inside its normal operating range on four sorted libraries of normal blood cells cut to cfDNA length and thinned to 10, 5, 2, 1 and 0.5 calls per CpG; clock sites use the counting rule (their binomial counting uncertainty must stay below a quarter of the middle of their range), and the mixture check's call holds at every depth. Below its floor a reading is marked 'not readable at this depth': its value stays in the bundle, the report does not print it as a result. The sample's depth is measured from its own molecules; the specimen's label plays no part.
+
+**IAM's Law used.** none directly: it says where each reading of the law can be read
+
+**How it works.** stage_depth_readability.read in the one button before the report: each reading on the table that the bundle carries, its floor, readable yes/no; cells under 30 molecules listed NOT ASSESSABLE.
+
+**Why it is built this way.** A reading printed below its floor reports counting noise as a result; a fixed table from a measured ladder is the simplest honest rule.
+
+**How it was tested.** On the 24 stored depth-ladder bundles the marks agree with the depths where all four libraries stayed in range (clock sites, mixture check, Methylation entropy reading whole and regions domains by their recorded rules); on the current known answers no value changes and every mark is listed.
+
+**How to change or replicate it.** change a floor in the readability table (depth_floors.json) with its new measured depth ladder
+
+**What is new against the field.** Every reading carries its measured depth floor, judged on the sample's own depth.
+
+**In power-system terms.** *relay pickup setting* (same job). A relay acts only above its measured pickup; below it the reading is shown as below pickup, not as a fault.
+
+**Other inputs.** the sample's intake count of calls; the readability table (depth_floors.json)
+
+**Credit.** IAM (this work). Detection limits by dilution series (thinning ladder), as in limit-of-detection practice.
+
+**Beware.** Floors measured on four sorted blood libraries thinned in silico, not on plasma or other cell types; a reading's floor may differ on other cells.
 
 [Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 

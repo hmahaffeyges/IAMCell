@@ -8,7 +8,7 @@
 Everything IAMCell offers, one line each, in the order it appears in this Handbook. Each line links to its place.
 
 <a id="index-instruments"></a>
-## I.1 The instruments and tools (203)
+## I.1 The instruments and tools (204)
 
 1. [Per-CpG methylation level, atlas layout (74 cell types)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at01)
 2. [Methylation state per CpG (methylated / unmethylated / intermediate)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at02)
@@ -213,6 +213,7 @@ Everything IAMCell offers, one line each, in the order it appears in this Handbo
 201. [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](HB_5_validation.md#row-h10)
 202. [Report safeguards: claim scan, scope, red flags](HB_5_validation.md#row-s02)
 203. [The sample's results report: every result in its place, with its gauge and operating range](HB_5_validation.md#row-s03)
+204. [Depth readability: each reading against its measured depth floor](HB_5_validation.md#row-s04)
 
 [Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 

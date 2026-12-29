@@ -125,10 +125,10 @@ IAMCell uses the field's words wherever the field has one. Where the idea is new
 
 Counted from the chain's code at each release ([details in the Handbook](5_Explanatory_Supplement/IAMCell_Instrument_Handbook.md#numbers)).
 
-- **The code:** 117 modules; 1,512 functions plus 172 inner helpers; 23,889 lines of code and 4,413 lines of in-code documentation; 128 planted checks, each a sample with a known answer the chain must recover.
+- **The code:** 118 modules; 1,524 functions plus 172 inner helpers; 24,020 lines of code and 4,434 lines of in-code documentation; 128 planted checks, each a sample with a known answer the chain must recover.
 - **What goes in:** 90 options of the one button, 5 routes into it, and 216 reference files, each linked to the instruments that read it.
 - **What comes out:** 406 reportable results, 314 on the sequencing route and 152 on the array route (some on both). By kind: 78 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options. Beside them, 263 settings and run details.
-- **What is described:** 203 instruments and tools; 50 pieces of IAM's Law.
+- **What is described:** 204 instruments and tools; 50 pieces of IAM's Law.
 
 ## The equations of state of the methylome
 
@@ -215,11 +215,11 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 
 ## IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit 4f311c368 each time the documents are built.
+Counted from the instrument's code and outputs at commit 364e3126d each time the documents are built.
 
 | | Count |
 |---|---:|
-| Instruments and tools | 203 |
+| Instruments and tools | 204 |
 | Pieces of IAM's Law | 50 |
 | Reportable results | 406 |
 | &nbsp;&nbsp;&nbsp;On the sequencing route | 314 |
@@ -235,9 +235,9 @@ Counted from the instrument's code and outputs at commit 4f311c368 each time the
 | Routes into it | 5 |
 | Reference files | 216 |
 | Settings and run details | 263 |
-| Modules | 117 |
-| Public functions | 1,063 |
-| Lines of code | 23,889 |
+| Modules | 118 |
+| Public functions | 1,068 |
+| Lines of code | 24,020 |
 
 ## Published data (Zenodo)
 
@@ -700,7 +700,7 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 </details>
 
 <details>
-<summary><b>The instruments and tools (203)</b></summary>
+<summary><b>The instruments and tools (204)</b></summary>
 
 1. [Per-CpG methylation level, atlas layout (74 cell types)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at01)
 2. [Methylation state per CpG (methylated / unmethylated / intermediate)](5_Explanatory_Supplement/handbook/HB_3_the_reference_the_atlas_and_everything_t.md#row-at02)
@@ -905,6 +905,7 @@ Every piece of IAM's Law the chain uses, every instrument and tool, and every re
 201. [Gauge uncertainty from the ATP band (every fixed point at both ends of the measured free energy)](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-h10)
 202. [Report safeguards: claim scan, scope, red flags](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-s02)
 203. [The sample's results report: every result in its place, with its gauge and operating range](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-s03)
+204. [Depth readability: each reading against its measured depth floor](5_Explanatory_Supplement/handbook/HB_5_validation.md#row-s04)
 
 </details>
 

@@ -498,4 +498,7 @@ Development, kept as a tool (printed nowhere); the per-cell copy-noise reading i
 ### wire_checks.py::W_ATTRIB_POSTERIOR
 Planted check of the molecule attribution (development). three cells, weak and strong markers, molecules of 3 and 5 CpGs, shares down to 5 %, 200,000 molecules; passes when every recovered share is within 2 SE (molecule bootstrap) of the truth.
 
+### interface/run_sample.py::_one_cell_type
+Whether the sample is one cell type, decided by the sample's own evidence only: the Deconvolver's found cells pooled by lineage (stage_0_intake.mixture_check), one cell type unless a second lineage group holds more than 0.12. The specimen's words never decide it. It gates the sorted-cell Methylation entropy reading choice, the Methylation entropy reading tare and its declared cell (the cell found most of), the whole-sample reference note, the array per-cell gate and the whole-sample maintenance count's mixture stop. The specimen type (plasma, tissue, blood) is still taken as stated for the panel, because a molecule file cannot show it.
+
 [Contents](README.md) · [Previous](DC_43_the_information_sphere_and_the_held_bare_ent.md) · [Next](DC_45_instrument_walk_throughs_how_the_code_carrie.md)
