@@ -1225,7 +1225,7 @@ Counted from the chain's code and records each time this Handbook is built. **Th
 
 ### IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit 7ff4665de each time the documents are built.
+Counted from the instrument's code and outputs at commit 4f311c368 each time the documents are built.
 
 | | Count |
 |---|---:|
