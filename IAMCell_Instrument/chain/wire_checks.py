@@ -410,6 +410,60 @@ def W_COMPSEP(line=None):
     return ok, dict(mean_A=mean[0].round(4).tolist(), mean_B=mean[1].round(4).tolist(), se_A=se[0].round(4).tolist(), se_B=se[1].round(4).tolist(),
                     se_over_scatter=ratio.round(2).tolist(), pull_of_mean=pulls.round(2).tolist())
 
+
+def W_COMPSEP_LOOSE(seeds=40):
+    """PC01 (PERCELL-LOOSE plan): the three-side component separation recovers each cell's planted loose-side score C. The W_COMPSEP design
+    (three cells 0.70 / 0.20 / 0.10, 300,000 CpGs, classes held / bare / loose at 0.6 / 0.3 / 0.1, Poisson(8) calls, 40 seeds); arm 1 C = (1, 1, 1),
+    A = B = 1; arm 2 C = (1.0, 0.8, 1.2), A = (1.0, 1.5, 0.8), B = (1.0, 2.0, 1.0). K1 every planted C within 2 SE of its mean reading in both arms;
+    K2 the stated SE of C matches the seed-to-seed scatter within a factor of 1.5; K3 no spill: the two-side A and B on the same data are identical
+    whether or not the three-side solve runs."""
+    import numpy as np, stage_percell_law as PL, stage_law_constants as LC
+    K, Ns = 3, 300_000; f = np.array([0.70, 0.20, 0.10]); arms = {1: (np.ones(3), np.ones(3), np.ones(3)),
+                                                                 2: (np.array([1.0, 1.5, 0.8]), np.array([1.0, 2.0, 1.0]), np.array([1.0, 0.8, 1.2]))}
+    rep = {}; ok_all = True
+    for arm, (A, B, Cl) in arms.items():
+        R = []; spill = True
+        for seed in range(seeds):
+            rng = np.random.default_rng(1000 * arm + seed)
+            cl = rng.choice([1, 2, 3], size=(Ns, K), p=[0.6, 0.3, 0.1]).astype(np.int8)
+            L = np.where(cl == 1, 1 - LC.EPS_LAW * rng.uniform(0.6, 1.6, (Ns, K)), np.where(cl == 2, rng.uniform(0.005, 0.04, (Ns, K)), rng.uniform(0.3, 0.7, (Ns, K))))
+            mu = np.where(cl == 1, 1 - A * (1 - L), np.where(cl == 2, B * L, np.clip(Cl * L, 0, 1))); p = np.clip(mu @ f, 0, 1)
+            n = rng.poisson(8, Ns).astype(float); ok = n > 0; y = rng.binomial(n[ok].astype(int), p[ok]) / n[ok]
+            def two():
+                S2 = dict(gg=np.zeros((2 * K, 2 * K)), gh=np.zeros((2 * K, K)), gy=np.zeros(2 * K), hh=np.zeros((K, K)), hy=np.zeros(K), yy=0.0, sites=0, calls=0.0, cells=["a", "b", "c"])
+                PL._acc_arrays(S2, cl[ok], L[ok], y, n[ok], f); return PL.compsep_solve(S2, f, None)
+            o2a = two() if seed < 3 else None
+            S3 = PL.stats3(["a", "b", "c"]); PL._acc_arrays3(S3, cl[ok], L[ok], y, n[ok], f); o3 = PL.compsep3_solve(S3, f)
+            if seed < 3: spill &= (o2a == two())
+            R.append([o3["cells"][c]["C"] for c in "abc"] + [o3["cells"][c]["C_se"] for c in "abc"])
+        R = np.array(R, float); mean = R[:, :3].mean(0); sd = R[:, :3].std(0, ddof=1); se = R[:, 3:].mean(0); ratio = se / sd
+        k1 = bool((np.abs(mean - Cl) <= 2 * se).all()); k2 = bool(((ratio > 1 / 1.5) & (ratio < 1.5)).all())
+        ok_all &= k1 and k2 and spill
+        rep[f"arm{arm}"] = dict(planted_C=Cl.tolist(), mean_C=mean.round(4).tolist(), se_C=se.round(4).tolist(), se_over_scatter=ratio.round(2).tolist(), K1=k1, K2=k2, K3_no_spill=bool(spill))
+    return ok_all, rep
+
+
+def W_ATTRIB_POSTERIOR(n=200_000, boots=40):
+    """PC02 step 1 (PERCELL-COPY K1, synthetic): posterior attribution recovers the planted shares of whole molecules. Cases: marker levels 0.9/0.1
+    and 0.8/0.2 (each cell high at its own markers, low elsewhere), molecules of 3 and 5 CpGs, three cells at shares 0.70 / 0.20 / 0.10 and a
+    fourth case at 0.90 / 0.05 / 0.05; 200,000 molecules each. K1: every share within 2 SE of the truth (SE by molecule bootstrap)."""
+    import numpy as np, stage_percell_law as PL
+    rep = {}; ok_all = True
+    for hi, lo in ((0.9, 0.1), (0.8, 0.2)):
+        for k in (3, 5):
+            for fs in ((0.70, 0.20, 0.10), (0.90, 0.05, 0.05)):
+                rng = np.random.default_rng(int(hi * 100) + k * 7 + int(fs[0] * 100)); K = 3; f = np.array(fs)
+                src = rng.choice(K, size=n, p=f); mk = rng.integers(0, K, size=n)   # each molecule sits at one cell's markers
+                lev = np.full((n, k, K), lo); lev[np.arange(n), :, mk] = hi
+                Y = (rng.random((n, k)) < lev[np.arange(n), :, src]).astype(float)
+                o = PL.attribute_posterior(Y, lev, np.ones(K) / K)
+                B = []
+                for b in range(boots):
+                    ix = rng.integers(0, n, n); B.append(PL.attribute_posterior(Y[ix], lev[ix], o["shares"])["shares"])
+                se = np.std(np.array(B), 0, ddof=1); ok = bool((np.abs(o["shares"] - f) <= 2 * se).all()); ok_all &= ok
+                rep[f"{hi}/{lo} k{k} {fs}"] = dict(shares=o["shares"].round(4).tolist(), se=se.round(4).tolist(), other_weight=np.round(o["weight_from_other_cells"], 3).tolist(), K1=ok)
+    return ok_all, rep
+
 CHECKS = dict(W1=W1, W2=W2, W3=W3, W4=W4, W5=W5, W5U=W5U, W6=W6)
 
 
@@ -466,10 +520,10 @@ def W_LOCATOR(seed=17, n_plant=100, phi_true=1.6, half_depth=4, excess_over_limi
         return dict(meth_a=out["a"], calls_a=ca.copy(), meth_b=out["b"], calls_b=cb.copy(), opp=ca + cb)
     e_person, (d_h, d_b) = person(); Cc0 = draw(e_person); X = LS.expect_v3(Cc0, umap, sh, r=d)
     fe = np.isfinite(X["e"]); ok_e = bool(fe.sum() >= 0.99 * nU and np.allclose(X["e"][fe], e_law[fe], atol=1e-9))   # the stage's expected point is the law's
-    C0 = LS.to_units(Cc0, umap); r0 = SW.run(C0, X, phi=DT.measure_phi(C0)); q = SW.FDR
+    C0 = LS.to_units(Cc0, umap); r0 = SW.run_law(C0, X, phi=DT.measure_phi(C0)); q = SW.FDR
     any_call, p05 = [], {"loss": [], "gain": []}
     for k_ in range(copies):
-        Ck = C0 if k_ == 0 else LS.to_units(draw(person()[0]), umap); phk = DT.measure_phi(Ck); rk = r0 if k_ == 0 else SW.run(Ck, X, phi=phk); Pk = SW.pixel_sides(Ck, X)
+        Ck = C0 if k_ == 0 else LS.to_units(draw(person()[0]), umap); phk = DT.measure_phi(Ck); rk = r0 if k_ == 0 else SW.run_law(Ck, X, phi=phk); Pk = SW.pixel_sides(Ck, X)
         for side in ("loss", "gain"):
             any_call.append(rk[side]["called"] > 0); S_ = Pk[side]; m_ = S_["mask"]
             pk = SW.null_p(S_["x"][m_], Pk["n"][m_], S_["s"][m_], phk["phi"] or 1.0, S_["width"], side); p05[side].append(float((pk <= 0.05).mean()))
@@ -480,7 +534,7 @@ def W_LOCATOR(seed=17, n_plant=100, phi_true=1.6, half_depth=4, excess_over_limi
     for side in ("loss", "gain"):
         T = r0[side]["detection_limit"]["times_expected"]; F = 1 + excess_over_limit * (T - 1); pick = rng.choice(np.where(P0[side]["mask"])[0], n_plant, replace=False)
         level[pick] = (1 - F * (1 - e_law[pick])) if side == "loss" else F * e_law[pick]; planted[side] = dict(F=round(float(F), 3), T=T, pixels=set(int(i) for i in pick))
-    C1 = LS.to_units(draw(level), umap); PH1 = DT.measure_phi(C1); r1 = SW.run(C1, X, phi=PH1)
+    C1 = LS.to_units(draw(level), umap); PH1 = DT.measure_phi(C1); r1 = SW.run_law(C1, X, phi=PH1)
     named = {s: sum(int(p["unit"]) in planted[s]["pixels"] for p in r1[s]["places"]) for s in planted}
     called = r1["loss"]["called"] + r1["gain"]["called"]; Np = 2 * n_plant; frac = (named["loss"] + named["gain"]) / Np; se_f = np.sqrt(max(frac * (1 - frac), 1 / Np) / Np)
     ok_b = frac - 0.8 >= -2 * se_f
@@ -2448,7 +2502,9 @@ def W_BOUNDARY_FIT():
 CHECKS["W_BOUNDARY_FIT"] = W_BOUNDARY_FIT
 
 
-CHECKS["W_COMPSEP"] = W_COMPSEP   # PERCELL-VISIBILITY part c (2026-12-15)
+CHECKS["W_COMPSEP"] = W_COMPSEP
+CHECKS["W_COMPSEP_LOOSE"] = W_COMPSEP_LOOSE
+CHECKS["W_ATTRIB_POSTERIOR"] = W_ATTRIB_POSTERIOR   # PC02 step 1 (PERCELL-COPY, development)   # PC01 (PERCELL-LOOSE, development)   # PERCELL-VISIBILITY part c (2026-12-15)
 CHECKS["W_COMPSEP_LINE"] = W_COMPSEP_LINE   # Planck stage 8: scoring through the instrument line (2026-12-15)
 
 
