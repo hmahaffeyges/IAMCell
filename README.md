@@ -125,7 +125,7 @@ IAMCell uses the field's words wherever the field has one. Where the idea is new
 
 Counted from the chain's code at each release ([details in the Handbook](5_Explanatory_Supplement/IAMCell_Instrument_Handbook.md#numbers)).
 
-- **The code:** 117 modules; 1,505 functions plus 168 inner helpers; 23,719 lines of code and 4,401 lines of in-code documentation; 128 planted checks, each a sample with a known answer the chain must recover.
+- **The code:** 117 modules; 1,512 functions plus 172 inner helpers; 23,888 lines of code and 4,412 lines of in-code documentation; 128 planted checks, each a sample with a known answer the chain must recover.
 - **What goes in:** 90 options of the one button, 5 routes into it, and 216 reference files, each linked to the instruments that read it.
 - **What comes out:** 406 reportable results, 314 on the sequencing route and 152 on the array route (some on both). By kind: 78 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options. Beside them, 263 settings and run details.
 - **What is described:** 203 instruments and tools; 50 pieces of IAM's Law.
@@ -215,7 +215,7 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 
 ## IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit 8780dc86a each time the documents are built.
+Counted from the instrument's code and outputs at commit 106900801 each time the documents are built.
 
 | | Count |
 |---|---:|
@@ -236,8 +236,8 @@ Counted from the instrument's code and outputs at commit 8780dc86a each time the
 | Reference files | 216 |
 | Settings and run details | 263 |
 | Modules | 117 |
-| Public functions | 1,057 |
-| Lines of code | 23,719 |
+| Public functions | 1,063 |
+| Lines of code | 23,888 |
 
 ## Published data (Zenodo)
 
@@ -624,8 +624,8 @@ IAMCell keeps adding readings on IAM's Law. Each candidate below is a per-found-
 
 ### Readings, each for every found cell
 
-1. **Per-cell loose share.** Each found cell's level at its loose sites, fitted as a third parameter beside its maintenance and de novo readings: how much of the cell's region runs near equal odds, IAM's direction toward the full surface, read cell by cell. *Rests on:* the upper fixed point (every identity site at equal odds) and the cell's own layout L in EPS_DOMAIN and STRAY_DOMAIN.
-2. **Per-cell copy noise.** The spread of losses between whole molecules, attributed to each found cell: molecules copied and still awaiting their restore, read on the law's restore cycle (21.45 restores per loss) as a candidate reading of how often that cell divides. *Rests on:* the restore-to-loss odds G_OVER_F from M, and the counter's molecule rule.
+1. **Per-cell loose share.** Each found cell's level at its loose sites, fitted as a third parameter beside its maintenance and de novo readings: how much of the cell's region runs near equal odds, IAM's direction toward the full surface, read cell by cell Parked: not separable per cell in a mixture with short reads.. *Rests on:* the upper fixed point (every identity site at equal odds) and the cell's own layout L in EPS_DOMAIN and STRAY_DOMAIN.
+2. **Per-cell copy noise.** The spread of losses between whole molecules, attributed to each found cell: molecules copied and still awaiting their restore, read on the law's restore cycle (21.45 restores per loss) as a candidate reading of how often that cell divides Parked: not separable from library spread or neighbors in a mixture.. *Rests on:* the restore-to-loss odds G_OVER_F from M, and the counter's molecule rule.
 3. **Per-cell restore balance.** The restore balance (1 + lost/held)/3 measured on each found cell's own molecules and read against the law's Q_cell = 0.3489. *Rests on:* Q_CELL and BALANCE_OF_EPS from M.
 4. **Per-cell fragment readings.** Fragment length and nucleosome footprint used as further channels of the same fit, as Planck uses several frequency maps, so each cell is separated on two physical properties at once. *Rests on:* the joint fit of shares and readings on the law's levels. *Credit:* fragmentomics: Cristiano et al. 2019 (DELFI); Snyder et al. 2016 (nucleosome footprints).
 5. **Per-cell location.** Where along the genome each found cell's extra writing sits and which genes it covers: the Globe read for each found cell. *Rests on:* the law's level at every CpG (EPS_DOMAIN, STRAY_DOMAIN) on the Globe's 28.2 million CpGs.

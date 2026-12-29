@@ -162,10 +162,6 @@ A found cell is confirmed only when it is detected, carries a share, and indepen
 - **B39** [Identification side by side: every tool's finding for each candidate cell](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b39): seen working
 - **B41** [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41): seen working
 - **S03** [The sample's results report: every result in its place, with its gauge and operating range](handbook/HB_5_validation.md#row-s03): feeds other readings (no output of its own)
-- **PC01** Each found cell: loose share (the third side): not in the wiring table
-- **PC02** Each found cell: copy noise: not in the wiring table
-- **PC03** Each found cell: fragment channel (a cross-check of its share): not in the wiring table
-- **PC04** Each found cell: location (where on the genome it departs): not in the wiring table
 
 ### Measure
 
@@ -269,7 +265,7 @@ Every result goes to the sample's record and its report, and the specimen label 
 - **S02** [Report safeguards: claim scan, scope, red flags](handbook/HB_5_validation.md#row-s02): seen working
 - **B09** [Sample identity / purity check (declared cell type vs measured)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09): seen working
 
-**This path, by evidence:** 137 seen working; 42 feeds other readings (no output of its own); 4 not in the wiring table.
+**This path, by evidence:** 137 seen working; 42 feeds other readings (no output of its own).
 
 [Back to the top](#top)
 
@@ -418,10 +414,6 @@ A found cell is confirmed only when it is detected, carries a share, and indepen
 - **B41** [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41): seen working
 - **B42** [The nucleosome footprint as a witness of a called cell's presence](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b42): seen working
 - **S03** [The sample's results report: every result in its place, with its gauge and operating range](handbook/HB_5_validation.md#row-s03): feeds other readings (no output of its own)
-- **PC01** Each found cell: loose share (the third side): not in the wiring table
-- **PC02** Each found cell: copy noise: not in the wiring table
-- **PC03** Each found cell: fragment channel (a cross-check of its share): not in the wiring table
-- **PC04** Each found cell: location (where on the genome it departs): not in the wiring table
 
 ### Measure
 
@@ -525,7 +517,7 @@ Every result goes to the sample's record and its report, and the specimen label 
 - **S02** [Report safeguards: claim scan, scope, red flags](handbook/HB_5_validation.md#row-s02): seen working
 - **B09** [Sample identity / purity check (declared cell type vs measured)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b09): seen working
 
-**This path, by evidence:** 133 seen working; 41 feeds other readings (no output of its own); 4 not in the wiring table.
+**This path, by evidence:** 133 seen working; 41 feeds other readings (no output of its own).
 
 [Back to the top](#top)
 
@@ -672,9 +664,6 @@ A found cell is confirmed only when it is detected, carries a share, and indepen
 - **B41** [Identification in Planck's order on arrays (450K, EPIC v1, EPIC v2)](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b41)
 - **B42** [The nucleosome footprint as a witness of a called cell's presence](handbook/HB_4_3_identification_the_deconvolver_and_its_t.md#row-b42)
 - **S03** [The sample's results report: every result in its place, with its gauge and operating range](handbook/HB_5_validation.md#row-s03)
-- **PC01** Each found cell: loose share (the third side)
-- **PC02** Each found cell: copy noise
-- **PC04** Each found cell: location (where on the genome it departs)
 
 ### Measure
 

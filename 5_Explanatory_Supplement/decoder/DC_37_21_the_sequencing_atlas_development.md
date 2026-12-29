@@ -318,21 +318,20 @@ The smallest passing count is found by bisection between the expected count and 
 A count whose tail is not a number (a non-integer median call count, where the binomial is undefined) never passes, as in the full scan it replaced; on integer counts the bisection returns the scan's count exactly (checked on every call of W_LOCATOR).
 
 ### stage_where.py::read
-The Locator's reading. It takes the pixel counts C (stage_law_sphere.to_units), the law's expected point X (stage_law_sphere.expect_v3) and phi. For each side it gives:
-- the pixels tested and the places called (Benjamini-Hochberg 5 %);
-- how many called places are also beyond the operating limit;
-- the p cut and the detection limit;
-- the whole side's observed over expected, as a summary line;
-- each place's pixel id (kept under the key "unit"), calls, observed, expected, reading, operating half-width, exceedance, z, p and q.
-
-When the atlas v3 is not available, the reading says so and nothing else runs.
+The law-null reading, kept beside the Locator as development. It takes the pixel counts C (stage_law_sphere.to_units), the law's expected point X (stage_law_sphere.expect_v3) and phi, and calls places by Benjamini-Hochberg at 5 % against counting with the sample's overdispersion mixed over one shared person width. It is not the one button's Locator: on unchanged samples it calls many places, rising with depth. W_LOCATOR checks it through run_law.
 
 ### stage_where.py::name
 Names each called place from the gene library (where_units_v2.parquet; layout only). The library's unit ids are the pixel ids. The logic is unchanged, except that a missing library file now gives a printed note instead of an error.
 `NAME_COLS` reads both gene relations the gene library carries, NCBI RefSeq (UCSC refGene) and UCSC known genes (knownGene with kgXref symbols): nearest gene, relation (promoter, body, intergenic), TSS distance, promoter genes and body genes from each (`*_refseq`, `*_known`). Planted check W_WHERE_NAMES.
 
 ### stage_where.py::run
-The Locator in the one button. It reads and names the places, writes the full place list beside the report and keeps the top 300 per side in the bundle. The bundle's reference record now names the law's expected point, the null and the atlas. The old record named rates, a null file, 57 types and 156 libraries.
+The Locator in the one button. It reads the places against the measured atlas reference (read_measured), names them, writes the full place list beside the report and keeps the top 300 per side in the bundle. The law-null count is recorded beside as law_null_development. The bundle's reference record names the atlas reference rates, the measured null and the positions file. Without the law's expected point (no cell shares) it returns the same not-run reason as before.
+
+### stage_where.py::read_measured
+The Locator's reading against its measured atlas reference. Inputs: the Information Sphere's counts by place (err, opp, gerr, gopp) and the sample's cell shares. For each side the expected count at a place is the atlas reference rate there in the sample's shares (where_rates_v1, by cell type), times the sample's own rate over the reference's places, times the place's opportunities. Each place's p is a negative binomial whose variance inflation per bin of expected count was measured on the atlas's reference libraries read leave-one-out (where_null_v1; m_pval); places are called by Benjamini-Hochberg at 5 % (m_bh), with the detection limit at the median place (m_detection_limit). m_load_ref reads the reference once.
+
+### stage_where.py::run_law
+Development beside the one button: the law-null reading (read) with its places named. Kept so its planted check (W_LOCATOR) still guards the law-null reader; the one button's Locator is run.
 
 ### stage_q0_intake.py::sex_reading
 The sample's sex read from its own molecules: chrX and chrY molecules per CpG, each over the autosomes' (Stage Q0's per-chromosome counts). Male when chrY is at least 0.08 and chrX at most 0.75 of the autosomes; female when chrY is at most 0.04 and chrX at least 0.80; otherwise unclear. The rule (SEX_RULE) was measured on 54 GSE186458 libraries with GEO's sex (female chrX 0.87-1.13, chrY 0.014-0.021; male chrX 0.44-0.56, chrY 0.17-0.37). A declared sex that disagrees is flagged SEX_MISMATCH and printed; the reading continues, because loss of chrY occurs in blood cancers and in older men's blood. The bundle block sex_reading also records the declared sex and age.

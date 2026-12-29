@@ -191,7 +191,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Basis:** DERIVED
 
-**Read against.** DERIVED: blocks' departures from the law's level; significance by multiple-testing control
+**Read against.** DERIVED: each pixel's departure from the law's point, judged against the sample's own spread (median and MAD); family-wise 5 %
 
 **Question.** Of the blocks (and their underlying 1,000-CpG regions) on the genome globe, how many have a held methylation error or level that departs beyond the family-wise significance line, counted separately for the X and Y chromosomes?
 
@@ -203,9 +203,11 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **IAM's Law used.** Calls **Reference maintenance error at one CpG** (`EPS_DOMAIN`).
 
-**How it works.** Counts the Information Sphere pixels whose departure from the law is called, by direction and by chromosome group. For each pixel read, stage_globe_v3.departures gives a right tail probability (more departing calls than the law's expected point, the Locator's null) and a left one (fewer). stage_globe_v3.read calls pixels by Benjamini-Hochberg at 5 % separately for each direction and each side (held pixels, unmethylated pixels), marks those whose ln reading also lies beyond the operating half-width (OPERATING_HALFWIDTH of the counting error and the person width, k = 2), and counts them on the autosomes, chrX and chrY. Output: globe.blocks (pixels read), blocks_changed, blocks_changed_on_XY, blocks_changed_by (right and left: called, beyond operating limit, p cut, by chromosome). The pixel map can be written to a file. Resolution: pixel (an island or 50 CpGs). Called by the signed-off block rule: each pixel's score against the law's point is standardized by the sample's own median and MAD and called beyond a normal family-wise line at 5 %; a sample with no change calls about 0.1 % of blocks at every depth.
+**How it works.** Counts the Information Sphere pixels whose departure from the law is called, by direction and by chromosome group. For each pixel read, stage_globe_v3.departures gives the pixel's score against the law's expected point in the sample's own shares. stage_globe_v3.read calls blocks by the signed-off rule: each pixel's score is standardized by the sample's own median and MAD (1.4826 x MAD) of the read pixels' scores and called beyond a normal family-wise line at 5 % over twice the pixels read, the two directions apart; it marks those whose ln reading also lies beyond the operating half-width (k = 2) and counts them on the autosomes, chrX and chrY. Output: globe.blocks, blocks_changed, blocks_changed_on_XY, blocks_changed_by and block_rule (median, MAD, line). The law-null count (each pixel against counting and one shared person width) is kept beside for comparison, not as a departure count. Resolution: pixel (an island or 50 CpGs).
 
 **Why it is built this way.** Counting calls in both directions reads the whole gauge: right is less fidelity toward the full surface, left is more fidelity toward the floor. False discoveries are controlled per direction and side because held and unmethylated pixels have different nulls (person width in ln of the unmethylated share, or in ln D). X and Y are counted apart because their dosage differs between sexes, so a sex chromosome count is never mixed into the autosomal one. The right calls reproduce the Locator's own calls on the same input, so the Globe and the Locator never disagree on where.
+
+**How it was tested.** On 17 unchanged inputs (pure CD4 at 0.5x to 10x, five sorted cells, the known-answer library) the rule calls 0.07 % to 0.21 % of pixels, falling with depth, inside the false-call range of the original sign-off (median 97 of about 81,000 blocks, at most 1.7 %). On the known-answer library planted at the Locator's scale it calls 6 of 10 planted gain islands and none of 20 planted 50-CpG loss blocks: single small places are the Locator's job. W_GLOBE (wire_checks_sphere_globe.py) builds a synthetic input with a known answer.
 
 **The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G05](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g05).
 
@@ -219,7 +221,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Credit.** References: Benjamini et al., Journal of the Royal Statistical Society Series B: Statistical Methodology 57, 289-300 (1995), doi:10.1111/j.2517-6161.1995.tb02031.x; Benjamini et al., The Annals of Statistics 29, 1165-1188 (2001), doi:10.1214/aos/1013699998.
 
-**Beware.** X and Y must be read separately because of dosage and X inactivation, which differ between female and male samples; thin coverage leaves blocks unable to clear the line. The family-wise method and its level are not stated in this row.
+**Beware.** X and Y must be read separately because of dosage and X inactivation; thin coverage leaves blocks unable to clear the line. Because the spread is the sample's own, a change shared by most pixels moves the median and is not called here: the monopole is reported separately.
 
 [Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
@@ -228,7 +230,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Basis:** DERIVED
 
-**Read against.** DERIVED: places' departures from the law's level in the sample's shares; BH 5 %
+**Read against.** CALIBRATION: places' departures from atlas reference rates in the sample's own shares, against a null measured on the atlas's reference libraries; BH 5 %
 
 **Question.** At each genomic place, does the observed methylation count depart from the expectation set by the sample's sequencing depth and cell-type mixture, and after controlling the false discovery rate across all places tested, is that departure a loss or a gain?
 
@@ -241,11 +243,11 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **IAM's Law used.** none: this is per-place count testing against a depth-and-mixture reference expectation, resolved by Benjamini-Hochberg false discovery rate control (credit: Benjamini & Hochberg, 1995), not a reading of IAM's Law; it is the locator/address function (identify by address, score by performance), so no law piece is called here.
 
-**How it works.** The Locator's place reading (stage_where.read). On each Information Sphere pixel read (at least 20 calls, finite expected point, not a depth pile-up), the side is set by the law's expected level e in the sample's own cell shares: e above equal odds (with a defined steady-state maintenance error) is a held pixel, read on the loss side (x = unmethylated calls, expected share 1 - e); e below is an unmethylated pixel, read on the gain side (x = methylated calls, expected share e). Both are departures toward the full surface. Each pixel's upper-tail p comes from counting with the sample's own overdispersion (beta-binomial), mixed over the person width by 9-node Gauss-Hermite quadrature, exact where the normal screen exceeds 0.5. Places are called by Benjamini-Hochberg at 5 % per side; each carries observed, expected, times expected, ln reading, operating half-width (k = 2), exceedance, z, p and q. The top 300 per side stay in the bundle; the full list goes to a file. A variant guard marks places where one or two CpGs carry the change.
+**How it works.** The Locator's place reading (stage_where.run, through read_measured). On each place of its atlas reference (each Information Sphere pixel the reference covers), the expected count is the atlas reference rate at that place in the sample's own cell shares, times the sample's own rate over the reference's places, times the place's opportunities. Loss side: unmethylated calls at held places; gain side: methylated calls at unmethylated places; both are departures toward the full surface. Each place's upper-tail p comes from a negative binomial whose variance inflation was MEASURED on the atlas's reference libraries, each read leave-one-out against the reference built without it, in bins of expected count. Places are called by Benjamini-Hochberg at 5 % per side; each carries calls, observed, expected, times expected, z, p and q. The top 300 per side stay in the bundle; the full list goes to a file. A variant guard marks places where one or two CpGs carry the change. The law-null reading (each pixel against the law's point with counting and one shared person width) is kept beside for comparison only, not as a departure count, because it calls unchanged samples changed at many places.
 
 **Why it is built this way.** Reading against the law's expected point in the sample's own shares removes the need for controls. Two sides are needed because less fidelity shows differently at the two kinds of CpG: lost marks at held CpGs and stray marks at unmethylated ones. The person width (SD_PERSON_LN_HELD, SD_PERSON_LND_BARE, measured once) keeps ordinary person variation from being called; the sample's own phi keeps copy noise out. The variant guard exists because a genetic variant at a CpG reads, through bisulfite, as a lost mark on every molecule carrying it.
 
-**How it was tested.** W_LOCATOR (wire_checks.py): unplanted copies must carry a false place in at most 5 % plus two standard errors of side-copies, with the null not too narrow in its body; in the planted copy, held and unmethylated pixels raised past the stage's own detection limit (to 1 + 1.5 x (limit - 1) times the expected share) must be named at 80 % or more, with false places within 5 % plus two standard errors. W_GLOBE checks that the Globe's right calls equal the Locator's on the same input.
+**How it was tested.** Known answers on stored data: the unplanted known-answer library at full length and at cell-free DNA length, and 17 unchanged inputs (pure CD4 at 0.5x to 10x with seeds, five sorted cells), call 0 places. The same library planted with losses in 20 held 50-CpG blocks and gains in 10 islands: the same 8 readable loss blocks as the signed-off run (the ninth lies in a blacklisted region the chain sets aside) and 9 of 10 gain islands, none outside. W_LOCATOR (wire_checks.py) guards the law-null reader kept for comparison with planted synthetic copies.
 
 **The code.** How the code carries this out, how it is tested and how to change it: [the Decoder, G07](https://github.com/hmahaffeyges/IAMCell/blob/instrument/IAMCell_Instrument/manual/OM_v4_decoder.md#walk-g07).
 
@@ -259,7 +261,7 @@ Where change sits: clustering, scale, regions, genes, with false-discovery contr
 
 **Credit.** Benjamini, Y. & Hochberg, Y. (1995), Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing, Journal of the Royal Statistical Society Series B
 
-**Beware.** The expectation depends on the deconvolved mixture, so a cell type missing from the atlas produces false calls; low depth limits which places can be called. Neighboring places are positively correlated through co-methylation; for one-sided tests on positively correlated statistics this is the positive regression dependence under which Benjamini-Hochberg holds (Benjamini and Yekutieli 2001), approximately here since the counts are not normal. The Benjamini-Yekutieli procedure, valid under any dependence, is the stricter check entered in the sealed test plan.
+**Beware.** The expectation depends on the deconvolved mixture and on the atlas reference's 57 cell types, so a cell type missing from the reference is read through its nearest types; low depth limits which places can be called: a single 50-CpG block is named reliably from about 20 to 40 added lost marks at this library's depth, and diffuse loss spread over many blocks is the region families' job. Neighboring places are positively correlated through co-methylation; for one-sided tests on positively correlated statistics this is the positive regression dependence under which Benjamini-Hochberg holds (Benjamini and Yekutieli 2001), approximately here since the counts are not normal.
 
 [Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 

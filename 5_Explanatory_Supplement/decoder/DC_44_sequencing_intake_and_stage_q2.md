@@ -478,7 +478,7 @@ The body of W_SET_ASIDE: the set-aside CpGs are zeroed in every count array, the
 ### wire_checks.py::W_BOUNDARY_FIT
 W_BOUNDARY_FIT(): planted check of at_bound: 7 held calls with no loss read NOT_ASSESSABLE with an upper limit above 1; 4,000 molecules at the law's rate are not at the bound and read 1 within 2 standard errors.
 ### stage_percell_law.py::compsep_loose
-Development (PC01, printed nowhere until its real-data stage passes). Each found cell's loose-side score C: the component separation solved a second time with three sides per cell, the cell's loosely held CpGs (atlas v3 class 3) entering as C x the layout's level there (measured by role). C = 1: the cell's loose regions as its layout holds them; below 1 written less, above 1 written more. The two-side reading of A and B is untouched. Planted check W_COMPSEP_LOOSE.
+Development, parked (printed nowhere): it reads each pure cell's loose share at 1 but cannot separate cells inside a mixture with short-read data. Each found cell's loose-side score C: the component separation solved a second time with three sides per cell, the cell's loosely held CpGs (atlas v3 class 3) entering as C x the layout's level there (measured by role). C = 1: the cell's loose regions as its layout holds them; below 1 written less, above 1 written more. The two-side reading of A and B is untouched. Planted check W_COMPSEP_LOOSE.
 
 ### stage_percell_law.py::_acc_arrays3
 The three-side statistics of compsep_loose: as _acc_arrays, with a third column per cell at its loose CpGs (g = L there) and h = 1 only at held CpGs; weights at the nominal shares with A = B = C = 1.
@@ -490,12 +490,12 @@ Generalized least squares for each cell's C (with the three-side A and B kept be
 Empty three-side statistics for the given cells (3K x 3K normal matrix).
 
 ### wire_checks.py::W_COMPSEP_LOOSE
-Planted check of PC01: three cells, 300,000 CpGs, 40 seeds per arm, C planted at 1 and at (1.0, 0.8, 1.2) with A and B off the law; passes when every planted C lies within 2 SE of its mean reading, the stated SE matches the seed scatter within a factor of 1.5, and the two-side A and B do not change.
+Planted check of the parked loose-share reading (development). three cells, 300,000 CpGs, 40 seeds per arm, C planted at 1 and at (1.0, 0.8, 1.2) with A and B off the law; passes when every planted C lies within 2 SE of its mean reading, the stated SE matches the seed scatter within a factor of 1.5, and the two-side A and B do not change.
 
 ### stage_percell_law.py::attribute_posterior
-Development (PC02 step 1, printed nowhere). Each molecule of three or more CpGs gets a posterior weight on each found cell from its calls and each cell's level at those CpGs (the law's level where the cell's class is held or bare, the measured layout level where loose); the shares are iterated from the molecule likelihoods. Never hard assignment. Returns the weights, the shares and each cell's weight carried by molecules whose likeliest source is another cell.
+Development, kept as a tool (printed nowhere); the per-cell copy-noise reading it was built for is parked. Each molecule of three or more CpGs gets a posterior weight on each found cell from its calls and each cell's level at those CpGs (the law's level where the cell's class is held or bare, the measured layout level where loose); the shares are iterated from the molecule likelihoods. Never hard assignment. Returns the weights, the shares and each cell's weight carried by molecules whose likeliest source is another cell.
 
 ### wire_checks.py::W_ATTRIB_POSTERIOR
-Planted check of PC02 step 1: three cells, weak and strong markers, molecules of 3 and 5 CpGs, shares down to 5 %, 200,000 molecules; passes when every recovered share is within 2 SE (molecule bootstrap) of the truth.
+Planted check of the molecule attribution (development). three cells, weak and strong markers, molecules of 3 and 5 CpGs, shares down to 5 %, 200,000 molecules; passes when every recovered share is within 2 SE (molecule bootstrap) of the truth.
 
 [Contents](README.md) · [Previous](DC_43_the_information_sphere_and_the_held_bare_ent.md) · [Next](DC_45_instrument_walk_throughs_how_the_code_carrie.md)
