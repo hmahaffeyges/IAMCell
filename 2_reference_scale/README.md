@@ -576,7 +576,7 @@ IAM's Law makes the same first-law statement for every surface that holds a reco
 The cell's equations of state use only the first law at the cell's own surface, with the free energy of ATP and the cell's temperature, together with the identifications named at each section's tag (I1 to I7: one ATP; the hold as a driven first passage; the Koide form of the balance; Boltzmann's two-state form of the held energy; one restore per strand; two removals on the unmethylated side; the nearest surface pays) and the cell's measured layout. The record constraint behind the cosmic history E(a) = e^(1−1/a) is an **IAM IDENTIFICATION** (a premise), stated as such in the long-form derivation; the cell's equations do not use it.
 
 
-*Generated from the instrument's law module (fingerprint c36e05ab2970bc75); every number is computed, none typed.*
+*Generated from the instrument's law module (fingerprint d7a3a470b8c3c7ce); every number is computed, none typed.*
 
 [This part in the printed law module](IAMCell_Law_Module.md#part-12)
 
