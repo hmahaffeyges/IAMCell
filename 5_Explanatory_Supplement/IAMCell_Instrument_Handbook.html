@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-d5586e2c94130c2e; law module d7a3a470b8c3c7ce). One of the three
+72a8e41a992fed6e; law module d7a3a470b8c3c7ce). One of the three
 instrument documents, with the book and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -595,7 +595,7 @@ its levels on the reference arrays&#39; scale</a></li>
 measurement standard</a></li>
 </ul>
 <details>
-<summary>▶ Show the 11 entries in 5.1</summary>
+<summary>▶ Show the 12 entries in 5.1</summary>
 
 <ul>
 <li><a href="#row-i01">Within-person change between two samples</a></li>
@@ -614,6 +614,8 @@ point at both ends of the measured free energy)</a></li>
 flags</a></li>
 <li><a href="#row-s03">The sample&#39;s results report: every result in its
 place, with its gauge and operating range</a></li>
+<li><a href="#row-s04">Depth readability: each reading against its
+measured depth floor</a></li>
 </ul>
 </details>
 
@@ -2445,20 +2447,20 @@ molecule by molecule.</p>
 <p><a id="numbers"></a></p>
 <h3 id="iamcell-by-the-numbers">IAMCell by the numbers</h3>
 <p>Counted from the chain&#39;s code and records each time this Handbook is
-built. <strong>The code:</strong> 117 modules; 1,512 functions (1,063
+built. <strong>The code:</strong> 118 modules; 1,526 functions (1,068
 public, the rest internal helpers of their module), plus 172 small
-helpers defined inside other functions; 23,889 lines of code, 4,413
-lines of documentation inside the code and 940 comment lines (blank
+helpers defined inside other functions; 24,044 lines of code, 4,437
+lines of documentation inside the code and 942 comment lines (blank
 lines not counted). <strong>The checks:</strong> 128 planted checks:
 each builds a sample whose right answer is known (cells at set shares, a
 steady-state maintenance error set on the law, a planted departure),
 runs the chain&#39;s own functions on it and passes only if the chain
 recovers the answer within its stated error; the chain is not released
-while any fails. <strong>What is described:</strong> 203 instruments and
+while any fails. <strong>What is described:</strong> 204 instruments and
 tools; 50 pieces of IAM&#39;s Law. <strong>What goes in:</strong> 90 options
 of the one button and 5 routes into it (listed in <a href="#sec-accepts">What IAMCell accepts</a>); 216 reference files, each
 with the instruments that read it. <strong>What comes out:</strong> 406
-reportable results in all: 314 on the sequencing route and 152 on the
+reportable results in all: 311 on the sequencing route and 152 on the
 array route (some on both); by kind 78 identification, 191 readings on
 IAM&#39;s Law, 51 locations, 13 fragment readings and 73 meter and
 calibration results; 23 of them come from options of the one button.
@@ -2481,23 +2483,23 @@ settings and run details beside them.</p>
 <tbody>
 <tr>
 <td>the instruments (stage modules)</td>
-<td>63</td>
-<td>903</td>
-<td>698</td>
+<td>64</td>
+<td>907</td>
+<td>701</td>
 <td>61</td>
-<td>12,170</td>
-<td>2,844</td>
+<td>12,215</td>
+<td>2,854</td>
 <td>515</td>
 </tr>
 <tr>
 <td>the one button and the report</td>
 <td>14</td>
-<td>223</td>
-<td>117</td>
+<td>233</td>
+<td>119</td>
 <td>39</td>
-<td>5,358</td>
-<td>414</td>
-<td>229</td>
+<td>5,468</td>
+<td>428</td>
+<td>231</td>
 </tr>
 <tr>
 <td>the planted checks</td>
@@ -2531,18 +2533,18 @@ settings and run details beside them.</p>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td><strong>117</strong></td>
-<td><strong>1,512</strong></td>
-<td><strong>1,063</strong></td>
+<td><strong>118</strong></td>
+<td><strong>1,526</strong></td>
+<td><strong>1,068</strong></td>
 <td><strong>172</strong></td>
-<td><strong>23,889</strong></td>
-<td><strong>4,413</strong></td>
-<td><strong>940</strong></td>
+<td><strong>24,044</strong></td>
+<td><strong>4,437</strong></td>
+<td><strong>942</strong></td>
 </tr>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit 4f311c368
+<p>Counted from the instrument&#39;s code and outputs at commit 69855525e
 each time the documents are built.</p>
 <table>
 <thead>
@@ -2554,7 +2556,7 @@ each time the documents are built.</p>
 <tbody>
 <tr>
 <td>Instruments and tools</td>
-<td style="text-align: right;">203</td>
+<td style="text-align: right;">204</td>
 </tr>
 <tr>
 <td>Pieces of IAM&#39;s Law</td>
@@ -2566,7 +2568,7 @@ each time the documents are built.</p>
 </tr>
 <tr>
 <td>   On the sequencing route</td>
-<td style="text-align: right;">314</td>
+<td style="text-align: right;">311</td>
 </tr>
 <tr>
 <td>   On the array route</td>
@@ -2618,15 +2620,15 @@ each time the documents are built.</p>
 </tr>
 <tr>
 <td>Modules</td>
-<td style="text-align: right;">117</td>
+<td style="text-align: right;">118</td>
 </tr>
 <tr>
 <td>Public functions</td>
-<td style="text-align: right;">1,063</td>
+<td style="text-align: right;">1,068</td>
 </tr>
 <tr>
 <td>Lines of code</td>
-<td style="text-align: right;">23,889</td>
+<td style="text-align: right;">24,044</td>
 </tr>
 </tbody>
 </table>
@@ -23419,6 +23421,13 @@ where does each reading sit against the law and against the same
 person?</td>
 <td>rule</td>
 </tr>
+<tr>
+<td><a href="#row-s04">Depth readability: each reading against its
+measured depth floor</a></td>
+<td>Is this sample deep enough for each reading to resolve its distance
+from the law&#39;s derived point?</td>
+<td>None</td>
+</tr>
 </tbody>
 </table>
 <p><a id="row-i01"></a></p>
@@ -24194,6 +24203,58 @@ the Guide to the Expression of Uncertainty in Measurement (JCGM
 result the chain does not write on a route is shown as not assessed with
 its reason, and the showcase runs are the test that every result is
 written on at least one route.</p>
+<p><a href="#contents">Back to contents</a></p>
+<p><a id="row-s04"></a></p>
+<h3 id="depth-readability-each-reading-against-its-measured-depth-floor">Depth
+readability: each reading against its measured depth floor</h3>
+<p><strong>Basis:</strong> None</p>
+<p><strong>Question.</strong> Is this sample deep enough for each
+reading to resolve its distance from the law&#39;s derived point?</p>
+<p><strong>Equation.</strong>
+<code>depth = calls / 28,217,448 (calls per hg19 CpG); a reading is readable when depth &gt;= its floor; a cell is NOT ASSESSABLE when its molecules n &lt; 30</code><br />
+<em>Symbols:</em> {&#39;calls&#39;: &quot;the sample&#39;s own measured calls&quot;, &#39;floor&#39;:
+&quot;the reading&#39;s depth floor on the readability table&quot;, &#39;n&#39;: &quot;molecules
+read at the cell&#39;s own runs&quot;}</p>
+<p><strong>What it does.</strong> Each reading&#39;s floor is the lowest
+depth at which it stayed inside its normal operating range on four
+sorted libraries of normal blood cells cut to cfDNA length and thinned
+to 10, 5, 2, 1 and 0.5 calls per CpG; clock sites use the counting rule
+(their binomial counting uncertainty must stay below a quarter of the
+middle of their range), and the mixture check&#39;s call holds at every
+depth. Below its floor a reading is marked &#39;not readable at this depth&#39;:
+its value stays in the bundle, the report does not print it as a result.
+The sample&#39;s depth is measured from its own molecules; the specimen&#39;s
+label plays no part.</p>
+<p><strong>IAM&#39;s Law used.</strong> none directly: it says where each
+reading of the law can be read</p>
+<p><strong>How it works.</strong> stage_depth_readability.read in the
+one button before the report: each reading on the table that the bundle
+carries, its floor, readable yes/no; cells under 30 molecules listed NOT
+ASSESSABLE.</p>
+<p><strong>Why it is built this way.</strong> A reading printed below
+its floor reports counting noise as a result; a fixed table from a
+measured ladder is the simplest honest rule.</p>
+<p><strong>How it was tested.</strong> On the 24 stored depth-ladder
+bundles the marks agree with the depths where all four libraries stayed
+in range (clock sites, mixture check, Methylation entropy reading whole
+and regions domains by their recorded rules); on the current known
+answers no value changes and every mark is listed.</p>
+<p><strong>How to change or replicate it.</strong> change a floor in the
+readability table (depth_floors.json) with its new measured depth
+ladder</p>
+<p><strong>What is new against the field.</strong> Every reading carries
+its measured depth floor, judged on the sample&#39;s own depth.</p>
+<p><strong>In power-system terms.</strong> <em>relay pickup setting</em>
+(same job). A relay acts only above its measured pickup; below it the
+reading is shown as below pickup, not as a fault.</p>
+<p><strong>Other inputs.</strong> the sample&#39;s intake count of calls;
+the readability table (depth_floors.json)</p>
+<p><strong>Credit.</strong> IAM (this work). Detection limits by
+dilution series (thinning ladder), as in limit-of-detection
+practice.</p>
+<p><strong>Beware.</strong> Floors measured on four sorted blood
+libraries thinned in silico, not on plasma or other cell types; a
+reading&#39;s floor may differ on other cells.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="testing_on_the_law"></a></p>
@@ -25923,7 +25984,7 @@ through the array transfer, pooled sites)).</strong>
 <p><a id="res-array-distance"></a></p>
 <h4 id="distance-from-the-expected-state-arrays">Distance from the
 expected state (arrays)</h4>
-<p><code>array_distance</code> · sequencing and arrays</p>
+<p><code>array_distance</code> · arrays</p>
 <p>The Fisher-Rao angle between the sample&#39;s array levels and its
 expected state (IAM-Atlas v2.1 in the sample&#39;s own shares), against the
 angle the reference spread alone gives (R10).</p>
@@ -26048,7 +26109,7 @@ methylation entropy at identity CpGs (arrays)</a>.</p>
 <p><a id="res-array-law-projection"></a></p>
 <h4 id="angle-to-the-laws-predicted-state-arrays">Angle to the law&#39;s
 predicted state (arrays)</h4>
-<p><code>array_law_projection</code> · sequencing and arrays</p>
+<p><code>array_law_projection</code> · arrays</p>
 <p>The Fisher-Rao angle from the sample&#39;s array levels to the law&#39;s
 predicted state on the array scale, at sites where the platform&#39;s
 array-law verdict allows (R11).</p>
@@ -27770,7 +27831,7 @@ share L)</a>.</p>
 <p><a id="res-array-globe"></a></p>
 <h4 id="array-globe-where-on-the-genome-the-sample-departs">Array Globe:
 where on the genome the sample departs</h4>
-<p><code>array_globe</code> · sequencing and arrays</p>
+<p><code>array_globe</code> · arrays</p>
 <p>Each site&#39;s departure from its expected state in reference widths,
 oriented as the gauge reads (positive = less fidelity), laid on the
 array sky; blocks whose departure exceeds the false-discovery cut are
@@ -32799,7 +32860,7 @@ from the same DNA. The readings also test whether nucleosome positioning
 follows the domain&#39;s looseness; every fragment reading is checked on
 planted data with a known answer. With a methylation-only file the
 channel says it needs the BAM and gives no number.</p>
-<p><strong>In this database (113 rows):</strong> <a href="#row-a01">A01</a>, <a href="#row-a02">A02</a>, <a href="#row-a03">A03</a>, <a href="#row-a04">A04</a>, <a href="#row-k04">K04</a>, <a href="#row-a05">A05</a>, <a href="#row-a06">A06</a>, <a href="#row-a07">A07</a>, <a href="#row-k07">K07</a>, <a href="#row-a08">A08</a>, <a href="#row-k09">K09</a>, <a href="#row-a10">A10</a>, <a href="#row-a11">A11</a>, <a href="#row-k11">K11</a>, <a href="#row-k12">K12</a>, <a href="#row-a13">A13</a>, <a href="#row-k15">K15</a>, <a href="#row-k18">K18</a>, <a href="#row-k21">K21</a>, <a href="#row-k22">K22</a>, <a href="#row-k23">K23</a>, <a href="#row-k24">K24</a>, <a href="#row-k25">K25</a>, <a href="#row-c01">C01</a>, <a href="#row-d01">D01</a>, <a href="#row-e01">E01</a>, <a href="#row-c02">C02</a>, <a href="#row-d02">D02</a>, <a href="#row-e02">E02</a>, <a href="#row-d03">D03</a>, <a href="#row-e03">E03</a>, <a href="#row-c04">C04</a>, <a href="#row-d04">D04</a>, <a href="#row-e04">E04</a>, <a href="#row-c05">C05</a>, <a href="#row-d05">D05</a>, <a href="#row-e05">E05</a>, <a href="#row-c06">C06</a>, <a href="#row-d06">D06</a>, <a href="#row-c07">C07</a>, <a href="#row-d07">D07</a>, <a href="#row-c08">C08</a>, <a href="#row-d08">D08</a>, <a href="#row-c09">C09</a>, <a href="#row-c10">C10</a>, <a href="#row-c11">C11</a>, <a href="#row-c12">C12</a>, <a href="#row-c13">C13</a>, <a href="#row-c14">C14</a>, <a href="#row-c15">C15</a>, <a href="#row-c16">C16</a>, <a href="#row-c17">C17</a>, <a href="#row-c18">C18</a>, <a href="#row-c20">C20</a>, <a href="#row-f01">F01</a>, <a href="#row-f02">F02</a>, <a href="#row-f03">F03</a>, <a href="#row-f04">F04</a>, <a href="#row-f05">F05</a>, <a href="#row-f06">F06</a>, <a href="#row-f07">F07</a>, <a href="#row-f08">F08</a>, <a href="#row-t12">T12</a>, <a href="#row-t16">T16</a>, <a href="#row-v01">V01</a>, <a href="#row-v02">V02</a>, <a href="#row-v03">V03</a>, <a href="#row-v04">V04</a>, <a href="#row-v05">V05</a>, <a href="#row-g01">G01</a>, <a href="#row-g02">G02</a>, <a href="#row-g03">G03</a>, <a href="#row-g04">G04</a>, <a href="#row-g05">G05</a>, <a href="#row-g07">G07</a>, <a href="#row-g08">G08</a>, <a href="#row-g09">G09</a>, <a href="#row-g10">G10</a>, <a href="#row-g12">G12</a>, <a href="#row-g13">G13</a>, <a href="#row-g14">G14</a>, <a href="#row-g15">G15</a>, <a href="#row-g16">G16</a>, <a href="#row-t02">T02</a>, <a href="#row-t04">T04</a>, <a href="#row-t05">T05</a>, <a href="#row-t06">T06</a>, <a href="#row-t11">T11</a>, <a href="#row-t20">T20</a>, <a href="#row-t21">T21</a>, <a href="#row-t22">T22</a>, <a href="#row-t32">T32</a>, <a href="#row-t34">T34</a>, <a href="#row-t35">T35</a>, <a href="#row-r01">R01</a>, <a href="#row-r02">R02</a>, <a href="#row-r03">R03</a>, <a href="#row-r06">R06</a>, <a href="#row-r07">R07</a>, <a href="#row-r09">R09</a>, <a href="#row-r10">R10</a>, <a href="#row-r11">R11</a>, <a href="#row-r12">R12</a>, <a href="#row-r13">R13</a>, <a href="#row-i01">I01</a>, <a href="#row-i02">I02</a>, <a href="#row-t08">T08</a>, <a href="#row-t09">T09</a>, <a href="#row-t10">T10</a>, <a href="#row-t17">T17</a>, <a href="#row-t18">T18</a>, <a href="#row-s02">S02</a>, <a href="#row-s03">S03</a>.</p>
+<p><strong>In this database (114 rows):</strong> <a href="#row-a01">A01</a>, <a href="#row-a02">A02</a>, <a href="#row-a03">A03</a>, <a href="#row-a04">A04</a>, <a href="#row-k04">K04</a>, <a href="#row-a05">A05</a>, <a href="#row-a06">A06</a>, <a href="#row-a07">A07</a>, <a href="#row-k07">K07</a>, <a href="#row-a08">A08</a>, <a href="#row-k09">K09</a>, <a href="#row-a10">A10</a>, <a href="#row-a11">A11</a>, <a href="#row-k11">K11</a>, <a href="#row-k12">K12</a>, <a href="#row-a13">A13</a>, <a href="#row-k15">K15</a>, <a href="#row-k18">K18</a>, <a href="#row-k21">K21</a>, <a href="#row-k22">K22</a>, <a href="#row-k23">K23</a>, <a href="#row-k24">K24</a>, <a href="#row-k25">K25</a>, <a href="#row-c01">C01</a>, <a href="#row-d01">D01</a>, <a href="#row-e01">E01</a>, <a href="#row-c02">C02</a>, <a href="#row-d02">D02</a>, <a href="#row-e02">E02</a>, <a href="#row-d03">D03</a>, <a href="#row-e03">E03</a>, <a href="#row-c04">C04</a>, <a href="#row-d04">D04</a>, <a href="#row-e04">E04</a>, <a href="#row-c05">C05</a>, <a href="#row-d05">D05</a>, <a href="#row-e05">E05</a>, <a href="#row-c06">C06</a>, <a href="#row-d06">D06</a>, <a href="#row-c07">C07</a>, <a href="#row-d07">D07</a>, <a href="#row-c08">C08</a>, <a href="#row-d08">D08</a>, <a href="#row-c09">C09</a>, <a href="#row-c10">C10</a>, <a href="#row-c11">C11</a>, <a href="#row-c12">C12</a>, <a href="#row-c13">C13</a>, <a href="#row-c14">C14</a>, <a href="#row-c15">C15</a>, <a href="#row-c16">C16</a>, <a href="#row-c17">C17</a>, <a href="#row-c18">C18</a>, <a href="#row-c20">C20</a>, <a href="#row-f01">F01</a>, <a href="#row-f02">F02</a>, <a href="#row-f03">F03</a>, <a href="#row-f04">F04</a>, <a href="#row-f05">F05</a>, <a href="#row-f06">F06</a>, <a href="#row-f07">F07</a>, <a href="#row-f08">F08</a>, <a href="#row-t12">T12</a>, <a href="#row-t16">T16</a>, <a href="#row-v01">V01</a>, <a href="#row-v02">V02</a>, <a href="#row-v03">V03</a>, <a href="#row-v04">V04</a>, <a href="#row-v05">V05</a>, <a href="#row-g01">G01</a>, <a href="#row-g02">G02</a>, <a href="#row-g03">G03</a>, <a href="#row-g04">G04</a>, <a href="#row-g05">G05</a>, <a href="#row-g07">G07</a>, <a href="#row-g08">G08</a>, <a href="#row-g09">G09</a>, <a href="#row-g10">G10</a>, <a href="#row-g12">G12</a>, <a href="#row-g13">G13</a>, <a href="#row-g14">G14</a>, <a href="#row-g15">G15</a>, <a href="#row-g16">G16</a>, <a href="#row-t02">T02</a>, <a href="#row-t04">T04</a>, <a href="#row-t05">T05</a>, <a href="#row-t06">T06</a>, <a href="#row-t11">T11</a>, <a href="#row-t20">T20</a>, <a href="#row-t21">T21</a>, <a href="#row-t22">T22</a>, <a href="#row-t32">T32</a>, <a href="#row-t34">T34</a>, <a href="#row-t35">T35</a>, <a href="#row-r01">R01</a>, <a href="#row-r02">R02</a>, <a href="#row-r03">R03</a>, <a href="#row-r06">R06</a>, <a href="#row-r07">R07</a>, <a href="#row-r09">R09</a>, <a href="#row-r10">R10</a>, <a href="#row-r11">R11</a>, <a href="#row-r12">R12</a>, <a href="#row-r13">R13</a>, <a href="#row-i01">I01</a>, <a href="#row-i02">I02</a>, <a href="#row-t08">T08</a>, <a href="#row-t09">T09</a>, <a href="#row-t10">T10</a>, <a href="#row-t17">T17</a>, <a href="#row-t18">T18</a>, <a href="#row-s02">S02</a>, <a href="#row-s03">S03</a>, <a href="#row-s04">S04</a>.</p>
 <p><strong>Methods and data credited.</strong> Methods from
 cosmic-microwave-background analysis, named as their field names them:
 <strong>HEALPix</strong> equal-area pixelization (Górski K.M. et al.
@@ -33179,7 +33240,7 @@ Genome Med 12:56 (epiTOC2)</td>
 </tr>
 </tbody>
 </table>
-<p>99 instruments:</p>
+<p>100 instruments:</p>
 <table>
 <thead>
 <tr>
@@ -34092,6 +34153,15 @@ flags</a></td>
 <td>Was in the earlier report (report_v3: claim scan, red flags, scope);
 the current report builder lacks it.</td>
 </tr>
+<tr>
+<td><a href="#row-s04">Depth readability: each reading against its
+measured depth floor</a></td>
+<td>IAM (this work).</td>
+<td>Each reading&#39;s floor is the lowest depth at which it stayed inside
+its normal operating range on four sorted libraries of normal blood
+cells cut to cfDNA length and thinned to 10, 5, 2, 1 and 0.5 calls per
+CpG; clock sites use the counting ...</td>
+</tr>
 </tbody>
 </table>
 <p><a href="#contents">Back to contents</a></p>
@@ -34559,8 +34629,8 @@ zero (redshift).</td>
 <p>Everything IAMCell offers, one line each, in the order it appears in
 this Handbook. Each line links to its place.</p>
 <p><a id="index-instruments"></a></p>
-<h2 id="i1-the-instruments-and-tools-203">I.1 The instruments and tools
-(203)</h2>
+<h2 id="i1-the-instruments-and-tools-204">I.1 The instruments and tools
+(204)</h2>
 <ol type="1">
 <li><a href="#row-at01">Per-CpG methylation level, atlas layout (74 cell
 types)</a></li>
@@ -34908,6 +34978,8 @@ point at both ends of the measured free energy)</a></li>
 flags</a></li>
 <li><a href="#row-s03">The sample&#39;s results report: every result in its
 place, with its gauge and operating range</a></li>
+<li><a href="#row-s04">Depth readability: each reading against its
+measured depth floor</a></li>
 </ol>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="index-law"></a></p>
