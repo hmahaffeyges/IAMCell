@@ -497,7 +497,7 @@ Each path below links to its full page in [How each kind of sample is read](5_Ex
 
 **Taken when** the Deconvolver finds a cell-free composition: blood cells together with organ cells, and the plasma background where the fit supports it; fragment lengths are used when the reads carry them.
 
-**What it gives:** which cells are present and their shares, each with its interval; each found cell's maintenance and de novo readings on IAM's Law; the whole sample's readings; where along the genome the writing departs, named by gene; the fragment readings.
+**What it gives:** which cells are present and their shares, each with its interval and its confirmation evidence; each found cell's methylation entropy and Clustering reading; where along the genome the writing departs, named by gene; the fragment readings; the readings withheld for depth, each with its reason.
 
 **The path:**
 
@@ -509,11 +509,13 @@ Each path below links to its full page in [How each kind of sample is read](5_Ex
 6. **Separate.** The Deconvolver fits all the atlas cell types at once against the law's levels, together with a column for cells not in the atlas and, for plasma, the plasma background. A second, independent method repeats the call, and sites where no model fits are masked.
 7. **Plasma pieces.** For plasma, the background and the unknown column are kept only where the fit needs them. When the reads carry fragment lengths, the fragments give a second, independent view of which cells are present.
 8. **Validate.** A found cell is confirmed only when it is detected, carries a share, and independent evidence agrees: its markers split into two halves, its own unmethylated runs, the restore balance on its molecules, and the fit with and without it. Each share gets an interval that cannot go below zero, cell types the data cannot tell apart are reported as one group, and a cell that is not needed is dropped and the fit redone.
-9. **Measure.** Each confirmed cell is scored on IAM's Law at its own layout, through the same masks, calibration and noise as the call: its maintenance reading and its de novo reading, each with its uncertainty, and its place on the gauge between the floor, 1 and the ceiling.
-10. **Whole-sample and location.** The whole sample is then read on IAM's Law as a summary line: the maintenance and de novo readings and every reading derived from them (steady-state maintenance error, retention energy, efficiency, cost per restore, the loose share, entropy and headroom, the mitotic clock), the Information Sphere's readings (fidelity to the law's predicted state, its angle and overlap), the Globe across all 28.2 million CpGs, and the Locator, which names where along the genome the writing departs: domains, islands, clusters and genes, including the regions no array probe covers.
-11. **Report.** Every result goes to the sample's record and its report, and the specimen label is compared with what the data found.
+9. **Measure.** Each confirmed cell is scored with the readings that hold inside a mixture: its methylation entropy at its own identity CpGs against the law-calibrated atlas (Methylation entropy reading), with its clustering (Clustering reading), each with its uncertainty. Reading each found cell's maintenance and de novo writing on IAM's Law inside a mixture is an open problem: the frozen chain does not print it, and the report names it as open.
+10. **Location.** The Globe across all 28.2 million CpGs and the Locator name where along the genome the writing departs: domains, islands, clusters and genes, including the regions no array probe covers, with the full list of named places written beside the report. Readings that pool every cell into one number (the whole sample on the law, its derived readings and the whole-sample entropy) are not printed for a mixture: they belong to one cell type, and the report says why each is withheld.
+11. **Depth.** Every reading is held against the read depth it needs, measured once from depth-thinned runs: a reading whose sample depth falls below its floor is withheld and the report says so, and a found cell with too few molecules at its own markers is reported as not assessable.
+12. **Open problems.** Open problem, not in the frozen chain: reading each found cell's maintenance and de novo writing on IAM's Law inside a mixture or plasma. The instruments exist and run, but they have not yet passed their bars on real mixtures, so the frozen chain prints no value for them and the report names them as open.
+13. **Report.** Every result goes to the sample's record and its report, and the specimen label is compared with what the data found.
 
-[Every instrument on this path, in order](5_Explanatory_Supplement/HOW_EACH_SAMPLE_IS_READ.md#path-plasma) · checked on a real run: plasma pd01 (PRJNA952575, deep healthy plasma)
+[Every instrument on this path, in order](5_Explanatory_Supplement/HOW_EACH_SAMPLE_IS_READ.md#path-plasma) · checked on a real run: plasma pd01 (PRJNA952575, deep plasma from a person without cancer)
 
 
 </details>
@@ -524,7 +526,7 @@ Each path below links to its full page in [How each kind of sample is read](5_Ex
 
 **Taken when** the Deconvolver finds several cell types in a cellular sample.
 
-**What it gives:** the cell composition with intervals; each found cell's readings on IAM's Law; the whole sample's readings; the Globe and the Locator.
+**What it gives:** the cell composition with intervals and confirmation evidence; each found cell's methylation entropy and Clustering reading; the Globe and the Locator; the readings withheld for depth, each with its reason.
 
 **The path:**
 
@@ -535,9 +537,11 @@ Each path below links to its full page in [How each kind of sample is read](5_Ex
 5. **Detect.** Each cell type is looked for at its own marker sites: a filter matched to that cell's markers, and its markers stacked together with the atlas's brightness weights. Each candidate's reliability is checked by planting a known amount and recovering it.
 6. **Separate.** The Deconvolver fits all the atlas cell types at once against the law's levels, together with a column for cells not in the atlas and, for plasma, the plasma background. A second, independent method repeats the call, and sites where no model fits are masked.
 7. **Validate.** A found cell is confirmed only when it is detected, carries a share, and independent evidence agrees: its markers split into two halves, its own unmethylated runs, the restore balance on its molecules, and the fit with and without it. Each share gets an interval that cannot go below zero, cell types the data cannot tell apart are reported as one group, and a cell that is not needed is dropped and the fit redone.
-8. **Measure.** Each confirmed cell is scored on IAM's Law at its own layout, through the same masks, calibration and noise as the call: its maintenance reading and its de novo reading, each with its uncertainty, and its place on the gauge between the floor, 1 and the ceiling.
-9. **Whole-sample and location.** The whole sample is then read on IAM's Law as a summary line: the maintenance and de novo readings and every reading derived from them (steady-state maintenance error, retention energy, efficiency, cost per restore, the loose share, entropy and headroom, the mitotic clock), the Information Sphere's readings (fidelity to the law's predicted state, its angle and overlap), the Globe across all 28.2 million CpGs, and the Locator, which names where along the genome the writing departs: domains, islands, clusters and genes, including the regions no array probe covers.
-10. **Report.** Every result goes to the sample's record and its report, and the specimen label is compared with what the data found.
+8. **Measure.** Each confirmed cell is scored with the readings that hold inside a mixture: its methylation entropy at its own identity CpGs against the law-calibrated atlas (Methylation entropy reading), with its clustering (Clustering reading), each with its uncertainty. Reading each found cell's maintenance and de novo writing on IAM's Law inside a mixture is an open problem: the frozen chain does not print it, and the report names it as open.
+9. **Location.** The Globe across all 28.2 million CpGs and the Locator name where along the genome the writing departs: domains, islands, clusters and genes, including the regions no array probe covers, with the full list of named places written beside the report. Readings that pool every cell into one number (the whole sample on the law, its derived readings and the whole-sample entropy) are not printed for a mixture: they belong to one cell type, and the report says why each is withheld.
+10. **Depth.** Every reading is held against the read depth it needs, measured once from depth-thinned runs: a reading whose sample depth falls below its floor is withheld and the report says so, and a found cell with too few molecules at its own markers is reported as not assessable.
+11. **Open problems.** Open problem, not in the frozen chain: reading each found cell's maintenance and de novo writing on IAM's Law inside a mixture or plasma. The instruments exist and run, but they have not yet passed their bars on real mixtures, so the frozen chain prints no value for them and the report names them as open.
+12. **Report.** Every result goes to the sample's record and its report, and the specimen label is compared with what the data found.
 
 [Every instrument on this path, in order](5_Explanatory_Supplement/HOW_EACH_SAMPLE_IS_READ.md#path-mixture) · checked on a real run: the full-mix known answer E4 (synthetic, drawn on the law)
 
@@ -563,8 +567,9 @@ Each path below links to its full page in [How each kind of sample is read](5_Ex
 7. **One cell.** When the mixture check finds one cell type dominant, the sample is read as that cell, the Deconvolver confirming it. Its own held molecules are read against the law at its own loose share: the sample is its own reference, with no control samples.
 8. **Validate.** A found cell is confirmed only when it is detected, carries a share, and independent evidence agrees: its markers split into two halves, its own unmethylated runs, the restore balance on its molecules, and the fit with and without it. Each share gets an interval that cannot go below zero, cell types the data cannot tell apart are reported as one group, and a cell that is not needed is dropped and the fit redone.
 9. **Measure.** Each confirmed cell is scored on IAM's Law at its own layout, through the same masks, calibration and noise as the call. For a purified sample the whole set of readings is that cell's own: the maintenance and de novo readings and every reading derived from them, the Information Sphere's readings, each with its uncertainty and its place on the gauge between the floor, 1 and the ceiling.
-10. **Whole-sample and location.** The whole sample's readings follow as a summary line. The Globe maps all 28 million CpGs, and the Locator names where along the genome the writing departs: domains, islands, clusters and genes, including the regions no array probe covers.
-11. **Report.** Every result goes to the sample's record and its report, and the specimen label is compared with what the data found.
+10. **Whole-sample and location.** The whole sample's readings follow as a summary line. The Globe maps all 28.2 million CpGs, and the Locator names where along the genome the writing departs: domains, islands, clusters and genes, including the regions no array probe covers.
+11. **Depth.** Every reading is held against the read depth it needs, measured once from depth-thinned runs: a reading whose sample depth falls below its floor is withheld and the report says so, and a found cell with too few molecules at its own markers is reported as not assessable.
+12. **Report.** Every result goes to the sample's record and its report, and the specimen label is compared with what the data found.
 
 [Every instrument on this path, in order](5_Explanatory_Supplement/HOW_EACH_SAMPLE_IS_READ.md#path-one-cell)
 
@@ -588,10 +593,11 @@ Each path below links to its full page in [How each kind of sample is read](5_Ex
 5. **Detect.** Each cell type is looked for at its own marker sites: a filter matched to that cell's markers, and its markers stacked together with the atlas's brightness weights. Each candidate's reliability is checked by planting a known amount and recovering it.
 6. **Separate.** The Deconvolver fits all the atlas cell types at once against the law's levels, together with a column for cells not in the atlas and, for plasma, the plasma background. A second, independent method repeats the call, and sites where no model fits are masked.
 7. **Validate.** A found cell is confirmed only when it is detected, carries a share, and independent evidence agrees: its markers split into two halves, its own unmethylated runs, the restore balance on its molecules, and the fit with and without it. Each share gets an interval that cannot go below zero, cell types the data cannot tell apart are reported as one group, and a cell that is not needed is dropped and the fit redone.
-8. **Measure.** Each confirmed cell is scored on IAM's Law at its own layout, through the same masks, calibration and noise as the call: its maintenance reading and its de novo reading, each with its uncertainty, and its place on the gauge between the floor, 1 and the ceiling.
+8. **Measure.** Each confirmed cell is scored as on its own path: a sample of one cell type gets that cell's maintenance and de novo readings on IAM's Law, each with its uncertainty and its place on the gauge between the floor, 1 and the ceiling; in a mixture or plasma each found cell gets its methylation entropy and Clustering reading, and its maintenance and de novo readings on the law remain an open problem.
 9. **Single molecules.** The readings that need whole molecules: where each molecule came from, whether losses on a molecule come singly or in blocks, CpG pairs marked on one strand only, and molecules that lose their marks together.
-10. **Whole-sample and location.** The whole sample's readings follow as a summary line. The Globe maps all 28 million CpGs, and the Locator names where along the genome the writing departs: domains, islands, clusters and genes, including the regions no array probe covers.
-11. **Report.** Every result goes to the sample's record and its report, and the specimen label is compared with what the data found.
+10. **Whole-sample and location.** For a sample of one cell type the whole sample's readings follow as a summary line; for a mixture the readings that pool every cell are withheld, as on the mixture path. The Globe maps all 28.2 million CpGs, and the Locator names where along the genome the writing departs: domains, islands, clusters and genes, including the regions no array probe covers.
+11. **Depth.** Every reading is held against the read depth it needs, measured once from depth-thinned runs: a reading whose sample depth falls below its floor is withheld and the report says so, and a found cell with too few molecules at its own markers is reported as not assessable.
+12. **Report.** Every result goes to the sample's record and its report, and the specimen label is compared with what the data found.
 
 [Every instrument on this path, in order](5_Explanatory_Supplement/HOW_EACH_SAMPLE_IS_READ.md#path-molecules)
 
