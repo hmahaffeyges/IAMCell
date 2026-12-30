@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-3b2eb682311eb3d9; law module d7a3a470b8c3c7ce). One of the three
+91d4340aff3f4446; law module d7a3a470b8c3c7ce). One of the three
 instrument documents, with the book and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -2449,8 +2449,8 @@ molecule by molecule.</p>
 <p>Counted from the chain&#39;s code and records each time this Handbook is
 built. <strong>The code:</strong> 119 modules; 1,533 functions (1,068
 public, the rest internal helpers of their module), plus 172 small
-helpers defined inside other functions; 24,182 lines of code, 4,446
-lines of documentation inside the code and 949 comment lines (blank
+helpers defined inside other functions; 24,197 lines of code, 4,446
+lines of documentation inside the code and 950 comment lines (blank
 lines not counted). <strong>The checks:</strong> 128 planted checks:
 each builds a sample whose right answer is known (cells at set shares, a
 steady-state maintenance error set on the law, a planted departure),
@@ -2487,7 +2487,7 @@ settings and run details beside them.</p>
 <td>907</td>
 <td>701</td>
 <td>61</td>
-<td>12,236</td>
+<td>12,241</td>
 <td>2,858</td>
 <td>519</td>
 </tr>
@@ -2497,9 +2497,9 @@ settings and run details beside them.</p>
 <td>240</td>
 <td>119</td>
 <td>39</td>
-<td>5,576</td>
+<td>5,586</td>
 <td>432</td>
-<td>231</td>
+<td>232</td>
 </tr>
 <tr>
 <td>the planted checks</td>
@@ -2537,14 +2537,14 @@ settings and run details beside them.</p>
 <td><strong>1,533</strong></td>
 <td><strong>1,068</strong></td>
 <td><strong>172</strong></td>
-<td><strong>24,182</strong></td>
+<td><strong>24,197</strong></td>
 <td><strong>4,446</strong></td>
-<td><strong>949</strong></td>
+<td><strong>950</strong></td>
 </tr>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit 27e98be18
+<p>Counted from the instrument&#39;s code and outputs at commit 803a7daa8
 each time the documents are built.</p>
 <table>
 <thead>
@@ -2628,7 +2628,7 @@ each time the documents are built.</p>
 </tr>
 <tr>
 <td>Lines of code</td>
-<td style="text-align: right;">24,182</td>
+<td style="text-align: right;">24,197</td>
 </tr>
 </tbody>
 </table>
@@ -7724,9 +7724,10 @@ run order</h1>
 <p>What samples and laboratory methods the instrument reads, and what a
 sample must have.</p>
 <p><strong>Sample types.</strong> No sample is refused for its type. The
-specimen decides the route the instrument takes; in every route the
-Deconvolver first finds which cells&#39; DNA is present, and each cell is
-then scored against IAM&#39;s Law.</p>
+sample&#39;s own evidence decides the route the instrument takes, never the
+word written on its label: in every route the Deconvolver first finds
+which cells&#39; DNA is present, and each cell is then scored against IAM&#39;s
+Law. The specimen word is recorded and compared with what was found.</p>
 <ul>
 <li><strong>Blood:</strong> whole blood and buffy coat.</li>
 <li><strong>Cell-free DNA (liquid biopsy):</strong> plasma, serum, urine
@@ -7747,9 +7748,12 @@ the instrument also runs the array&#39;s own quality checks (bisulfite
 conversion, detection, control probes) before anything is read.</li>
 <li><strong>Bisulfite or enzymatic sequencing (whole-genome bisulfite
 sequencing, EM-seq):</strong> molecule files (each sequenced molecule
-with its CpG pattern), aligned reads (BAM, from bwa-meth or Bismark), or
-per-CpG count tables (Bismark coverage, CpG tables or methylation-level
-tracks, on hg19 or hg38).</li>
+with its CpG pattern), or per-CpG count tables (Bismark coverage, CpG
+tables or methylation-level tracks, on hg19 or hg38); an aligned BAM
+(from bwa-meth or Bismark) is read beside the molecule file for the
+fragment readings, and on its own only for the maintenance count,
+because which cells are present and every reading on IAM&#39;s Law need the
+molecules..</li>
 <li><strong>Raw reads from public archives:</strong> FASTQ files in the
 Sequence Read Archive are aligned to hg19 on GitHub&#39;s machines, then
 read like any sequencing sample.</li>
@@ -11196,7 +11200,12 @@ bone-marrow progenitors (HSC, MPP, L-MPP, CMP, GMP, MEP) cannot be
 identified on arrays; at the array markers each is close to a mix of
 mature blood columns, they read up to 0.24 where none is present and
 planted HSC at 0.05 and 0.10 read 0, so arrays are read without these
-six columns.</p>
+six columns. On arrays, when every cell the all-cell call finds is a
+blood cell, the headline shares are the commissioned six-cell tool&#39;s;
+the call over every atlas cell is shown beside it for comparison (on
+whole blood the two disagreed by up to 0.12 per cell family, the
+commissioned tool being the one tested on outside-laboratory
+mixtures).</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-b47"></a></p>
 <h3 id="the-comparison-call-on-the-sequencing-atlas-v3-read-beside-the-signed-off-call">The
@@ -19182,7 +19191,12 @@ Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35,
 non-conversion drive the held-versus-stray split; a cell type without
 its own kappa in the atlas dictionary falls back to the pooled value
 (flagged). cos^2 theta does not show which way a site moved; direction
-comes from the signed readings.</p>
+comes from the signed readings. On a mixture of cells, the whole-sample
+reading with the mask of the found cells read 0.045 to 0.19 above the
+reading with the planted cells fixed in five of six planted cell-free
+DNA mixtures (most at low depth) and agreed in one; the offset is stated
+beside the whole-sample reading, and the per-cell readings are a
+separate measurement.</p>
 <p><a href="#contents">Back to contents</a></p>
 <p><a id="row-f05"></a></p>
 <h3 id="overlap-with-the-laws-predicted-state-power-factor-bhattacharyya-coefficient">Overlap
@@ -29669,6 +29683,95 @@ once, on the branch&#39;s own code, and gathers every machine&#39;s lines into
 one table. Checks marked NEEDS_ATLAS are run on a machine that holds the
 atlas. The lines are the same as one machine running every check in
 turn.</p>
+<p><a id="run-accuracy_proof"></a></p>
+<h4 id="how-every-route-was-proven-before-release-and-the-limits-it-found">How
+every route was proven before release, and the limits it found</h4>
+<p>Before the chain was released, every route was run from the one
+button on a cloud machine, at the released code, and each report was
+graded by a separate referee program against what is independently known
+about the sample. No route was accepted on the evidence that its pages
+printed; each was accepted only when its numbers agreed with the known
+answer.</p>
+<p><strong>What the referee checks.</strong> For every sample it checks
+that:</p>
+<ul>
+<li>the run finished without a stop;</li>
+<li>the sequencing known answers give the same shares and readings, cell
+by cell, as the reference bundles kept for them (timing and memory
+aside);</li>
+<li>a purified or sorted sample reads its own cell as the main
+cell;</li>
+<li>whole blood reads blood cells, and plasma cell-free DNA reads the
+blood and organ cells expected in plasma;</li>
+<li>the sex read from the sample&#39;s own X and Y signal matches the
+depositor&#39;s record;</li>
+<li>the depth rule reports the sample&#39;s depth and withholds only what
+its floors say;</li>
+<li>a cell whose 95 % interval includes zero is marked as not
+distinguished from absent.</li>
+</ul>
+<p>Every page of every report is then photographed and read, so that
+what a researcher sees is checked as well as what the bundle holds.</p>
+<p><strong>Progenitor cells are not identifiable on arrays.</strong> The
+atlas holds six bone-marrow progenitor columns (HSC, MPP, L-MPP, CMP,
+GMP, MEP). On methylation arrays they were tested on 36 known answers
+and 18 blood samples with progenitor DNA planted at known shares. With
+the six columns in the call, 16 of the 36 known answers read a
+progenitor share above 2 % (up to 24 %) where none was present, and the
+planted progenitor DNA at 5 % and 10 % read as zero. Gating the columns
+on their own markers, or on both sides, did not recover them and lost
+true cells. Without the six columns, no known answer read a false
+progenitor share and the error in the family shares fell from 0.069 to
+0.055. The array&#39;s probes do not separate these cells from their mature
+descendants, so arrays are read without the six columns and the report
+says so beside the cell shares. Sequencing keeps them, because the
+molecules separate them.</p>
+<p><strong>Blood is read on the six-cell blood reference.</strong> When
+every cell found at 1 % or more belongs to the blood families (marrow
+progenitors included), the headline shares and the per-cell readings
+come from the six-cell blood reference, which was commissioned on blood
+with known counts. The call over every atlas cell is shown beside it.
+The two calls can differ on blood; the six-cell reference is the one
+tested against blood with known cell counts, so it carries the
+headline.</p>
+<p><strong>Sex on EPIC v2 arrays.</strong> When the intake record gives
+no sex, the sex is read from the array&#39;s own X and Y probe signal after
+calibration, as on the earlier arrays.</p>
+<p><strong>Depth on aligned reads.</strong> The depth rule reads the
+sample&#39;s depth from the molecules counted at intake, so a low-depth
+sample (for example plasma cell-free DNA near one read per site) is told
+its depth and has withheld only the readings its floors cannot
+support.</p>
+<p><strong>An aligned BAM alone.</strong> Which cells are present and
+every reading on IAM&#39;s Law need the molecule file. An aligned BAM given
+without it is refused with a message that names the molecule file,
+unless only the maintenance count is asked for; given with it, the BAM
+supplies the fragment readings.</p>
+<p><strong>Cells not distinguished from absent.</strong> A share whose
+95 % interval reaches zero is printed with the words &quot;Not distinguished
+from absent&quot; in the cell table and in the glance line, so a small share
+is never read as a found cell.</p>
+<p><strong>The whole-sample Information Sphere reading on mixtures is a
+measured limit.</strong> Cell-free DNA mixtures were planted from sorted
+cells of known identity, at depths from half a read per site to full
+depth, and the whole-sample reading of the held fraction against IAM&#39;s
+Law was read three ways: with the chain&#39;s mask of the found cells, with
+no mask, and with the planted cells fixed at their known shares. The
+mask finds the planted cells correctly. In six mixtures (two cell
+compositions, each at half a read per site, one read per site and full
+depth), its whole-sample reading agreed with the reading from the
+planted cells within two standard errors in one, the two-cell mixture at
+full depth (0.942 ± 0.003 against 0.949 ± 0.003). In the other five it
+read high by 0.045 to 0.19, most at low depth, and the three-cell
+mixture was still 0.045 high at full depth (0.977 ± 0.004 against 0.932
+± 0.004). With no mask the reading sat low in every mixture. The
+whole-sample reading of a mixture is therefore reported with this offset
+stated beside it, and closing the gap is an open problem. The per-cell
+readings of the cells found in a mixture are a separate measurement and
+are not affected.</p>
+<p><strong>Results of the other route.</strong> When a sample is read by
+more than one route, the other route&#39;s results are listed by kind under
+their own heading, so the two are never mixed in one table.</p>
 <p><a id="run-chain_trace"></a></p>
 <h4 id="the-chain-map-tracing-the-one-button-route-by-route">The chain
 map: tracing the one button route by route</h4>
