@@ -10,7 +10,7 @@
 
 What samples and laboratory methods the instrument reads, and what a sample must have.
 
-**Sample types.** No sample is refused for its type. The specimen decides the route the instrument takes; in every route the Deconvolver first finds which cells' DNA is present, and each cell is then scored against IAM's Law.
+**Sample types.** No sample is refused for its type. The sample's own evidence decides the route the instrument takes, never the word written on its label: in every route the Deconvolver first finds which cells' DNA is present, and each cell is then scored against IAM's Law. The specimen word is recorded and compared with what was found.
 
 - **Blood:** whole blood and buffy coat.
 - **Cell-free DNA (liquid biopsy):** plasma, serum, urine cell-free DNA and cerebrospinal-fluid cell-free DNA.
@@ -20,7 +20,7 @@ What samples and laboratory methods the instrument reads, and what a sample must
 **Laboratory methods.**
 
 - **Methylation arrays:** Illumina Infinium 450K, EPIC v1 and EPIC v2, from the scanner's raw files (the red and green IDAT pair) or from a table of methylation values per array site. From the raw files the instrument also runs the array's own quality checks (bisulfite conversion, detection, control probes) before anything is read.
-- **Bisulfite or enzymatic sequencing (whole-genome bisulfite sequencing, EM-seq):** molecule files (each sequenced molecule with its CpG pattern), aligned reads (BAM, from bwa-meth or Bismark), or per-CpG count tables (Bismark coverage, CpG tables or methylation-level tracks, on hg19 or hg38).
+- **Bisulfite or enzymatic sequencing (whole-genome bisulfite sequencing, EM-seq):** molecule files (each sequenced molecule with its CpG pattern), or per-CpG count tables (Bismark coverage, CpG tables or methylation-level tracks, on hg19 or hg38); an aligned BAM (from bwa-meth or Bismark) is read beside the molecule file for the fragment readings, and on its own only for the maintenance count, because which cells are present and every reading on IAM's Law need the molecules..
 - **Raw reads from public archives:** FASTQ files in the Sequence Read Archive are aligned to hg19 on GitHub's machines, then read like any sequencing sample.
 - **Public molecule files:** fetched from GEO by sample accession.
 - **Paired-end sequencing:** the fragments' lengths and ends give the fragment readings (size profile, nucleosome footprint, positioning).

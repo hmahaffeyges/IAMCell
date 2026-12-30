@@ -127,6 +127,39 @@ When the Deconvolver finds two or more cells in a sample and each has a per-cell
 
 Every planted check can be run in parallel. `tools/run_checks.py --names W1,W2,...` runs the named checks, each in its own process with a time limit, and writes one line per check (PASS, FAIL, TIMEOUT, ERROR, or NEEDS_ATLAS for a check that needs the full the sequencing atlas v3 on its machine). The check fan-out gives each batch of a few checks its own GitHub machine, all at once, on the branch's own code, and gathers every machine's lines into one table. Checks marked NEEDS_ATLAS are run on a machine that holds the atlas. The lines are the same as one machine running every check in turn.
 
+<a id="run-accuracy_proof"></a>
+#### How every route was proven before release, and the limits it found
+
+Before the chain was released, every route was run from the one button on a cloud machine, at the released code, and each report was graded by a separate referee program against what is independently known about the sample. No route was accepted on the evidence that its pages printed; each was accepted only when its numbers agreed with the known answer.
+
+**What the referee checks.** For every sample it checks that:
+
+- the run finished without a stop;
+- the sequencing known answers give the same shares and readings, cell by cell, as the reference bundles kept for them (timing and memory aside);
+- a purified or sorted sample reads its own cell as the main cell;
+- whole blood reads blood cells, and plasma cell-free DNA reads the blood and organ cells expected in plasma;
+- the sex read from the sample's own X and Y signal matches the depositor's record;
+- the depth rule reports the sample's depth and withholds only what its floors say;
+- a cell whose 95 % interval includes zero is marked as not distinguished from absent.
+
+Every page of every report is then photographed and read, so that what a researcher sees is checked as well as what the bundle holds.
+
+**Progenitor cells are not identifiable on arrays.** The atlas holds six bone-marrow progenitor columns (HSC, MPP, L-MPP, CMP, GMP, MEP). On methylation arrays they were tested on 36 known answers and 18 blood samples with progenitor DNA planted at known shares. With the six columns in the call, 16 of the 36 known answers read a progenitor share above 2 % (up to 24 %) where none was present, and the planted progenitor DNA at 5 % and 10 % read as zero. Gating the columns on their own markers, or on both sides, did not recover them and lost true cells. Without the six columns, no known answer read a false progenitor share and the error in the family shares fell from 0.069 to 0.055. The array's probes do not separate these cells from their mature descendants, so arrays are read without the six columns and the report says so beside the cell shares. Sequencing keeps them, because the molecules separate them.
+
+**Blood is read on the six-cell blood reference.** When every cell found at 1 % or more belongs to the blood families (marrow progenitors included), the headline shares and the per-cell readings come from the six-cell blood reference, which was commissioned on blood with known counts. The call over every atlas cell is shown beside it. The two calls can differ on blood; the six-cell reference is the one tested against blood with known cell counts, so it carries the headline.
+
+**Sex on EPIC v2 arrays.** When the intake record gives no sex, the sex is read from the array's own X and Y probe signal after calibration, as on the earlier arrays.
+
+**Depth on aligned reads.** The depth rule reads the sample's depth from the molecules counted at intake, so a low-depth sample (for example plasma cell-free DNA near one read per site) is told its depth and has withheld only the readings its floors cannot support.
+
+**An aligned BAM alone.** Which cells are present and every reading on IAM's Law need the molecule file. An aligned BAM given without it is refused with a message that names the molecule file, unless only the maintenance count is asked for; given with it, the BAM supplies the fragment readings.
+
+**Cells not distinguished from absent.** A share whose 95 % interval reaches zero is printed with the words "Not distinguished from absent" in the cell table and in the glance line, so a small share is never read as a found cell.
+
+**The whole-sample Information Sphere reading on mixtures is a measured limit.** Cell-free DNA mixtures were planted from sorted cells of known identity, at depths from half a read per site to full depth, and the whole-sample reading of the held fraction against IAM's Law was read three ways: with the chain's mask of the found cells, with no mask, and with the planted cells fixed at their known shares. The mask finds the planted cells correctly. In six mixtures (two cell compositions, each at half a read per site, one read per site and full depth), its whole-sample reading agreed with the reading from the planted cells within two standard errors in one, the two-cell mixture at full depth (0.942 ± 0.003 against 0.949 ± 0.003). In the other five it read high by 0.045 to 0.19, most at low depth, and the three-cell mixture was still 0.045 high at full depth (0.977 ± 0.004 against 0.932 ± 0.004). With no mask the reading sat low in every mixture. The whole-sample reading of a mixture is therefore reported with this offset stated beside it, and closing the gap is an open problem. The per-cell readings of the cells found in a mixture are a separate measurement and are not affected.
+
+**Results of the other route.** When a sample is read by more than one route, the other route's results are listed by kind under their own heading, so the two are never mixed in one table.
+
 <a id="run-chain_trace"></a>
 #### The chain map: tracing the one button route by route
 

@@ -170,7 +170,7 @@ How far the sample's whole methylation state sits from the law's predicted state
 
 **Credit.** Quantum state fidelity (Jozsa, 1994); equivalent to the Bhattacharyya coefficient / Hellinger affinity (Bhattacharyya, 1943). References: Xie et al., Nucleic Acids Research 39, 4099-4108 (2011), doi:10.1093/nar/gkr017; Shannon et al., Bell System Technical Journal 27, 379-423 (1948), doi:10.1002/j.1538-7305.1948.tb01338.x. References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
-**Beware.** Stray calls are rare, so depth and non-conversion drive the held-versus-stray split; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged). cos^2 theta does not show which way a site moved; direction comes from the signed readings.
+**Beware.** Stray calls are rare, so depth and non-conversion drive the held-versus-stray split; a cell type without its own kappa in the atlas dictionary falls back to the pooled value (flagged). cos^2 theta does not show which way a site moved; direction comes from the signed readings. On a mixture of cells, the whole-sample reading with the mask of the found cells read 0.045 to 0.19 above the reading with the planted cells fixed in five of six planted cell-free DNA mixtures (most at low depth) and agreed in one; the offset is stated beside the whole-sample reading, and the per-cell readings are a separate measurement.
 
 [Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
