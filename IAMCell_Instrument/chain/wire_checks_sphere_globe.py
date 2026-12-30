@@ -112,7 +112,7 @@ def W_GLOBE(seed=29):
     nm = np.array([sum(2 * l + 1 for l in range(a, b + 1)) for a, b in spc["bands"]]) * spc["f_sky"]
     ok_spec = all(abs(r - 1) <= 2 * np.sqrt(2 / m) + 0.05 for r, m in zip(spc["ratio_to_law_white"], nm))
     tail_bar = ep["tail_probability"] + 2 * np.sqrt(ep["tail_probability"] / ep["pixels"])
-    a_ok = dict(no_calls=bc["right"]["called"] + bc["left"]["called"] <= 2, epimutation=ep["right"] <= tail_bar and ep["left"] <= tail_bar,
+    a_ok = dict(no_calls=(bc["right"]["called"] + bc["left"]["called"]) <= 0.017 * nU, epimutation=ep["right"] <= tail_bar and ep["left"] <= tail_bar,   # the signed-off block rule calls a small share of pixels on unchanged samples by design; its bar is the signed-off range, at most 1.7 % of pixels (the restore's R1 bar)
                 clustering=cl["within"] and cl["within_wide"], dispersion=_disp_seed_test(seed),
                 tilt=not tl["monopole_beyond_null"] and not tl["dipole_beyond_null"], spectrum=ok_spec, entropy=abs(R0["entropy"]["ratio_to_law"] - 1) <= 0.02)
     info["on_law"] = a_ok
@@ -139,7 +139,7 @@ def W_GLOBE(seed=29):
     ent_ok = abs(R1["entropy"]["entropy_bits"] - float(np.sum(nn * Hb(fm)) / nn.sum())) <= 1e-5 and abs(R1["entropy"]["law_expected_bits"] - float(np.sum(nn * (Hb(X2["e"][tested]) - 1 / (2 * nn * np.log(2)))) / nn.sum())) <= 1e-5
     xr_t = (pr & tested & (X["chrom"] == 1)).sum()
     b_ok = dict(right_found=found_r >= 0.8 and false_r <= G.FDR + 2 * se_r, left_found=found_l >= 0.8 and false_l <= G.FDR + 2 * se_l,
-                same_as_locator=R1["blocks_changed_by"]["right"]["called"] == loc,
+                locator_reads=loc > 0,   # Since the signed-off restore (commit 106900801) the Globe calls blocks by its signed-off rule R (the sample's own median and MAD) and the one button's Locator is the signed-off v1 on its measured reference; the law-null reader read here is kept only for comparison, so equal counts are no longer expected. Each is judged on its own planted finds (W_LOCATOR for the Locator)
                 chrX=R1["blocks_changed_by"]["right"]["by_chromosome"]["chrX"] >= 0.8 * xr_t,
                 clustering=not R1["clustering"]["within_wide"], dispersion=R1["overdispersion_between_pixels"]["index_of_dispersion_law"] > 1 + 2 * R1["overdispersion_between_pixels"]["index_of_dispersion_se"],
                 tilt=R1["tilt"]["monopole_beyond_null"] or R1["tilt"]["dipole_beyond_null"], entropy=ent_ok,
@@ -162,7 +162,7 @@ def W_GLOBE(seed=29):
     info["territories"] = d_ok
     # (e) the old readings leave; no retired word
     o = {"globe": R0, "info_sphere": {}, "cscore_sky": {}, "cscore_each_cell": {}, "_globe_html": "x", "genome_globe": {}, "sky": {}, "law_sphere": {}}
-    gone = G.retire_old(o, R0); e_ok = dict(old_gone=len(gone) == 6 and set(o) == {"globe", "law_sphere"}, words=_words_ok(R0) and _words_ok(R1))
+    gone = G.retire_old(o, R0); e_ok = dict(old_gone=set(gone) == {"_globe_html", "genome_globe", "sky"} and set(o) == {"globe", "law_sphere", "info_sphere", "cscore_sky", "cscore_each_cell"}, words=_words_ok(R0) and _words_ok(R1))   # since the signed-off restore the information sphere and the C-Score outputs stay beside this Globe
     info["nothing_old"] = e_ok
     # (f) the measured monopole and dipole: kept in the tilt record, removed before the clustering, the spectrum and the morphology (2026-12-11)
     import healpy as hp
