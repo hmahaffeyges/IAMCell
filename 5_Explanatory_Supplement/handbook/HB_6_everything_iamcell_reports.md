@@ -4255,7 +4255,7 @@ What the atlas's layers contributed to this run: the loose and highly methylated
 
 Runs of 3 or more CpGs every present cell keeps unmethylated (the loss runs' and footprints' sites).
 
-**Computed by.** [Borrowed noise for thin cells](HB_3_the_reference_the_atlas_and_everything_t.md#row-at07); [Covariance of person differences along the genome](HB_3_the_reference_the_atlas_and_everything_t.md#row-at08); [Marker informativeness per CpG (brilliance)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at09).
+**Computed by.** [Unmethylated regions and DNA methylation valleys (unmethylated runs)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at12); [Borrowed noise for thin cells](HB_3_the_reference_the_atlas_and_everything_t.md#row-at07); [Covariance of person differences along the genome](HB_3_the_reference_the_atlas_and_everything_t.md#row-at08); [Marker informativeness per CpG (brilliance)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at09).
 
 
 <a id="res-atlas-layers-loose-firm-domains"></a>
@@ -4265,7 +4265,7 @@ Runs of 3 or more CpGs every present cell keeps unmethylated (the loss runs' and
 
 Each cell's own looseness x_c: loose above l*, firm below; the domains each reading uses.
 
-**Computed by.** [Borrowed noise for thin cells](HB_3_the_reference_the_atlas_and_everything_t.md#row-at07); [Covariance of person differences along the genome](HB_3_the_reference_the_atlas_and_everything_t.md#row-at08); [Marker informativeness per CpG (brilliance)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at09).
+**Computed by.** [PMDs and HMDs (loose and highly methylated domains)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at11); [Borrowed noise for thin cells](HB_3_the_reference_the_atlas_and_everything_t.md#row-at07); [Covariance of person differences along the genome](HB_3_the_reference_the_atlas_and_everything_t.md#row-at08); [Marker informativeness per CpG (brilliance)](HB_3_the_reference_the_atlas_and_everything_t.md#row-at09).
 
 
 <a id="res-atlas-layers-purity-rule"></a>

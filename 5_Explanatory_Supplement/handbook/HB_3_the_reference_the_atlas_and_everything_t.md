@@ -515,11 +515,13 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 
 **In the chain.** the atlas build code (published with the atlas)
 
+**What it produces.** [Loose and highly methylated domains](HB_6_everything_iamcell_reports.md#res-atlas-layers-loose-firm-domains).
+
 **Credit.** PMD calling: Lister et al., Nature 462, 315-322 (2009), PMID 19829295; Zhou et al., Nature Genetics 50, 591-602 (2018), PMID 29610480. The domain looseness x and l* = 1/e are IAM's.
 
 **Prior art.** Partially methylated domains first described in IMR90 fibroblasts (Lister et al. 2009); PMD hypomethylation at solo-WCGW CpGs accumulates with cell division and age and is used as a mitotic clock (Zhou et al. 2018). [what this adds](HB_A_annexes.md#prior-pmd)
 
-**Beware.** Cell types without their own kappa use the pooled value, which is flagged. The window, the 1/e threshold and the 100 kb length define a domain; they are definitions, not measured boundaries. The genome build (hg19) and the order in which regions, the array manifest and masks take precedence are fixed in the code. Whether fragment readings use each fragment's observed ends rather than a window centered on the CpG is not stated.
+**Beware.** Cell types without their own kappa use the pooled value, which is flagged. The window, the 1/e threshold and the 100 kb length define a domain; they are definitions, not measured boundaries. The genome build (hg19) and the order in which regions, the array manifest and masks take precedence are fixed in the code. Whether fragment readings use each fragment's observed ends rather than a window centered on the CpG is not stated. Known limit: On planted samples (two sets of 30 synthetic samples), the loose and highly methylated domain readings come back within 0.5 % of the planted value, both at the reference point and at a planted 1.5-fold loss, and slightly high on average (a planted 1.223 reads 1.226 ± 0.003). The planted check fails if any reading moves more than 1 % from its planted value beyond its counting error.
 
 [Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
@@ -553,6 +555,8 @@ The references the chain reads identity from. Sequencing: Atlas_IAMCell v3, 74 c
 **Other inputs.** atlas classes ([Methylation state per CpG (methylated / unmethylated / intermediate)](#row-at02))
 
 **In the chain.** the atlas build code (published with the atlas)
+
+**What it produces.** [Unmethylated runs of the present cells](HB_6_everything_iamcell_reports.md#res-atlas-layers-bare-runs).
 
 **Credit.** UMR/LMR callers (Burger 2013), DMVs (Xie 2013); credited
 

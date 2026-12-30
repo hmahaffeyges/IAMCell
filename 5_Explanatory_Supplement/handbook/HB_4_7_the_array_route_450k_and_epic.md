@@ -380,7 +380,7 @@ The same readings on methylation arrays.
 
 **Credit.** References: Rao, Bull. Calcutta Math. Soc. 37, 81 (1945); Bhattacharyya, Bull. Calcutta Math. Soc. 35, 99 (1943).
 
-**Beware.** The array transfer must be measured per platform and batch; a large angle to the law is a reason to re-check the run, not a reading about the cells.
+**Beware.** The array transfer must be measured per platform and batch; a large angle to the law is a reason to re-check the run, not a reading about the cells. Known limit: The array transfer is a straight (Deming) line. Where an array's true transfer is curved, the line leaves the bend: on planted curve-shaped transfers, maintained methylated sites read 0.012 and unmethylated sites 0.017 below the law's level on the array's methylation scale (standard error 0.0002). The planted check fails if the bend exceeds 0.025.
 
 [Back to contents](../IAMCell_Instrument_Handbook.md#contents)
 
