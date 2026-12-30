@@ -1185,7 +1185,7 @@ The law's quantities read from an array sample: its levels carried to the sequen
 <a id="res-array-distance"></a>
 #### Distance from the expected state (arrays)
 
-`array_distance` · sequencing and arrays
+`array_distance` · arrays
 
 The Fisher-Rao angle between the sample's array levels and its expected state (IAM-Atlas v2.1 in the sample's own shares), against the angle the reference spread alone gives (R10).
 
@@ -1333,7 +1333,7 @@ Standard error over blocks of 10 sites in genome order.
 <a id="res-array-law-projection"></a>
 #### Angle to the law's predicted state (arrays)
 
-`array_law_projection` · sequencing and arrays
+`array_law_projection` · arrays
 
 The Fisher-Rao angle from the sample's array levels to the law's predicted state on the array scale, at sites where the platform's array-law verdict allows (R11).
 
@@ -3377,7 +3377,7 @@ The sample's PMD fraction, the loose share of its genome (C14).
 <a id="res-array-globe"></a>
 #### Array Globe: where on the genome the sample departs
 
-`array_globe` · sequencing and arrays
+`array_globe` · arrays
 
 Each site's departure from its expected state in reference widths, oriented as the gauge reads (positive = less fidelity), laid on the array sky; blocks whose departure exceeds the false-discovery cut are called, with their genes (R09).
 
