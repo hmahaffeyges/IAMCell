@@ -148,9 +148,11 @@ Every page of every report is then photographed and read, so that what a researc
 
 **Blood is read on the six-cell blood reference.** When every cell found at 1 % or more belongs to the blood families (marrow progenitors included), the headline shares and the per-cell readings come from the six-cell blood reference, which was commissioned on blood with known counts. The call over every atlas cell is shown beside it. The two calls can differ on blood; the six-cell reference is the one tested against blood with known cell counts, so it carries the headline.
 
-**Sex on EPIC v2 arrays.** When the intake record gives no sex, the sex is read from the array's own X and Y probe signal after calibration, as on the earlier arrays.
+**Sex on EPIC v2 arrays.** When the intake record gives no sex, the sex is read by the same rule as on the earlier arrays: the median log2 signal of the chrY probes minus that of the chrX probes, female below −2. On EPIC v2 the rule reads only the probes the calibration's quality mask keeps, because the masked probes cross-hybridize to other chromosomes. On 8 female and 6 male EPIC v2 arrays of known sex the kept probes read −4.47 to −4.14 for the females and −0.11 to +0.02 for the males; read over all probes, every female fell past the cutoff. The calibration's own sex model has no EPIC v2 form in the release used, so it is not used. On EPIC v2 the dye correction is the linear one: the non-linear correction does not run in that release, and the report names the correction used.
 
 **Depth on aligned reads.** The depth rule reads the sample's depth from the molecules counted at intake, so a low-depth sample (for example plasma cell-free DNA near one read per site) is told its depth and has withheld only the readings its floors cannot support.
+
+**Count tables need the CpG dictionary.** A Bismark coverage file, a CpG table or a bedGraph gives positions, not the molecules' CpG numbering, so the chain needs the hg19 CpG dictionary (CpG.bed.gz, given with `--cpg-bed` or `IAM_CPG_BED`) to place each count. Without it the run stops with that reason. With it, the three count-table formats of one purified kidney sample each read the sample's own cell as the main cell (0.828).
 
 **An aligned BAM alone.** Which cells are present and every reading on IAM's Law need the molecule file. An aligned BAM given without it is refused with a message that names the molecule file, unless only the maintenance count is asked for; given with it, the BAM supplies the fragment readings.
 
