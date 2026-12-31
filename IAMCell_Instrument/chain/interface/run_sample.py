@@ -1210,6 +1210,10 @@ def main():
     if sum(bool(x) for x in (a.pat, a.bam)) > 1: ap.error("give one of --pat or --bam")
     if a.out and os.path.isdir(a.out): ap.error(f"--out {a.out} is a folder; give the report's file name, e.g. --out {os.path.join(a.out, 'report.html')} (the bundle and PDFs are written beside it)")
     if a.bam and not a.ref_fasta: ap.error("--bam needs --ref-fasta: the reference it was aligned to")
+    if a.bam and not a.pat and not getattr(a, "count_only", False):   # F794 (ROUTE-PRINT, 2026-12-30): --bam alone read fragments only and printed a report with no cell, share or law reading
+        ap.error("--bam alone gives the fragment family only: which cells are present, their shares and every reading on IAM's Law need the sample's molecules. "
+                 "Give --pat (the molecule file made from this BAM, for example by wgbstools bam2pat or the split_align route) with --fragment-bam pointing to this BAM; "
+                 "--bam with --count-only reads IAM-A's count only")
     if a.pat and not a.bam and not getattr(a, "no_prefetch", False):   # edit 320: the molecule passes side by side (stage_prefetch)
         _pfs = __import__("stage_prefetch").start(a.pat, a.genome_region); print(f"Molecule passes side by side: {_pfs.get('status')}" + (f" ({_pfs.get('reason')})" if _pfs.get("reason") else ""), flush=True)
     intake = None; bead_ok = None; platform_stop = None; specimen_stop = None
@@ -1538,7 +1542,7 @@ def main():
         p = (a.cell_panel or "blood").strip()
         if p == "blood": return None
         if p == "atlas": return _V4c.atlas_panel()
-        cells = [c.strip() for c in p.split(",") if c.strip()]; have = set(_V4c.atlas_panel()); bad = [c for c in cells if c not in have]
+        cells = [c.strip() for c in p.split(",") if c.strip()]; have = set(_V4c.atlas_panel(arrays=False)); bad = [c for c in cells if c not in have]
         if bad: sys.exit(f"--cell-panel: not IAM-Atlas v2.1 cell names: {bad}")
         return cells
     if a.plant and beta is not None:   # 2026-10-22: a constructed loss planted by the chain itself, so a test is the one command end to end
@@ -1645,6 +1649,8 @@ def main():
             except Exception as _e2: _lawref = dict(reference="measured levels", reason=f"law reference not built: {type(_e2).__name__}: {str(_e2)[:160]}")
         _d21_call = lambda _sr: V4.stage_d21(_pd.Series(_bv3_fit if _bv3_fit is not None else (beta if _beta_fit is None else _beta_fit), dtype="float64"), _panel(), sequencing=bool(a._seqv), seqref=_sr, counts=(_nv3 if (_dsr_id is not None and _bv3 is not None) else None))   # main's weighting: the calls enter the site weights only with --seq-noise-weight (restored 2026-12-11)
         o["cell_shares"] = _d21_call(_dsr_id)
+        if not getattr(a, "_seqv", None) and isinstance(o.get("cell_shares"), dict) and (a.cell_panel or "") == "atlas":   # F795: what an array cannot identify, said beside its call
+            o["cell_shares"]["not_identifiable_on_arrays"] = dict(cells=list(V4.ARRAY_NOT_IDENTIFIABLE), reason=V4.ARRAY_NOT_IDENTIFIABLE_WHY)
         if _lawref is not None and isinstance(o.get("cell_shares"), dict): o["cell_shares"]["reference_levels"] = _lawref
         if a._seqv and _dsr is not None and V4.SIGNED_SEQ_CALL:   # CALL-RESTORE (signed-off register; broke record deconv_v3_switch, id_confirm_strict):
             # the sequencing call is the signed-off one (commit e9c47ea): the sample's own levels at the signed-off reference's sites, the IAM-Deconvolver
@@ -1679,6 +1685,17 @@ def main():
         if not a._seqv and (a.cell_panel or "blood") != "blood":   # 2026-11-09: the commissioned six-cell reading beside the atlas panel's
             try: o["cell_shares_blood6"] = dict(V4.stage_d21(_pd.Series(beta if _beta_fit is None else _beta_fit, dtype="float64"), None), note="the six blood cells the IAM-Deconvolver is commissioned on, beside the atlas panel the chain reads with")
             except Exception as e: o["cell_shares_blood6"] = {"reason": f"{type(e).__name__}: {str(e)[:160]}"}
+            try:   # BLOOD-HEADLINE (F796, author 12-30): when every cell the all-cell call finds is a blood cell or a marrow progenitor (not identifiable on arrays, F795) (the sample's own evidence, never its label),
+                # the headline shares are the commissioned six-cell tool's (share error 0.016 on 200 outside-laboratory mixtures); the all-cell call stays beside
+                _fm = R3._fam_of(); _all = [x for x in ((o.get("cell_shares") or {}).get("cells") or []) if (x.get("share") or 0) >= 0.01]
+                _b6 = o.get("cell_shares_blood6") or {}
+                if _all and _b6.get("cells") and all(_fm.get(x["cell"]) in R3.BLOOD_FAMILIES + ("Bone marrow progenitors",) for x in _all):
+                    _b6 = dict(_b6); _b6["cells_called"] = [x["cell"] for x in _b6["cells"] if (x.get("share") or 0) >= 0.01]
+                    _b6["headline_rule"] = ("every cell the all-cell call found is a blood cell, so the headline shares are the commissioned six-cell tool's; "
+                                            "the all-cell call is kept beside as cell_shares_all_cell (development)")
+                    o["cell_shares_all_cell"] = o["cell_shares"]; o["cell_shares"] = _b6
+                    print("Stage D21: every found cell is a blood cell; the headline shares are the commissioned six-cell tool's (the all-cell call kept beside)", flush=True)
+            except Exception as _e_bh: o["blood_headline"] = dict(status="ERROR", reason=f"{type(_e_bh).__name__}: {_e_bh}"[:200])
         import stage_0_intake as _S0L   # 2026-11-07 (the Deconvolver decides): the specimen's claim checked against what Stage D21 found, recorded
         o["label_check"] = _S0L.label_check(a.specimen, o["cell_shares"])
         if not a.metaa_atlas and _one_cell_type(o):   # LABEL-NEVER-STEERS: one cell type by the sample's own evidence (mixture check): its single-cell Met-A reads the cell found most of
@@ -1769,7 +1786,7 @@ def main():
         if planted_rec: o["planted"] = planted_rec
         if not getattr(a, "_seqv", None) and not (getattr(a, "pat", None) or getattr(a, "bam", None)):   # decision D17 (2026-12-10): arrays after sequencing
             for _k, _what in (("globe", "the Globe"), ("methylation_entropy", "methylation entropy and its headroom (the E rows)")):
-                o[_k] = dict(status="WITHHELD", reason=f"{_what} on arrays waits for the array chunk (arrays after sequencing, decision D17)")
+                o[_k] = dict(status="WITHHELD", reason=f"{_what} is read on sequencing; an array is read by its own address map, entropy and clustering (array_globe, array_entropy, array_clustering)")
             # ID-CONFIRM-STRICT on arrays: each called cell's share read at the probes where only it is unmethylated, on the array's own fixed-probe
             # line; the verdict is recorded beside each cell and never removes a cell from the call (ARRAY-NEEDED-RECORD, as on sequencing)
             if beta is not None and (o.get("cell_shares") or {}).get("cells_called"):
