@@ -2449,7 +2449,7 @@ molecule by molecule.</p>
 <p>Counted from the chain&#39;s code and records each time this Handbook is
 built. <strong>The code:</strong> 119 modules; 1,533 functions (1,068
 public, the rest internal helpers of their module), plus 172 small
-helpers defined inside other functions; 24,197 lines of code, 4,446
+helpers defined inside other functions; 24,204 lines of code, 4,446
 lines of documentation inside the code and 950 comment lines (blank
 lines not counted). <strong>The checks:</strong> 128 planted checks:
 each builds a sample whose right answer is known (cells at set shares, a
@@ -2487,7 +2487,7 @@ settings and run details beside them.</p>
 <td>907</td>
 <td>701</td>
 <td>61</td>
-<td>12,241</td>
+<td>12,248</td>
 <td>2,858</td>
 <td>519</td>
 </tr>
@@ -2537,14 +2537,14 @@ settings and run details beside them.</p>
 <td><strong>1,533</strong></td>
 <td><strong>1,068</strong></td>
 <td><strong>172</strong></td>
-<td><strong>24,197</strong></td>
+<td><strong>24,204</strong></td>
 <td><strong>4,446</strong></td>
 <td><strong>950</strong></td>
 </tr>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit 803a7daa8
+<p>Counted from the instrument&#39;s code and outputs at commit c1eafb46f
 each time the documents are built.</p>
 <table>
 <thead>
@@ -2628,7 +2628,7 @@ each time the documents are built.</p>
 </tr>
 <tr>
 <td>Lines of code</td>
-<td style="text-align: right;">24,197</td>
+<td style="text-align: right;">24,204</td>
 </tr>
 </tbody>
 </table>
@@ -29735,13 +29735,45 @@ The two calls can differ on blood; the six-cell reference is the one
 tested against blood with known cell counts, so it carries the
 headline.</p>
 <p><strong>Sex on EPIC v2 arrays.</strong> When the intake record gives
-no sex, the sex is read from the array&#39;s own X and Y probe signal after
-calibration, as on the earlier arrays.</p>
+no sex, the sex is read by the same rule as on the earlier arrays: the
+median log2 signal of the chrY probes minus that of the chrX probes,
+female below −2. On EPIC v2 the rule reads only the probes the
+calibration&#39;s quality mask keeps, because the masked probes
+cross-hybridize to other chromosomes. On 8 female and 6 male EPIC v2
+arrays of known sex the kept probes read −4.47 to −4.14 for the females
+and −0.11 to +0.02 for the males; read over all probes, every female
+fell past the cutoff. The calibration&#39;s own sex model has no EPIC v2
+form in the release used, so it is not used. On EPIC v2 the dye
+correction is the linear one: the non-linear correction does not run in
+that release, and the report names the correction used.</p>
 <p><strong>Depth on aligned reads.</strong> The depth rule reads the
 sample&#39;s depth from the molecules counted at intake, so a low-depth
 sample (for example plasma cell-free DNA near one read per site) is told
 its depth and has withheld only the readings its floors cannot
 support.</p>
+<p><strong>Close relatives in the atlas.</strong> Some cell types are
+close relatives in the atlas, such as the two kidney endothelia, or CD4
+T cells and their subsets. On a purified sample the fit can place a few
+percent of the main cell on its relative, and resampling the markers
+moves share between the two, so the resampled 95 % range can sit off the
+fitted share. The family&#39;s total is firm. Across the proof, 10 of 95
+shares of 1 % or more fell outside their own range, all on purified
+samples (for example kidney tubular endothelium 0.917 with a range of
+0.733 to 0.791, and its relative 0.070 with 0.133 to 0.183; the two
+halves of the markers read 0.919 and 0.064 to 0.074). The report marks
+each such cell as not resolved from its close relatives, beside its
+range.</p>
+<p><strong>Count tables need the CpG dictionary.</strong> A Bismark
+coverage file, a CpG table or a bedGraph gives positions, not the
+molecules&#39; CpG numbering, so the chain needs the hg19 CpG dictionary
+(CpG.bed.gz, given with <code>--cpg-bed</code> or
+<code>IAM_CPG_BED</code>) to place each count. Without it the run stops
+with that reason. With it, the three count-table formats of one purified
+kidney sample each read the sample&#39;s own cell as the main cell, at 0.828
+with 0.172 on its close relative, where the molecule file reads 0.917
+and 0.070: a count table carries no single molecules, so the call
+between close relatives is less sharp. This is a measured limit of the
+count-table route; the cell family is the same on every route.</p>
 <p><strong>An aligned BAM alone.</strong> Which cells are present and
 every reading on IAM&#39;s Law need the molecule file. An aligned BAM given
 without it is refused with a message that names the molecule file,
