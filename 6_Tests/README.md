@@ -16,6 +16,8 @@ Each test's folder holds everything needed to repeat it, from the public accessi
 | [A regular blood draw, cell by cell](5_a_regular_blood_draw_cell_by_cell/README.md) | In a regular blood draw, is each cell type found and scored on its own, in the same direction on arrays and on sequencing, and does a blood cancer's own cell read beyond its range while the person's other cells stay inside? |
 | [One button, every input; plasma cell by cell](6_one_button_every_input_plasma_cell_by_cell/README.md) | Does the same sample give the same answer entered as raw reads, as an aligned file and as a coverage file, and in deep plasma from people without cancer is each blood cell present in quantity found and read within its operating range? |
 
+**Ran one of these tests, or repeated one?** Please tell us in the repository's [Discussions](https://github.com/hmahaffeyges/IAMCell/discussions/categories/show-and-tell): what you ran, on which data, and what you found, whether it agrees with ours or not. Every replication and every disagreement is welcome, and with your permission we credit you by name.
+
 ## What each test's folder holds
 
 | Folder | What it holds |

@@ -212,7 +212,7 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 | [`3_deconvolution_suite/`](3_deconvolution_suite/README.md) | **IAMCell Deconvolution Suite**: the IAMCell Deconvolver, a physically referenced, cross-platform reference-based deconvolution method for DNA methylation sequencing and array data, with its toolkit | in this repository |
 | [`4_fidelity_suite/`](4_fidelity_suite/README.md) | **IAMCell Fidelity Suite**: physical-metrology software for single-sample measurement of DNA methylation maintenance and de novo fidelity, cell by cell, from sequencing and array data including plasma cfDNA | in this repository |
 | [`5_Explanatory_Supplement/`](5_Explanatory_Supplement/README.md) | **IAMCell Documents**: the Instrument Handbook, the inputs and reference files, and what IAMCell has taught us | |
-| [`6_Tests/`](6_Tests/README.md) | **IAMCell Tests**: the tests of the frozen chain on public data, one folder per test with its sealed plan, data, commands, reports and summary | |
+| [`6_Tests/`](6_Tests/README.md) | **IAMCell Tests**: the tests of the frozen chain on public data, one folder per test with its sealed plan, data, commands, reports and summary; if you run or repeat one, please tell us in Discussions | |
 
 ## IAMCell in numbers
 
