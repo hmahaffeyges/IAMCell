@@ -26,7 +26,7 @@ We offer the field a physically derived reference scale for DNA methylation: an 
 
 ## Quick start
 
-Everything you need is in this repository and one Zenodo download. Python 3.11.
+Everything you need is in this repository and one Zenodo download. Python 3.11; EPIC v2 raw array files also need R with Bioconductor's SeSAMe (450K and EPIC v1 need only Python).
 
 **1. Get IAMCell and its packages**
 
@@ -35,6 +35,8 @@ git clone https://github.com/hmahaffeyges/IAMCell.git
 cd IAMCell
 pip install -r IAMCell_Instrument/chain/requirements.txt
 ```
+
+With Anaconda, make a separate environment for IAMCell first (`conda create -n iamcell python=3.11` and `conda activate iamcell`), then run the `pip install` line, so its pinned versions do not touch your other work. Linux and macOS (Apple silicon) both install from this file; the optional bigWig input installs on Linux only.
 
 **2. Get the sequencing atlas** (sequencing samples only; array samples need no download). One command fetches it from Zenodo ([10.5281/zenodo.25001829](https://doi.org/10.5281/zenodo.25001829)), checks every file and resumes if interrupted; about 26 GB unpacked.
 
@@ -244,7 +246,7 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 
 ## IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit 96f5dd781 each time the documents are built.
+Counted from the instrument's code and outputs at commit ee79098c6 each time the documents are built.
 
 | | Count |
 |---|---:|
