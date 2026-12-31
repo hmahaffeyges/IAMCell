@@ -1,3 +1,4 @@
+Biological_Physics/MethylPhys/IAMCELL_INSTRUMENT_README.md
 Biological_Physics/MethylPhys/atlas/tools/fetch_atlas.py
 Biological_Physics/MethylPhys/atlas/tools/fetch_atlas_v3.py
 Biological_Physics/MethylPhys/atlas/tools/sky_maps_v21.py
@@ -37,6 +38,7 @@ Biological_Physics/MethylPhys/chain/MethylPhys_Interface/report_pdf_v4.py
 Biological_Physics/MethylPhys/chain/MethylPhys_Interface/report_v3.py
 Biological_Physics/MethylPhys/chain/MethylPhys_Interface/report_v4.py
 Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_draw.py
+Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_folder.py
 Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_sample.py
 Biological_Physics/MethylPhys/chain/MethylPhys_Interface/run_series.py
 Biological_Physics/MethylPhys/chain/README.md
@@ -333,4 +335,3 @@ Biological_Physics/MethylPhys/doors/data/DEV_ATLAS_V21_01/transfer_v21_final.jso
 Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_blocks.py
 Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_gh.sh
 Biological_Physics/MethylPhys/doors/data/DEV_ERASE_01/erase_samples.csv
-Biological_Physics/MethylPhys/IAMCELL_INSTRUMENT_README.md
