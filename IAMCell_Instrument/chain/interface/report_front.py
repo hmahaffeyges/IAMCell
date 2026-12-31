@@ -1,4 +1,4 @@
-"""report_front.py: the main pages of the sample's results report, in the order a reviewer reads a methylation report (2026-12-14).
+"""report_front.py: the main pages of the sample's results report, in the order a reviewer reads a methylation report.
 
 The layout is report_layout.json, a plain file shipped with the chain beside this module: a summary page; composition with 95 % intervals; the evidence for each
 called cell side by side, grouped as Planck grouped agreement (the same markers with a different method; different CpGs; different physics),
@@ -102,7 +102,7 @@ LAWVAL = _lawval()
 
 
 def _pair_line(B, row):
-    """RS81 (2026-12-26, SIGNOFF-RESTORE): a signed-off reading and its law-derived version on one line, with whether they agree at k = 2.
+    """RS81 (SIGNOFF-RESTORE): a signed-off reading and its law-derived version on one line, with whether they agree at k = 2.
     The plan row's key reads PAIR:<signed value>~<its SE>|<law value>~<its SE> (an SE path may be empty)."""
     import math as _m
     def one(spec):
@@ -167,7 +167,7 @@ def composition(B):
     rows = []
     for c in called:
         x = sh[c]; ci = x.get("interval_95") or [None, None]; w = W.get(c) or {}
-        conf = w.get("confirmed"); rows.append([E(c), _f(x.get("share")), f"{_f(ci[0])} to {_f(ci[1])}", _f(x.get("resampled_median")),
+        conf = w.get("confirmed"); rows.append([E(c), _f(x.get("share")), f"{_f(ci[0])} to {_f(ci[1])}" + (" <small>(the share lies outside this range: not resolved from its close relatives in the atlas; their sum is firm)</small>" if x.get("resolved") is False else ""), _f(x.get("resampled_median")),
                                                 "<b class='in'>confirmed</b>" if conf else (f"<b class='out'>not confirmed</b> <small>{E((w.get('reason') or '')[:120])}</small>" if conf is False else "–")])
     cs = B.get("cell_shares") or {}; u = (cs.get("unknown_cell") or {}); bg = cs.get("background")
     ln = ((B.get("identification_prep") or {}).get("line") or {}); fb = ((B.get("fragment_channel") or {}).get("background") or {})
@@ -364,7 +364,7 @@ def front(B, blocks_npz=None):
     sec("s0", S["0"]); sub("g0-1", T["0.1"])
     ix = B.get("intake") or {}; sx = B.get("sample_sex") or {}; hf = B.get("hard_failures")
     H.append(_tbl(["Sample", "Specimen", "Route", "Sex read from the DNA", "Chain commit"], [[E(B.get("sample_id") or B.get("run_id") or ""), E(B.get("specimen") or ix.get("specimen") or ""),
-              E(RH.route_of(B)), E({"M": "male", "F": "female"}.get(sx.get("read"), sx.get("read") or "unclear") + (f" (chrX/autosomes {sx['read_from'].get('chrX_over_autosomes')}, chrY/autosomes {sx['read_from'].get('chrY_over_autosomes')})" if isinstance(sx.get("read_from"), dict) else "")), E(((B.get("versions") or {}).get("chain_commit") if isinstance(B.get("versions"), dict) else "") or "–")]]))
+              E(RH.route_of(B)), E({"M": "male", "F": "female"}.get(sx.get("read"), sx.get("read") or "unclear") + ((f" (chrX/autosomes {sx['read_from'].get('chrX_over_autosomes')}, chrY/autosomes {sx['read_from'].get('chrY_over_autosomes')})" if sx['read_from'].get('chrX_over_autosomes') is not None else (" (read from the array's X- and Y-chromosome probes)" if sx['read_from'].get('array_probes') else "")) if isinstance(sx.get("read_from"), dict) else "")), E(((B.get("versions") or {}).get("chain_commit") if isinstance(B.get("versions"), dict) else "") or "–")]]))
     if hf: H.append(f"<p class='out'>Hard stops: {E(json.dumps(hf)[:300])}</p>")
     sub("g0-2", T["0.2"])
     H.append("<p><b>The cells found</b></p>" + _tbl(["Cell", "Share", "95 % interval", "Confirmed"], [[E(c), _f(sh[c].get("share")), f"{_f((sh[c].get('interval_95') or [None, None])[0])} to {_f((sh[c].get('interval_95') or [None, None])[1])}",
