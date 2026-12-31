@@ -34,7 +34,7 @@ details > summary { display: none; } details { display: block; }
 </header>
 <h1 id="iamcell-instrument-handbook">IAMCell Instrument Handbook</h1>
 <p><em>Generated from the project&#39;s single record (fingerprint
-91d4340aff3f4446; law module d7a3a470b8c3c7ce). One of the three
+3d50fd9053fab4ff; law module d7a3a470b8c3c7ce). One of the three
 instrument documents, with the book and the Decoder.</em></p>
 <p><a id="contents"></a></p>
 <h2 id="contents">Contents</h2>
@@ -2447,9 +2447,9 @@ molecule by molecule.</p>
 <p><a id="numbers"></a></p>
 <h3 id="iamcell-by-the-numbers">IAMCell by the numbers</h3>
 <p>Counted from the chain&#39;s code and records each time this Handbook is
-built. <strong>The code:</strong> 119 modules; 1,533 functions (1,068
+built. <strong>The code:</strong> 120 modules; 1,541 functions (1,069
 public, the rest internal helpers of their module), plus 172 small
-helpers defined inside other functions; 24,205 lines of code, 4,446
+helpers defined inside other functions; 24,336 lines of code, 4,454
 lines of documentation inside the code and 950 comment lines (blank
 lines not counted). <strong>The checks:</strong> 128 planted checks:
 each builds a sample whose right answer is known (cells at set shares, a
@@ -2483,12 +2483,12 @@ settings and run details beside them.</p>
 <tbody>
 <tr>
 <td>the instruments (stage modules)</td>
-<td>65</td>
-<td>907</td>
-<td>701</td>
+<td>66</td>
+<td>915</td>
+<td>702</td>
 <td>61</td>
-<td>12,248</td>
-<td>2,858</td>
+<td>12,373</td>
+<td>2,866</td>
 <td>519</td>
 </tr>
 <tr>
@@ -2497,7 +2497,7 @@ settings and run details beside them.</p>
 <td>240</td>
 <td>119</td>
 <td>39</td>
-<td>5,587</td>
+<td>5,593</td>
 <td>432</td>
 <td>232</td>
 </tr>
@@ -2533,18 +2533,18 @@ settings and run details beside them.</p>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td><strong>119</strong></td>
-<td><strong>1,533</strong></td>
-<td><strong>1,068</strong></td>
+<td><strong>120</strong></td>
+<td><strong>1,541</strong></td>
+<td><strong>1,069</strong></td>
 <td><strong>172</strong></td>
-<td><strong>24,205</strong></td>
-<td><strong>4,446</strong></td>
+<td><strong>24,336</strong></td>
+<td><strong>4,454</strong></td>
 <td><strong>950</strong></td>
 </tr>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit fd74c0d20
+<p>Counted from the instrument&#39;s code and outputs at commit da4cd0d5d
 each time the documents are built.</p>
 <table>
 <thead>
@@ -2620,15 +2620,15 @@ each time the documents are built.</p>
 </tr>
 <tr>
 <td>Modules</td>
-<td style="text-align: right;">119</td>
+<td style="text-align: right;">120</td>
 </tr>
 <tr>
 <td>Public functions</td>
-<td style="text-align: right;">1,068</td>
+<td style="text-align: right;">1,069</td>
 </tr>
 <tr>
 <td>Lines of code</td>
-<td style="text-align: right;">24,205</td>
+<td style="text-align: right;">24,336</td>
 </tr>
 </tbody>
 </table>
@@ -10549,7 +10549,13 @@ angles to the atlas); 200 resamples draw the blocks with replacement (a
 multinomial weight per block), each reading is recomputed from the
 weighted subtotals exactly as from the units, and its SE is the spread
 over the draws. Each SE is written beside its reading (<reading>_se),
-with the method (hold_se_basis, block_se).</p>
+with the method (hold_se_basis, block_se). Every other measured
+whole-sample reading takes its uncertainty in one step run on the
+finished record (stage_se_fill.fill): a rate&#39;s binomial error on its own
+chances times the run&#39;s copy overdispersion, a fitted line&#39;s covariance
+with counting weights, first-order propagation to quantities built from
+them; a percentile by a bootstrap over tiles and a clustering ratio by
+its shuffle spread, where they are computed.</p>
 <p><strong>Why it is built this way.</strong> The counts carry their own
 error, so where a reading is a count its uncertainty is derived, not
 estimated: the same rule as the long form&#39;s operating width (the
@@ -29801,6 +29807,19 @@ whole-sample reading of a mixture is therefore reported with this offset
 stated beside it, and closing the gap is an open problem. The per-cell
 readings of the cells found in a mixture are a separate measurement and
 are not affected.</p>
+<p><strong>Every measured reading carries its uncertainty.</strong> Each
+reading the chain measures is printed with its standard error. A rate
+takes the binomial error on its own chances, widened by the run&#39;s copy
+overdispersion (the agreement of the sample&#39;s two read halves, squared);
+a fitted line takes the fit&#39;s covariance with each bin weighted by its
+counts; a quantity built from others carries their errors to first
+order; a percentile takes a bootstrap over tiles; a clustering ratio
+takes its spread over the shuffles that define it. These errors were
+checked against the scatter of the same readings across independent
+subsamples of one library at three depths: each lies within the range
+expected from that many subsamples, and where they differ they err wide
+(the coupling of neighboring losses and the run excesses most), never
+narrow.</p>
 <p><strong>Results of the other route.</strong> When a sample is read by
 more than one route, the other route&#39;s results are listed by kind under
 their own heading, so the two are never mixed in one table.</p>
