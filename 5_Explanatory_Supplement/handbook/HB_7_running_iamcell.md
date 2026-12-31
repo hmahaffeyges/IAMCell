@@ -75,6 +75,13 @@ Every reading of the one button is a named section of the bundle: A reading that
 
 Bundle section names. A sequenced sample's bundle carries the molecule counter's readings under maintenance and the file and sex checks under sequencing_intake; an array's entropy ratio and departure clustering are under entropy_ratio_array and departure_clustering_array. The IAMRCell readings file names each reading's place in the bundle (its chain key) by these names.
 
+### Checking the instrument
+
+<a id="run-public_wording"></a>
+#### Wording on every page: values only, no status labels
+
+Every page, table and bundle the one button writes passes one wording filter last (public_wording.py, in the chain itself, so it needs nothing outside the repository). No reading is labeled by status: IAMCell is released before peer review, and each reading stands with its value, its uncertainty, its operating range (k = 2) and its measured limits, for readers to judge by their own rules. Where two readings of one quantity are printed side by side, each is named by what it reads: the maintenance error rate (self-reference) beside the maintenance error rate on the law, methylation entropy against the atlas beside the entropy ratio on the law, and the Clustering reading beside the Globe's clustering. The reference is always the law's, so the reports call the atlas's cells purified reference cells. The filter changes wording only: every value, number, file path and uncertainty is printed as the chain computed it. The bundle records how many barred words were left after the filter (public_wording.leftover).
+
 ### Reading the results
 
 <a id="run-results_report"></a>

@@ -501,4 +501,16 @@ Planted check of the molecule attribution (development). three cells, weak and s
 ### interface/run_sample.py::_one_cell_type
 Whether the sample is one cell type, decided by the sample's own evidence only: the Deconvolver's found cells pooled by lineage (stage_0_intake.mixture_check), one cell type unless a second lineage group holds more than 0.12. The specimen's words never decide it. It gates the sorted-cell Methylation entropy reading choice, the Methylation entropy reading tare and its declared cell (the cell found most of), the whole-sample reference note, the array per-cell gate and the whole-sample maintenance count's mixture stop. The specimen type (plasma, tissue, blood) is still taken as stated for the panel, because a molecule file cannot show it.
 
+### public_wording.py::scrub
+scrub(text). The last step on every page the chain writes: removes status labels (no reading is called commissioned, in development or signed off; the chain is pre-peer-review and readers judge each reading by their own field's rules) and words the reports never use ('healthy': the reference is the law's, and the atlas's cells are purified reference cells). Paired readings are told apart by what they read: the maintenance error rate (self-reference) beside the maintenance error rate on the law; methylation entropy against the atlas beside the entropy ratio on the law; the Clustering reading beside the Globe's clustering. Values, numbers and file paths are never changed; only wording. The rules are an ordered list in the file, specific phrases before general ones.
+
+### public_wording.py::scrub_obj
+scrub_obj(obj, keys=True). The same filter over every string of a bundle. With keys=False (the renderers' copy) every key is kept, since the renderers read the chain's own keys; the bundle written to disk renames the keys named for a status: development to law_readings, commissioning to known_answer_tests, healthy to reference_level.
+
+### public_wording.py::scrub_file
+scrub_file(path). Filters one written page or table in place and returns how many barred words are left (the bundle records the total as public_wording.leftover).
+
+### public_wording.py::hits
+hits(text). Lists any barred word still present, with its context; used by scrub_file and by the checks.
+
 [Contents](README.md) · [Previous](DC_43_the_information_sphere_and_the_held_bare_ent.md) · [Next](DC_45_instrument_walk_throughs_how_the_code_carrie.md)
