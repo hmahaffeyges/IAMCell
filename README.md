@@ -24,6 +24,34 @@ We offer the field a physically derived reference scale for DNA methylation: an 
 **What a researcher can do with it.** Run the one button on your own sequencing or array data. Check the result against the known-answer samples that ship with the chain, then against the derivation, which is open line by line. Every number in the output is tagged by how it is known: derived, measured, or established.
 
 
+## Quick start
+
+Everything you need is in this repository and one Zenodo download. Python 3.11.
+
+**1. Get IAMCell and its packages**
+
+```
+git clone https://github.com/hmahaffeyges/IAMCell.git
+cd IAMCell
+pip install -r IAMCell_Instrument/chain/requirements.txt
+```
+
+**2. Get the sequencing atlas** (sequencing samples only; array samples need no download). One command fetches it from Zenodo ([10.5281/zenodo.25001829](https://doi.org/10.5281/zenodo.25001829)), checks every file and resumes if interrupted; about 26 GB unpacked.
+
+```
+python3 IAMCell_Instrument/atlas/tools/fetch_atlas_v3.py atlas
+export IAMCELL_ATLAS=$PWD/atlas
+```
+
+**3. Put your files in a folder and press the one button**
+
+```
+python3 IAMCell_Instrument/chain/interface/run_folder.py my_samples --out reports
+```
+
+The folder can hold Illumina array IDAT pairs (`NAME_Grn.idat` with `NAME_Red.idat`), sequencing molecule files (`.pat.gz`), per-CpG coverage tables (`.cov.gz`) and aligned BAM files (with `--ref-fasta`). Each sample gets its own report (HTML and PDF) and data bundle in `reports/`, and `reports/summary.csv` lists how every sample ended. To read one sample at a time, use `IAMCell_Instrument/chain/interface/run_sample.py` (`--help` lists every option). The full guide, with what each input needs and what comes out, is in [IAMCell_Instrument/README.md](IAMCell_Instrument/README.md); the tests we ran, with their data and commands, are in [6_Tests](6_Tests/README.md).
+
+
 ## Two uses of IAMCell
 
 IAMCell has two uses. **Measuring a sample:** each cell is placed on the law's scale, its distance from 1 is read against the normal operating range, and the genes blocked on the unmethylated side are named, for early detection of departure. **Asking questions of the methylome itself:** because the law fixes the scale from physics, a question about how the record is kept becomes a measurement with an uncertainty rather than a comparison between groups, and anyone can ask it of their own data. Each page below is one question IAMCell has answered: the question, how it was answered, the result with its standing (derived, measured, or open), what it teaches, and where it may matter. See [what IAMCell has taught us](5_Explanatory_Supplement/what_we_learned/README.md), and [how each kind of sample is read](5_Explanatory_Supplement/HOW_EACH_SAMPLE_IS_READ.md): every path a sample can take, each instrument in the order it runs, linked to its Handbook row.
@@ -125,7 +153,7 @@ IAMCell uses the field's words wherever the field has one. Where the idea is new
 
 Counted from the chain's code at each release ([details in the Handbook](5_Explanatory_Supplement/IAMCell_Instrument_Handbook.md#numbers)).
 
-- **The code:** 121 modules; 1,545 functions plus 172 inner helpers; 24,411 lines of code and 4,463 lines of in-code documentation; 128 planted checks, each a sample with a known answer the chain must recover.
+- **The code:** 122 modules; 1,548 functions plus 172 inner helpers; 24,474 lines of code and 4,481 lines of in-code documentation; 128 planted checks, each a sample with a known answer the chain must recover.
 - **What goes in:** 90 options of the one button, 5 routes into it, and 216 reference files, each linked to the instruments that read it.
 - **What comes out:** 406 reportable results, 311 on the sequencing route and 152 on the array route (some on both). By kind: 78 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options. Beside them, 263 settings and run details.
 - **What is described:** 204 instruments and tools; 50 pieces of IAM's Law.
@@ -216,7 +244,7 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 
 ## IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit 4d0fd409e each time the documents are built.
+Counted from the instrument's code and outputs at commit 96f5dd781 each time the documents are built.
 
 | | Count |
 |---|---:|
@@ -236,9 +264,9 @@ Counted from the instrument's code and outputs at commit 4d0fd409e each time the
 | Routes into it | 5 |
 | Reference files | 216 |
 | Settings and run details | 263 |
-| Modules | 121 |
-| Public functions | 1,073 |
-| Lines of code | 24,411 |
+| Modules | 122 |
+| Public functions | 1,076 |
+| Lines of code | 24,474 |
 
 ## Published data (Zenodo)
 
