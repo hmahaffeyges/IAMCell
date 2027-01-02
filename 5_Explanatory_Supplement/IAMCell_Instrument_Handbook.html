@@ -2447,9 +2447,9 @@ molecule by molecule.</p>
 <p><a id="numbers"></a></p>
 <h3 id="iamcell-by-the-numbers">IAMCell by the numbers</h3>
 <p>Counted from the chain&#39;s code and records each time this Handbook is
-built. <strong>The code:</strong> 122 modules; 1,549 functions (1,076
-public, the rest internal helpers of their module), plus 172 small
-helpers defined inside other functions; 24,483 lines of code, 4,483
+built. <strong>The code:</strong> 122 modules; 1,556 functions (1,077
+public, the rest internal helpers of their module), plus 174 small
+helpers defined inside other functions; 24,580 lines of code, 4,462
 lines of documentation inside the code and 955 comment lines (blank
 lines not counted). <strong>The checks:</strong> 128 planted checks:
 each builds a sample whose right answer is known (cells at set shares, a
@@ -2487,18 +2487,18 @@ settings and run details beside them.</p>
 <td>915</td>
 <td>702</td>
 <td>61</td>
-<td>12,366</td>
+<td>12,368</td>
 <td>2,868</td>
 <td>519</td>
 </tr>
 <tr>
 <td>the one button and the report</td>
 <td>15</td>
-<td>244</td>
+<td>248</td>
 <td>122</td>
-<td>39</td>
-<td>5,675</td>
-<td>452</td>
+<td>40</td>
+<td>5,748</td>
+<td>427</td>
 <td>233</td>
 </tr>
 <tr>
@@ -2524,27 +2524,27 @@ settings and run details beside them.</p>
 <tr>
 <td>other chain modules</td>
 <td>18</td>
-<td>128</td>
-<td>93</td>
-<td>11</td>
-<td>1,917</td>
-<td>388</td>
+<td>131</td>
+<td>94</td>
+<td>12</td>
+<td>1,939</td>
+<td>392</td>
 <td>71</td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
 <td><strong>122</strong></td>
-<td><strong>1,549</strong></td>
-<td><strong>1,076</strong></td>
-<td><strong>172</strong></td>
-<td><strong>24,483</strong></td>
-<td><strong>4,483</strong></td>
+<td><strong>1,556</strong></td>
+<td><strong>1,077</strong></td>
+<td><strong>174</strong></td>
+<td><strong>24,580</strong></td>
+<td><strong>4,462</strong></td>
 <td><strong>955</strong></td>
 </tr>
 </tbody>
 </table>
 <h3 id="iamcell-in-numbers">IAMCell in numbers</h3>
-<p>Counted from the instrument&#39;s code and outputs at commit b7569c7e5
+<p>Counted from the instrument&#39;s code and outputs at commit e2879ba49
 each time the documents are built.</p>
 <table>
 <thead>
@@ -2624,11 +2624,11 @@ each time the documents are built.</p>
 </tr>
 <tr>
 <td>Public functions</td>
-<td style="text-align: right;">1,076</td>
+<td style="text-align: right;">1,077</td>
 </tr>
 <tr>
 <td>Lines of code</td>
-<td style="text-align: right;">24,483</td>
+<td style="text-align: right;">24,580</td>
 </tr>
 </tbody>
 </table>
@@ -33053,20 +33053,23 @@ samples and pulls batches toward their average; one number per
 laboratory against a fixed scale cannot absorb a cell-specific change,
 so a laboratory that needed one would fail its calibration visibly.</p>
 <p><strong>The fragment channel, from the same press.</strong> With an
-aligned paired-end BAM of the library (<code>--fragment-bam</code>
-beside <code>--pat</code>, or <code>--bam</code> alone), the one button
-also reads where and how the DNA was cut: the fragment size profile
-(short 100-150 bp against long 151-220 bp; Cristiano et al. 2019), the
-nucleosome footprint at open chromatin (Snyder et al. 2016; Doebley et
-al. 2022) and the sharpness of nucleosome positioning. Each is read with
-established nucleosome geometry (147 bp core, 167 bp fragment) and
-organized by IAM&#39;s Law: in firm and loose regions, split at l* = 1/e by
-each region&#39;s looseness on the atlas. Each cell&#39;s fragment pattern is
-checked against its methylation on the same molecules, a second channel
-from the same DNA. The readings also test whether nucleosome positioning
-follows the domain&#39;s looseness; every fragment reading is checked on
-planted data with a known answer. With a methylation-only file the
-channel says it needs the BAM and gives no number.</p>
+aligned paired-end BAM of the library (given with
+<code>--fragment-bam</code> beside the molecule file <code>--pat</code>;
+a BAM alone is not enough, since which cells are present and every
+reading on IAM&#39;s Law need the molecule file made from it), the one
+button also reads where and how the DNA was cut: the fragment size
+profile (short 100-150 bp against long 151-220 bp; Cristiano et al.
+2019), the nucleosome footprint at open chromatin (Snyder et al. 2016;
+Doebley et al. 2022) and the sharpness of nucleosome positioning. Each
+is read with established nucleosome geometry (147 bp core, 167 bp
+fragment) and organized by IAM&#39;s Law: in firm and loose regions, split
+at l* = 1/e by each region&#39;s looseness on the atlas. Each cell&#39;s
+fragment pattern is checked against its methylation on the same
+molecules, a second channel from the same DNA. The readings also test
+whether nucleosome positioning follows the domain&#39;s looseness; every
+fragment reading is checked on planted data with a known answer. With a
+methylation-only file the channel says it needs the BAM and gives no
+number.</p>
 <p><strong>In this database (114 rows):</strong> <a href="#row-a01">A01</a>, <a href="#row-a02">A02</a>, <a href="#row-a03">A03</a>, <a href="#row-a04">A04</a>, <a href="#row-k04">K04</a>, <a href="#row-a05">A05</a>, <a href="#row-a06">A06</a>, <a href="#row-a07">A07</a>, <a href="#row-k07">K07</a>, <a href="#row-a08">A08</a>, <a href="#row-k09">K09</a>, <a href="#row-a10">A10</a>, <a href="#row-a11">A11</a>, <a href="#row-k11">K11</a>, <a href="#row-k12">K12</a>, <a href="#row-a13">A13</a>, <a href="#row-k15">K15</a>, <a href="#row-k18">K18</a>, <a href="#row-k21">K21</a>, <a href="#row-k22">K22</a>, <a href="#row-k23">K23</a>, <a href="#row-k24">K24</a>, <a href="#row-k25">K25</a>, <a href="#row-c01">C01</a>, <a href="#row-d01">D01</a>, <a href="#row-e01">E01</a>, <a href="#row-c02">C02</a>, <a href="#row-d02">D02</a>, <a href="#row-e02">E02</a>, <a href="#row-d03">D03</a>, <a href="#row-e03">E03</a>, <a href="#row-c04">C04</a>, <a href="#row-d04">D04</a>, <a href="#row-e04">E04</a>, <a href="#row-c05">C05</a>, <a href="#row-d05">D05</a>, <a href="#row-e05">E05</a>, <a href="#row-c06">C06</a>, <a href="#row-d06">D06</a>, <a href="#row-c07">C07</a>, <a href="#row-d07">D07</a>, <a href="#row-c08">C08</a>, <a href="#row-d08">D08</a>, <a href="#row-c09">C09</a>, <a href="#row-c10">C10</a>, <a href="#row-c11">C11</a>, <a href="#row-c12">C12</a>, <a href="#row-c13">C13</a>, <a href="#row-c14">C14</a>, <a href="#row-c15">C15</a>, <a href="#row-c16">C16</a>, <a href="#row-c17">C17</a>, <a href="#row-c18">C18</a>, <a href="#row-c20">C20</a>, <a href="#row-f01">F01</a>, <a href="#row-f02">F02</a>, <a href="#row-f03">F03</a>, <a href="#row-f04">F04</a>, <a href="#row-f05">F05</a>, <a href="#row-f06">F06</a>, <a href="#row-f07">F07</a>, <a href="#row-f08">F08</a>, <a href="#row-t12">T12</a>, <a href="#row-t16">T16</a>, <a href="#row-v01">V01</a>, <a href="#row-v02">V02</a>, <a href="#row-v03">V03</a>, <a href="#row-v04">V04</a>, <a href="#row-v05">V05</a>, <a href="#row-g01">G01</a>, <a href="#row-g02">G02</a>, <a href="#row-g03">G03</a>, <a href="#row-g04">G04</a>, <a href="#row-g05">G05</a>, <a href="#row-g07">G07</a>, <a href="#row-g08">G08</a>, <a href="#row-g09">G09</a>, <a href="#row-g10">G10</a>, <a href="#row-g12">G12</a>, <a href="#row-g13">G13</a>, <a href="#row-g14">G14</a>, <a href="#row-g15">G15</a>, <a href="#row-g16">G16</a>, <a href="#row-t02">T02</a>, <a href="#row-t04">T04</a>, <a href="#row-t05">T05</a>, <a href="#row-t06">T06</a>, <a href="#row-t11">T11</a>, <a href="#row-t20">T20</a>, <a href="#row-t21">T21</a>, <a href="#row-t22">T22</a>, <a href="#row-t32">T32</a>, <a href="#row-t34">T34</a>, <a href="#row-t35">T35</a>, <a href="#row-r01">R01</a>, <a href="#row-r02">R02</a>, <a href="#row-r03">R03</a>, <a href="#row-r06">R06</a>, <a href="#row-r07">R07</a>, <a href="#row-r09">R09</a>, <a href="#row-r10">R10</a>, <a href="#row-r11">R11</a>, <a href="#row-r12">R12</a>, <a href="#row-r13">R13</a>, <a href="#row-i01">I01</a>, <a href="#row-i02">I02</a>, <a href="#row-t08">T08</a>, <a href="#row-t09">T09</a>, <a href="#row-t10">T10</a>, <a href="#row-t17">T17</a>, <a href="#row-t18">T18</a>, <a href="#row-s02">S02</a>, <a href="#row-s03">S03</a>, <a href="#row-s04">S04</a>.</p>
 <p><strong>Methods and data credited.</strong> Methods from
 cosmic-microwave-background analysis, named as their field names them:
