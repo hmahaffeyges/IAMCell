@@ -51,7 +51,7 @@ export IAMCELL_ATLAS=$PWD/atlas
 python3 IAMCell_Instrument/chain/interface/run_folder.py my_samples --out reports
 ```
 
-The folder can hold Illumina array IDAT pairs (`NAME_Grn.idat` with `NAME_Red.idat`), sequencing molecule files (`.pat.gz`), per-CpG coverage tables (`.cov.gz`) and aligned BAM files (with `--ref-fasta`). Each sample gets its own report (HTML and PDF) and data bundle in `reports/`, and `reports/summary.csv` lists how every sample ended. To read one sample at a time, use `IAMCell_Instrument/chain/interface/run_sample.py` (`--help` lists every option). The full guide, with what each input needs and what comes out, is in [IAMCell_Instrument/README.md](IAMCell_Instrument/README.md); the tests we ran, with their data and commands, are in [6_Tests](6_Tests/README.md).
+The folder can hold Illumina array IDAT pairs (`NAME_Grn.idat` with `NAME_Red.idat`), sequencing molecule files (`.pat.gz`), per-CpG coverage tables (`.cov.gz`) and, beside a molecule file of the same library, its aligned paired-end BAM for the fragment readings (a BAM alone is not enough: the cells and every reading on IAM's Law need the molecule file). Each sample gets its own report (HTML and PDF) and data bundle in `reports/`, and `reports/summary.csv` lists how every sample ended. To read one sample at a time, use `IAMCell_Instrument/chain/interface/run_sample.py` (`--help` lists every option). The full guide, with what each input needs and what comes out, is in [IAMCell_Instrument/README.md](IAMCell_Instrument/README.md); the tests we ran, with their data and commands, are in [6_Tests](6_Tests/README.md).
 
 
 ## Two uses of IAMCell
@@ -155,7 +155,7 @@ IAMCell uses the field's words wherever the field has one. Where the idea is new
 
 Counted from the chain's code at each release ([details in the Handbook](5_Explanatory_Supplement/IAMCell_Instrument_Handbook.md#numbers)).
 
-- **The code:** 122 modules; 1,549 functions plus 172 inner helpers; 24,483 lines of code and 4,483 lines of in-code documentation; 128 planted checks, each a sample with a known answer the chain must recover.
+- **The code:** 122 modules; 1,556 functions plus 174 inner helpers; 24,580 lines of code and 4,462 lines of in-code documentation; 128 planted checks, each a sample with a known answer the chain must recover.
 - **What goes in:** 90 options of the one button, 5 routes into it, and 216 reference files, each linked to the instruments that read it.
 - **What comes out:** 406 reportable results, 311 on the sequencing route and 152 on the array route (some on both). By kind: 78 identification, 191 readings on IAM's Law, 51 locations, 13 fragment readings and 73 meter and calibration results; 23 of them come from options. Beside them, 263 settings and run details.
 - **What is described:** 204 instruments and tools; 50 pieces of IAM's Law.
@@ -246,7 +246,7 @@ Every equation, its derivation, the measured inputs and why they are measured, a
 
 ## IAMCell in numbers
 
-Counted from the instrument's code and outputs at commit b7569c7e5 each time the documents are built.
+Counted from the instrument's code and outputs at commit e2879ba49 each time the documents are built.
 
 | | Count |
 |---|---:|
@@ -267,8 +267,8 @@ Counted from the instrument's code and outputs at commit b7569c7e5 each time the
 | Reference files | 216 |
 | Settings and run details | 263 |
 | Modules | 122 |
-| Public functions | 1,076 |
-| Lines of code | 24,483 |
+| Public functions | 1,077 |
+| Lines of code | 24,580 |
 
 ## Published data (Zenodo)
 
